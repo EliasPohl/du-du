@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { TEXTS } from '../data';
+import { shortMeaning, TEXTS } from '../data';
 import { pickNextText } from '../textbank';
 import { currentStreak, nextStreak } from '../days';
 
@@ -50,7 +50,6 @@ describe('Textbank', () => {
   });
 });
 
-import { shortMeaning } from '../data';
 describe('shortMeaning', () => {
   it('stellt Dialekt- und Umgangsbedeutungen nach hinten', () => {
     expect(shortMeaning('cat; (dialect) to hide oneself; (coll.) modem')).toBe('cat');

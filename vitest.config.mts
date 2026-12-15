@@ -1,3 +1,13 @@
 import { defineConfig } from 'vitest/config';
 
-export default defineConfig({ test: { include: ['src/**/*.test.ts'] } });
+export default defineConfig({
+  test: {
+    include: ['src/**/*.test.ts'],
+    coverage: {
+      provider: 'v8',
+      include: ['src/lib/**/*.ts'],
+      exclude: ['src/lib/kv*.ts', 'src/lib/speech.ts', 'src/lib/store.ts', 'src/lib/types.ts'],
+      thresholds: { lines: 85, functions: 85, branches: 75 },
+    },
+  },
+});

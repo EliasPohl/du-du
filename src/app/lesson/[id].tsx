@@ -26,13 +26,16 @@ export default function Lesson() {
   const [slow, setSlow] = useState(true);
   const [open, setOpen] = useState<Set<number>>(new Set());
   const [sheet, setSheet] = useState<TextToken | null>(null);
-  const started = useRef(Date.now());
+  const started = useRef(0);
   const playRef = useRef(false);
 
-  useEffect(() => () => {
+  useEffect(() => {
+    started.current = Date.now();
+    return () => {
     stopSpeaking();
     const min = Math.max(1, Math.round((Date.now() - started.current) / 60000));
     actions.addMinutes(min);
+    };
   }, []);
 
   if (!text) return <T>Text nicht gefunden.</T>;

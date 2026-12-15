@@ -3,9 +3,12 @@ import { Text, type ColorValue } from 'react-native';
 import { useTheme } from '@/ui/theme';
 
 // Tab-Symbole sind Schriftzeichen: 读 lesen, 字 Wörter, 我 ich/Stand.
-const icon = (char: string) => ({ color }: { color: ColorValue }) => (
-  <Text style={{ fontSize: 24, color, fontWeight: '700' }}>{char}</Text>
-);
+function icon(char: string) {
+  function TabIcon({ color }: { color: ColorValue }) {
+    return <Text style={{ fontSize: 24, color, fontWeight: '700' }}>{char}</Text>;
+  }
+  return TabIcon;
+}
 
 export default function TabsLayout() {
   const { c } = useTheme();

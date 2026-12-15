@@ -1,12 +1,10 @@
 import type { ReadingText, Theme, Word } from './types';
 
 // Die Daten werden beim Bauen der App eingebettet (tools/build-vocab.mjs, tools/build-texts.mjs).
-// eslint-disable-next-line @typescript-eslint/no-require-imports
 const vocabJson = require('../../assets/data/vocab.json') as {
   themes: Theme[];
   words: [string, string, string, number, string[], string][];
 };
-// eslint-disable-next-line @typescript-eslint/no-require-imports
 const textsJson = require('../../assets/data/texts.json') as { texts: ReadingText[] };
 
 export const THEMES: Theme[] = vocabJson.themes;

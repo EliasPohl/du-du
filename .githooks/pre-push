@@ -1,0 +1,8 @@
+#!/bin/sh
+# Läuft vor jedem git push. Überspringen nur im Notfall: git push --no-verify
+echo "Dúdu: Prüfungen vor dem Push (lint, Typen, Tests, Inhalte) ..."
+npm run --silent check || {
+  echo ""
+  echo "Push abgebrochen: Eine Prüfung ist fehlgeschlagen. Bitte erst beheben."
+  exit 1
+}

@@ -1,0 +1,89 @@
+import { expect, test, type Page } from '@playwright/test';
+
+// Sammelt Fehler aus der Seite; jeder Test endet mit „keine Fehler“.
+function watchErrors(page: Page) {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  return errors;
+}
+
+async function onboard(page: Page, level = 'HSK 1') {
+  await page.goto('/');
+  await page.getByText(level, { exact: true }).click();
+  await page.getByText("Los geht's").click();
+  await expect(page.getByText('Lektion starten')).toBeVisible();
+}
+
+test('Onboarding führt zur heutigen Lektion', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/');
+  await expect(page.getByText('Wie gut kannst du schon Chinesisch?')).toBeVisible();
+  await onboard(page);
+  await expect(page.getByText('HEUTIGE LEKTION · HSK 1')).toBeVisible();
+  await page.screenshot({ path: 'e2e/screens/home.png' });
+  expect(errors).toEqual([]);
+});
+
+test('Lesen: Pinyin, Übersetzung, Wort-Popup mit deutscher Bedeutung', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page);
+  await page.getByText('Lektion starten').click();
+  await expect(page.getByText('王明的家').filter({ visible: true })).toBeVisible();
+  await expect(page.getByText('jiào').first()).toBeVisible();
+  await page.getByText('Übersetzung ▸').first().click();
+  await expect(page.getByText('Ich heiße Wang Ming.')).toBeVisible();
+  await page.getByText('猫', { exact: true }).first().click();
+  await expect(page.getByText('Katze', { exact: true })).toBeVisible();
+  await expect(page.getByText(/HSK 2 · Wird gelernt/)).toBeVisible();
+  await page.screenshot({ path: 'e2e/screens/lesson-word.png' });
+  expect(errors).toEqual([]);
+});
+
+test('Pinyin lässt sich in drei Stufen umschalten', async ({ page }) => {
+  await onboard(page);
+  await page.getByText('Lektion starten').click();
+  await page.getByText('Pinyin: alle').click();
+  await expect(page.getByText('Pinyin: neue')).toBeVisible();
+  await page.getByText('Pinyin: neue').click();
+  await expect(page.getByText('Pinyin: aus')).toBeVisible();
+  await expect(page.getByText('jiào')).toHaveCount(0);
+});
+
+test('Nachsprechen zeigt Satz, Übersetzung und Mikrofon', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page);
+  await page.goto('/speak/h1-wang-jia');
+  await expect(page.getByText('Ich heiße Wang Ming.')).toBeVisible();
+  await expect(page.getByText('Gedrückt halten und sprechen')).toBeVisible();
+  await page.getByText('Nächster Satz').click();
+  await expect(page.getByText('In meiner Familie sind wir vier Personen.')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('Wörter: Suche auf Deutsch, Themenfilter, Merken und Wiederholen', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page);
+  await page.goto('/words');
+  await page.getByPlaceholder(/Suchen/).fill('Katze');
+  await page.getByText('HSK 2', { exact: true }).click();
+  await expect(page.getByText('猫', { exact: true })).toBeVisible();
+  await page.getByText('☆').first().click();
+  await expect(page.getByText('★').first()).toBeVisible();
+  await page.goto('/review');
+  await page.getByText('Aufdecken', { exact: true }).click();
+  await expect(page.getByText('māo')).toBeVisible();
+  await page.getByText('Gewusst').click();
+  await expect(page.getByText('Alles wiederholt!')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('Einstellungen bleiben nach dem Neuladen erhalten', async ({ page }) => {
+  await onboard(page);
+  await page.goto('/me');
+  await page.getByText('Sehr groß').click();
+  await page.getByText('HSK 3', { exact: true }).click();
+  await page.reload();
+  await page.goto('/');
+  await expect(page.getByText(/HEUTIGE LEKTION · HSK 3/)).toBeVisible();
+});
