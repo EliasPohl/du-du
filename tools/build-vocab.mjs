@@ -2,6 +2,7 @@
 // Deutsche Bedeutungen aus HanDeDict (CC BY-SA 2.0, github.com/gugray/HanDeDict).
 // Aufruf: node tools/build-vocab.mjs [complete.min.json] [handedict.u8]
 // Ohne Pfade werden beide Quellen von GitHub geladen.
+import { pinyin } from 'pinyin-pro';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,7 +27,8 @@ for (const line of deRaw.split('\n')) {
   if (!m) continue;
   const senses = m[3].split('/')
     .map((x) => x.split('; Bsp.:')[0].replace(/\s*\((S|V|Adj|Adv|Int|Konj|Präp|Pron|Num|Zähl|Partikel|Eig|Sprichw|vulg|u\.E\.)[^)]*\)\s*$/g, '').trim())
-    .filter((x) => x && !x.startsWith('(Zählwort') && x.length < 90);
+    .map((x) => x.replace(/\s*\((S|V|Adj|Adv|X)\)/g, '').trim())
+    .filter((x) => x && !x.startsWith('(Zählwort') && !/^ZEW|\[[a-z]+\d\]/.test(x) && x.length < 90);
   if (!senses.length) continue;
   if (!german.has(m[1])) german.set(m[1], []);
   german.get(m[1]).push({ py: plainPinyin(m[2]), senses });
@@ -52,15 +54,33 @@ const newLevel = (levels) => {
   return n.length ? Math.min(...n) : null;
 };
 
+/**
+ * Lesart wählen, wenn ein Wort mehrere hat (z. B. 成功: Ortsname „Chéng gōng“ und „chéng gōng“ = Erfolg).
+ * Vorrang: kein Eigenname (Kleinbuchstabe) > gleiche Lesart wie pinyin-pro (häufigste) > meiste Bedeutungen.
+ */
+// Partikeln: im Satz fast immer neutral, egal welche Lesart das Wörterbuch zuerst nennt.
+// Wörter, deren übliche Lesart pinyin-pro allein nicht trifft.
+const PREFER = { 只: 'zhǐ', 为: 'wèi', 长: 'cháng', 行: 'xíng' };
+const PARTICLE_PINYIN = { 了: 'le', 的: 'de', 地: 'de', 得: 'de', 着: 'zhe', 吗: 'ma', 呢: 'ne', 吧: 'ba', 啊: 'a', 们: 'men' };
+const plain = (py) => py.toLowerCase().replace(/\s+/g, '');
+function pickForm(e) {
+  if (e.f.length === 1) return e.f[0];
+  const common = plain(pinyin(e.s, { toneSandhi: false }));
+  const score = (f) => (PREFER[e.s] === f.i.y ? 1000 : 0) + (/^[a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]/.test(f.i.y) ? 100 : 0)
+    + (plain(f.i.y) === common ? 10 : 0) + (/^[^ ]*[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(f.i.y) ? 5 : 0)
+    + Math.min(f.m.length, 4);
+  return [...e.f].sort((a, b) => score(b) - score(a))[0];
+}
+
 const words = [];
 for (const e of raw) {
   const level = newLevel(e.l);
   if (!level || level > MAX_LEVEL) continue;
-  const form = e.f[0];
+  const form = pickForm(e);
   const meanings = form.m.slice(0, 3).map((m) => m.replace(/\s+/g, ' ').trim());
   words.push({
     h: e.s,
-    p: form.i.y,
+    p: PARTICLE_PINYIN[e.s] ?? form.i.y,
     m: meanings.join('; '),
     de: germanFor(e.s, form.i.y),
     l: level,

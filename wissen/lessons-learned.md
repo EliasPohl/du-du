@@ -1,11 +1,17 @@
 ---
-stand: 2026-12-15
+stand: 2026-12-16
 sicherheit: belegt
 ---
 
 # Lessons Learned
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
+
+### Wörterbuch nennt zuerst oft Eigennamen oder seltene Lesarten (16.12.2026)
+- **Unklar:** warum 读 als „dòu“, 听 als „yǐn“ und 成功 als Ortsname erschien.
+- **Jetzt bekannt:** complete-hsk-vocabulary listet je Wort mehrere Lesarten in Wörterbuch-Reihenfolge, nicht nach Häufigkeit. Die erste zu nehmen war bei rund 300 Wörtern falsch. Jetzt: kein Eigenname > Lesart wie pinyin-pro > mit Ton > Bedeutungen; Partikeln fest neutral; kleine Vorzugsliste (只 zhǐ, 为 wèi …). (Belegt, `tools/__tests__/vocab.test.mjs`)
+- **Worauf achten:** bei neuen Daten Stichproben der häufigsten Wörter ansehen, nicht nur seltene.
+- Verweis: `tools/build-vocab.mjs` (`pickForm`)
 
 ### Leere Expo-Umgebungsvariable bricht ab (15.12.2026)
 - **Unklar:** warum expo-doctor in CI ohne Befund mit Fehler endete.

@@ -13,9 +13,10 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Icon und Startbildschirm:** rotes Siegel mit 读. (ADR 0004)
 
 ### Geändert
-- **Mehr Lesetexte:** 14 neue Texte, jetzt je 10 für HSK 1 und 2 (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
+- **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Falsche Aussprache in der Wörterliste:** Rund 300 Wörter zeigten eine seltene Lesart oder einen Ortsnamen, z. B. 读 „dòu“ statt „dú“, 听 „yǐn“ statt „tīng“, 成功 als Ortsname statt „Erfolg“. Jetzt wird die übliche Lesart gewählt.
 - **Absturzgefahr auf dem Handy:** fehlendes Paket expo-asset nachinstalliert, das expo-audio (Aufnahme anhören) braucht.
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
