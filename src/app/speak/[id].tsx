@@ -2,15 +2,16 @@ import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { ExpoSpeechRecognitionModule, useSpeechRecognitionEvent } from 'expo-speech-recognition';
 import { useEffect, useRef, useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withTiming, FadeIn } from 'react-native-reanimated';
+import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { textById } from '@/lib/data';
 import { feedback, scoreAttempt, type Score, type SyllableStatus } from '@/lib/scoring';
 import { speak, stopSpeaking } from '@/lib/speech';
 import { actions, useApp } from '@/lib/store';
 import { isWord } from '@/lib/types';
-import { Button, Card, Row, T, tap } from '@/ui/kit';
-import { useTheme } from '@/ui/theme';
+import { Button, Card, EmptyState, Icon, PressableScale, ProgressBar, Row, success, T, tap } from '@/ui/kit';
+import { font, useTheme } from '@/ui/theme';
 
 type Phase = 'idle' | 'listening' | 'result' | 'quiz' | 'done';
 
@@ -30,16 +31,23 @@ export default function Speak() {
   const player = useRef<AudioPlayer | null>(null);
   const transcript = useRef('');
 
+  const pulse = useSharedValue(0);
+  useEffect(() => {
+    if (phase === 'listening') pulse.set(withRepeat(withTiming(1, { duration: 1100 }), -1, false));
+    else { cancelAnimation(pulse); pulse.set(0); }
+  }, [phase, pulse]);
+  const ring = useAnimatedStyle(() => ({ opacity: 0.5 * (1 - pulse.value), transform: [{ scale: 1 + pulse.value * 0.45 }] }));
+
   const sentence = text.sentences[i];
   const plain = sentence.words.map((w) => w.w).join('');
-  const colors: Record<SyllableStatus, string> = { ok: c.jade, tone: c.gold, wrong: c.red, missing: c.soft };
+  const colors: Record<SyllableStatus, string> = { ok: c.jade, tone: c.gold, wrong: c.red2, missing: c.soft };
 
   useEffect(() => () => { stopSpeaking(); player.current?.remove(); ExpoSpeechRecognitionModule.abort(); }, []);
 
   useSpeechRecognitionEvent('result', (e) => { transcript.current = e.results[0]?.transcript ?? ''; setHeard(transcript.current); });
   useSpeechRecognitionEvent('audioend', (e) => { if (e.uri) setRecording(e.uri); });
   useSpeechRecognitionEvent('error', (e) => {
-    if (e.error === 'no-speech' || e.error === 'speech-timeout') setError('Ich habe nichts gehört. Halte den Knopf gedrückt und sprich dabei.');
+    if (e.error === 'no-speech' || e.error === 'speech-timeout') setError('Ich habe nichts gehört. Tippe auf das Mikrofon und sprich den Satz.');
     else if (e.error === 'not-allowed') setError('Bitte erlaube den Zugriff aufs Mikrofon in den Einstellungen.');
     else if (e.error === 'language-not-supported') setError('Die Spracherkennung für Chinesisch fehlt. Installiere sie in den Google-Einstellungen unter „Spracheingabe“.');
     else if (e.error !== 'aborted') setError('Die Spracherkennung hat nicht geklappt. Versuch es noch einmal.');
@@ -66,6 +74,7 @@ export default function Speak() {
     });
   };
   const stop = () => { if (phase === 'listening') ExpoSpeechRecognitionModule.stop(); };
+  const toggleMic = () => (phase === 'listening' ? stop() : start());
 
   const playMine = () => {
     if (!recording) return;
@@ -79,7 +88,7 @@ export default function Speak() {
     setScore(null); setHeard(''); setRecording(null); setError(null);
     if (i + 1 < text.sentences.length) { setI(i + 1); setPhase('idle'); return; }
     setPhase(text.questions.length ? 'quiz' : 'done');
-    if (!text.questions.length) actions.finishText(text.id);
+    if (!text.questions.length) { actions.finishText(text.id); success(); }
   };
 
   if (phase === 'quiz' || phase === 'done') {
@@ -89,32 +98,35 @@ export default function Speak() {
         <Stack.Screen options={{ title: phase === 'done' ? 'Geschafft' : 'Verstehen' }} />
         <ScrollView contentContainerStyle={{ padding: 20, gap: 14 }}>
           {phase === 'done' ? (
-            <>
-              <T size={64} center>🎉</T>
-              <T size={28} weight="800" center>Lektion geschafft!</T>
-              <T size={17} color={c.soft} center>Die neuen Wörter warten jetzt in der Wiederholung.</T>
-              <Button title="Zur Startseite" onPress={() => router.dismissAll()} />
-            </>
+            <Animated.View entering={FadeIn.duration(300)}>
+              <EmptyState icon="party-popper" title="Lektion geschafft!"
+                text="Toll gemacht. Die neuen Wörter warten jetzt in der Wiederholung."
+                action={{ title: 'Zur Startseite', icon: 'home-outline', onPress: () => router.dismissAll() }} />
+            </Animated.View>
           ) : (
             <>
-              <T size={15} color={c.soft}>Frage {q + 1} von {text.questions.length}</T>
-              <T size={22} weight="700">{question.q}</T>
+              <T variant="small" color={c.soft}>Frage {q + 1} von {text.questions.length}</T>
+              <ProgressBar value={(q + (picked !== null ? 1 : 0)) / text.questions.length} color={c.red} height={8} />
+              <T variant="title">{question.q}</T>
               {question.options.map((o, k) => {
                 const right = picked !== null && k === question.answer;
                 const wrong = picked === k && k !== question.answer;
                 return (
-                  <Card key={k} onPress={() => picked === null && setPicked(k)}
-                    style={{ borderWidth: 2, borderColor: right ? c.jade : wrong ? c.red : c.line,
-                      backgroundColor: right ? c.jadeBg : wrong ? c.redBg : c.card }}>
-                    <T size={18}>{o}</T>
+                  <Card key={k} label={o} onPress={() => { if (picked === null) { setPicked(k); if (k === question.answer) success(); } }}
+                    style={{ borderWidth: 2, borderColor: right ? c.jade : wrong ? c.gold : c.line, minHeight: 64, justifyContent: 'center',
+                      backgroundColor: right ? c.jadeBg : wrong ? c.goldBg : c.card }}>
+                    <Row>
+                      <Icon name={right ? 'check-circle' : wrong ? 'close-circle-outline' : 'circle-outline'} size={26} color={right ? c.jade : wrong ? c.gold : c.soft} />
+                      <T style={{ flex: 1 }}>{o}</T>
+                    </Row>
                   </Card>
                 );
               })}
               {picked !== null && (
-                <Button title={q + 1 < text.questions.length ? 'Nächste Frage' : 'Fertig'} onPress={() => {
+                <Button title={q + 1 < text.questions.length ? 'Nächste Frage' : 'Fertig'} icon="arrow-right" onPress={() => {
                   setPicked(null);
                   if (q + 1 < text.questions.length) setQ(q + 1);
-                  else { actions.finishText(text.id); setPhase('done'); }
+                  else { actions.finishText(text.id); success(); setPhase('done'); }
                 }} />
               )}
             </>
@@ -129,32 +141,42 @@ export default function Speak() {
     <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['bottom', 'left', 'right']}>
       <Stack.Screen options={{ title: `Nachsprechen ${i + 1}/${text.sentences.length}` }} />
       <ScrollView contentContainerStyle={{ padding: 20, gap: 18, paddingBottom: 40 }}>
+        <ProgressBar value={(i + (score ? 1 : 0)) / text.sentences.length} color={c.red} height={8} />
+        <Card style={{ gap: 10, paddingVertical: 24 }}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>
           {sentence.words.map((t, j) => isWord(t) ? (
             <View key={j} style={{ alignItems: 'center', paddingHorizontal: 2 }}>
-              <Text style={{ fontSize: 14, color: c.soft }}>{t.p.replace(/ /g, '')}</Text>
+              <Text style={{ fontSize: 15, color: c.soft, fontFamily: font[400] }}>{t.p.replace(/ /g, '')}</Text>
               <Text style={{ fontSize: hz(32), color: c.ink }}>{t.w}</Text>
             </View>
           ) : <Text key={j} style={{ fontSize: hz(32), color: c.ink, alignSelf: 'flex-end' }}>{t.w}</Text>)}
         </View>
-        <T size={16} color={c.soft} center>{sentence.de}</T>
-        <Row style={{ justifyContent: 'center' }}>
-          <Button title="▶ Anhören" kind="secondary" onPress={() => speak(plain, { rate: 0.95 })} />
-          <Button title="🐢 Langsam" kind="secondary" onPress={() => speak(plain, { rate: slowRate })} />
+        <T color={c.soft} center>{sentence.de}</T>
+        </Card>
+        <Row>
+          <Button title="Anhören" icon="volume-high" kind="secondary" style={{ flex: 1 }} onPress={() => speak(plain, { rate: 0.95 })} />
+          <Button title="Langsam" icon="tortoise" kind="secondary" style={{ flex: 1 }} onPress={() => speak(plain, { rate: slowRate })} />
         </Row>
 
-        <Pressable onPressIn={start} onPressOut={stop} accessibilityLabel="Gedrückt halten und sprechen"
-          style={{ alignSelf: 'center', width: 132, height: 132, borderRadius: 66, alignItems: 'center', justifyContent: 'center',
-            backgroundColor: phase === 'listening' ? c.red : c.redBg, borderWidth: 3, borderColor: c.red }}>
-          <Text style={{ fontSize: 48 }}>🎤</Text>
-        </Pressable>
-        <T size={16} color={c.soft} center>
-          {phase === 'listening' ? (heard || 'Ich höre zu …') : 'Gedrückt halten und sprechen'}
+        <View style={{ alignItems: 'center', justifyContent: 'center', height: 170 }}>
+          <Animated.View pointerEvents="none" style={[{ position: 'absolute', width: 132, height: 132, borderRadius: 66, backgroundColor: c.red }, ring]} />
+          <PressableScale onPress={toggleMic} label={phase === 'listening' ? 'Aufnahme beenden' : 'Antippen und sprechen'} testID="mic"
+            style={{ width: 132, height: 132, borderRadius: 66, alignItems: 'center', justifyContent: 'center',
+              backgroundColor: phase === 'listening' ? c.red : c.redBg, borderWidth: 3, borderColor: c.red }}>
+            <Icon name={phase === 'listening' ? 'stop' : 'microphone'} size={56} color={phase === 'listening' ? c.onRed : c.red} />
+          </PressableScale>
+        </View>
+        <T variant="label" color={c.soft} center>
+          {phase === 'listening' ? (heard || 'Ich höre zu … Tippe zum Beenden.') : 'Antippen und den Satz sprechen'}
         </T>
-        {error && <Card style={{ backgroundColor: c.goldBg }}><T size={16}>{error}</T></Card>}
+        {error && (
+          <Card style={{ backgroundColor: c.goldBg, borderColor: c.gold }}>
+            <Row style={{ alignItems: 'flex-start' }}><Icon name="information-outline" color={c.gold} /><T style={{ flex: 1 }}>{error}</T></Row>
+          </Card>
+        )}
 
         {score && fb && (
-          <Card style={{ gap: 12 }}>
+          <Animated.View entering={FadeIn.duration(250)}><Card style={{ gap: 12 }}>
             <Row style={{ justifyContent: 'space-between' }}>
               <T size={24} weight="800">{fb.title}</T>
               <T size={24} weight="800" color={c.red}>{score.percent} %</T>
@@ -168,14 +190,19 @@ export default function Speak() {
               ))}
             </View>
             <T size={16} color={c.soft}>{fb.hint}</T>
-            <T size={13} color={c.soft}>Grün = richtig · Gold = Ton prüfen · Rot = andere Silbe · Grau = nicht gehört</T>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
+              {([['ok', 'richtig'], ['tone', 'Ton prüfen'], ['wrong', 'andere Silbe'], ['missing', 'nicht gehört']] as const).map(([k, l]) => (
+                <Row key={k} gap={6}><View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: colors[k] }} /><T variant="small" color={c.soft}>{l}</T></Row>
+              ))}
+            </View>
             <Row>
-              <Button title="Mich anhören" kind="secondary" style={{ flex: 1 }} disabled={!recording} onPress={playMine} />
-              <Button title="Original" kind="secondary" style={{ flex: 1 }} onPress={() => speak(plain, { rate: slowRate })} />
+              <Button title="Mich anhören" icon="account-voice" kind="secondary" style={{ flex: 1 }} disabled={!recording} onPress={playMine} />
+              <Button title="Original" icon="volume-high" kind="secondary" style={{ flex: 1 }} onPress={() => speak(plain, { rate: slowRate })} />
             </Row>
-          </Card>
+          </Card></Animated.View>
         )}
-        <Button title={i + 1 < text.sentences.length ? 'Nächster Satz' : 'Weiter'} kind={score ? 'primary' : 'secondary'} onPress={next} />
+        <Button title={i + 1 < text.sentences.length ? (score ? 'Nächster Satz' : 'Satz überspringen') : 'Weiter zum Quiz'} icon="arrow-right"
+          kind={score ? 'primary' : 'secondary'} onPress={next} />
       </ScrollView>
     </SafeAreaView>
   );

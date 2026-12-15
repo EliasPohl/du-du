@@ -5,7 +5,8 @@ import { lookupWord, meaningOf, textById } from '@/lib/data';
 import { speak } from '@/lib/speech';
 import { dueCards } from '@/lib/srs';
 import { actions, getState } from '@/lib/store';
-import { Button, Card, Row, Screen, T } from '@/ui/kit';
+import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
+import { Button, Card, EmptyState, ProgressBar, Row, Screen, T } from '@/ui/kit';
 import { useTheme } from '@/ui/theme';
 
 export default function Review() {
@@ -18,11 +19,16 @@ export default function Review() {
 
   if (i >= queue.length) {
     return (
-      <Screen>
-        <T size={64} center>✅</T>
-        <T size={26} weight="800" center>{queue.length ? 'Alles wiederholt!' : 'Gerade ist nichts fällig.'}</T>
-        {queue.length > 0 && <T size={17} color={c.soft} center>{knewCount} von {queue.length} gewusst.</T>}
-        <Button title="Zurück" onPress={() => router.back()} />
+      <Screen edges={['bottom', 'left', 'right']}>
+        <Animated.View entering={FadeIn.duration(300)}>
+          {queue.length ? (
+            <EmptyState icon="check-decagram" title="Alles wiederholt!" text={`${knewCount} von ${queue.length} gewusst. Die nächsten Wörter kommen, wenn sie dran sind.`}
+              action={{ title: 'Fertig', icon: 'check', onPress: () => router.back() }} />
+          ) : (
+            <EmptyState icon="coffee-outline" title="Gerade ist nichts fällig" text="Tippe beim Lesen auf Wörter, dann tauchen sie hier zur richtigen Zeit wieder auf."
+              action={{ title: 'Zurück', icon: 'arrow-left', onPress: () => router.back() }} />
+          )}
+        </Animated.View>
       </Screen>
     );
   }
@@ -41,10 +47,12 @@ export default function Review() {
   };
 
   return (
-    <Screen>
-      <T size={15} color={c.soft} center>{i + 1} von {queue.length}</T>
-      <Card style={{ alignItems: 'center', paddingVertical: 40, gap: 12 }} onPress={() => { setShown(true); speak(card.hanzi, { rate: 0.7 }); }}>
-        <T size={hz(72)} weight="700">{card.hanzi}</T>
+    <Screen edges={['bottom', 'left', 'right']}>
+      <T variant="small" color={c.soft} center>{i + 1} von {queue.length}</T>
+      <ProgressBar value={i / queue.length} color={c.jade} height={8} />
+      <Animated.View key={i} entering={FadeInDown.duration(250)}>
+      <Card label="Karte aufdecken" style={{ alignItems: 'center', paddingVertical: 40, gap: 12, minHeight: 280, justifyContent: 'center' }} onPress={() => { setShown(true); speak(card.hanzi, { rate: 0.7 }); }}>
+        <T size={hz(72)} style={{ lineHeight: hz(90), fontFamily: undefined, fontWeight: '700' }}>{card.hanzi}</T>
         {shown ? (
           <View style={{ alignItems: 'center', gap: 6 }}>
             <T size={24} weight="600" color={c.red}>{w?.pinyin ?? ''}</T>
@@ -56,15 +64,16 @@ export default function Review() {
               </View>
             )}
           </View>
-        ) : <T size={16} color={c.soft}>Antippen zum Aufdecken</T>}
+        ) : <T color={c.soft}>Weißt du es? Dann tippe zum Aufdecken.</T>}
       </Card>
+      </Animated.View>
       {shown ? (
         <Row>
-          <Button title="Nochmal" kind="secondary" style={{ flex: 1 }} onPress={() => answer(false)} />
-          <Button title="Gewusst" style={{ flex: 1 }} onPress={() => answer(true)} />
+          <Button title="Nochmal" icon="restore" kind="secondary" style={{ flex: 1 }} onPress={() => answer(false)} />
+          <Button title="Gewusst" icon="check" style={{ flex: 1 }} onPress={() => answer(true)} />
         </Row>
       ) : (
-        <Button title="Aufdecken" kind="secondary" onPress={() => { setShown(true); speak(card.hanzi, { rate: 0.7 }); }} />
+        <Button title="Aufdecken" icon="eye-outline" kind="secondary" onPress={() => { setShown(true); speak(card.hanzi, { rate: 0.7 }); }} />
       )}
     </Screen>
   );

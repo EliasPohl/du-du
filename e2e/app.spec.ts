@@ -20,7 +20,7 @@ test('Onboarding führt zur heutigen Lektion', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByText('Wie gut kannst du schon Chinesisch?')).toBeVisible();
   await onboard(page);
-  await expect(page.getByText('HEUTIGE LEKTION · HSK 1')).toBeVisible();
+  await expect(page.getByText(/heutige lektion · hsk 1/i)).toBeVisible();
   await page.screenshot({ path: 'e2e/screens/home.png' });
   expect(errors).toEqual([]);
 });
@@ -31,7 +31,7 @@ test('Lesen: Pinyin, Übersetzung, Wort-Popup mit deutscher Bedeutung', async ({
   await page.getByText('Lektion starten').click();
   await expect(page.getByText('王明的家').filter({ visible: true })).toBeVisible();
   await expect(page.getByText('jiào').first()).toBeVisible();
-  await page.getByText('Übersetzung ▸').first().click();
+  await page.getByText('Übersetzung zeigen').first().click();
   await expect(page.getByText('Ich heiße Wang Ming.')).toBeVisible();
   await page.getByText('猫', { exact: true }).first().click();
   await expect(page.getByText('Katze', { exact: true })).toBeVisible();
@@ -55,8 +55,9 @@ test('Nachsprechen zeigt Satz, Übersetzung und Mikrofon', async ({ page }) => {
   await onboard(page);
   await page.goto('/speak/h1-wang-jia');
   await expect(page.getByText('Ich heiße Wang Ming.')).toBeVisible();
-  await expect(page.getByText('Gedrückt halten und sprechen')).toBeVisible();
-  await page.getByText('Nächster Satz').click();
+  await expect(page.getByText('Antippen und den Satz sprechen')).toBeVisible();
+  await expect(page.getByTestId('mic')).toBeVisible();
+  await page.getByText('Satz überspringen').click();
   await expect(page.getByText('In meiner Familie sind wir vier Personen.')).toBeVisible();
   expect(errors).toEqual([]);
 });
@@ -68,8 +69,8 @@ test('Wörter: Suche auf Deutsch, Themenfilter, Merken und Wiederholen', async (
   await page.getByPlaceholder(/Suchen/).fill('Katze');
   await page.getByText('HSK 2', { exact: true }).click();
   await expect(page.getByText('猫', { exact: true })).toBeVisible();
-  await page.getByText('☆').first().click();
-  await expect(page.getByText('★').first()).toBeVisible();
+  await page.getByRole('button', { name: 'Merken', exact: true }).first().click();
+  await expect(page.getByRole('button', { name: 'Nicht mehr merken' }).first()).toBeVisible();
   await page.goto('/review');
   await page.getByText('Aufdecken', { exact: true }).click();
   await expect(page.getByText('māo')).toBeVisible();
@@ -85,5 +86,5 @@ test('Einstellungen bleiben nach dem Neuladen erhalten', async ({ page }) => {
   await page.getByText('HSK 3', { exact: true }).click();
   await page.reload();
   await page.goto('/');
-  await expect(page.getByText(/HEUTIGE LEKTION · HSK 3/)).toBeVisible();
+  await expect(page.getByText(/heutige lektion · hsk 3/i)).toBeVisible();
 });

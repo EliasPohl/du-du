@@ -7,13 +7,26 @@ import { speak, stopSpeaking } from '@/lib/speech';
 import { actions, useApp, type PinyinMode } from '@/lib/store';
 import { wordStatus } from '@/lib/srs';
 import { isWord, type Sentence, type TextToken } from '@/lib/types';
-import { Button, Chip, Row, T, tap } from '@/ui/kit';
-import { useTheme } from '@/ui/theme';
+import { Button, Chip, Icon, IconButton, PressableScale, Row, T, tap } from '@/ui/kit';
+import { font, useTheme } from '@/ui/theme';
+import { themeIcon } from '@/ui/theme-icons';
 import { WordSheet } from '@/ui/word-sheet';
 
 const sentenceText = (s: Sentence) => s.words.map((w) => w.w).join('');
 const PINYIN_LABEL: Record<PinyinMode, string> = { all: 'Pinyin: alle', new: 'Pinyin: neue', off: 'Pinyin: aus' };
+const PINYIN_ICON = { all: 'alphabetical-variant', new: 'alphabetical', off: 'alphabetical-off' } as const;
 const NEXT_MODE: Record<PinyinMode, PinyinMode> = { all: 'new', new: 'off', off: 'all' };
+
+/** Satzzeichen hängen am Wort davor, damit sie nie allein eine Zeile beginnen. */
+function groupTokens<W extends { p?: string }>(words: W[]): W[][] {
+  const groups: W[][] = [];
+  for (const t of words) {
+    const punct = typeof t.p !== 'string';
+    if (punct && groups.length) groups[groups.length - 1].push(t);
+    else groups.push([t]);
+  }
+  return groups;
+}
 
 export default function Lesson() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -64,40 +77,58 @@ export default function Lesson() {
     <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['bottom', 'left', 'right']}>
       <Stack.Screen options={{ title: text.title.de }} />
       <Row gap={8} style={{ paddingHorizontal: 16, paddingVertical: 8, flexWrap: 'wrap' }}>
-        <Chip label={PINYIN_LABEL[settings.pinyin]} onPress={() => actions.updateSettings({ pinyin: NEXT_MODE[settings.pinyin] })} />
-        <Chip label={slow ? 'Langsam' : 'Normal'} active={slow} onPress={() => setSlow(!slow)} />
-        <Chip label={themeById(text.theme)?.label ?? ''} />
+        <Chip icon={PINYIN_ICON[settings.pinyin]} label={PINYIN_LABEL[settings.pinyin]} onPress={() => actions.updateSettings({ pinyin: NEXT_MODE[settings.pinyin] })} />
+        <Chip icon={slow ? 'tortoise' : 'run'} label={slow ? 'Langsam' : 'Normal'} active={slow} onPress={() => setSlow(!slow)} />
+        <Chip icon="translate" label="Deutsch" active={settings.showTranslation} onPress={() => actions.updateSettings({ showTranslation: !settings.showTranslation })} />
       </Row>
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 140, gap: 6 }}>
-        <T size={hz(26)} weight="700" style={{ marginBottom: 8 }}>{text.title.zh.replace(/ /g, '')}</T>
-        {text.sentences.map((s, i) => (
-          <Pressable key={i} onLongPress={() => { tap(); setCurrent(i); playRef.current = false; setPlaying(false); speak(sentenceText(s), { rate: slow ? settings.slowRate : 0.95 }); }}
-            style={{ padding: 12, borderRadius: 20, backgroundColor: current === i ? c.goldBg : 'transparent' }}>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end' }}>
-              {s.words.map((t, j) => isWord(t) ? (
-                <Pressable key={j} onPress={() => { tap(); setSheet(t); if (!t.name) actions.learnWord(t.w, text.id); speak(t.w, { rate: 0.7 }); }}
-                  style={({ pressed }) => ({ alignItems: 'center', paddingHorizontal: 2, borderRadius: 10, backgroundColor: pressed ? c.redBg : 'transparent' })}>
-                  <Text style={{ fontSize: 14, color: c.soft, minHeight: 18 }}>{showPinyin(t) ? t.p.replace(/ /g, '') : ' '}</Text>
-                  <Text style={{ fontSize: hz(30), color: c.ink, lineHeight: hz(40),
-                    textDecorationLine: isNew(t) ? 'underline' : 'none', textDecorationStyle: 'dotted', textDecorationColor: c.red }}>{t.w}</Text>
-                </Pressable>
+      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 150, gap: 8 }}>
+        <Row gap={8} style={{ marginBottom: 4 }}>
+          <Icon name={themeIcon(text.theme)} size={18} color={c.soft} />
+          <T variant="small" color={c.soft}>{themeById(text.theme)?.label} · HSK {text.level}</T>
+        </Row>
+        <T size={hz(28)} weight="800" style={{ marginBottom: 8, fontFamily: undefined, fontWeight: '700' }}>{text.title.zh.replace(/ /g, '')}</T>
+        {text.sentences.map((s, i) => {
+          const active = current === i;
+          const playOne = () => { setCurrent(i); playRef.current = false; setPlaying(false); speak(sentenceText(s), { rate: slow ? settings.slowRate : 0.95 }); };
+          return (
+            <PressableScale key={i} onLongPress={playOne} role="button" label={`Satz ${i + 1}`}
+              style={{ padding: 14, borderRadius: 20, backgroundColor: active ? c.goldBg : c.card, borderWidth: 1, borderColor: active ? c.gold : c.line }}>
+              <Row gap={8} style={{ alignItems: 'flex-start' }}>
+                <View style={{ flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end' }}>
+                  {groupTokens(s.words).map((g, j) => (
+                    <View key={j} style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
+                      {g.map((t, k) => isWord(t) ? (
+                        <Pressable key={k} accessibilityRole="button" accessibilityLabel={`${t.w}, ${t.p}`} testID="inline-word"
+                          onPress={() => { tap(); setSheet(t); if (!t.name) actions.learnWord(t.w, text.id); speak(t.w, { rate: 0.7 }); }}
+                          style={({ pressed }) => ({ alignItems: 'center', paddingHorizontal: 2, minHeight: 48, justifyContent: 'flex-end', borderRadius: 10, backgroundColor: pressed ? c.redBg : 'transparent' })}>
+                          <Text style={{ fontSize: 15, color: c.soft, minHeight: 20, fontFamily: font[400] }}>{showPinyin(t) ? t.p.replace(/ /g, '') : ' '}</Text>
+                          <Text style={{ fontSize: hz(30), color: c.ink, lineHeight: hz(42),
+                            textDecorationLine: isNew(t) ? 'underline' : 'none', textDecorationStyle: 'dotted', textDecorationColor: c.red }}>{t.w}</Text>
+                        </Pressable>
+                      ) : (
+                        <Text key={k} style={{ fontSize: hz(30), color: c.ink, lineHeight: hz(42) }}>{t.w}</Text>
+                      ))}
+                    </View>
+                  ))}
+                </View>
+                <IconButton icon={active ? 'volume-high' : 'volume-medium'} label={`Satz ${i + 1} anhören`} color={active ? c.gold : c.soft} onPress={playOne} />
+              </Row>
+              {settings.showTranslation || open.has(i) ? (
+                <T variant="small" color={c.soft} style={{ marginTop: 6 }}>{s.de}</T>
               ) : (
-                <Text key={j} style={{ fontSize: hz(30), color: c.ink, lineHeight: hz(40) }}>{t.w}</Text>
-              ))}
-            </View>
-            <Pressable onPress={() => { tap(); const n = new Set(open); if (n.has(i)) n.delete(i); else n.add(i); setOpen(n); }} hitSlop={8}>
-              <T size={15} color={c.soft} style={{ marginTop: 4 }}>
-                {settings.showTranslation || open.has(i) ? s.de : 'Übersetzung ▸'}
-              </T>
-            </Pressable>
-          </Pressable>
-        ))}
-        <T size={14} color={c.soft} center style={{ marginTop: 8 }}>Tipp: Satz lange drücken, um nur ihn zu hören.</T>
+                <Pressable accessibilityRole="button" accessibilityLabel="Übersetzung zeigen" onPress={() => { tap(); setOpen(new Set(open).add(i)); }}
+                  style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }}>
+                  <Row gap={4}><Icon name="translate" size={18} color={c.soft} /><T variant="small" color={c.soft}>Übersetzung zeigen</T></Row>
+                </Pressable>
+              )}
+            </PressableScale>
+          );
+        })}
       </ScrollView>
-      <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: 16, paddingBottom: 24, flexDirection: 'row', gap: 10,
+      <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 12, paddingTop: 12, paddingBottom: 24, flexDirection: 'row', gap: 8,
         backgroundColor: c.paper, borderTopWidth: 1, borderTopColor: c.line }}>
-        <Button title={playing ? '❚❚ Pause' : '▶ Vorlesen'} kind="secondary" style={{ flex: 1 }} onPress={togglePlay} />
-        <Button title="Nachsprechen" style={{ flex: 1 }} onPress={() => { stopSpeaking(); playRef.current = false; router.push(`/speak/${text.id}`); }} />
+        <Button title={playing ? 'Pause' : 'Vorlesen'} icon={playing ? 'pause' : 'play'} kind="secondary" onPress={togglePlay} />
+        <Button title="Nachsprechen" icon="microphone" style={{ flex: 1 }} onPress={() => { stopSpeaking(); playRef.current = false; router.push(`/speak/${text.id}`); }} />
       </View>
       <WordSheet token={sheet} onClose={() => setSheet(null)} />
     </SafeAreaView>

@@ -19,3 +19,4 @@ Neueste oben. Format: Datum · Entscheidung · Warum · Status · Verweis.
 | 15.12.2026 | Kein Play Store vorerst: APK + EAS Update | erst wenn es wirklich gut ist | angenommen | [ADR 0001](../docs/adr/0001-expo-und-apk.md) |
 | 15.12.2026 | Kein Login, alle Daten auf dem Gerät | einfach, privat; Login evtl. später | angenommen | [ADR 0001](../docs/adr/0001-expo-und-apk.md) |
 | 15.12.2026 | FSRS-6 mit zwei Knöpfen, Bewertung pro Silbe ohne Rot | Lerneffekt, Wohlfühlfaktor | angenommen | [ADR 0003](../docs/adr/0003-lernlogik.md) |
+| 16.12.2026 | Schrift Figtree, Symbole Material Community Icons, Mikrofon antippen statt halten | ruhig, gut lesbar, Android-typisch; Halten ist für Ältere schwer | angenommen | [ADR 0004](../docs/adr/0004-gestaltung.md) |

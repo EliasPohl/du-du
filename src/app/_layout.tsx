@@ -1,31 +1,50 @@
+import { useFonts } from 'expo-font';
 import { router, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { prepareVoice } from '@/lib/speech';
 import { getState } from '@/lib/store';
-import { useTheme } from '@/ui/theme';
+import { IconButton } from '@/ui/kit';
+import { font, useTheme } from '@/ui/theme';
+
+/** Großer Zurück-Knopf (48 dp); ohne Verlauf geht es zur Startseite. */
+function BackButton() {
+  const { c } = useTheme();
+  return <IconButton icon="arrow-left" label="Zurück" color={c.ink} onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} />;
+}
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 export default function RootLayout() {
   const { c, dark } = useTheme();
+  const [loaded] = useFonts({
+    'Figtree-400': require('../../assets/fonts/Figtree-400.ttf'),
+    'Figtree-600': require('../../assets/fonts/Figtree-600.ttf'),
+    'Figtree-700': require('../../assets/fonts/Figtree-700.ttf'),
+    'Figtree-800': require('../../assets/fonts/Figtree-800.ttf'),
+  });
 
+  useEffect(() => { prepareVoice(); }, []);
   useEffect(() => {
-    prepareVoice();
+    if (!loaded) return;
     if (getState().settings.level == null) router.replace('/onboarding');
     SplashScreen.hideAsync().catch(() => {});
-  }, []);
+  }, [loaded]);
+
+  if (!loaded) return null;
 
   return (
     <>
       <StatusBar style={dark ? 'light' : 'dark'} />
       <Stack screenOptions={{
         headerStyle: { backgroundColor: c.paper }, headerTintColor: c.ink, headerShadowVisible: false,
-        headerTitleStyle: { fontWeight: '700' }, contentStyle: { backgroundColor: c.paper },
+        headerTitleStyle: { fontFamily: font[700], fontSize: 20 }, headerBackButtonDisplayMode: 'minimal',
+        contentStyle: { backgroundColor: c.paper }, animation: 'slide_from_right',
+        headerLeft: () => <BackButton />,
       }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="onboarding" options={{ headerShown: false, gestureEnabled: false }} />
+        <Stack.Screen name="onboarding" options={{ headerShown: false, gestureEnabled: false, animation: 'fade' }} />
         <Stack.Screen name="lesson/[id]" options={{ title: 'Lesen' }} />
         <Stack.Screen name="speak/[id]" options={{ title: 'Nachsprechen' }} />
         <Stack.Screen name="review" options={{ title: 'Wiederholen' }} />

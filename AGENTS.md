@@ -17,7 +17,7 @@ offline, ohne Login, Open Source (MIT). Ziel: fertig auf dem Handy bis 24.12.202
    |---|---|
    | jede Aufgabe | das Issue samt Kommentaren |
    | Code in `src/` | passende ADRs in [docs/adr/](docs/adr/), Abschnitt „Expo“ unten |
-   | Oberfläche | [ADR 0004](docs/adr/0004-gestaltung.md), `src/ui/theme.ts`, `src/ui/kit.tsx` |
+   | Oberfläche | [wissen/gestaltung.md](wissen/gestaltung.md) (Pflicht), [ADR 0004](docs/adr/0004-gestaltung.md), `src/ui/kit.tsx` |
    | Lerninhalte, Texte, Vokabeln | [ADR 0002](docs/adr/0002-inhalte-vorab-gebaut.md), `tools/` |
    | Lernlogik (FSRS, Bewertung) | [ADR 0003](docs/adr/0003-lernlogik.md), `src/lib/` mit Tests |
    | Build, Verteilung, Release | [ADR 0001](docs/adr/0001-expo-und-apk.md), `eas.json`, `tools/release.mjs` |
