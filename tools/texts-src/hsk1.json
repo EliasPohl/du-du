@@ -4,20 +4,63 @@
     "level": 1,
     "theme": "familie",
     "series": "wang",
-    "title": { "zh": "王 明 的 家", "de": "Wang Mings Familie" },
-    "names": ["王明", "小月"],
+    "title": {
+      "zh": "王 明 的 家",
+      "de": "Wang Mings Familie"
+    },
+    "names": [
+      "王明",
+      "小月"
+    ],
     "sentences": [
-      { "zh": "我 叫 王明 。", "de": "Ich heiße Wang Ming." },
-      { "zh": "我 家 有 四 个 人 。", "de": "In meiner Familie sind wir vier Personen." },
-      { "zh": "爸爸 是 医生 ， 妈妈 是 老师 。", "de": "Papa ist Arzt, Mama ist Lehrerin." },
-      { "zh": "我 有 一 个 妹妹 ， 她 叫 小月 。", "de": "Ich habe eine jüngere Schwester, sie heißt Xiaoyue." },
-      { "zh": "小月 今年 六 岁 。", "de": "Xiaoyue ist dieses Jahr sechs Jahre alt." },
-      { "zh": "我们 家 还 有 一 只 猫 。", "de": "Wir haben außerdem eine Katze." },
-      { "zh": "我 很 喜欢 我 的 家 。", "de": "Ich mag meine Familie sehr." }
+      {
+        "zh": "我 叫 王明 。",
+        "de": "Ich heiße Wang Ming."
+      },
+      {
+        "zh": "我 家 有 四 个 人 。",
+        "de": "In meiner Familie sind wir vier Personen."
+      },
+      {
+        "zh": "爸爸 是 医生 ， 妈妈 是 老师 。",
+        "de": "Papa ist Arzt, Mama ist Lehrerin."
+      },
+      {
+        "zh": "我 有 一 个 妹妹 ， 她 叫 小月 。",
+        "de": "Ich habe eine jüngere Schwester, sie heißt Xiaoyue."
+      },
+      {
+        "zh": "小月 今年 六 岁 。",
+        "de": "Xiaoyue ist dieses Jahr sechs Jahre alt."
+      },
+      {
+        "zh": "我们 家 还 有 一 只 猫 。",
+        "de": "Wir haben außerdem eine Katze."
+      },
+      {
+        "zh": "我 很 喜欢 我 的 家 。",
+        "de": "Ich mag meine Familie sehr."
+      }
     ],
     "questions": [
-      { "q": "Was ist Wang Mings Vater von Beruf?", "options": ["Lehrer", "Arzt", "Fahrer"], "answer": 1 },
-      { "q": "Wie alt ist Xiaoyue?", "options": ["vier", "sechs", "zehn"], "answer": 1 }
+      {
+        "q": "Was ist Wang Mings Vater von Beruf?",
+        "options": [
+          "Lehrer",
+          "Arzt",
+          "Fahrer"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wie alt ist Xiaoyue?",
+        "options": [
+          "vier",
+          "sechs",
+          "zehn"
+        ],
+        "answer": 1
+      }
     ]
   },
   {
@@ -25,19 +68,59 @@
     "level": 1,
     "theme": "zeit",
     "series": "wang",
-    "title": { "zh": "早上", "de": "Am Morgen" },
-    "names": ["王明", "小月"],
+    "title": {
+      "zh": "早上",
+      "de": "Am Morgen"
+    },
+    "names": [
+      "王明",
+      "小月"
+    ],
     "sentences": [
-      { "zh": "今天 是 星期一 。", "de": "Heute ist Montag." },
-      { "zh": "王明 早上 七 点 起床 。", "de": "Wang Ming steht morgens um sieben Uhr auf." },
-      { "zh": "妈妈 做 了 米饭 ， 他 喝 了 一 杯 茶 。", "de": "Mama hat Reis gekocht, er hat eine Tasse Tee getrunken." },
-      { "zh": "小月 不 想 吃 饭 ， 她 想 睡觉 。", "de": "Xiaoyue will nicht essen, sie will schlafen." },
-      { "zh": "八 点 ， 爸爸 开 车 去 医院 。", "de": "Um acht Uhr fährt Papa mit dem Auto ins Krankenhaus." },
-      { "zh": "王明 和 小月 坐 出租车 去 学校 。", "de": "Wang Ming und Xiaoyue fahren mit dem Taxi zur Schule." }
+      {
+        "zh": "今天 是 星期一 。",
+        "de": "Heute ist Montag."
+      },
+      {
+        "zh": "王明 早上 七 点 起床 。",
+        "de": "Wang Ming steht morgens um sieben Uhr auf."
+      },
+      {
+        "zh": "妈妈 做 了 米饭 ， 他 喝 了 一 杯 茶 。",
+        "de": "Mama hat Reis gekocht, er hat eine Tasse Tee getrunken."
+      },
+      {
+        "zh": "小月 不 想 吃 饭 ， 她 想 睡觉 。",
+        "de": "Xiaoyue will nicht essen, sie will schlafen."
+      },
+      {
+        "zh": "八 点 ， 爸爸 开 车 去 医院 。",
+        "de": "Um acht Uhr fährt Papa mit dem Auto ins Krankenhaus."
+      },
+      {
+        "zh": "王明 和 小月 坐 出租车 去 学校 。",
+        "de": "Wang Ming und Xiaoyue fahren mit dem Taxi zur Schule."
+      }
     ],
     "questions": [
-      { "q": "Um wie viel Uhr steht Wang Ming auf?", "options": ["sechs", "sieben", "acht"], "answer": 1 },
-      { "q": "Was will Xiaoyue?", "options": ["essen", "schlafen", "Tee trinken"], "answer": 1 }
+      {
+        "q": "Um wie viel Uhr steht Wang Ming auf?",
+        "options": [
+          "sechs",
+          "sieben",
+          "acht"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Was will Xiaoyue?",
+        "options": [
+          "essen",
+          "schlafen",
+          "Tee trinken"
+        ],
+        "answer": 1
+      }
     ]
   },
   {
@@ -45,19 +128,488 @@
     "level": 1,
     "theme": "einkaufen",
     "series": "wang",
-    "title": { "zh": "买 水果", "de": "Obst kaufen" },
-    "names": ["王明"],
+    "title": {
+      "zh": "买 水果",
+      "de": "Obst kaufen"
+    },
+    "names": [
+      "王明"
+    ],
     "sentences": [
-      { "zh": "下午 ， 王明 和 妈妈 去 商店 。", "de": "Am Nachmittag gehen Wang Ming und Mama in den Laden." },
-      { "zh": "妈妈 想 买 一些 水果 。", "de": "Mama möchte etwas Obst kaufen." },
-      { "zh": "苹果 多少 钱 ？", "de": "Wie viel kosten die Äpfel?" },
-      { "zh": "十 块 钱 。 不 贵 。", "de": "Zehn Yuan. Nicht teuer." },
-      { "zh": "妈妈 买 了 很 多 苹果 。", "de": "Mama hat viele Äpfel gekauft." },
-      { "zh": "王明 说 ： “ 谢谢 妈妈 ！ ”", "de": "Wang Ming sagt: „Danke, Mama!“" }
+      {
+        "zh": "下午 ， 王明 和 妈妈 去 商店 。",
+        "de": "Am Nachmittag gehen Wang Ming und Mama in den Laden."
+      },
+      {
+        "zh": "妈妈 想 买 一些 水果 。",
+        "de": "Mama möchte etwas Obst kaufen."
+      },
+      {
+        "zh": "苹果 多少 钱 ？",
+        "de": "Wie viel kosten die Äpfel?"
+      },
+      {
+        "zh": "十 块 钱 。 不 贵 。",
+        "de": "Zehn Yuan. Nicht teuer."
+      },
+      {
+        "zh": "妈妈 买 了 很 多 苹果 。",
+        "de": "Mama hat viele Äpfel gekauft."
+      },
+      {
+        "zh": "王明 说 ： “ 谢谢 妈妈 ！ ”",
+        "de": "Wang Ming sagt: „Danke, Mama!“"
+      }
     ],
     "questions": [
-      { "q": "Was kauft Mama?", "options": ["Tee", "Obst", "Kleidung"], "answer": 1 },
-      { "q": "Wie viel kosten die Äpfel?", "options": ["zehn Yuan", "hundert Yuan", "drei Yuan"], "answer": 0 }
+      {
+        "q": "Was kauft Mama?",
+        "options": [
+          "Tee",
+          "Obst",
+          "Kleidung"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wie viel kosten die Äpfel?",
+        "options": [
+          "zehn Yuan",
+          "hundert Yuan",
+          "drei Yuan"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h1-zai-xue-xiao",
+    "level": 1,
+    "theme": "sprache",
+    "series": "wang",
+    "title": {
+      "zh": "在 学校",
+      "de": "In der Schule"
+    },
+    "names": [
+      "王明",
+      "小月"
+    ],
+    "sentences": [
+      {
+        "zh": "王明 是 中学生 。",
+        "de": "Wang Ming ist Mittelschüler."
+      },
+      {
+        "zh": "他 的 学校 不 远 ， 在 医院 旁边 。",
+        "de": "Seine Schule ist nicht weit, sie liegt neben dem Krankenhaus."
+      },
+      {
+        "zh": "上午 有 四 节 课 。",
+        "de": "Am Vormittag hat er vier Stunden Unterricht."
+      },
+      {
+        "zh": "他 最 喜欢 上 汉语 课 。",
+        "de": "Am liebsten hat er Chinesischunterricht."
+      },
+      {
+        "zh": "老师 说 ： “ 今天 我们 学习 新 汉字 。 ”",
+        "de": "Die Lehrerin sagt: „Heute lernen wir neue Schriftzeichen.“"
+      },
+      {
+        "zh": "王明 认真 地 写 字 。",
+        "de": "Wang Ming schreibt die Zeichen sorgfältig."
+      },
+      {
+        "zh": "中午 ， 他 和 同学 一起 吃 午饭 。",
+        "de": "Mittags isst er mit seinen Mitschülern zu Mittag."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wo liegt die Schule?",
+        "options": [
+          "neben dem Krankenhaus",
+          "neben dem Bahnhof",
+          "neben dem Laden"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Welchen Unterricht mag Wang Ming am liebsten?",
+        "options": [
+          "Mathe",
+          "Chinesisch",
+          "Sport"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h1-xia-yu",
+    "level": 1,
+    "theme": "natur",
+    "series": "wang",
+    "title": {
+      "zh": "下雨 了",
+      "de": "Es regnet"
+    },
+    "names": [
+      "小月"
+    ],
+    "sentences": [
+      {
+        "zh": "今天 天气 不 好 ， 下雨 了 。",
+        "de": "Heute ist das Wetter schlecht, es regnet."
+      },
+      {
+        "zh": "小月 不 能 出去 玩儿 。",
+        "de": "Xiaoyue kann nicht draußen spielen."
+      },
+      {
+        "zh": "她 很 不 高兴 。",
+        "de": "Sie ist sehr unzufrieden."
+      },
+      {
+        "zh": "奶奶 说 ： “ 我们 在 家里 看 书 吧 。 ”",
+        "de": "Oma sagt: „Lass uns zu Hause ein Buch lesen.“"
+      },
+      {
+        "zh": "奶奶 给 小月 读 了 一 本 书 。",
+        "de": "Oma hat Xiaoyue ein Buch vorgelesen."
+      },
+      {
+        "zh": "小月 笑 了 ： “ 这 本 书 真 好看 ！ ”",
+        "de": "Xiaoyue lacht: „Dieses Buch ist wirklich schön!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wie ist das Wetter?",
+        "options": [
+          "sonnig",
+          "es regnet",
+          "es ist heiß"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Was machen Oma und Xiaoyue?",
+        "options": [
+          "fernsehen",
+          "ein Buch lesen",
+          "einkaufen"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h1-ma-ke-lai-le",
+    "level": 1,
+    "theme": "familie",
+    "series": "wang",
+    "title": {
+      "zh": "马克 来 了",
+      "de": "Mark kommt zu Besuch"
+    },
+    "names": [
+      "王明",
+      "马克"
+    ],
+    "sentences": [
+      {
+        "zh": "马克 是 王明 的 朋友 。",
+        "de": "Mark ist Wang Mings Freund."
+      },
+      {
+        "zh": "他 不 是 中国 人 ， 他 是 外国 学生 。",
+        "de": "Er ist kein Chinese, er ist ein ausländischer Student."
+      },
+      {
+        "zh": "星期六 ， 马克 来 王明 家 。",
+        "de": "Am Samstag kommt Mark zu Wang Ming nach Hause."
+      },
+      {
+        "zh": "王明 说 ： “ 请 进 ， 请 坐 ！ ”",
+        "de": "Wang Ming sagt: „Komm herein, setz dich!“"
+      },
+      {
+        "zh": "妈妈 问 ： “ 你 想 喝 什么 ？ ”",
+        "de": "Mama fragt: „Was möchtest du trinken?“"
+      },
+      {
+        "zh": "马克 说 ： “ 我 想 喝 茶 ， 谢谢 ！ ”",
+        "de": "Mark sagt: „Ich möchte Tee trinken, danke!“"
+      },
+      {
+        "zh": "马克 的 汉语 很 好 ， 妈妈 很 高兴 。",
+        "de": "Marks Chinesisch ist sehr gut, Mama freut sich sehr."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wann kommt Mark?",
+        "options": [
+          "am Montag",
+          "am Samstag",
+          "am Sonntag"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Was möchte Mark trinken?",
+        "options": [
+          "Wasser",
+          "Milch",
+          "Tee"
+        ],
+        "answer": 2
+      }
+    ]
+  },
+  {
+    "id": "h1-wan-fan",
+    "level": 1,
+    "theme": "essen",
+    "series": "wang",
+    "title": {
+      "zh": "晚饭",
+      "de": "Das Abendessen"
+    },
+    "names": [
+      "王明",
+      "小月"
+    ],
+    "sentences": [
+      {
+        "zh": "晚上 六 点 ， 我们 一起 吃 晚饭 。",
+        "de": "Abends um sechs essen wir zusammen zu Abend."
+      },
+      {
+        "zh": "妈妈 做 了 很 多 菜 。",
+        "de": "Mama hat viele Gerichte gekocht."
+      },
+      {
+        "zh": "有 鸡蛋 ， 有 肉 ， 还有 米饭 。",
+        "de": "Es gibt Eier, Fleisch und dazu Reis."
+      },
+      {
+        "zh": "爸爸 说 ： “ 这个 菜 太 好吃 了 ！ ”",
+        "de": "Papa sagt: „Dieses Gericht ist wirklich lecker!“"
+      },
+      {
+        "zh": "小月 不 喜欢 吃 菜 ， 她 喜欢 吃 面包 。",
+        "de": "Xiaoyue isst nicht gern Gemüse, sie isst gern Brot."
+      },
+      {
+        "zh": "吃饭 以后 ， 王明 洗 杯子 。",
+        "de": "Nach dem Essen spült Wang Ming die Becher."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Um wie viel Uhr essen sie zu Abend?",
+        "options": [
+          "um fünf",
+          "um sechs",
+          "um acht"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Was isst Xiaoyue gern?",
+        "options": [
+          "Brot",
+          "Fleisch",
+          "Eier"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h1-zuo-huo-che",
+    "level": 1,
+    "theme": "verkehr",
+    "series": "wang",
+    "title": {
+      "zh": "坐 火车 去 北京",
+      "de": "Mit dem Zug nach Peking"
+    },
+    "names": [
+      "王明"
+    ],
+    "sentences": [
+      {
+        "zh": "明天 ， 王明 和 爸爸 去 北京 。",
+        "de": "Morgen fahren Wang Ming und Papa nach Peking."
+      },
+      {
+        "zh": "他们 不 坐 飞机 ， 他们 坐 火车 。",
+        "de": "Sie fliegen nicht, sie fahren mit dem Zug."
+      },
+      {
+        "zh": "火车 票 不 贵 ， 一 张 两百 块 。",
+        "de": "Die Zugfahrkarte ist nicht teuer, eine kostet zweihundert Yuan."
+      },
+      {
+        "zh": "早上 八 点 ， 他们 到 了 火车站 。",
+        "de": "Um acht Uhr morgens sind sie am Bahnhof angekommen."
+      },
+      {
+        "zh": "在 火车 上 ， 王明 看 书 ， 爸爸 睡觉 。",
+        "de": "Im Zug liest Wang Ming, Papa schläft."
+      },
+      {
+        "zh": "下午 三 点 ， 他们 到 北京 了 。",
+        "de": "Um drei Uhr nachmittags sind sie in Peking."
+      }
+    ],
+    "glossary": {
+      "张": "(Zählwort für Fahrkarten)"
+    },
+    "questions": [
+      {
+        "q": "Wie fahren sie nach Peking?",
+        "options": [
+          "mit dem Flugzeug",
+          "mit dem Zug",
+          "mit dem Auto"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Was macht Papa im Zug?",
+        "options": [
+          "lesen",
+          "essen",
+          "schlafen"
+        ],
+        "answer": 2
+      }
+    ]
+  },
+  {
+    "id": "h1-sheng-bing",
+    "level": 1,
+    "theme": "koerper",
+    "series": "wang",
+    "title": {
+      "zh": "妈妈 生病 了",
+      "de": "Mama ist krank"
+    },
+    "names": [
+      "王明",
+      "小月"
+    ],
+    "sentences": [
+      {
+        "zh": "今天 妈妈 生病 了 。",
+        "de": "Heute ist Mama krank."
+      },
+      {
+        "zh": "她 很 累 ， 不 想 吃饭 。",
+        "de": "Sie ist sehr müde und will nichts essen."
+      },
+      {
+        "zh": "爸爸 是 医生 ， 他 说 ： “ 你 要 多 休息 。 ”",
+        "de": "Papa ist Arzt, er sagt: „Du musst dich viel ausruhen.“"
+      },
+      {
+        "zh": "王明 给 妈妈 拿 了 一 杯 水 。",
+        "de": "Wang Ming hat Mama ein Glas Wasser gebracht."
+      },
+      {
+        "zh": "小月 说 ： “ 妈妈 ， 我 爱 你 ！ ”",
+        "de": "Xiaoyue sagt: „Mama, ich hab dich lieb!“"
+      },
+      {
+        "zh": "晚上 ， 妈妈 的 身体 好 一些 了 。",
+        "de": "Am Abend geht es Mama etwas besser."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was sagt Papa zu Mama?",
+        "options": [
+          "Geh zur Arbeit.",
+          "Ruh dich viel aus.",
+          "Iss viel Fleisch."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Was bringt Wang Ming?",
+        "options": [
+          "ein Glas Wasser",
+          "Tee",
+          "Brot"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h1-sheng-ri-li-wu",
+    "level": 1,
+    "theme": "einkaufen",
+    "series": "wang",
+    "title": {
+      "zh": "买 生日 礼物",
+      "de": "Ein Geburtstagsgeschenk kaufen"
+    },
+    "names": [
+      "王明",
+      "小月",
+      "马克"
+    ],
+    "sentences": [
+      {
+        "zh": "下 星期 是 小月 的 生日 。",
+        "de": "Nächste Woche hat Xiaoyue Geburtstag."
+      },
+      {
+        "zh": "王明 和 马克 去 商场 买 东西 。",
+        "de": "Wang Ming und Mark gehen ins Einkaufszentrum."
+      },
+      {
+        "zh": "马克 问 ： “ 小月 喜欢 什么 ？ ”",
+        "de": "Mark fragt: „Was mag Xiaoyue?“"
+      },
+      {
+        "zh": "王明 说 ： “ 她 喜欢 唱歌 ， 也 喜欢 看 书 。 ”",
+        "de": "Wang Ming sagt: „Sie singt gern und liest auch gern.“"
+      },
+      {
+        "zh": "他们 去 书店 买 了 一 本 新 书 。",
+        "de": "Sie gehen in die Buchhandlung und kaufen ein neues Buch."
+      },
+      {
+        "zh": "这 本 书 很 好看 ， 也 不 贵 。",
+        "de": "Das Buch ist sehr schön und auch nicht teuer."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wann hat Xiaoyue Geburtstag?",
+        "options": [
+          "heute",
+          "nächste Woche",
+          "nächsten Monat"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Was kaufen sie?",
+        "options": [
+          "ein Buch",
+          "Kleidung",
+          "Obst"
+        ],
+        "answer": 0
+      }
     ]
   }
 ]
