@@ -1,0 +1,21 @@
+---
+stand: 2026-12-15
+sicherheit: belegt
+---
+
+# Entscheidungen
+
+Neueste oben. Format: Datum · Entscheidung · Warum · Status · Verweis.
+
+| Datum | Entscheidung | Warum | Status | Verweis |
+|---|---|---|---|---|
+| 15.12.2026 | Release nach `main` als Release-Commit aus Positivliste, nicht per Merge | `main` enthält nur das Produkt | angenommen | [AGENTS.md](../AGENTS.md#git-und-pull-requests) |
+| 15.12.2026 | Repo öffentlich unter EliasPohl/du-du, MIT | Open Source gewünscht, Actions kostenlos | angenommen | [README](../README.md) |
+| 15.12.2026 | Deutsche Bedeutungen aus HanDeDict (CC BY-SA 2.0), Englisch als Rückfall | Vater liest Deutsch | angenommen | [ADR 0002](../docs/adr/0002-inhalte-vorab-gebaut.md) |
+| 15.12.2026 | Texte als Serie „Familie Wang“, je Text ≥ 90 % bekannte Wörter | Wiedererkennung motiviert, verständlicher Input | angenommen | [ADR 0002](../docs/adr/0002-inhalte-vorab-gebaut.md) |
+| 15.12.2026 | Themenfelder per Schlüsselwort-Regeln auf englischen Bedeutungen | schnell, nachvollziehbar, später verfeinerbar | angenommen | `tools/themes.mjs` |
+| 15.12.2026 | Name „Dúdu“ (读读, „ein bisschen lesen“) | kurz, passt zum Kern Lesen | angenommen | – |
+| 15.12.2026 | Icon A: rotes Siegel mit 读 | Elias' Wahl | angenommen | [ADR 0004](../docs/adr/0004-gestaltung.md) |
+| 15.12.2026 | Kein Play Store vorerst: APK + EAS Update | erst wenn es wirklich gut ist | angenommen | [ADR 0001](../docs/adr/0001-expo-und-apk.md) |
+| 15.12.2026 | Kein Login, alle Daten auf dem Gerät | einfach, privat; Login evtl. später | angenommen | [ADR 0001](../docs/adr/0001-expo-und-apk.md) |
+| 15.12.2026 | FSRS-6 mit zwei Knöpfen, Bewertung pro Silbe ohne Rot | Lerneffekt, Wohlfühlfaktor | angenommen | [ADR 0003](../docs/adr/0003-lernlogik.md) |

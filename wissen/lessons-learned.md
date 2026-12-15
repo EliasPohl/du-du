@@ -1,0 +1,34 @@
+---
+stand: 2026-12-15
+sicherheit: belegt
+---
+
+# Lessons Learned
+
+Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
+
+### Abdeckungsschwelle deckt falsche Annahmen auf (15.12.2026)
+- **Unklar:** ob die neuen Tests nur Zahlen füllen.
+- **Jetzt bekannt:** Sie fanden sofort zwei falsche Annahmen: 猫 ist HSK 2 (nicht 1), Sätze heißen `words`, nicht `tokens`. (Belegt)
+- **Worauf achten:** Datenformate in `src/lib/types.ts` nachsehen, nicht aus dem Gedächtnis.
+- Verweis: `src/lib/__tests__/data.test.ts`
+
+### GitHub Actions starten nicht bei Billing-Problem (15.12.2026)
+- **Unklar:** warum alle Jobs ohne Log scheitern.
+- **Jetzt bekannt:** Die Annotation des Check-Runs nennt den Grund („recent account payments have failed or your spending limit…“). Logs gibt es dann nicht. (Belegt)
+- **Worauf achten:** bei leerem Log zuerst `gh api repos/<repo>/check-runs/<job>/annotations` lesen.
+
+### Cloud-Umgebung: Expo-Server gesperrt (15.12.2026)
+- **Unklar:** warum `npx expo install` mit 403 scheitert.
+- **Jetzt bekannt:** api.expo.dev und cdp.expo.dev sind dort gesperrt. `npm install paket@~58` und `EXPO_OFFLINE=1` helfen. (Belegt)
+- **Worauf achten:** Versionen zum SDK passend wählen (`npm view paket@~58 version`).
+
+### Englische Wörterbuchbedeutungen sind unordentlich (15.12.2026)
+- **Unklar:** ob CC-CEDICT-Bedeutungen direkt anzeigbar sind.
+- **Jetzt bekannt:** Erste Bedeutungen sind oft Dialekt oder Umgangssprache („modem“ bei 猫). Deutsch aus HanDeDict plus `shortMeaning` und `tools/de-overrides.json` für Partikeln. (Belegt)
+- **Worauf achten:** neue Wörter stichprobenartig in der App ansehen.
+
+### Web-Export braucht eigenen Speicher (15.12.2026)
+- **Unklar:** warum der Web-Export an expo-sqlite scheitert.
+- **Jetzt bekannt:** Die Wasm-Datei fehlt im Web-Bundle. `src/lib/kv.web.ts` nutzt localStorage. (Belegt)
+- **Worauf achten:** Native Module für Web immer mit `.web.ts`-Variante absichern.
