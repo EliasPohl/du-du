@@ -77,4 +77,5 @@ jobs:
       - run: npm ci
       - run: npx expo-doctor
         env:
-          EXPO_OFFLINE: ''
+          # Leerer Wert ist für Expo ungültig (Exit 7). doctor braucht Netz, also ausdrücklich 0.
+          EXPO_OFFLINE: '0'

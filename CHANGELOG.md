@@ -19,6 +19,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- **expo-doctor in CI repariert:** leere Umgebungsvariable ließ den Prüfjob immer scheitern.
 - **Android-Build per Klick:** Workflow „Android-Build (EAS)“ startet den APK-Build bei Expo aus GitHub Actions.
 - **Prüfungen:** Lint, Typprüfung, Unit-Tests mit Mindestabdeckung, Inhaltsprüfung, Android-Bundle, Bildschirm-Tests mit Playwright; GitHub Actions und Pre-Push-Hook.
 - **Arbeitsweise für Agenten:** AGENTS.md als Landkarte, Wissen in `wissen/`, ADRs, Vorlagen für Issue, PR und ADR, Hooks für Claude Code.

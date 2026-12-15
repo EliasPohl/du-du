@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Leere Expo-Umgebungsvariable bricht ab (15.12.2026)
+- **Unklar:** warum expo-doctor in CI ohne Befund mit Fehler endete.
+- **Jetzt bekannt:** `EXPO_OFFLINE: ''` ist ungültig, `expo config` endet mit Exit 7 („Invalid value for environment variable“). Werte nur `0`/`1`/`true`/`false`. (Belegt, lokal nachgestellt)
+- **Worauf achten:** Expo-Variablen nie leer setzen, sondern ausdrücklich `'0'`.
+- Verweis: `.github/workflows/ci.yml`, Issue #9
+
 ### Pinyin für ganze Sätze ist unzuverlässig (15.12.2026)
 - **Unklar:** warum 一直 als „yī zhí“, 了 als „liǎo“ und 得 als „dé“ erschien.
 - **Jetzt bekannt:** pinyin-pro zerlegt den ganzen Satz selbst und liegt dabei bei Partikeln und Sandhi daneben. Besser: Pinyin je vorgegebenem Wort, mehrsilbige Wörter aus dem Wörterbuch (richtige neutrale Töne), 一/不 mit dem Folgewort, Partikeln fest neutral. (Belegt, `tools/__tests__/pinyin.test.mjs`)
