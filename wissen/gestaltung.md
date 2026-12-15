@@ -5,6 +5,8 @@ sicherheit: gemischt
 
 # Gestaltung und Bedienung: Leitlinie
 
+Ergänzt die allgemeinen [Design-Leitlinien](guidelines/app-guidelines-design.md) und [UX/UI-Leitlinien](guidelines/app-guidelines-ux-ui.md) um die Regeln dieser App. Wo diese Seite strenger ist, gilt sie.
+
 Gilt für jede sichtbare Änderung. Quellen: [Material Design 3](https://m3.material.io/) (Allgemein),
 [Android Accessibility](https://developer.android.com/guide/topics/ui/accessibility/apps) (Allgemein),
 [WCAG 2.2](https://www.w3.org/TR/WCAG22/) (Allgemein). Zielnutzer: Erwachsener, eher älter, lernt in Ruhe.

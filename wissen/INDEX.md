@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-15
+stand: 2026-12-16
 sicherheit: belegt
 ---
 
@@ -9,6 +9,7 @@ sicherheit: belegt
 |---|---|
 | Regeln und Arbeitsablauf | [AGENTS.md](../AGENTS.md) |
 | Gestaltung und Bedienung | [gestaltung.md](gestaltung.md) |
+| App-Guidelines (projektübergreifend, aus dem Brain) | [guidelines/app-guidelines.md](guidelines/app-guidelines.md), [Definition of Done](guidelines/app-definition-of-done.md), [UX/UI](guidelines/app-guidelines-ux-ui.md), [Design](guidelines/app-guidelines-design.md), [Referenz-Apps](guidelines/app-design-referenzen.md), [Technik](guidelines/app-guidelines-technik.md), [Sicherheit](guidelines/app-guidelines-sicherheit.md) |
 | Stand, Entscheidungen, Lessons | [stand.md](stand.md), [entscheidungen.md](entscheidungen.md), [lessons-learned.md](lessons-learned.md) |
 | Architekturentscheidungen | [docs/adr/](../docs/adr/) |
 | Änderungen | [CHANGELOG.md](../CHANGELOG.md) |
@@ -30,3 +31,9 @@ sicherheit: belegt
 **Annahmen:** … (Vermutung) · **Offen:** …
 **Braucht OK vor dem Bau:** ja/nein
 ```
+
+## Guidelines pflegen
+Die Dateien in `wissen/guidelines/` sind Kopien der Brain-Seiten (Wissen/wiki). Neue allgemeingültige Lessons kommen
+in die passende Guideline und als Notiz ins Brain, damit beide gleich bleiben. Projektbezogenes gehört in
+`gestaltung.md`, `lessons-learned.md` oder ein ADR.
+

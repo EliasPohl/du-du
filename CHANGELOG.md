@@ -22,6 +22,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- **App-Guidelines übernommen:** sieben Leitlinien aus dem Brain unter `wissen/guidelines/` (Einstieg, Definition of Done, UX/UI, Design, Referenz-Apps, Technik, Sicherheit). AGENTS.md verlangt sie als Pflichtlektüre, die PR-Vorlage enthält die Definition of Done.
 - **Gestaltungs-Leitlinie** `wissen/gestaltung.md` mit messbaren Regeln, Kontrast-Tests, Playwright-Tests für Knopfgrößen und Zurück-Knopf, `tools/screens.mjs` für Vorher/Nachher-Bilder (hell, dunkel, 360 dp, große Schrift).
 - **EAS-Projekt verknüpft:** Projekt-ID und Update-Adresse in app.json, damit Builds und Updates dasselbe Projekt nutzen.
 - **expo-doctor in CI repariert:** leere Umgebungsvariable ließ den Prüfjob immer scheitern.

@@ -11,21 +11,26 @@ offline, ohne Login, Open Source (MIT). Ziel: fertig auf dem Handy bis 24.12.202
    2. [wissen/entscheidungen.md](wissen/entscheidungen.md): was entschieden ist
    3. [wissen/lessons-learned.md](wissen/lessons-learned.md): was schon schiefging
    4. [wissen/INDEX.md](wissen/INDEX.md): was sonst wo steht
-   5. diese Datei bis zum Ende
+   5. [wissen/guidelines/app-guidelines.md](wissen/guidelines/app-guidelines.md) und
+      [app-definition-of-done.md](wissen/guidelines/app-definition-of-done.md): allgemeine App-Leitlinien und
+      Definition of Done (gilt für jedes Feature)
+   6. diese Datei bis zum Ende
 
    | Die Aufgabe betrifft | Zusätzlich lesen |
    |---|---|
    | jede Aufgabe | das Issue samt Kommentaren |
-   | Code in `src/` | passende ADRs in [docs/adr/](docs/adr/), Abschnitt „Expo“ unten |
-   | Oberfläche | [wissen/gestaltung.md](wissen/gestaltung.md) (Pflicht), [ADR 0004](docs/adr/0004-gestaltung.md), `src/ui/kit.tsx` |
+   | Code in `src/` | passende ADRs in [docs/adr/](docs/adr/), Abschnitt „Expo“ unten, [Technik-Leitlinie](wissen/guidelines/app-guidelines-technik.md) |
+   | Oberfläche | [wissen/gestaltung.md](wissen/gestaltung.md) (Pflicht), [UX/UI](wissen/guidelines/app-guidelines-ux-ui.md), [Design](wissen/guidelines/app-guidelines-design.md), [Referenz-Apps](wissen/guidelines/app-design-referenzen.md), [ADR 0004](docs/adr/0004-gestaltung.md), `src/ui/kit.tsx` |
    | Lerninhalte, Texte, Vokabeln | [ADR 0002](docs/adr/0002-inhalte-vorab-gebaut.md), `tools/` |
    | Lernlogik (FSRS, Bewertung) | [ADR 0003](docs/adr/0003-lernlogik.md), `src/lib/` mit Tests |
-   | Build, Verteilung, Release | [ADR 0001](docs/adr/0001-expo-und-apk.md), `eas.json`, `tools/release.mjs` |
+   | Tests, Build, Verteilung, Release | [ADR 0001](docs/adr/0001-expo-und-apk.md), `eas.json`, `tools/release.mjs`, [Technik-Leitlinie](wissen/guidelines/app-guidelines-technik.md) |
+   | Daten, Berechtigungen, Pakete | [Sicherheit](wissen/guidelines/app-guidelines-sicherheit.md) |
 
 2. **Umgebung prüfen:** `git fetch --prune`, `git status -sb` (richtiger Branch, aktueller Stand), `gh auth status`,
    `node -v` (22), `npm ci` gelaufen. Jeder Fehler geht mit fertiger Anleitung an Elias.
 3. **Einlese-Nachweis** in der ersten Antwort und im Issue-Kommentar: gelesene Dateien (Pfade); Ziel, Stand und Weg
-   einer Aufgabe bis zum Merge in eigenen Worten; zwei passende Lessons Learned und eine Entscheidung; was offen ist.
+   einer Aufgabe bis zum Merge in eigenen Worten; zwei passende Lessons Learned und eine Entscheidung; eine passende Regel aus den Guidelines und wie sie eingehalten
+   wird; was offen ist. Wo Repo-Regeln (`wissen/`, ADRs) strenger oder genauer sind als die Guidelines, gelten sie.
 4. **Nichts erfinden:** jede fachliche Aussage mit Quelle (Datei, ADR, Test, offizielle Doku mit Link) und
    gekennzeichnet als **Belegt**, **Allgemein**, **Vermutung** oder **Offen**. Erst im Repo suchen, dann fragen.
 5. **Wann fragen:** nur bei sichtbarer Änderung der Oberfläche (vorher Bild zeigen), Architekturänderung, Aufgaben, die
