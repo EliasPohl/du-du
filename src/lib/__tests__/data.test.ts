@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
-  levelsWithTexts, lookupWord, meaningOf, textById, themeById, THEMES, WORDS,
+  levelsWithTexts, lookupWord, meaningOf, textById, TEXTS, themeById, THEMES, WORDS,
 } from '../data';
 import { currentStreak, dayKey, nextStreak } from '../days';
 import { feedback, scoreAttempt } from '../scoring';
-import { TEXTS } from '../data';
 
 describe('Datenzugriff', () => {
   it('findet Wörter, Themen und Texte', () => {

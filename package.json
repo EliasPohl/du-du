@@ -62,8 +62,10 @@
     "build:web": "expo export --platform web --output-dir dist-web",
     "build:android-bundle": "expo export --platform android --output-dir dist-android",
     "e2e": "playwright test",
-    "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run content:check",
-    "prepare": "git config core.hooksPath .githooks || true"
+    "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run content:check && npm run wissen",
+    "prepare": "git config core.hooksPath .githooks || true",
+    "wissen": "node tools/check-wissen.mjs",
+    "release": "node tools/release.mjs"
   },
   "private": true
 }

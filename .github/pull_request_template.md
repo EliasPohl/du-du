@@ -1,17 +1,27 @@
-## Was ändert sich?
+## Übergabebericht
 
-<!-- In ein bis drei Sätzen, für Elias verständlich. -->
+**Aufgabe:** Closes #   **Bearbeitet von:** <Werkzeug, Datum>
+**Eingelesen:** <Pflichtlektüre und Aufgabendateien>
 
-## Warum?
+### Was geändert
 
-## Wie geprüft?
+### Warum so
+<!-- Entscheidung, verworfene Alternativen, ADR -->
 
-- [ ] `npm run check` (Lint, Typen, Unit-Tests mit Abdeckung, Inhalte)
-- [ ] `npm run build:web && npm run e2e` bei sichtbaren Änderungen
-- [ ] Auf dem Handy oder im Emulator angesehen (bei sichtbaren Änderungen, mit Bild)
+### Geprüft und gemessen
+- [ ] `npm run check` grün (Unit-Tests: )
+- [ ] `npm run build:web && npm run e2e` (bei sichtbaren Änderungen)
+- Messwerte gegen die Ziele:
 
-## Checkliste
+### Abnahmekriterien
 
-- [ ] CHANGELOG.md unter „Unveröffentlicht“ ergänzt
-- [ ] Keine Schlüssel, Passwörter oder persönlichen Daten im Code
-- [ ] Ziel-Branch ist `develop` (nach `main` nur mit Elias' Ja)
+### Annahmen und offene Punkte
+<!-- Belegt / Allgemein / Vermutung / Offen -->
+
+### Wissen nachgetragen
+- [ ] CHANGELOG  - [ ] Stand  - [ ] Entscheidung/ADR/Lessons  - [ ] `npm run wissen` grün
+
+### Neue Aufgaben
+
+### Für Elias
+<!-- nummerierte Schritte mit fertigen Befehlen -->

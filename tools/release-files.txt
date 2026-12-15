@@ -1,0 +1,24 @@
+# Positivliste: nur diese Dateien und Ordner kommen nach main (Release-Commit).
+# Neue Produktdateien hier bewusst eintragen. Tests, Werkzeuge und Wissen bleiben auf develop.
+src/app/
+src/lib/data.ts
+src/lib/days.ts
+src/lib/kv.ts
+src/lib/kv.web.ts
+src/lib/scoring.ts
+src/lib/speech.ts
+src/lib/srs.ts
+src/lib/store.ts
+src/lib/textbank.ts
+src/lib/types.ts
+src/ui/
+assets/
+app.json
+eas.json
+package.json
+package-lock.json
+tsconfig.json
+README.md
+LICENSE
+CHANGELOG.md
+.gitignore
