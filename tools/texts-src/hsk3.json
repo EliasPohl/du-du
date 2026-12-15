@@ -187,5 +187,466 @@
       "烟花": "Feuerwerk",
       "打扫": "putzen, sauber machen"
     }
+  },
+  {
+    "id": "h3-zu-qiu-bi-sai",
+    "level": 3,
+    "theme": "freizeit",
+    "series": "wang",
+    "title": {
+      "zh": "足球 比赛",
+      "de": "Das Fußballspiel"
+    },
+    "names": [
+      "王明",
+      "马克"
+    ],
+    "sentences": [
+      {
+        "zh": "学校 下 个 星期 有 一 场 足球 比赛 。",
+        "de": "Nächste Woche gibt es an der Schule ein Fußballspiel."
+      },
+      {
+        "zh": "王明 和 马克 都 是 球队 的 队员 。",
+        "de": "Wang Ming und Mark sind beide Spieler in der Mannschaft."
+      },
+      {
+        "zh": "为了 赢 比赛 ， 他们 每天 下午 都 坚持 训练 。",
+        "de": "Um das Spiel zu gewinnen, trainieren sie jeden Nachmittag beharrlich."
+      },
+      {
+        "zh": "比赛 那天 ， 观众 特别 多 ， 大家 都 很 紧张 。",
+        "de": "Am Spieltag sind besonders viele Zuschauer da, alle sind sehr nervös."
+      },
+      {
+        "zh": "上 半场 对方 先 得分 了 。",
+        "de": "In der ersten Halbzeit hat die Gegenseite zuerst ein Tor geschossen."
+      },
+      {
+        "zh": "可是 下 半场 马克 连续 进 了 两 个 球 。",
+        "de": "Aber in der zweiten Halbzeit schießt Mark zwei Tore hintereinander."
+      },
+      {
+        "zh": "最后 他们 二比一 赢 了 ， 教练 高兴 极了 。",
+        "de": "Am Ende gewinnen sie zwei zu eins, der Trainer ist überglücklich."
+      }
+    ],
+    "glossary": {
+      "半场": "Halbzeit",
+      "二比一": "zwei zu eins"
+    },
+    "questions": [
+      {
+        "q": "Wie oft trainieren sie?",
+        "options": [
+          "jeden Nachmittag",
+          "am Wochenende",
+          "einmal im Monat"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wie endet das Spiel?",
+        "options": [
+          "eins zu eins",
+          "zwei zu eins",
+          "null zu zwei"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h3-ye-ye-de-gu-shi",
+    "level": 3,
+    "theme": "familie",
+    "series": "wang",
+    "title": {
+      "zh": "爷爷 的 故事",
+      "de": "Opas Geschichte"
+    },
+    "names": [
+      "王明"
+    ],
+    "sentences": [
+      {
+        "zh": "爷爷 今年 八十 岁 了 ， 身体 还 很 好 。",
+        "de": "Opa ist dieses Jahr achtzig geworden und noch sehr gesund."
+      },
+      {
+        "zh": "他 年轻 的 时候 在 农村 生活 ， 是 一 个 农民 。",
+        "de": "Als er jung war, lebte er auf dem Land und war Bauer."
+      },
+      {
+        "zh": "那 时候 生活 很 困难 ， 经常 吃 不 饱 。",
+        "de": "Damals war das Leben sehr schwer, oft wurde man nicht satt."
+      },
+      {
+        "zh": "后来 他 搬 到 了 城市 ， 在 工厂 工作 。",
+        "de": "Später zog er in die Stadt und arbeitete in einer Fabrik."
+      },
+      {
+        "zh": "爷爷 常常 说 ： “ 现在 的 生活 真 幸福 。 ”",
+        "de": "Opa sagt oft: „Das Leben heute ist wirklich ein Glück.“"
+      },
+      {
+        "zh": "王明 很 喜欢 听 爷爷 讲 过去 的 事情 。",
+        "de": "Wang Ming hört Opa gern zu, wenn er von früher erzählt."
+      },
+      {
+        "zh": "他 觉得 这些 故事 让 他 更 理解 了 自己 的 家庭 。",
+        "de": "Er findet, dass diese Geschichten ihm seine Familie besser verständlich machen."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was war Opa, als er jung war?",
+        "options": [
+          "Lehrer",
+          "Bauer",
+          "Arzt"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wo arbeitete er später?",
+        "options": [
+          "in einer Fabrik",
+          "in einer Bank",
+          "in einem Laden"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h3-zhao-gong-zuo",
+    "level": 3,
+    "theme": "arbeit",
+    "series": "wang",
+    "title": {
+      "zh": "马克 找 工作",
+      "de": "Mark sucht Arbeit"
+    },
+    "names": [
+      "马克",
+      "王明"
+    ],
+    "sentences": [
+      {
+        "zh": "马克 快要 毕业 了 ， 他 想 留在 中国 工作 。",
+        "de": "Mark ist bald fertig mit dem Studium und möchte in China arbeiten."
+      },
+      {
+        "zh": "他 在 网上 看到 一 家 公司 需要 会 说 德语 的 人 。",
+        "de": "Im Internet sieht er, dass eine Firma jemanden sucht, der Deutsch spricht."
+      },
+      {
+        "zh": "他 马上 给 公司 发 了 一 封 电子邮件 。",
+        "de": "Er schickt der Firma sofort eine E-Mail."
+      },
+      {
+        "zh": "一 个 星期 以后 ， 公司 请 他 去 面试 。",
+        "de": "Eine Woche später lädt ihn die Firma zum Vorstellungsgespräch ein."
+      },
+      {
+        "zh": "面试 的 时候 ， 他 有点儿 紧张 ， 但是 回答 得 很 好 。",
+        "de": "Beim Gespräch ist er etwas nervös, aber er antwortet sehr gut."
+      },
+      {
+        "zh": "经理 说 他 的 汉语 水平 很 高 ， 也 很 有 能力 。",
+        "de": "Der Manager sagt, sein Chinesisch sei sehr gut und er sei sehr fähig."
+      },
+      {
+        "zh": "第二天 ， 马克 收到 了 好 消息 ： 他 成功 了 ！",
+        "de": "Am nächsten Tag bekommt Mark die gute Nachricht: Er hat es geschafft!"
+      }
+    ],
+    "glossary": {
+      "毕业": "Abschluss machen",
+      "面试": "Vorstellungsgespräch",
+      "德语": "Deutsch",
+      "留在": "bleiben in"
+    },
+    "questions": [
+      {
+        "q": "Was sucht die Firma?",
+        "options": [
+          "jemanden, der Deutsch spricht",
+          "einen Fahrer",
+          "einen Koch"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wie war Mark beim Gespräch?",
+        "options": [
+          "gar nicht nervös",
+          "etwas nervös",
+          "krank"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h3-huan-bao",
+    "level": 3,
+    "theme": "natur",
+    "series": "wang",
+    "title": {
+      "zh": "保护 环境",
+      "de": "Die Umwelt schützen"
+    },
+    "names": [
+      "小月"
+    ],
+    "sentences": [
+      {
+        "zh": "小月 的 学校 最近 举办 了 一 个 环保 活动 。",
+        "de": "Xiaoyues Schule hat vor Kurzem eine Umweltaktion veranstaltet."
+      },
+      {
+        "zh": "老师 说 ： “ 保护 环境 是 每 个 人 的 责任 。 ”",
+        "de": "Die Lehrerin sagt: „Die Umwelt zu schützen ist die Verantwortung jedes Einzelnen.“"
+      },
+      {
+        "zh": "同学们 一起 去 公园 打扫 卫生 。",
+        "de": "Die Mitschüler gehen zusammen in den Park und räumen auf."
+      },
+      {
+        "zh": "他们 发现 草地 上 有 很 多 瓶子 和 纸 。",
+        "de": "Sie entdecken viele Flaschen und Papier auf dem Rasen."
+      },
+      {
+        "zh": "回家 以后 ， 小月 对 爸爸 说 ： “ 我们 应该 节约 用 水 ， 少 开 车 。 ”",
+        "de": "Zu Hause sagt Xiaoyue zu Papa: „Wir sollten Wasser sparen und weniger Auto fahren.“"
+      },
+      {
+        "zh": "爸爸 笑 着 说 ： “ 好 ， 从 明天 开始 我 骑 自行车 上班 。 ”",
+        "de": "Papa sagt lachend: „Gut, ab morgen fahre ich mit dem Fahrrad zur Arbeit.“"
+      }
+    ],
+    "glossary": {
+      "打扫": "aufräumen, putzen"
+    },
+    "questions": [
+      {
+        "q": "Was finden sie im Park?",
+        "options": [
+          "Blumen",
+          "Flaschen und Papier",
+          "Tiere"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Was will Papa ab morgen tun?",
+        "options": [
+          "mit dem Fahrrad fahren",
+          "zu Fuß gehen",
+          "U-Bahn fahren"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h3-gan-mao",
+    "level": 3,
+    "theme": "koerper",
+    "series": "wang",
+    "title": {
+      "zh": "天冷 别 感冒",
+      "de": "Bei Kälte nicht erkälten"
+    },
+    "names": [
+      "王明"
+    ],
+    "sentences": [
+      {
+        "zh": "冬天 到 了 ， 天气 越来越 冷 。",
+        "de": "Der Winter ist da, das Wetter wird immer kälter."
+      },
+      {
+        "zh": "王明 不 喜欢 穿 太 多 衣服 ， 结果 感冒 了 。",
+        "de": "Wang Ming zieht nicht gern viel an, und prompt hat er sich erkältet."
+      },
+      {
+        "zh": "他 头 疼 ， 还 有点儿 发烧 。",
+        "de": "Er hat Kopfschmerzen und etwas Fieber."
+      },
+      {
+        "zh": "爸爸 给 他 检查 了 一下 ， 说 ： “ 问题 不 大 ， 多 喝 热水 ， 好好 休息 。 ”",
+        "de": "Papa untersucht ihn und sagt: „Nichts Schlimmes, trink viel heißes Wasser und ruh dich gut aus.“"
+      },
+      {
+        "zh": "奶奶 给 他 做 了 一 碗 热 汤 。",
+        "de": "Oma kocht ihm eine Schale heiße Suppe."
+      },
+      {
+        "zh": "三 天 以后 ， 王明 的 感冒 好 了 。",
+        "de": "Drei Tage später ist Wang Mings Erkältung vorbei."
+      },
+      {
+        "zh": "从 那 以后 ， 他 冬天 出门 都 穿 得 很 暖和 。",
+        "de": "Seitdem zieht er sich im Winter immer warm an, wenn er rausgeht."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum hat sich Wang Ming erkältet?",
+        "options": [
+          "zu wenig angezogen",
+          "zu viel gegessen",
+          "zu spät geschlafen"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was kocht Oma?",
+        "options": [
+          "Nudeln",
+          "heiße Suppe",
+          "Jiaozi"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h3-chang-cheng",
+    "level": 3,
+    "theme": "orte",
+    "series": "wang",
+    "title": {
+      "zh": "去 长城",
+      "de": "Auf die Große Mauer"
+    },
+    "names": [
+      "王明",
+      "马克"
+    ],
+    "sentences": [
+      {
+        "zh": "国庆 放假 的 时候 ， 马克 第一 次 去 了 长城 。",
+        "de": "In den Ferien zum Nationalfeiertag war Mark zum ersten Mal auf der Großen Mauer."
+      },
+      {
+        "zh": "王明 提前 买 好 了 门票 ， 他们 早上 六 点 就 出发 了 。",
+        "de": "Wang Ming hatte die Eintrittskarten vorher gekauft, sie brachen schon um sechs Uhr morgens auf."
+      },
+      {
+        "zh": "长城 上 的 游客 非常 多 ， 到处 都 是 人 。",
+        "de": "Auf der Mauer waren sehr viele Touristen, überall Menschen."
+      },
+      {
+        "zh": "他们 爬 了 两 个 小时 ， 累 得 不 想 动 了 。",
+        "de": "Sie stiegen zwei Stunden hinauf und waren so müde, dass sie sich nicht mehr rühren wollten."
+      },
+      {
+        "zh": "可是 站 在 上面 看 ， 景色 美丽 极了 。",
+        "de": "Aber oben stehend war die Aussicht wunderschön."
+      },
+      {
+        "zh": "马克 说 ： “ 怪不得 大家 都 说 ‘ 不 到 长城 非 好汉 ’ ！ ”",
+        "de": "Mark sagt: „Kein Wunder, dass alle sagen: ‚Wer nicht auf der Mauer war, ist kein echter Held‘!“"
+      }
+    ],
+    "glossary": {
+      "怪不得": "kein Wunder",
+      "非": "nicht sein",
+      "好汉": "Held"
+    },
+    "questions": [
+      {
+        "q": "Wann brachen sie auf?",
+        "options": [
+          "um sechs Uhr",
+          "um neun Uhr",
+          "mittags"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wie war die Aussicht?",
+        "options": [
+          "neblig",
+          "wunderschön",
+          "langweilig"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h3-jie-hun",
+    "level": 3,
+    "theme": "gefuehle",
+    "series": "wang",
+    "title": {
+      "zh": "表哥 结婚",
+      "de": "Der Cousin heiratet"
+    },
+    "names": [
+      "王明",
+      "小月"
+    ],
+    "sentences": [
+      {
+        "zh": "这个 周末 ， 王明 的 表哥 结婚 。",
+        "de": "Dieses Wochenende heiratet Wang Mings Cousin."
+      },
+      {
+        "zh": "全家 人 都 穿 上 了 新 衣服 ， 去 酒店 参加 婚礼 。",
+        "de": "Die ganze Familie zieht neue Kleidung an und geht ins Hotel zur Hochzeit."
+      },
+      {
+        "zh": "新娘 穿 着 红色 的 衣服 ， 非常 漂亮 。",
+        "de": "Die Braut trägt Rot und ist wunderschön."
+      },
+      {
+        "zh": "表哥 在 台 上 说 ： “ 我 一定 会 让 她 幸福 。 ”",
+        "de": "Der Cousin sagt auf der Bühne: „Ich werde sie bestimmt glücklich machen.“"
+      },
+      {
+        "zh": "大家 都 很 感动 ， 妈妈 甚至 哭 了 。",
+        "de": "Alle sind sehr gerührt, Mama weint sogar."
+      },
+      {
+        "zh": "小月 问 ： “ 我 以后 也 可以 穿 这么 漂亮 的 衣服 吗 ？ ”",
+        "de": "Xiaoyue fragt: „Darf ich später auch so schöne Kleider tragen?“"
+      },
+      {
+        "zh": "大家 听 了 都 笑 了 。",
+        "de": "Alle lachen, als sie das hören."
+      }
+    ],
+    "glossary": {
+      "表哥": "Cousin",
+      "婚礼": "Hochzeit",
+      "新娘": "Braut",
+      "甚至": "sogar"
+    },
+    "questions": [
+      {
+        "q": "Wo ist die Hochzeit?",
+        "options": [
+          "im Park",
+          "im Hotel",
+          "zu Hause"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Welche Farbe trägt die Braut?",
+        "options": [
+          "Weiß",
+          "Rot",
+          "Blau"
+        ],
+        "answer": 1
+      }
+    ]
   }
 ]
