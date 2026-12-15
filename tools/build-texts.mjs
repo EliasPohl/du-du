@@ -14,7 +14,28 @@ const PUNCT = /^[，。！？：；、“”‘’（）《》…—,.!?:;"'()\s
 
 const vocab = JSON.parse(readFileSync(join(root, 'assets/data/vocab.json'), 'utf8'));
 const levelOf = new Map();
-for (const [h, , , l] of vocab.words) if (!levelOf.has(h)) levelOf.set(h, l);
+const pinyinOf = new Map();
+for (const [h, py, , l] of vocab.words) {
+  if (!levelOf.has(h)) levelOf.set(h, l);
+  if (!pinyinOf.has(h)) pinyinOf.set(h, py);
+}
+
+/**
+ * Pinyin eines Worts im Satz. Wörterbuch-Pinyin für bekannte mehrsilbige Wörter (richtige neutrale Töne),
+ * sonst pinyin-pro je Wort. Sandhi von 一 und 不 über Wortgrenzen mit dem nächsten Wort,
+ * Strukturpartikeln 得 und 地 neutral.
+ */
+const PARTICLES = { 的: 'de', 得: 'de', 地: 'de', 了: 'le', 着: 'zhe', 过: 'guo', 吗: 'ma', 呢: 'ne', 吧: 'ba', 啊: 'a' };
+
+export function wordPinyin(w, next) {
+  if (PARTICLES[w]) return PARTICLES[w];
+  if ((w === '一' || w === '不') && next && !PUNCT.test(next)) {
+    return pinyin(w + next, { type: 'array', toneSandhi: true })[0];
+  }
+  const dict = pinyinOf.get(w);
+  if (w.length > 1 && dict && !/[一不]/.test(w) && dict.split(' ').length === w.length) return dict;
+  return pinyin(w, { type: 'array', toneSandhi: true }).join(' ');
+}
 
 // Zahlen, Uhrzeiten und Zusammensetzungen aus bekannten Teilen zählen als bekannt.
 function knownAt(word, level, names) {
@@ -41,14 +62,9 @@ for (const file of files) {
     const unknown = new Set();
     const sentences = src.sentences.map((s) => {
       const tokens = s.zh.split(/\s+/).filter(Boolean);
-      const joined = tokens.join('');
-      // Pinyin für den ganzen Satz, damit Sandhi über Wortgrenzen hinweg stimmt.
-      const syll = pinyin(joined, { type: 'array', toneSandhi: true, nonZh: 'consecutive' });
-      let i = 0;
-      const words = tokens.map((w) => {
-        if (PUNCT.test(w)) { i += w.length; return { w }; }
-        const p = syll.slice(i, i + w.length).join(' ');
-        i += w.length;
+      const words = tokens.map((w, k) => {
+        if (PUNCT.test(w)) return { w };
+        const p = wordPinyin(w, tokens[k + 1]);
         total++;
         const lvl = names.includes(w) ? 0 : levelOf.get(w) ?? null;
         if (glossary[w] || knownAt(w, src.level, names)) known++; else unknown.add(w);
