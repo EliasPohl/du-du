@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { LEVELS, shortMeaning, THEMES, WORDS } from '@/lib/data';
+import { LEVELS, meaningOf, THEMES, WORDS } from '@/lib/data';
 import { speak } from '@/lib/speech';
 import { dueCards, wordStatus } from '@/lib/srs';
 import { actions, useApp } from '@/lib/store';
@@ -27,7 +27,7 @@ export default function Words() {
       if (theme && !w.themes.includes(theme)) return false;
       if (!q) return true;
       const plain = w.pinyin.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s/g, '');
-      return w.hanzi.includes(q) || plain.includes(q.replace(/\s/g, '')) || w.meaning.toLowerCase().includes(q);
+      return w.hanzi.includes(q) || plain.includes(q.replace(/\s/g, '')) || w.de.toLowerCase().includes(q) || w.meaning.toLowerCase().includes(q);
     });
   }, [level, theme, query, cards]);
 
@@ -39,7 +39,7 @@ export default function Words() {
           <Button title={due ? `${due} wiederholen` : 'Wiederholen'} kind={due ? 'primary' : 'secondary'}
             disabled={!due} onPress={() => router.push('/review')} style={{ minHeight: 48 }} />
         </Row>
-        <TextInput value={query} onChangeText={setQuery} placeholder="Suchen: 猫, mao oder cat"
+        <TextInput value={query} onChangeText={setQuery} placeholder="Suchen: 猫, mao oder Katze"
           placeholderTextColor={c.soft}
           style={{ backgroundColor: c.card, borderColor: c.line, borderWidth: 1, borderRadius: 16, paddingHorizontal: 16,
             minHeight: 48, fontSize: 17, color: c.ink }} />
@@ -67,7 +67,7 @@ export default function Words() {
               <Text style={{ fontSize: hz(26), color: c.ink, minWidth: 64 }}>{w.hanzi}</Text>
               <View style={{ flex: 1 }}>
                 <T size={16} weight="600" color={c.red}>{w.pinyin}</T>
-                <Text numberOfLines={2} style={{ fontSize: 15, color: c.soft }}>{shortMeaning(w.meaning)}</Text>
+                <Text numberOfLines={2} style={{ fontSize: 15, color: c.soft }}>{meaningOf(w)}</Text>
               </View>
               {st !== 'new' && <T size={12} color={st === 'known' ? c.jade : c.gold}>{st === 'known' ? 'bekannt' : 'lernt'}</T>}
               <Pressable hitSlop={12} onPress={() => { tap(); actions.toggleStar(w.hanzi); }}>

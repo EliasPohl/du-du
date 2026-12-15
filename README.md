@@ -60,5 +60,7 @@ die Spracherkennung des Handys (bei Google-Geräten ggf. online).
 
 ## Lizenzen
 
-Code: MIT. Vokabeln: complete-hsk-vocabulary (MIT), Bedeutungen aus CC-CEDICT (CC BY-SA 4.0).
+Code: MIT. Vokabeln: complete-hsk-vocabulary (MIT), englische Bedeutungen aus CC-CEDICT (CC BY-SA 4.0), deutsche
+Bedeutungen aus [HanDeDict](https://github.com/gugray/HanDeDict) (CC BY-SA 2.0). `assets/data/vocab.json` steht deshalb
+unter CC BY-SA.
 Icon-Schrift: Noto Serif SC (SIL Open Font License), nur das Zeichen 读.

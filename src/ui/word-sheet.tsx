@@ -1,5 +1,5 @@
 import { Modal, Pressable, View } from 'react-native';
-import { lookupWord, shortMeaning, themeById } from '@/lib/data';
+import { lookupWord, meaningOf, themeById } from '@/lib/data';
 import { speak } from '@/lib/speech';
 import { actions, useApp } from '@/lib/store';
 import { wordStatus } from '@/lib/srs';
@@ -16,7 +16,7 @@ export function WordSheet({ token, onClose }: { token: TextToken | null; onClose
   const starred = useApp((s) => (token ? s.starred.includes(token.w) : false));
   if (!token) return null;
   const entry = lookupWord(token.w);
-  const meaning = token.g ?? (entry ? shortMeaning(entry.meaning, 3) : token.name ? 'Name' : '—');
+  const meaning = token.g ?? (entry ? meaningOf(entry, 3) : token.name ? 'Name' : '—');
   return (
     <Modal transparent animationType="slide" visible onRequestClose={onClose}>
       <Pressable style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.35)' }} onPress={onClose} />

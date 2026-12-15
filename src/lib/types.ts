@@ -10,6 +10,9 @@ export interface Theme {
 export interface Word {
   hanzi: string;
   pinyin: string;
+  /** Deutsche Bedeutung (HanDeDict), leer wenn keine gefunden */
+  de: string;
+  /** Englische Bedeutung (CC-CEDICT) */
   meaning: string;
   level: number;
   themes: ThemeId[];

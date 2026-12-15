@@ -4,15 +4,18 @@ import type { ReadingText, Theme, Word } from './types';
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const vocabJson = require('../../assets/data/vocab.json') as {
   themes: Theme[];
-  words: [string, string, string, number, string[]][];
+  words: [string, string, string, number, string[], string][];
 };
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const textsJson = require('../../assets/data/texts.json') as { texts: ReadingText[] };
 
 export const THEMES: Theme[] = vocabJson.themes;
-export const WORDS: Word[] = vocabJson.words.map(([hanzi, pinyin, meaning, level, themes]) => ({
-  hanzi, pinyin, meaning, level, themes,
+export const WORDS: Word[] = vocabJson.words.map(([hanzi, pinyin, meaning, level, themes, de]) => ({
+  hanzi, pinyin, meaning, level, themes, de: de ?? '',
 }));
+
+/** Bedeutung zum Anzeigen: Deutsch, sonst Englisch gekürzt. */
+export const meaningOf = (w: Word, n = 2): string => w.de || shortMeaning(w.meaning, n);
 export const TEXTS: ReadingText[] = textsJson.texts;
 export const LEVELS = [1, 2, 3, 4, 5, 6] as const;
 

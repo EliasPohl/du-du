@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
-import { lookupWord, shortMeaning, textById } from '@/lib/data';
+import { lookupWord, meaningOf, textById } from '@/lib/data';
 import { speak } from '@/lib/speech';
 import { dueCards } from '@/lib/srs';
 import { actions, getState } from '@/lib/store';
@@ -48,7 +48,7 @@ export default function Review() {
         {shown ? (
           <View style={{ alignItems: 'center', gap: 6 }}>
             <T size={24} weight="600" color={c.red}>{w?.pinyin ?? ''}</T>
-            <T size={18} center>{gloss ?? (w ? shortMeaning(w.meaning, 3) : '')}</T>
+            <T size={18} center>{gloss ?? (w ? meaningOf(w, 3) : '')}</T>
             {example && (
               <View style={{ marginTop: 12, alignItems: 'center' }}>
                 <T size={hz(20)} center>{example.words.map((t) => t.w).join('')}</T>

@@ -75,7 +75,7 @@ export default function Me() {
       <View style={{ marginTop: 16, gap: 4 }}>
         <T size={13} color={c.soft}>Dúdu · Version {Updates.runtimeVersion ?? 'dev'}{Updates.updateId ? ` · Update ${Updates.updateId.slice(0, 8)}` : ''}</T>
         <T size={13} color={c.soft}>Kostenlos und Open Source. Alle Daten bleiben auf diesem Handy.</T>
-        <T size={13} color={c.soft}>Vokabeln: complete-hsk-vocabulary (MIT), CC-CEDICT.</T>
+        <T size={13} color={c.soft}>Vokabeln: complete-hsk-vocabulary (MIT), Deutsch: HanDeDict (CC BY-SA 2.0), Englisch: CC-CEDICT.</T>
       </View>
     </Screen>
   );
