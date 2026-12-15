@@ -1,0 +1,48 @@
+name: Android-Build (EAS)
+
+# Manuell starten: Actions → „Android-Build (EAS)“ → Run workflow.
+# Braucht das Repo-Secret EXPO_TOKEN (Expo → Account settings → Access tokens).
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: 'Build-Profil'
+        type: choice
+        options: [development, preview, production]
+        default: preview
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Token vorhanden?
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Secret EXPO_TOKEN fehlt. Settings → Secrets and variables → Actions → New repository secret."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - name: EAS-Projekt verknüpfen (nur beim ersten Mal nötig)
+        run: |
+          if ! grep -q '"projectId"' app.json; then
+            eas init --non-interactive --force
+            echo "::notice::Neue projectId in app.json. Bitte über einen PR ins Repo übernehmen (siehe Log)."
+            grep -A3 '"eas"' app.json
+          fi
+      - name: Bauen (Ergebnis-Link erscheint auf expo.dev)
+        run: eas build --platform android --profile ${{ inputs.profile }} --non-interactive --no-wait

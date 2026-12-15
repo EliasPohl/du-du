@@ -16,9 +16,12 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 14 neue Texte, jetzt je 10 für HSK 1 und 2 (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Absturzgefahr auf dem Handy:** fehlendes Paket expo-asset nachinstalliert, das expo-audio (Aufnahme anhören) braucht.
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- **expo-doctor in CI repariert:** leere Umgebungsvariable ließ den Prüfjob immer scheitern.
+- **Android-Build per Klick:** Workflow „Android-Build (EAS)“ startet den APK-Build bei Expo aus GitHub Actions.
 - **Prüfungen:** Lint, Typprüfung, Unit-Tests mit Mindestabdeckung, Inhaltsprüfung, Android-Bundle, Bildschirm-Tests mit Playwright; GitHub Actions und Pre-Push-Hook.
 - **Arbeitsweise für Agenten:** AGENTS.md als Landkarte, Wissen in `wissen/`, ADRs, Vorlagen für Issue, PR und ADR, Hooks für Claude Code.
 - **Release-Skript:** baut `release/<Version>` nur aus der Positivliste der Produktdateien; Test stellt sicher, dass Produktcode keine Entwicklungsdateien lädt.
