@@ -5,7 +5,7 @@ sicherheit: belegt
 
 # Stand
 
-**Stand 16.12.2026, 0 Uhr** (Belegt, geprüft mit `npm run check` und `npm run e2e`)
+**Stand 16.12.2026, 1 Uhr** (Belegt, geprüft mit `npm run check` und `npm run e2e`)
 
 ## Fertig
 - Alle Bildschirme: Einstieg mit HSK-Stufe, Lesen (Pinyin in drei Stufen, Vorlesen langsam und normal, Wortkarte),
@@ -14,13 +14,13 @@ sicherheit: belegt
 - 5.363 HSK-Wörter (HSK 3.0, Stufe 1–6), 5.163 davon mit deutscher Bedeutung, 14 Themenfelder.
 - 30 Lesetexte „Familie Wang“: HSK 1, 2 und 3 je 10. Pinyin je Wort aus dem Wörterbuch, Sandhi für 一 und 不, Partikeln neutral.
 - Icon „rotes Siegel 读“, Startbildschirm.
-- Prüfungen: Lint, Typen, 23 Unit-Tests mit Mindestabdeckung, Inhaltsprüfung, Wissensprüfung, Android-Bundle,
-  6 Playwright-Tests. GitHub Actions, Pre-Push-Hook.
+- Neue Oberfläche nach `wissen/gestaltung.md`: Symbole, Figtree, 48-dp-Knöpfe, Zurück-Knopf, Leerzustände, Dunkelmodus.
+- Prüfungen: Lint, Typen, 48 Unit-Tests mit Mindestabdeckung, Inhaltsprüfung, Wissensprüfung, Android-Bundle,
+  16 Playwright-Tests (davon 10 für Knopfgrößen und Zurück-Knopf). GitHub Actions, Pre-Push-Hook.
 
 ## Nächste Schritte
-1. Elias: Repo-Einstellungen (Standardbranch `develop`, nur Squash, Branches automatisch löschen), GitHub-Billing
-   prüfen, falls Actions weiter nicht starten.
-2. Elias + Agent: Expo-Konto, `eas init`, erster Development Build auf einem Android-Handy (Spracherkennung testen).
+1. Elias: neue Oberfläche auf dem Handy ansehen (neuer Preview-Build).
+2. App-Guidelines aus dem Brain nach `wissen/guidelines/` übernehmen.
 3. Mehr Texte: HSK 4 beginnen; erster Handy-Test abwarten.
 4. Natürliche Stimme: Audio vorab erzeugen (ADR folgt).
 5. Test auf Papas Handy, fertige APK bis 23.12.

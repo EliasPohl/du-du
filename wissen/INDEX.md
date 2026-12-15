@@ -8,6 +8,7 @@ sicherheit: belegt
 | Thema | Ort |
 |---|---|
 | Regeln und Arbeitsablauf | [AGENTS.md](../AGENTS.md) |
+| Gestaltung und Bedienung | [gestaltung.md](gestaltung.md) |
 | Stand, Entscheidungen, Lessons | [stand.md](stand.md), [entscheidungen.md](entscheidungen.md), [lessons-learned.md](lessons-learned.md) |
 | Architekturentscheidungen | [docs/adr/](../docs/adr/) |
 | Änderungen | [CHANGELOG.md](../CHANGELOG.md) |

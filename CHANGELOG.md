@@ -13,6 +13,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Icon und Startbildschirm:** rotes Siegel mit 读. (ADR 0004)
 
 ### Geändert
+- **Neue Oberfläche:** echte Symbole statt Emoji, eigene ruhige Schrift (Figtree), klare Startseite mit Tagesziel und einem großen Startknopf, Sätze als Karten mit eigenem Anhören-Knopf, Zurück-Knopf auf jeder Unterseite, Mikrofon zum Antippen statt Gedrückthalten, freundliche Leerzustände, durchdachter Dunkelmodus. Alle Knöpfe mindestens 48 dp groß, Texte mit ausreichendem Kontrast. Satzzeichen stehen nie mehr allein am Zeilenanfang.
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
@@ -21,6 +22,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- **Gestaltungs-Leitlinie** `wissen/gestaltung.md` mit messbaren Regeln, Kontrast-Tests, Playwright-Tests für Knopfgrößen und Zurück-Knopf, `tools/screens.mjs` für Vorher/Nachher-Bilder (hell, dunkel, 360 dp, große Schrift).
 - **EAS-Projekt verknüpft:** Projekt-ID und Update-Adresse in app.json, damit Builds und Updates dasselbe Projekt nutzen.
 - **expo-doctor in CI repariert:** leere Umgebungsvariable ließ den Prüfjob immer scheitern.
 - **Android-Build per Klick:** Workflow „Android-Build (EAS)“ startet den APK-Build bei Expo aus GitHub Actions.

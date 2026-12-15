@@ -1,13 +1,14 @@
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { FlatList, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { FlatList, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LEVELS, meaningOf, THEMES, WORDS } from '@/lib/data';
 import { speak } from '@/lib/speech';
 import { dueCards, wordStatus } from '@/lib/srs';
 import { actions, useApp } from '@/lib/store';
-import { Button, Chip, Row, T, tap } from '@/ui/kit';
-import { useTheme } from '@/ui/theme';
+import { Button, Chip, EmptyState, Icon, IconButton, PressableScale, Row, T } from '@/ui/kit';
+import { font, useTheme } from '@/ui/theme';
+import { themeIcon } from '@/ui/theme-icons';
 
 export default function Words() {
   const { c, hz } = useTheme();
@@ -35,45 +36,53 @@ export default function Words() {
     <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['top', 'left', 'right']}>
       <View style={{ padding: 16, gap: 12 }}>
         <Row style={{ justifyContent: 'space-between' }}>
-          <T size={28} weight="800">Wörter</T>
-          <Button title={due ? `${due} wiederholen` : 'Wiederholen'} kind={due ? 'primary' : 'secondary'}
-            disabled={!due} onPress={() => router.push('/review')} style={{ minHeight: 48 }} />
+          <T variant="display">Wörter</T>
+          {due > 0 && <Button title={`${due} wiederholen`} icon="cards-outline" onPress={() => router.push('/review')} style={{ minHeight: 52 }} />}
         </Row>
-        <TextInput value={query} onChangeText={setQuery} placeholder="Suchen: 猫, mao oder Katze"
-          placeholderTextColor={c.soft}
-          style={{ backgroundColor: c.card, borderColor: c.line, borderWidth: 1, borderRadius: 16, paddingHorizontal: 16,
-            minHeight: 48, fontSize: 17, color: c.ink }} />
+        <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: c.card, borderColor: c.line, borderWidth: 1, borderRadius: 16, paddingLeft: 14 }}>
+          <Icon name="magnify" color={c.soft} />
+          <TextInput value={query} onChangeText={setQuery} placeholder="Suchen: 猫, mao oder Katze" accessibilityLabel="Wörter suchen"
+            placeholderTextColor={c.soft} returnKeyType="search"
+            style={{ flex: 1, paddingHorizontal: 10, minHeight: 52, fontSize: 18, color: c.ink, fontFamily: font[400] }} />
+          {!!query && <IconButton icon="close-circle" label="Suche löschen" color={c.soft} onPress={() => setQuery('')} />}
+        </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
-          <Chip label={`Meine (${Object.keys(cards).length})`} active={level === 'mine'} onPress={() => setLevel('mine')} />
+          <Chip icon="star-outline" label={`Meine (${Object.keys(cards).length})`} active={level === 'mine'} onPress={() => setLevel('mine')} />
           {LEVELS.map((l) => <Chip key={l} label={`HSK ${l}`} active={level === l} onPress={() => setLevel(l)} />)}
         </ScrollView>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
           <Chip label="Alle Themen" active={!theme} onPress={() => setTheme(null)} />
-          {THEMES.map((t) => <Chip key={t.id} label={`${t.icon} ${t.label}`} active={theme === t.id} onPress={() => setTheme(t.id)} />)}
+          {THEMES.map((t) => <Chip key={t.id} icon={themeIcon(t.id)} label={t.label} active={theme === t.id} onPress={() => setTheme(t.id)} />)}
         </ScrollView>
-        <T size={14} color={c.soft}>{list.length} Wörter · antippen zum Anhören</T>
+        <T variant="small" color={c.soft}>{list.length} Wörter · antippen zum Anhören</T>
       </View>
       <FlatList
         data={list}
         keyExtractor={(w) => w.hanzi + w.pinyin}
         initialNumToRender={20}
-        contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 24 }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 24, flexGrow: 1 }}
+        ListEmptyComponent={level === 'mine' && !query
+          ? <EmptyState icon="star-outline" title="Noch keine eigenen Wörter" text="Tippe beim Lesen auf ein Wort oder hier auf den Stern. Es landet dann in „Meine“ und in der Wiederholung." />
+          : <EmptyState icon="magnify-close" title="Nichts gefunden" text="Versuch es mit Pinyin ohne Töne (z. B. mao) oder einem deutschen Wort." />}
         renderItem={({ item: w }) => {
           const st = wordStatus(cards[w.hanzi]);
           const star = starred.includes(w.hanzi);
           return (
-            <Pressable onPress={() => { tap(); speak(w.hanzi, { rate: 0.7 }); }}
-              style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: c.line }}>
+            <PressableScale onPress={() => speak(w.hanzi, { rate: 0.7 })} label={`${w.hanzi}, ${w.pinyin}, ${meaningOf(w)}`}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, minHeight: 72, borderBottomWidth: 1, borderBottomColor: c.line }}>
               <Text style={{ fontSize: hz(26), color: c.ink, minWidth: 64 }}>{w.hanzi}</Text>
               <View style={{ flex: 1 }}>
-                <T size={16} weight="600" color={c.red}>{w.pinyin}</T>
-                <Text numberOfLines={2} style={{ fontSize: 15, color: c.soft }}>{meaningOf(w)}</Text>
+                <T variant="label" color={c.red}>{w.pinyin}</T>
+                <T variant="small" color={c.soft} lines={2}>{meaningOf(w)}</T>
               </View>
-              {st !== 'new' && <T size={12} color={st === 'known' ? c.jade : c.gold}>{st === 'known' ? 'bekannt' : 'lernt'}</T>}
-              <Pressable hitSlop={12} onPress={() => { tap(); actions.toggleStar(w.hanzi); }}>
-                <Text style={{ fontSize: 24, color: star ? c.red : c.soft }}>{star ? '★' : '☆'}</Text>
-              </Pressable>
-            </Pressable>
+              {st !== 'new' && (
+                <View style={{ backgroundColor: st === 'known' ? c.jadeBg : c.goldBg, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3 }}>
+                  <T size={13} weight="700" color={st === 'known' ? c.jade : c.gold}>{st === 'known' ? 'bekannt' : 'lernt'}</T>
+                </View>
+              )}
+              <IconButton icon={star ? 'star' : 'star-outline'} label={star ? 'Nicht mehr merken' : 'Merken'} color={star ? c.red : c.soft}
+                onPress={() => actions.toggleStar(w.hanzi)} />
+            </PressableScale>
           );
         }}
       />

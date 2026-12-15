@@ -1,79 +1,207 @@
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import * as Haptics from 'expo-haptics';
-import type { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { useEffect, type ComponentProps, type ReactNode } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { radius, useTheme } from './theme';
+import { font, radius, touch, type, useTheme, type TypeName, type Weight } from './theme';
+
+// Bausteine der Oberfläche. Regeln dazu: wissen/gestaltung.md
 
 export const tap = () => Haptics.selectionAsync().catch(() => {});
+export const success = () => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
 
-export function Screen({ children, scroll = true, pad = true }: { children: ReactNode; scroll?: boolean; pad?: boolean }) {
+export type IconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
+export function Icon({ name, size = 24, color }: { name: IconName; size?: number; color?: string }) {
   const { c } = useTheme();
-  const inner = <View style={[pad && { padding: 20, paddingBottom: 32 }, { gap: 16 }]}>{children}</View>;
+  return <MaterialCommunityIcons name={name} size={size} color={color ?? c.ink} />;
+}
+
+const APressable = Animated.createAnimatedComponent(Pressable);
+
+/** Drückbare Fläche, die beim Drücken leicht federt und Haptik gibt. */
+export function PressableScale({ children, onPress, onLongPress, style, disabled, label, role = 'button', testID }: {
+  children: ReactNode; onPress?: () => void; onLongPress?: () => void; style?: StyleProp<ViewStyle>;
+  disabled?: boolean; label?: string; role?: 'button' | 'link' | 'tab' | 'radio' | 'checkbox'; testID?: string;
+}) {
+  const s = useSharedValue(1);
+  const anim = useAnimatedStyle(() => ({ transform: [{ scale: s.value }] }));
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['top', 'left', 'right']}>
+    <APressable
+      accessibilityRole={role} accessibilityLabel={label} testID={testID}
+      disabled={disabled}
+      onPressIn={() => { s.set(withSpring(0.97, { damping: 20, stiffness: 400 })); }}
+      onPressOut={() => { s.set(withSpring(1, { damping: 14, stiffness: 300 })); }}
+      onPress={onPress ? () => { tap(); onPress(); } : undefined}
+      onLongPress={onLongPress ? () => { tap(); onLongPress(); } : undefined}
+      style={[anim, style]}>
+      {children}
+    </APressable>
+  );
+}
+
+export function Screen({ children, scroll = true, pad = true, edges = ['top', 'left', 'right'] }: {
+  children: ReactNode; scroll?: boolean; pad?: boolean; edges?: ('top' | 'bottom' | 'left' | 'right')[];
+}) {
+  const { c } = useTheme();
+  const inner = <View style={[pad && { padding: 20, paddingBottom: 40 }, { gap: 16 }]}>{children}</View>;
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={edges}>
       {scroll ? <ScrollView contentContainerStyle={{ flexGrow: 1 }}>{inner}</ScrollView> : <View style={{ flex: 1 }}>{inner}</View>}
     </SafeAreaView>
   );
 }
 
-export function T({ children, size = 17, weight = '400', color, center, style }: {
-  children: ReactNode; size?: number; weight?: '400' | '500' | '600' | '700' | '800';
-  color?: string; center?: boolean; style?: object;
+type WeightStr = '400' | '500' | '600' | '700' | '800';
+export function T({ children, size, weight, variant = 'body', color, center, style, lines }: {
+  children: ReactNode; size?: number; weight?: WeightStr; variant?: TypeName;
+  color?: string; center?: boolean; style?: StyleProp<TextStyle>; lines?: number;
 }) {
   const { c } = useTheme();
+  const v = type[variant];
+  const fs = size ?? v.size;
+  const w = (weight ? Number(weight) : v.weight) as Weight;
   return (
-    <Text style={[{ fontSize: size, fontWeight: weight, color: color ?? c.ink, lineHeight: size * 1.35 },
-      center && { textAlign: 'center' }, style]}>
+    <Text numberOfLines={lines} style={[{ fontSize: fs, fontFamily: font[w], color: color ?? c.ink, lineHeight: Math.round(fs * 1.4) },
+      variant === 'overline' && { letterSpacing: 1, textTransform: 'uppercase' }, center && { textAlign: 'center' }, style]}>
       {children}
     </Text>
   );
 }
 
-export function Button({ title, onPress, kind = 'primary', icon, disabled, style }: {
-  title: string; onPress: () => void; kind?: 'primary' | 'secondary' | 'light'; icon?: ReactNode;
-  disabled?: boolean; style?: StyleProp<ViewStyle>;
+export function Button({ title, onPress, kind = 'primary', icon, disabled, style, testID }: {
+  title: string; onPress: () => void; kind?: 'primary' | 'secondary' | 'light'; icon?: IconName;
+  disabled?: boolean; style?: StyleProp<ViewStyle>; testID?: string;
 }) {
   const { c } = useTheme();
   const bg = kind === 'primary' ? c.red : kind === 'light' ? '#ffffff' : c.card;
   const fg = kind === 'primary' ? c.onRed : kind === 'light' ? c.red : c.ink;
-  const shadow = kind === 'primary' ? c.red2 : kind === 'light' ? 'rgba(0,0,0,0.18)' : c.line;
+  const edge = kind === 'primary' ? c.red2 : kind === 'light' ? 'rgba(0,0,0,0.16)' : c.line;
   return (
-    <Pressable
-      accessibilityRole="button"
-      disabled={disabled}
-      onPress={() => { tap(); onPress(); }}
-      style={({ pressed }) => [styles.btn, {
-        backgroundColor: bg, opacity: disabled ? 0.5 : 1,
-        borderBottomColor: shadow, borderBottomWidth: pressed ? 1 : 5,
-        transform: [{ translateY: pressed ? 4 : 0 }],
-        borderWidth: kind === 'secondary' ? 1 : 0, borderColor: c.line,
-      }, style]}>
-      {icon}
-      <Text style={{ color: fg, fontSize: 19, fontWeight: '700' }}>{title}</Text>
-    </Pressable>
+    <PressableScale onPress={onPress} disabled={disabled} label={title} testID={testID}
+      style={[styles.btn, { backgroundColor: bg, opacity: disabled ? 0.45 : 1, borderBottomColor: edge,
+        borderWidth: kind === 'secondary' ? 1 : 0, borderColor: c.line }, style]}>
+      {icon && <Icon name={icon} size={22} color={fg} />}
+      <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={{ color: fg, fontSize: 18, fontFamily: font[700], flexShrink: 1 }}>{title}</Text>
+    </PressableScale>
   );
 }
 
-export function Card({ children, style, onPress }: { children: ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void }) {
+export function IconButton({ icon, onPress, label, color, bg, size = touch.min }: {
+  icon: IconName; onPress: () => void; label: string; color?: string; bg?: string; size?: number;
+}) {
+  const { c } = useTheme();
+  return (
+    <PressableScale onPress={onPress} label={label}
+      style={{ width: size, height: size, borderRadius: size / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: bg ?? 'transparent' }}>
+      <Icon name={icon} size={26} color={color ?? c.ink} />
+    </PressableScale>
+  );
+}
+
+export function Card({ children, style, onPress, label }: {
+  children: ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void; label?: string;
+}) {
   const { c } = useTheme();
   const s = [{ backgroundColor: c.card, borderColor: c.line, borderWidth: 1, borderRadius: radius.m, padding: 18 }, style];
   if (!onPress) return <View style={s}>{children}</View>;
+  return <PressableScale onPress={onPress} label={label} style={s}>{children}</PressableScale>;
+}
+
+export function Chip({ label, active, onPress, icon }: { label: string; active?: boolean; onPress?: () => void; icon?: IconName }) {
+  const { c } = useTheme();
+  const fg = active ? c.onRed : c.ink;
   return (
-    <Pressable onPress={() => { tap(); onPress(); }} style={({ pressed }) => [s, pressed && { opacity: 0.8 }]}>
-      {children}
-    </Pressable>
+    <PressableScale onPress={onPress} label={label} role={onPress ? 'button' : undefined}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, minHeight: touch.min, borderRadius: 99,
+        backgroundColor: active ? c.red : c.card, borderWidth: 1, borderColor: active ? c.red : c.line }}>
+      {icon && <Icon name={icon} size={20} color={active ? c.onRed : c.soft} />}
+      <Text style={{ color: fg, fontFamily: font[600], fontSize: 16 }}>{label}</Text>
+    </PressableScale>
   );
 }
 
-export function Chip({ label, active, onPress }: { label: string; active?: boolean; onPress?: () => void }) {
+/** Auswahl aus wenigen Möglichkeiten, wie Material „Segmented Button“. */
+export function Segmented<V extends string | number>({ options, value, onChange }: {
+  options: { value: V; label: string }[]; value: V; onChange: (v: V) => void;
+}) {
   const { c } = useTheme();
   return (
-    <Pressable
-      onPress={() => { tap(); onPress?.(); }}
-      style={{ paddingHorizontal: 14, paddingVertical: 8, borderRadius: 99, minHeight: 40, justifyContent: 'center',
-        backgroundColor: active ? c.red : c.card, borderWidth: 1, borderColor: active ? c.red : c.line }}>
-      <Text style={{ color: active ? c.onRed : c.ink, fontWeight: '600', fontSize: 15 }}>{label}</Text>
-    </Pressable>
+    <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', borderRadius: radius.s, borderWidth: 1, borderColor: c.line,
+      backgroundColor: c.paper, padding: 4, gap: 4 }}>
+      {options.map((o) => {
+        const on = o.value === value;
+        return (
+          <PressableScale key={String(o.value)} role="radio" label={o.label} onPress={() => onChange(o.value)}
+            style={{ flex: 1, minHeight: touch.min, borderRadius: radius.s - 4, alignItems: 'center', justifyContent: 'center',
+              backgroundColor: on ? c.card : 'transparent', borderWidth: on ? 1 : 0, borderColor: c.line }}>
+            <Text style={{ fontFamily: font[on ? 700 : 600], fontSize: 16, color: on ? c.red : c.soft }}>{o.label}</Text>
+          </PressableScale>
+        );
+      })}
+    </View>
+  );
+}
+
+export function ListItem({ icon, iconColor, iconBg, title, subtitle, right, onPress }: {
+  icon?: IconName; iconColor?: string; iconBg?: string; title: string; subtitle?: string; right?: ReactNode; onPress?: () => void;
+}) {
+  const { c } = useTheme();
+  const body = (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 64, paddingVertical: 10 }}>
+      {icon && (
+        <View style={{ width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: iconBg ?? c.goldBg }}>
+          <Icon name={icon} size={24} color={iconColor ?? c.gold} />
+        </View>
+      )}
+      <View style={{ flex: 1 }}>
+        <T variant="label">{title}</T>
+        {subtitle && <T variant="small" color={c.soft}>{subtitle}</T>}
+      </View>
+      {right ?? (onPress && <Icon name="chevron-right" size={26} color={c.soft} />)}
+    </View>
+  );
+  return onPress ? <PressableScale onPress={onPress} label={title}>{body}</PressableScale> : body;
+}
+
+/** Abschnitt mit Überschrift und Karte. */
+export function Section({ title, children, hint }: { title: string; children: ReactNode; hint?: string }) {
+  const { c } = useTheme();
+  return (
+    <View style={{ gap: 8 }}>
+      <T variant="overline" color={c.soft} style={{ marginLeft: 4 }}>{title}</T>
+      <Card style={{ paddingVertical: 6, gap: 4 }}>{children}</Card>
+      {hint && <T variant="small" color={c.soft} style={{ marginLeft: 4 }}>{hint}</T>}
+    </View>
+  );
+}
+
+export function EmptyState({ icon, title, text, action }: {
+  icon: IconName; title: string; text: string; action?: { title: string; onPress: () => void; icon?: IconName };
+}) {
+  const { c } = useTheme();
+  return (
+    <View style={{ alignItems: 'center', gap: 12, paddingVertical: 32, paddingHorizontal: 12 }}>
+      <View style={{ width: 96, height: 96, borderRadius: 48, backgroundColor: c.jadeBg, alignItems: 'center', justifyContent: 'center' }}>
+        <Icon name={icon} size={48} color={c.jade} />
+      </View>
+      <T variant="title" center>{title}</T>
+      <T center color={c.soft}>{text}</T>
+      {action && <Button title={action.title} icon={action.icon} onPress={action.onPress} style={{ alignSelf: 'stretch', marginTop: 8 }} />}
+    </View>
+  );
+}
+
+export function ProgressBar({ value, color, height = 10 }: { value: number; color?: string; height?: number }) {
+  const { c } = useTheme();
+  const w = useSharedValue(0);
+  useEffect(() => { w.set(withTiming(Math.max(0, Math.min(1, value)), { duration: 600 })); }, [value, w]);
+  const anim = useAnimatedStyle(() => ({ width: `${w.value * 100}%` }));
+  return (
+    <View accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: Math.round(value * 100) }}
+      style={{ height, borderRadius: height / 2, backgroundColor: c.line, overflow: 'hidden' }}>
+      <Animated.View style={[{ height: '100%', borderRadius: height / 2, backgroundColor: color ?? c.jade }, anim]} />
+    </View>
   );
 }
 
@@ -94,5 +222,6 @@ export function Row({ children, gap = 12, style }: { children: ReactNode; gap?: 
 }
 
 const styles = StyleSheet.create({
-  btn: { minHeight: 60, borderRadius: radius.m, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, paddingHorizontal: 20 },
+  btn: { minHeight: 60, borderRadius: radius.m, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
+    paddingHorizontal: 14, borderBottomWidth: 4 },
 });

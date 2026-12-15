@@ -50,3 +50,19 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Unklar:** warum der Web-Export an expo-sqlite scheitert.
 - **Jetzt bekannt:** Die Wasm-Datei fehlt im Web-Bundle. `src/lib/kv.web.ts` nutzt localStorage. (Belegt)
 - **Worauf achten:** Native Module für Web immer mit `.web.ts`-Variante absichern.
+
+### Standard-Zurück-Knopf ist zu klein (16.12.2026)
+- **Unklar:** warum Unterseiten schwer zu verlassen wirkten.
+- **Jetzt bekannt:** Der Kopfzeilen-Zurück-Knopf von Expo Router war nur 30×30 und hieß für Screenreader „(tabs), back“. Eigener `BackButton` mit 48 dp und Label „Zurück“. (Belegt, `e2e/ux.spec.ts`)
+- **Worauf achten:** Größen messen statt schätzen; der UX-Test prüft jede Unterseite.
+
+### Reanimated unter dem React Compiler (16.12.2026)
+- **Unklar:** warum `sv.value = …` als Lint-Fehler kam.
+- **Jetzt bekannt:** Die Regel react-hooks/immutability verbietet das Schreiben auf Hook-Werte. `sv.set(…)` nutzen. (Belegt)
+- **Worauf achten:** Animationen immer mit `.set()` und `.get()`.
+
+### Gestaltung nur mit Bildern beurteilen (16.12.2026)
+- **Unklar:** ob die Oberfläche „gut genug“ ist, solange Tests grün sind.
+- **Jetzt bekannt:** Grüne Tests sagen nichts über Wirkung. Elias empfand die App als „gevibed“. Erst die Bildschirmfotos zeigten Emoji als Knöpfe, abgeschnittene Knöpfe auf 360 dp und Satzzeichen allein am Zeilenanfang. (Belegt)
+- **Worauf achten:** Vor jedem PR mit sichtbarer Änderung `node tools/screens.mjs` laufen lassen und hell, dunkel, 360 dp und große Schrift ansehen; Einblende-Animationen abwarten (1,6 s).
+
