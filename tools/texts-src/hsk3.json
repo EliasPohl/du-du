@@ -1,0 +1,191 @@
+[
+  {
+    "id": "h3-xue-zhong-wen",
+    "level": 3,
+    "theme": "sprache",
+    "series": "wang",
+    "title": {
+      "zh": "学 中文 的 朋友",
+      "de": "Ein Freund lernt Chinesisch"
+    },
+    "names": [
+      "王明",
+      "马克"
+    ],
+    "sentences": [
+      {
+        "zh": "王明 的 班 里 来 了 一 个 新 同学 ， 他 叫 马克 。",
+        "de": "In Wang Mings Klasse ist ein neuer Mitschüler gekommen, er heißt Mark."
+      },
+      {
+        "zh": "马克 是 德国 人 ， 他 来 中国 学习 中文 。",
+        "de": "Mark ist Deutscher, er ist nach China gekommen, um Chinesisch zu lernen."
+      },
+      {
+        "zh": "刚 开始 的 时候 ， 他 觉得 汉字 特别 难 。",
+        "de": "Am Anfang fand er die Schriftzeichen besonders schwer."
+      },
+      {
+        "zh": "王明 每天 下课 以后 帮助 他 练习 。",
+        "de": "Wang Ming hilft ihm jeden Tag nach dem Unterricht beim Üben."
+      },
+      {
+        "zh": "马克 也 教 王明 说 一些 德语 。",
+        "de": "Mark bringt Wang Ming auch ein bisschen Deutsch bei."
+      },
+      {
+        "zh": "一 个 学期 以后 ， 马克 已经 能 用 中文 讲 故事 了 。",
+        "de": "Nach einem Semester kann Mark schon auf Chinesisch Geschichten erzählen."
+      },
+      {
+        "zh": "他 说 ： “ 只要 每天 练习 ， 就 一定 会 进步 。 ”",
+        "de": "Er sagt: „Wenn man jeden Tag übt, macht man auf jeden Fall Fortschritte.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Woher kommt Mark?",
+        "options": [
+          "aus England",
+          "aus Deutschland",
+          "aus Amerika"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Was findet Mark am Anfang schwer?",
+        "options": [
+          "die Schriftzeichen",
+          "das Essen",
+          "den Weg"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h3-kan-yi-sheng",
+    "level": 3,
+    "theme": "koerper",
+    "series": "wang",
+    "title": {
+      "zh": "爸爸 感冒 了",
+      "de": "Papa ist erkältet"
+    },
+    "names": [
+      "王明"
+    ],
+    "sentences": [
+      {
+        "zh": "爸爸 是 医生 ， 可是 这 次 他 自己 感冒 了 。",
+        "de": "Papa ist Arzt, aber diesmal hat er sich selbst erkältet."
+      },
+      {
+        "zh": "他 头 疼 ， 还 有 点儿 发烧 。",
+        "de": "Er hat Kopfschmerzen und ein bisschen Fieber."
+      },
+      {
+        "zh": "妈妈 让 他 在 家 好好 休息 。",
+        "de": "Mama sagt ihm, er soll sich zu Hause gut ausruhen."
+      },
+      {
+        "zh": "王明 给 爸爸 做 了 一 碗 热 汤 。",
+        "de": "Wang Ming macht Papa eine Schüssel heiße Suppe."
+      },
+      {
+        "zh": "爸爸 笑 着 说 ： “ 你 比 医生 还 好 ！ ”",
+        "de": "Papa sagt lachend: „Du bist besser als ein Arzt!“"
+      },
+      {
+        "zh": "过 了 三 天 ， 爸爸 的 病 就 好 了 。",
+        "de": "Nach drei Tagen ist Papa wieder gesund."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was hat Papa?",
+        "options": [
+          "eine Erkältung",
+          "Bauchschmerzen",
+          "nichts"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was macht Wang Ming für Papa?",
+        "options": [
+          "Tee",
+          "eine heiße Suppe",
+          "einen Kuchen"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h3-chun-jie",
+    "level": 3,
+    "theme": "freizeit",
+    "series": "wang",
+    "title": {
+      "zh": "过 春节",
+      "de": "Frühlingsfest"
+    },
+    "names": [
+      "王明",
+      "小月"
+    ],
+    "sentences": [
+      {
+        "zh": "春节 是 中国 最 重要 的 节日 。",
+        "de": "Das Frühlingsfest ist das wichtigste Fest in China."
+      },
+      {
+        "zh": "春节 前 ， 王明 一家 打扫 房间 ， 家里 很 干净 。",
+        "de": "Vor dem Fest putzt Wang Mings Familie die Wohnung, alles ist ganz sauber."
+      },
+      {
+        "zh": "除夕 晚上 ， 爷爷 奶奶 也 来 了 。",
+        "de": "Am Silvesterabend kommen auch Opa und Oma."
+      },
+      {
+        "zh": "大家 一起 包 饺子 ， 一边 吃 一边 说话 。",
+        "de": "Alle machen zusammen Teigtaschen und unterhalten sich beim Essen."
+      },
+      {
+        "zh": "小月 最 喜欢 的 是 红包 。",
+        "de": "Xiaoyue mag am liebsten die roten Umschläge."
+      },
+      {
+        "zh": "十二 点 的 时候 ， 外面 放 起 了 烟花 ， 非常 漂亮 。",
+        "de": "Um zwölf Uhr wird draußen ein Feuerwerk gezündet, wunderschön."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was machen alle zusammen?",
+        "options": [
+          "Teigtaschen",
+          "Kuchen",
+          "Nudeln"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was mag Xiaoyue am liebsten?",
+        "options": [
+          "das Feuerwerk",
+          "die roten Umschläge",
+          "das Putzen"
+        ],
+        "answer": 1
+      }
+    ],
+    "glossary": {
+      "除夕": "Silvesterabend vor dem Frühlingsfest",
+      "红包": "roter Umschlag mit Geld",
+      "烟花": "Feuerwerk",
+      "打扫": "putzen, sauber machen"
+    }
+  }
+]

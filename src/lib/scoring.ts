@@ -1,0 +1,119 @@
+import { pinyin } from 'pinyin-pro';
+import { isWord, type Sentence } from './types';
+
+export type SyllableStatus = 'ok' | 'tone' | 'wrong' | 'missing';
+
+export interface SyllableResult {
+  char: string;
+  expected: string; // Pinyin mit Tonzeichen
+  heard: string | null; // erkannte Silbe, Pinyin mit Tonzeichen
+  status: SyllableStatus;
+}
+
+export interface Score {
+  syllables: SyllableResult[];
+  /** 0 … 100, Tonfehler zählen halb */
+  percent: number;
+  ok: number;
+  tone: number;
+  wrong: number;
+  missing: number;
+}
+
+interface Syl { char: string; base: string; tone: number; mark: string }
+
+const PUNCT = /[\s，。！？：；、“”‘’（）《》…—,.!?:;"'()]/g;
+
+/** 'shì' → { base: 'shi', tone: 4 } über pinyin-pro im Zahlenformat. */
+function toSyl(char: string, mark: string, num: string): Syl {
+  const m = /^([a-zü]+?)([0-5])?$/.exec(num.toLowerCase().replace('v', 'ü'));
+  return { char, mark, base: m ? m[1] : num, tone: m && m[2] ? Number(m[2]) : 0 };
+}
+
+function analyse(text: string): Syl[] {
+  const clean = text.replace(PUNCT, '');
+  if (!clean) return [];
+  const marks = pinyin(clean, { type: 'array', toneSandhi: true, nonZh: 'removed' });
+  const nums = pinyin(clean, { type: 'array', toneType: 'num', toneSandhi: true, nonZh: 'removed' });
+  const chars = [...clean].filter((c) => /\p{Script=Han}/u.test(c));
+  return chars.map((c, i) => toSyl(c, marks[i] ?? '', nums[i] ?? ''));
+}
+
+/** Silben des Zielsatzes, mit dem Pinyin aus der Textbank (inkl. Sandhi). */
+export function targetSyllables(sentence: Sentence): Syl[] {
+  const out: Syl[] = [];
+  for (const t of sentence.words) {
+    if (!isWord(t)) continue;
+    const chars = [...t.w];
+    const marks = t.p.split(' ');
+    const nums = pinyin(t.w, { type: 'array', toneType: 'num', toneSandhi: true });
+    chars.forEach((c, i) => out.push(toSyl(c, marks[i] ?? '', nums[i] ?? '')));
+  }
+  return out;
+}
+
+const toneOk = (expected: Syl, heard: Syl) =>
+  expected.tone === heard.tone || expected.tone === 0 || expected.tone === 5;
+
+/**
+ * Vergleicht den erkannten Text mit dem Zielsatz Silbe für Silbe.
+ * Ausrichtung per Levenshtein über die Silben ohne Ton; danach wird der Ton verglichen.
+ * Gleiches Schriftzeichen gilt immer als richtig (die Erkennung hat es so verstanden).
+ */
+export function scoreAttempt(sentence: Sentence, recognized: string): Score {
+  const target = targetSyllables(sentence);
+  const heard = analyse(recognized);
+  const n = target.length, m = heard.length;
+  const same = (a: Syl, b: Syl) => a.char === b.char || a.base === b.base;
+
+  const d: number[][] = Array.from({ length: n + 1 }, (_, i) =>
+    Array.from({ length: m + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0)));
+  for (let i = 1; i <= n; i++) {
+    for (let j = 1; j <= m; j++) {
+      const cost = same(target[i - 1], heard[j - 1]) ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+    }
+  }
+
+  const res: SyllableResult[] = new Array(n);
+  let i = n, j = m;
+  while (i > 0) {
+    const t = target[i - 1];
+    if (j > 0 && d[i][j] === d[i - 1][j - 1] + (same(t, heard[j - 1]) ? 0 : 1)) {
+      const h = heard[j - 1];
+      let status: SyllableStatus;
+      if (t.char === h.char) status = 'ok';
+      else if (t.base === h.base) status = toneOk(t, h) ? 'ok' : 'tone';
+      else status = 'wrong';
+      res[i - 1] = { char: t.char, expected: t.mark, heard: h.mark, status };
+      i--; j--;
+    } else if (j > 0 && d[i][j] === d[i][j - 1] + 1) {
+      j--; // zusätzlich gesprochene Silbe, ignorieren
+    } else {
+      res[i - 1] = { char: t.char, expected: t.mark, heard: null, status: 'missing' };
+      i--;
+    }
+  }
+
+  const count = (s: SyllableStatus) => res.filter((r) => r.status === s).length;
+  const ok = count('ok'), tone = count('tone');
+  return {
+    syllables: res,
+    percent: n ? Math.round(((ok + tone * 0.5) / n) * 100) : 0,
+    ok, tone, wrong: count('wrong'), missing: count('missing'),
+  };
+}
+
+/** Freundliche Rückmeldung statt nackter Prozentzahl. */
+export function feedback(score: Score): { title: string; hint: string } {
+  if (score.percent >= 90) return { title: 'Sehr gut!', hint: 'Das klang richtig sauber.' };
+  if (score.percent >= 70) {
+    return score.tone > 0
+      ? { title: 'Gut!', hint: 'Achte noch auf die Töne der markierten Silben.' }
+      : { title: 'Gut!', hint: 'Nur ein paar Silben fehlen noch.' };
+  }
+  if (score.missing > score.syllables.length / 2) {
+    return { title: 'Nochmal?', hint: 'Ich habe nur einen Teil gehört. Sprich ruhig etwas lauter.' };
+  }
+  return { title: 'Weiter üben', hint: 'Hör dir den Satz noch einmal langsam an und sprich mit.' };
+}

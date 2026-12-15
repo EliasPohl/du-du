@@ -1,0 +1,193 @@
+[
+  {
+    "id": "h2-sheng-ri",
+    "level": 2,
+    "theme": "familie",
+    "series": "wang",
+    "title": {
+      "zh": "妈妈 的 生日",
+      "de": "Mamas Geburtstag"
+    },
+    "names": [
+      "王明",
+      "小月"
+    ],
+    "sentences": [
+      {
+        "zh": "明天 是 妈妈 的 生日 。",
+        "de": "Morgen ist Mamas Geburtstag."
+      },
+      {
+        "zh": "王明 和 小月 想 给 妈妈 一 个 惊喜 。",
+        "de": "Wang Ming und Xiaoyue wollen Mama überraschen."
+      },
+      {
+        "zh": "小月 画 了 一 张 画 ， 上面 有 很 多 花 。",
+        "de": "Xiaoyue hat ein Bild gemalt, darauf sind viele Blumen."
+      },
+      {
+        "zh": "王明 去 商店 买 了 一 个 蛋糕 。",
+        "de": "Wang Ming ist in den Laden gegangen und hat einen Kuchen gekauft."
+      },
+      {
+        "zh": "晚上 ， 爸爸 也 早 回 家 了 。",
+        "de": "Am Abend ist auch Papa früh nach Hause gekommen."
+      },
+      {
+        "zh": "妈妈 看到 蛋糕 ， 非常 高兴 。",
+        "de": "Als Mama den Kuchen sieht, freut sie sich sehr."
+      },
+      {
+        "zh": "她 说 ： “ 这 是 我 最 快乐 的 生日 ！ ”",
+        "de": "Sie sagt: „Das ist mein schönster Geburtstag!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was hat Xiaoyue gemacht?",
+        "options": [
+          "einen Kuchen gekauft",
+          "ein Bild gemalt",
+          "gekocht"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wie fühlt sich Mama?",
+        "options": [
+          "müde",
+          "traurig",
+          "sehr froh"
+        ],
+        "answer": 2
+      }
+    ],
+    "glossary": {
+      "惊喜": "Überraschung",
+      "蛋糕": "Kuchen"
+    }
+  },
+  {
+    "id": "h2-tian-qi",
+    "level": 2,
+    "theme": "natur",
+    "series": "wang",
+    "title": {
+      "zh": "下雨 了",
+      "de": "Es regnet"
+    },
+    "names": [
+      "王明"
+    ],
+    "sentences": [
+      {
+        "zh": "今天 早上 天气 很 好 ， 太阳 很 大 。",
+        "de": "Heute Morgen ist das Wetter schön, die Sonne scheint kräftig."
+      },
+      {
+        "zh": "王明 没 带 伞 就 出门 了 。",
+        "de": "Wang Ming ist ohne Regenschirm aus dem Haus gegangen."
+      },
+      {
+        "zh": "下午 突然 下 起 大 雨 来 。",
+        "de": "Am Nachmittag fängt es plötzlich an, stark zu regnen."
+      },
+      {
+        "zh": "他 站 在 学校 门口 ， 不 知道 怎么 回家 。",
+        "de": "Er steht am Schultor und weiß nicht, wie er nach Hause kommen soll."
+      },
+      {
+        "zh": "这时候 ， 一 个 同学 走 过来 ， 说 ： “ 我们 一起 走 吧 ！ ”",
+        "de": "Da kommt ein Mitschüler und sagt: „Lass uns zusammen gehen!“"
+      },
+      {
+        "zh": "两 个 人 打 着 一 把 伞 ， 一边 走 一边 笑 。",
+        "de": "Die beiden gehen unter einem Schirm und lachen dabei."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was hat Wang Ming vergessen?",
+        "options": [
+          "sein Buch",
+          "den Regenschirm",
+          "sein Handy"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wer hilft ihm?",
+        "options": [
+          "ein Mitschüler",
+          "sein Vater",
+          "ein Lehrer"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h2-lv-you",
+    "level": 2,
+    "theme": "orte",
+    "series": "wang",
+    "title": {
+      "zh": "去 北京 旅游",
+      "de": "Reise nach Peking"
+    },
+    "names": [
+      "王明",
+      "小月"
+    ],
+    "sentences": [
+      {
+        "zh": "放假 了 ， 王明 一家 坐 火车 去 北京 。",
+        "de": "Es sind Ferien, Wang Mings Familie fährt mit dem Zug nach Peking."
+      },
+      {
+        "zh": "火车 很 快 ， 五 个 小时 就 到 了 。",
+        "de": "Der Zug ist schnell, in fünf Stunden sind sie da."
+      },
+      {
+        "zh": "第一 天 ， 他们 去 了 天安门 。",
+        "de": "Am ersten Tag gehen sie zum Tian'anmen."
+      },
+      {
+        "zh": "那里 的 人 非常 多 。",
+        "de": "Dort sind sehr viele Menschen."
+      },
+      {
+        "zh": "第二 天 ， 他们 去 吃 了 北京 烤鸭 。",
+        "de": "Am zweiten Tag essen sie Pekingente."
+      },
+      {
+        "zh": "小月 说 ： “ 太 好吃 了 ！ 我 明年 还 想 来 。 ”",
+        "de": "Xiaoyue sagt: „Total lecker! Nächstes Jahr will ich wiederkommen.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Womit fährt die Familie nach Peking?",
+        "options": [
+          "mit dem Flugzeug",
+          "mit dem Auto",
+          "mit dem Zug"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Was essen sie am zweiten Tag?",
+        "options": [
+          "Pekingente",
+          "Nudeln",
+          "Obst"
+        ],
+        "answer": 0
+      }
+    ],
+    "glossary": {
+      "天安门": "Tian'anmen, Tor des Himmlischen Friedens",
+      "烤鸭": "Pekingente"
+    }
+  }
+]

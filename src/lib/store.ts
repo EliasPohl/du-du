@@ -1,0 +1,125 @@
+import { kv } from './kv';
+import { useSyncExternalStore } from 'react';
+import { dayKey, nextStreak } from './days';
+import { newCard, reviveCard, review, type WordCard } from './srs';
+
+export type PinyinMode = 'all' | 'new' | 'off';
+
+export interface Settings {
+  level: number | null; // null = noch nicht gewählt (Onboarding)
+  pinyin: PinyinMode;
+  fontScale: number; // 0.85 … 1.4
+  slowRate: number; // Vorlese-Tempo „langsam“
+  showTranslation: boolean;
+  dailyGoalMin: number;
+}
+
+export interface Progress {
+  readTexts: string[]; // in Lese-Reihenfolge
+  streak: number;
+  lastDay: string | null;
+  minutesByDay: Record<string, number>;
+  spokenSentences: number;
+  bestScores: Record<string, number>; // "textId:satz" → Prozent
+}
+
+export interface AppState {
+  settings: Settings;
+  progress: Progress;
+  cards: Record<string, WordCard>; // hanzi → Karte
+  starred: string[];
+}
+
+const KEY = 'dudu.state.v1';
+
+const initial: AppState = {
+  settings: { level: null, pinyin: 'all', fontScale: 1, slowRate: 0.7, showTranslation: false, dailyGoalMin: 10 },
+  progress: { readTexts: [], streak: 0, lastDay: null, minutesByDay: {}, spokenSentences: 0, bestScores: {} },
+  cards: {},
+  starred: [],
+};
+
+function load(): AppState {
+  try {
+    const raw = kv.get(KEY);
+    if (!raw) return initial;
+    const parsed = JSON.parse(raw) as Partial<AppState>;
+    const cards: Record<string, WordCard> = {};
+    for (const [k, v] of Object.entries(parsed.cards ?? {})) cards[k] = reviveCard(v);
+    return {
+      settings: { ...initial.settings, ...parsed.settings },
+      progress: { ...initial.progress, ...parsed.progress },
+      cards,
+      starred: parsed.starred ?? [],
+    };
+  } catch {
+    return initial;
+  }
+}
+
+let state: AppState = load();
+const listeners = new Set<() => void>();
+
+function set(next: AppState) {
+  state = next;
+  kv.set(KEY, JSON.stringify(state));
+  listeners.forEach((l) => l());
+}
+
+export const getState = () => state;
+
+export function useApp<T>(select: (s: AppState) => T): T {
+  return useSyncExternalStore(
+    (l) => { listeners.add(l); return () => listeners.delete(l); },
+    () => select(state),
+  );
+}
+
+/** Zählt Lernaktivität für heute (Serie + Minuten). */
+function touch(s: AppState, minutes = 0): Progress {
+  const today = dayKey();
+  return {
+    ...s.progress,
+    streak: nextStreak(s.progress.streak, s.progress.lastDay, today),
+    lastDay: today,
+    minutesByDay: { ...s.progress.minutesByDay, [today]: (s.progress.minutesByDay[today] ?? 0) + minutes },
+  };
+}
+
+export const actions = {
+  updateSettings(patch: Partial<Settings>) {
+    set({ ...state, settings: { ...state.settings, ...patch } });
+  },
+  addMinutes(min: number) {
+    set({ ...state, progress: touch(state, min) });
+  },
+  finishText(id: string) {
+    const readTexts = [...state.progress.readTexts.filter((t) => t !== id), id];
+    set({ ...state, progress: { ...touch(state), readTexts } });
+  },
+  /** Angetippte unbekannte Wörter wandern automatisch in die Wiederholung. */
+  learnWord(hanzi: string, fromText?: string) {
+    if (state.cards[hanzi]) return;
+    set({ ...state, cards: { ...state.cards, [hanzi]: newCard(hanzi, fromText) } });
+  },
+  toggleStar(hanzi: string) {
+    const starred = state.starred.includes(hanzi)
+      ? state.starred.filter((h) => h !== hanzi)
+      : [...state.starred, hanzi];
+    const cards = state.cards[hanzi] ? state.cards : { ...state.cards, [hanzi]: newCard(hanzi) };
+    set({ ...state, starred, cards });
+  },
+  reviewWord(hanzi: string, knew: boolean) {
+    const c = state.cards[hanzi];
+    if (!c) return;
+    set({ ...state, cards: { ...state.cards, [hanzi]: review(c, knew) }, progress: touch(state) });
+  },
+  recordSpeech(key: string, percent: number) {
+    const best = Math.max(state.progress.bestScores[key] ?? 0, percent);
+    set({ ...state, progress: { ...touch(state), spokenSentences: state.progress.spokenSentences + 1,
+      bestScores: { ...state.progress.bestScores, [key]: best } } });
+  },
+  reset() {
+    set(initial);
+  },
+};

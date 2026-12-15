@@ -1,0 +1,75 @@
+// Baut assets/data/texts.json aus tools/texts-src/*.json.
+// - Pinyin pro Wort mit Ton-Sandhi (一, 不, 3.+3. Ton) über pinyin-pro
+// - Kulturwörter außerhalb der HSK-Liste stehen im Feld glossary mit deutscher Bedeutung
+// - Prüft, wie viele Wörter eines Textes aus der HSK-Liste bis zu seiner Stufe stammen
+// Aufruf: node tools/build-texts.mjs   (bricht mit Fehler ab, wenn ein Text unter MIN_COVERAGE liegt)
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { pinyin } from 'pinyin-pro';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const MIN_COVERAGE = 0.9;
+const PUNCT = /^[，。！？：；、“”‘’（）《》…—,.!?:;"'()\s]+$/;
+
+const vocab = JSON.parse(readFileSync(join(root, 'assets/data/vocab.json'), 'utf8'));
+const levelOf = new Map();
+for (const [h, , , l] of vocab.words) if (!levelOf.has(h)) levelOf.set(h, l);
+
+// Zahlen, Uhrzeiten und Zusammensetzungen aus bekannten Teilen zählen als bekannt.
+function knownAt(word, level, names) {
+  if (names.includes(word)) return true;
+  const l = levelOf.get(word);
+  if (l !== undefined) return l <= level;
+  // Zusammensetzung aus bekannten Einzelwörtern (z. B. 星期一 = 星期 + 一)
+  for (let i = 1; i < word.length; i++) {
+    const a = word.slice(0, i), b = word.slice(i);
+    if (knownAt(a, level, names) && knownAt(b, level, names)) return true;
+  }
+  return false;
+}
+
+const files = readdirSync(join(root, 'tools/texts-src')).filter((f) => f.endsWith('.json')).sort();
+const texts = [];
+let failed = false;
+
+for (const file of files) {
+  for (const src of JSON.parse(readFileSync(join(root, 'tools/texts-src', file), 'utf8'))) {
+    const names = src.names ?? [];
+    const glossary = src.glossary ?? {};
+    let total = 0, known = 0;
+    const unknown = new Set();
+    const sentences = src.sentences.map((s) => {
+      const tokens = s.zh.split(/\s+/).filter(Boolean);
+      const joined = tokens.join('');
+      // Pinyin für den ganzen Satz, damit Sandhi über Wortgrenzen hinweg stimmt.
+      const syll = pinyin(joined, { type: 'array', toneSandhi: true, nonZh: 'consecutive' });
+      let i = 0;
+      const words = tokens.map((w) => {
+        if (PUNCT.test(w)) { i += w.length; return { w }; }
+        const p = syll.slice(i, i + w.length).join(' ');
+        i += w.length;
+        total++;
+        const lvl = names.includes(w) ? 0 : levelOf.get(w) ?? null;
+        if (glossary[w] || knownAt(w, src.level, names)) known++; else unknown.add(w);
+        if (lvl === 0) return { w, p, name: true };
+        return glossary[w] ? { w, p, l: lvl, g: glossary[w] } : { w, p, l: lvl };
+      });
+      return { de: s.de, words };
+    });
+    const coverage = known / total;
+    const ok = coverage >= MIN_COVERAGE;
+    if (!ok) failed = true;
+    console.log(`${ok ? 'OK  ' : 'FAIL'} ${src.id} HSK${src.level} ${(coverage * 100).toFixed(0)} %` +
+      (unknown.size ? `  unbekannt: ${[...unknown].join(' ')}` : ''));
+    texts.push({
+      id: src.id, level: src.level, theme: src.theme, series: src.series ?? null,
+      title: src.title, sentences, questions: src.questions ?? [],
+      coverage: Math.round(coverage * 100),
+    });
+  }
+}
+
+writeFileSync(join(root, 'assets/data/texts.json'), JSON.stringify({ texts }));
+console.log(`${texts.length} Texte geschrieben.`);
+if (failed) { console.error(`Mindestens ein Text liegt unter ${MIN_COVERAGE * 100} %.`); process.exit(1); }

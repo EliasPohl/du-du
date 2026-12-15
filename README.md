@@ -1,56 +1,64 @@
-# Welcome to your Expo app 👋
+# Dúdu 读读
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Chinesisch lesen, hören und nachsprechen. Jeden Tag ein kurzer Text auf dem eigenen HSK-Niveau.
+Kostenlos, ohne Konto, offline, Open Source (MIT).
 
-## Get started
+## Was die App kann
 
-1. Install dependencies
+- **Lesen:** Lesetexte pro HSK-Stufe (HSK 3.0), als Fortsetzungsgeschichte um Familie Wang. Pinyin über jedem Wort
+  (immer, nur neue Wörter oder aus), deutsche Übersetzung pro Satz zum Aufklappen.
+- **Wort antippen:** Pinyin, Bedeutung, HSK-Stufe, Themenfeld, Vorlesen, Merken. Angetippte Wörter wandern
+  automatisch in die Wiederholung.
+- **Vorlesen:** Satz für Satz mit Hervorhebung, langsam oder normal (Sprachausgabe des Handys, zh-CN).
+- **Nachsprechen:** Gedrückt halten und sprechen. Bewertung Silbe für Silbe (richtig, Ton prüfen, andere Silbe,
+  nicht gehört), dazu „Mich anhören“ zum Vergleich mit dem Original.
+- **Verstehen:** Zwei kurze Fragen zu jedem Text.
+- **Wiederholen:** FSRS-6 (ts-fsrs) mit zwei Knöpfen „Gewusst“ und „Nochmal“, mit Beispielsatz aus dem Text.
+- **Wörter:** Alle 5.363 Wörter von HSK 1–6, filterbar nach Stufe und Themenfeld, Suche nach Zeichen, Pinyin
+  ohne Töne oder Bedeutung.
+- **Stand:** Lernserie, Tagesziel, Schriftgröße, Vorlese-Tempo.
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Entwickeln
 
 ```bash
-npm run reset-project
+npm install
+npm test            # Logik-Tests (vitest)
+npm run typecheck
+npm run content     # Vokabeln und Texte neu bauen (tools/)
+npm run icons       # App-Icons aus tools/make-icons.mjs erzeugen
+npx expo start      # braucht einen Development Build wegen der Spracherkennung
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Die Spracherkennung (`expo-speech-recognition`) läuft nicht in Expo Go. Einmalig einen Development Build bauen:
 
-### Other setup steps
+```bash
+npx eas-cli@latest login
+npx eas-cli@latest init          # verknüpft das Projekt, trägt die projectId ein
+npx eas-cli@latest build -p android --profile development
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### APK für das Handy
 
-## Learn more
+```bash
+npx eas-cli@latest build -p android --profile preview      # signierte APK zum Installieren
+npx eas-cli@latest update --channel preview -m "…"         # spätere Updates ohne neue APK
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## Inhalte
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- `tools/build-vocab.mjs` baut `assets/data/vocab.json` aus
+  [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (MIT) und ordnet jedem Wort
+  Themenfelder zu (`tools/themes.mjs`).
+- `tools/texts-src/*.json` sind die Lesetexte (Wörter durch Leerzeichen getrennt). `tools/build-texts.mjs` erzeugt
+  Pinyin mit Ton-Sandhi (pinyin-pro) und prüft, dass mindestens 90 % der Wörter bis zur Stufe des Textes bekannt
+  sind. Kulturwörter außerhalb der Liste stehen mit deutscher Erklärung im Feld `glossary`.
 
-## Join the community
+## Datenschutz
 
-Join our community of developers creating universal apps.
+Keine Konten, keine Analyse, kein Tracking. Fortschritt liegt nur auf dem Gerät. Beim Nachsprechen nutzt die App
+die Spracherkennung des Handys (bei Google-Geräten ggf. online).
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Lizenzen
+
+Code: MIT. Vokabeln: complete-hsk-vocabulary (MIT), Bedeutungen aus CC-CEDICT (CC BY-SA 4.0).
+Icon-Schrift: Noto Serif SC (SIL Open Font License), nur das Zeichen 读.

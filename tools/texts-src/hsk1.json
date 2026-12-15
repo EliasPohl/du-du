@@ -1,0 +1,63 @@
+[
+  {
+    "id": "h1-wang-jia",
+    "level": 1,
+    "theme": "familie",
+    "series": "wang",
+    "title": { "zh": "王 明 的 家", "de": "Wang Mings Familie" },
+    "names": ["王明", "小月"],
+    "sentences": [
+      { "zh": "我 叫 王明 。", "de": "Ich heiße Wang Ming." },
+      { "zh": "我 家 有 四 个 人 。", "de": "In meiner Familie sind wir vier Personen." },
+      { "zh": "爸爸 是 医生 ， 妈妈 是 老师 。", "de": "Papa ist Arzt, Mama ist Lehrerin." },
+      { "zh": "我 有 一 个 妹妹 ， 她 叫 小月 。", "de": "Ich habe eine jüngere Schwester, sie heißt Xiaoyue." },
+      { "zh": "小月 今年 六 岁 。", "de": "Xiaoyue ist dieses Jahr sechs Jahre alt." },
+      { "zh": "我们 家 还 有 一 只 猫 。", "de": "Wir haben außerdem eine Katze." },
+      { "zh": "我 很 喜欢 我 的 家 。", "de": "Ich mag meine Familie sehr." }
+    ],
+    "questions": [
+      { "q": "Was ist Wang Mings Vater von Beruf?", "options": ["Lehrer", "Arzt", "Fahrer"], "answer": 1 },
+      { "q": "Wie alt ist Xiaoyue?", "options": ["vier", "sechs", "zehn"], "answer": 1 }
+    ]
+  },
+  {
+    "id": "h1-zao-shang",
+    "level": 1,
+    "theme": "zeit",
+    "series": "wang",
+    "title": { "zh": "早上", "de": "Am Morgen" },
+    "names": ["王明", "小月"],
+    "sentences": [
+      { "zh": "今天 是 星期一 。", "de": "Heute ist Montag." },
+      { "zh": "王明 早上 七 点 起床 。", "de": "Wang Ming steht morgens um sieben Uhr auf." },
+      { "zh": "妈妈 做 了 米饭 ， 他 喝 了 一 杯 茶 。", "de": "Mama hat Reis gekocht, er hat eine Tasse Tee getrunken." },
+      { "zh": "小月 不 想 吃 饭 ， 她 想 睡觉 。", "de": "Xiaoyue will nicht essen, sie will schlafen." },
+      { "zh": "八 点 ， 爸爸 开 车 去 医院 。", "de": "Um acht Uhr fährt Papa mit dem Auto ins Krankenhaus." },
+      { "zh": "王明 和 小月 坐 出租车 去 学校 。", "de": "Wang Ming und Xiaoyue fahren mit dem Taxi zur Schule." }
+    ],
+    "questions": [
+      { "q": "Um wie viel Uhr steht Wang Ming auf?", "options": ["sechs", "sieben", "acht"], "answer": 1 },
+      { "q": "Was will Xiaoyue?", "options": ["essen", "schlafen", "Tee trinken"], "answer": 1 }
+    ]
+  },
+  {
+    "id": "h1-mai-shui-guo",
+    "level": 1,
+    "theme": "einkaufen",
+    "series": "wang",
+    "title": { "zh": "买 水果", "de": "Obst kaufen" },
+    "names": ["王明"],
+    "sentences": [
+      { "zh": "下午 ， 王明 和 妈妈 去 商店 。", "de": "Am Nachmittag gehen Wang Ming und Mama in den Laden." },
+      { "zh": "妈妈 想 买 一些 水果 。", "de": "Mama möchte etwas Obst kaufen." },
+      { "zh": "苹果 多少 钱 ？", "de": "Wie viel kosten die Äpfel?" },
+      { "zh": "十 块 钱 。 不 贵 。", "de": "Zehn Yuan. Nicht teuer." },
+      { "zh": "妈妈 买 了 很 多 苹果 。", "de": "Mama hat viele Äpfel gekauft." },
+      { "zh": "王明 说 ： “ 谢谢 妈妈 ！ ”", "de": "Wang Ming sagt: „Danke, Mama!“" }
+    ],
+    "questions": [
+      { "q": "Was kauft Mama?", "options": ["Tee", "Obst", "Kleidung"], "answer": 1 },
+      { "q": "Wie viel kosten die Äpfel?", "options": ["zehn Yuan", "hundert Yuan", "drei Yuan"], "answer": 0 }
+    ]
+  }
+]

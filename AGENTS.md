@@ -1,4 +1,21 @@
-This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
+# Dúdu – Hinweise für Agenten
+
+Chinesisch-Lern-App (Expo SDK 58, Expo Router, TypeScript). Zielgruppe: ein deutschsprachiger Erwachsener,
+der Chinesisch lernt. Oberfläche komplett auf Deutsch, große Schrift, wenig Entscheidungen pro Bildschirm.
+
+## Aufbau
+
+- `src/app/` – Bildschirme (Expo Router). `(tabs)/`: Lesen, Wörter, Stand. `lesson/[id]`, `speak/[id]`, `review`, `onboarding`.
+- `src/lib/` – reine Logik mit Tests in `src/lib/__tests__` (vitest): Textauswahl, FSRS, Aussprachebewertung, Lernserie, Speicher.
+- `src/ui/` – Farben (`theme.ts`) und Bausteine (`kit.tsx`). Farben nur aus `useTheme().c`.
+- `tools/` – Inhalts-Pipeline (Node-Skripte), Ergebnis in `assets/data/`.
+
+## Regeln
+
+- Vor dem Fertigmelden: `npm test` und `npm run typecheck`.
+- `npx expo install` braucht api.expo.dev; ist es gesperrt, Pakete mit `npm install paket@~58` installieren.
+- Neue Lesetexte: in `tools/texts-src/` anlegen, `npm run content` muss ohne FAIL durchlaufen.
+- Keine Daten nach außen senden, kein Tracking, kein Login.
 
 ## Expo has changed — do not trust your training data
 
