@@ -12,18 +12,18 @@ sicherheit: belegt
   Nachsprechen mit Bewertung pro Silbe, Quiz, Wörterliste nach Stufe und Thema, Wiederholen (FSRS, zwei Knöpfe),
   Stand und Einstellungen.
 - 5.363 HSK-Wörter (HSK 3.0, Stufe 1–6), 5.163 davon mit deutscher Bedeutung, 14 Themenfelder.
-- 30 Lesetexte „Familie Wang“: HSK 1, 2 und 3 je 10. Pinyin je Wort aus dem Wörterbuch, Sandhi für 一 und 不, Partikeln neutral.
+- 40 Lesetexte „Familie Wang“: HSK 1, 2, 3 und 4 je 10. Mehrdeutige Zeichen mit fester Lesart (`种|zhòng`). Pinyin je Wort aus dem Wörterbuch, Sandhi für 一 und 不, Partikeln neutral.
 - Icon „rotes Siegel 读“, Startbildschirm.
 - Neue Oberfläche nach `wissen/gestaltung.md`: Symbole, Figtree, 48-dp-Knöpfe, Zurück-Knopf, Leerzustände, Dunkelmodus.
 - Eigener Charakter: Schriftzeichen in Noto Serif SC, Siegelbuch auf der Startseite, Stempel beim Abschluss.
 - Ruhige Oberfläche nach Material 3: Flächen statt Ränder, flache Knöpfe, gleitende Auswahl, Werkzeugzeile in der Lektion.
-- Prüfungen: Lint, Typen, 57 Unit-Tests mit Mindestabdeckung, Inhaltsprüfung, Wissensprüfung, Android-Bundle,
+- Prüfungen: Lint, Typen, 59 Unit-Tests mit Mindestabdeckung, Inhaltsprüfung, Wissensprüfung, Android-Bundle,
   17 Playwright-Tests (davon 10 für Knopfgrößen und Zurück-Knopf). GitHub Actions, Pre-Push-Hook.
 
 ## Nächste Schritte
 1. Elias: Siegel-Gestaltung auf dem Handy ansehen (neuer Preview-Build).
 2. Bestätigte Gestaltung in `wissen/guidelines/app-design-referenzen.md` und im Brain unter „Was funktioniert hat“ eintragen.
-3. Mehr Texte: HSK 4 beginnen; erster Handy-Test abwarten.
+3. Mehr Texte: HSK 5 beginnen; erster Handy-Test abwarten.
 4. Natürliche Stimme: Audio vorab erzeugen (ADR folgt).
 5. Test auf Papas Handy, fertige APK bis 23.12.
 

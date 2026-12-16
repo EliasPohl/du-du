@@ -91,3 +91,8 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Jetzt bekannt:** Mit der gleitenden Markierung zeigte die zweite Zeile fälschlich eine Auswahl. Ein Wert gehört in ein Auswahlfeld; die Markierung ist versteckt, wenn kein Wert passt. (Belegt)
 - **Worauf achten:** Ein Wert, ein Bedienelement.
 
+
+### Mehrfach-Lesarten und doppelte Siegel (16.12.2026)
+- **Unklar:** ob pinyin-pro Zeichen wie 种, 长, 地, 只 im Zusammenhang richtig liest.
+- **Jetzt bekannt:** Steht das Zeichen allein als Wort, rät die Bibliothek oft die falsche Lesart (种 zhǒng statt zhòng „pflanzen“). Im Quelltext wird die Lesart darum fest angegeben (`种|zhòng`). Ein neuer Test fand außerdem zwei Texte mit gleichem Siegel in HSK 3. (Belegt)
+- **Worauf achten:** Bei jedem neuen Text die Einzelzeichen mit mehreren Lesarten gegenlesen; neue Stufen laufen automatisch durch den Siegel-Test.

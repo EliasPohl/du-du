@@ -1,0 +1,678 @@
+[
+  {
+    "id": "h4-mian-shi",
+    "level": 4,
+    "theme": "arbeit",
+    "series": "wang",
+    "title": {
+      "zh": "王明 的 第一 次 面试",
+      "de": "Wang Mings erstes Vorstellungsgespräch"
+    },
+    "names": [
+      "王明"
+    ],
+    "sentences": [
+      {
+        "zh": "王明 大学 毕业 以后 ， 开始 寻找 工作 。",
+        "de": "Nach dem Studium begann Wang Ming, eine Arbeit zu suchen."
+      },
+      {
+        "zh": "他 认真 地 写 了 一 份 简历 ， 发给 了 很多 公司 。",
+        "de": "Er schrieb sorgfältig einen Lebenslauf und schickte ihn an viele Firmen."
+      },
+      {
+        "zh": "一 个 星期 以后 ， 一 家 网络 公司 请 他 去 面试 。",
+        "de": "Eine Woche später lud ihn eine Internetfirma zum Vorstellungsgespräch ein."
+      },
+      {
+        "zh": "面试 那天 ， 他 很 早 就 出门 了 ， 因为 他 怕 堵车 。",
+        "de": "Am Tag des Gesprächs ging er sehr früh los, weil er Angst vor Stau hatte."
+      },
+      {
+        "zh": "他 准时 到 了 ， 可是 心里 还是 有点儿 紧张 。",
+        "de": "Er kam pünktlich an, war innerlich aber trotzdem etwas nervös."
+      },
+      {
+        "zh": "经理 问 了 他 很多 问题 ， 他 都 回答 得 很 清楚 。",
+        "de": "Der Manager stellte ihm viele Fragen, und er beantwortete alle sehr klar."
+      },
+      {
+        "zh": "最后 经理 笑 着 说 ： “ 你 很 有 自信 ， 我们 需要 这样 的 人 。 ”",
+        "de": "Zum Schluss sagte der Manager lächelnd: „Du bist sehr selbstbewusst, solche Leute brauchen wir.“"
+      },
+      {
+        "zh": "回家 的 路上 ， 王明 给 妈妈 打 电话 ， 告诉 她 这个 好 消息 。",
+        "de": "Auf dem Heimweg rief Wang Ming seine Mutter an und erzählte ihr die gute Nachricht."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum ging Wang Ming früh los?",
+        "options": [
+          "Er hatte Angst vor Stau.",
+          "Er wollte frühstücken.",
+          "Das Büro öffnet früh."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was sagte der Manager über ihn?",
+        "options": [
+          "Er ist sehr selbstbewusst.",
+          "Er ist zu jung.",
+          "Er spricht zu leise."
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-zhuang-xiu",
+    "level": 4,
+    "theme": "wohnen",
+    "series": "wang",
+    "title": {
+      "zh": "装修 新家",
+      "de": "Die neue Wohnung renovieren"
+    },
+    "names": [
+      "王明",
+      "小月"
+    ],
+    "sentences": [
+      {
+        "zh": "爸爸 妈妈 买 了 一 套 新 房子 ， 在 十二 楼 ， 有 电梯 。",
+        "de": "Mama und Papa haben eine neue Wohnung gekauft, im zwölften Stock, mit Aufzug."
+      },
+      {
+        "zh": "房子 不 大 ， 但是 有 一 个 很 宽 的 阳台 。",
+        "de": "Die Wohnung ist nicht groß, aber sie hat einen sehr breiten Balkon."
+      },
+      {
+        "zh": "搬家 以前 ， 他们 要 先 装修 。",
+        "de": "Vor dem Umzug müssen sie erst renovieren."
+      },
+      {
+        "zh": "妈妈 喜欢 简单 的 风格 ， 爸爸 却 喜欢 传统 的 中国 风格 。",
+        "de": "Mama mag einen schlichten Stil, Papa dagegen den traditionellen chinesischen Stil."
+      },
+      {
+        "zh": "他们 讨论 了 很 久 ， 最后 选择 了 一 个 两 人 都 满意 的 方案 。",
+        "de": "Sie diskutierten lange und wählten schließlich einen Plan, mit dem beide zufrieden sind."
+      },
+      {
+        "zh": "小月 负责 布置 自己 的 房间 ， 她 选 了 浅 绿色 的 窗户 和 黄色 的 灯光 。",
+        "de": "Xiaoyue kümmert sich um ihr eigenes Zimmer, sie wählte hellgrüne Fenster und gelbes Licht."
+      },
+      {
+        "zh": "装修 用 了 两 个 月 ， 比 他们 想象 的 时间 长 。",
+        "de": "Die Renovierung dauerte zwei Monate, länger als sie gedacht hatten."
+      },
+      {
+        "zh": "不过 新家 很 舒适 ， 大家 都 觉得 付出 是 值得 的 。",
+        "de": "Aber das neue Zuhause ist sehr gemütlich, und alle finden, dass sich die Mühe gelohnt hat."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was hat die neue Wohnung Besonderes?",
+        "options": [
+          "einen breiten Balkon",
+          "einen Garten",
+          "drei Badezimmer"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wie lange dauerte die Renovierung?",
+        "options": [
+          "zwei Monate",
+          "zwei Wochen",
+          "ein Jahr"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-jian-fei",
+    "level": 4,
+    "theme": "koerper",
+    "series": "wang",
+    "title": {
+      "zh": "爸爸 减肥",
+      "de": "Papa nimmt ab"
+    },
+    "names": [
+      "王明"
+    ],
+    "sentences": [
+      {
+        "zh": "去年 冬天 ， 爸爸 的 体重 增加 了 不少 。",
+        "de": "Letzten Winter hat Papa ziemlich zugenommen."
+      },
+      {
+        "zh": "医生 提醒 他 ： 再 这样 下去 ， 对 身体 不 好 。",
+        "de": "Der Arzt erinnerte ihn: Wenn es so weitergeht, ist es nicht gut für den Körper."
+      },
+      {
+        "zh": "于是 爸爸 决定 减肥 。",
+        "de": "Also beschloss Papa abzunehmen."
+      },
+      {
+        "zh": "他 每天 早上 六 点 起床 ， 去 公园 跑步 。",
+        "de": "Er steht jeden Morgen um sechs auf und geht im Park joggen."
+      },
+      {
+        "zh": "晚饭 他 只|zhǐ 吃 一点儿 米饭 ， 多 吃 菜 ， 也 不 喝 啤酒 了 。",
+        "de": "Zum Abendessen isst er nur ein bisschen Reis, mehr Gemüse, und Bier trinkt er auch nicht mehr."
+      },
+      {
+        "zh": "刚 开始 他 觉得 很 累 ， 有 几 次 几乎 不 想 继续 了 。",
+        "de": "Am Anfang war er sehr müde und wollte ein paar Mal fast nicht mehr weitermachen."
+      },
+      {
+        "zh": "王明 就 和 他 一起 锻炼 ， 给 他 加油 。",
+        "de": "Da trainierte Wang Ming mit ihm zusammen und feuerte ihn an."
+      },
+      {
+        "zh": "三 个 月 以后 ， 爸爸 的 体重 减少 了 八 公斤 ， 精力 也 比 以前 好 多 了 。",
+        "de": "Drei Monate später war Papas Gewicht um acht Kilo gesunken, und er hatte viel mehr Energie als vorher."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wer erinnerte Papa an seine Gesundheit?",
+        "options": [
+          "der Arzt",
+          "Mama",
+          "sein Chef"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wie viel hat Papa abgenommen?",
+        "options": [
+          "acht Kilo",
+          "drei Kilo",
+          "zwölf Kilo"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-tong-xue-ju-hui",
+    "level": 4,
+    "theme": "freizeit",
+    "series": "wang",
+    "title": {
+      "zh": "同学 聚会",
+      "de": "Klassentreffen"
+    },
+    "names": [
+      "王明"
+    ],
+    "sentences": [
+      {
+        "zh": "毕业 十 年 以后 ， 妈妈 的 高中 同学 要 开 一 个 聚会 。",
+        "de": "Zehn Jahre nach dem Abschluss wollen Mamas Schulfreunde ein Treffen machen."
+      },
+      {
+        "zh": "妈妈 收到 消息 以后 ， 兴奋 得 一 晚上 没 睡着 。",
+        "de": "Nachdem Mama die Nachricht bekommen hatte, war sie so aufgeregt, dass sie die ganze Nacht nicht einschlafen konnte."
+      },
+      {
+        "zh": "聚会 那天 ， 大家 都 变 了 很多 ， 有 的 人 几乎 认 不 出来 了 。",
+        "de": "Am Tag des Treffens hatten sich alle sehr verändert, manche erkannte man fast nicht wieder."
+      },
+      {
+        "zh": "他们 一边 吃饭 ， 一边 谈 起 了 以前 的 事情 。",
+        "de": "Sie aßen und sprachen dabei über frühere Zeiten."
+      },
+      {
+        "zh": "有人 拿出 了 一 张 旧 照片 ， 大家 看 了 都 哈哈 大笑 。",
+        "de": "Jemand holte ein altes Foto hervor, und alle lachten laut, als sie es sahen."
+      },
+      {
+        "zh": "妈妈 说 ， 她 最 怀念 的 是 那时候 单纯 的 快乐 。",
+        "de": "Mama sagte, am meisten vermisse sie die einfache Freude von damals."
+      },
+      {
+        "zh": "最后 ， 大家 约好 以后 每 年 都 见 一 次 面 。",
+        "de": "Zum Schluss verabredeten alle, sich künftig jedes Jahr einmal zu treffen."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum konnte Mama nicht schlafen?",
+        "options": [
+          "Sie war aufgeregt.",
+          "Sie war krank.",
+          "Es war zu laut."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was vereinbarten die Freunde?",
+        "options": [
+          "sich jedes Jahr zu treffen",
+          "zusammen zu reisen",
+          "ein Buch zu schreiben"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-gao-tie",
+    "level": 4,
+    "theme": "verkehr",
+    "series": "wang",
+    "title": {
+      "zh": "坐 高铁 去 上海",
+      "de": "Mit dem Schnellzug nach Shanghai"
+    },
+    "names": [
+      "王明",
+      "马克",
+      "上海"
+    ],
+    "sentences": [
+      {
+        "zh": "马克 想 去 上海 看 一 个 朋友 ， 王明 和 他 一起 去 。",
+        "de": "Mark möchte in Shanghai einen Freund besuchen, Wang Ming begleitet ihn."
+      },
+      {
+        "zh": "本来 他们 预订 了 飞机 票 ， 可是 航班 推迟 了 。",
+        "de": "Eigentlich hatten sie Flugtickets gebucht, aber der Flug wurde verschoben."
+      },
+      {
+        "zh": "王明 说 ： “ 没 关系 ， 我们 坐 高铁 吧 ， 又 快 又 准时 。 ”",
+        "de": "Wang Ming sagte: „Kein Problem, nehmen wir den Schnellzug, der ist schnell und pünktlich.“"
+      },
+      {
+        "zh": "他们 用 手机 买 了 票 ， 半 个 小时 以后 就 上 车 了 。",
+        "de": "Sie kauften die Tickets mit dem Handy und saßen eine halbe Stunde später im Zug."
+      },
+      {
+        "zh": "车 上 非常 安静 ， 座位 也 很 舒适 。",
+        "de": "Im Zug war es sehr ruhig, und die Sitze waren sehr bequem."
+      },
+      {
+        "zh": "马克 看着 窗户 外面 的 风景 ， 觉得 中国 的 变化 真 大 。",
+        "de": "Mark schaute auf die Landschaft draußen vor dem Fenster und fand, dass sich China wirklich stark verändert hat."
+      },
+      {
+        "zh": "不 到 五 个 小时 ， 他们 就 到 了 上海 。",
+        "de": "In weniger als fünf Stunden waren sie in Shanghai."
+      },
+      {
+        "zh": "马克 说 ： “ 下次 我 还 要 坐 高铁 ！ ”",
+        "de": "Mark sagte: „Nächstes Mal fahre ich wieder mit dem Schnellzug!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum nahmen sie den Schnellzug?",
+        "options": [
+          "Der Flug wurde verschoben.",
+          "Fliegen war zu teuer.",
+          "Mark hat Flugangst."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wie lange dauerte die Fahrt?",
+        "options": [
+          "weniger als fünf Stunden",
+          "einen ganzen Tag",
+          "zwei Stunden"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-wang-shang-gou-wu",
+    "level": 4,
+    "theme": "einkaufen",
+    "series": "wang",
+    "title": {
+      "zh": "网上 购物",
+      "de": "Online einkaufen"
+    },
+    "names": [
+      "小月"
+    ],
+    "sentences": [
+      {
+        "zh": "周末 商店 里 人 太 多 ， 小月 喜欢 在 网上 购物 。",
+        "de": "Am Wochenende sind zu viele Leute in den Geschäften, Xiaoyue kauft lieber online ein."
+      },
+      {
+        "zh": "这 次 网站 打折 ， 她 给 妈妈 买 了 一 件 毛衣 。",
+        "de": "Diesmal gab es Rabatt auf der Webseite, und sie kaufte Mama einen Pullover."
+      },
+      {
+        "zh": "第二 天 快递 就 到 了 ， 速度 非常 快 。",
+        "de": "Am nächsten Tag war das Paket schon da, sehr schnell."
+      },
+      {
+        "zh": "可是 打开 包裹 一 看 ， 毛衣 的 颜色 和 照片 上 的 不 一样 。",
+        "de": "Aber als sie das Paket öffnete, sah sie, dass die Farbe des Pullovers anders war als auf dem Foto."
+      },
+      {
+        "zh": "质量 也 不 太 好 ， 摸 起来 很 薄 。",
+        "de": "Die Qualität war auch nicht besonders, er fühlte sich sehr dünn an."
+      },
+      {
+        "zh": "小月 很 失望 ， 就 在 网上 投诉 了 。",
+        "de": "Xiaoyue war sehr enttäuscht und beschwerte sich online."
+      },
+      {
+        "zh": "商店 很 快 回复 了 她 ， 同意 给 她 换 一 件 新 的 ， 而且 免费 寄 回来 。",
+        "de": "Der Laden antwortete schnell und war einverstanden, ihr einen neuen zu geben, und das Zurückschicken war kostenlos."
+      },
+      {
+        "zh": "妈妈 收到 新 毛衣 以后 ， 高兴 地 说 ： “ 正 合适 ！ ”",
+        "de": "Als Mama den neuen Pullover bekam, sagte sie froh: „Passt genau!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was stimmte mit dem ersten Pullover nicht?",
+        "options": [
+          "Farbe und Qualität",
+          "Er war zu groß.",
+          "Er kam zu spät."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was tat der Laden?",
+        "options": [
+          "Er schickte kostenlos einen neuen.",
+          "Er reagierte nicht.",
+          "Er verlangte mehr Geld."
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-hui-lao-jia",
+    "level": 4,
+    "theme": "orte",
+    "series": "wang",
+    "title": {
+      "zh": "回 老家",
+      "de": "Zurück ins Heimatdorf"
+    },
+    "names": [
+      "王明"
+    ],
+    "sentences": [
+      {
+        "zh": "国庆节 的 时候 ， 王明 和 爸爸 回 了 一 次 老家 。",
+        "de": "Zum Nationalfeiertag fuhren Wang Ming und Papa einmal in ihr Heimatdorf."
+      },
+      {
+        "zh": "爸爸 的 老家 在 农村 ， 离 城市 有 三 个 小时 的 路 。",
+        "de": "Papas Heimatdorf liegt auf dem Land, drei Stunden von der Stadt entfernt."
+      },
+      {
+        "zh": "一 下 车 ， 爸爸 就 说 ： “ 这里 的 空气 真 新鲜 ！ ”",
+        "de": "Kaum ausgestiegen, sagte Papa: „Die Luft hier ist wirklich frisch!“"
+      },
+      {
+        "zh": "村子 里 的 风景 很 美 ， 有 山 ， 有 河 ， 还有 一 片 片 的 玉米 地|dì 。",
+        "de": "Die Landschaft im Dorf ist schön, es gibt Berge, einen Fluss und viele Maisfelder."
+      },
+      {
+        "zh": "爸爸 看着 一 棵 老 树 说 ， 他 小时候 常常 在 下面 玩儿 。",
+        "de": "Papa zeigte auf einen alten Baum und sagte, als Kind habe er oft darunter gespielt."
+      },
+      {
+        "zh": "亲人 们 听说 他们 回来 了 ， 都 来 家里 看望 他们 ， 非常 热闹 。",
+        "de": "Als die Verwandten hörten, dass sie zurück waren, kamen alle zu Besuch, es war sehr lebhaft."
+      },
+      {
+        "zh": "王明 第一 次 发现 ， 爸爸 一直 很 想念 这个 地方 。",
+        "de": "Wang Ming merkte zum ersten Mal, dass Papa diesen Ort die ganze Zeit vermisst hatte."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wo liegt Papas Heimatdorf?",
+        "options": [
+          "auf dem Land",
+          "am Meer",
+          "in Peking"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was tat Papa als Kind unter dem alten Baum?",
+        "options": [
+          "spielen",
+          "lernen",
+          "schlafen"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-zhong-zhi-wu",
+    "level": 4,
+    "theme": "natur",
+    "series": "wang",
+    "title": {
+      "zh": "阳台 上 的 植物",
+      "de": "Pflanzen auf dem Balkon"
+    },
+    "names": [
+      "小月"
+    ],
+    "sentences": [
+      {
+        "zh": "搬 到 新家 以后 ， 妈妈 想 在 阳台 上 种|zhòng 一些 植物 。",
+        "de": "Nach dem Umzug in die neue Wohnung wollte Mama auf dem Balkon ein paar Pflanzen anbauen."
+      },
+      {
+        "zh": "她 买 了 西红柿 、 黄瓜 和 几 种 花 。",
+        "de": "Sie kaufte Tomaten, Gurken und ein paar Sorten Blumen."
+      },
+      {
+        "zh": "小月 负责 每天 给 植物 浇 水 。",
+        "de": "Xiaoyue ist dafür zuständig, die Pflanzen jeden Tag zu gießen."
+      },
+      {
+        "zh": "阳台 上 阳光 很 好 ， 植物 长|zhǎng 得 很 快 。",
+        "de": "Auf dem Balkon gibt es viel Sonne, die Pflanzen wachsen schnell."
+      },
+      {
+        "zh": "可是 有 一 天 ， 小月 发现 黄瓜 的 叶子 变 黄 了 。",
+        "de": "Aber eines Tages entdeckte Xiaoyue, dass die Blätter der Gurken gelb geworden waren."
+      },
+      {
+        "zh": "她 上网 查 了 资料 ， 原来 是 水 浇 得 太 多 了 。",
+        "de": "Sie suchte im Internet nach Informationen: Sie hatte zu viel gegossen."
+      },
+      {
+        "zh": "从此 以后 ， 她 按时 浇 水 ， 不 多 也 不 少 。",
+        "de": "Von da an goss sie regelmäßig, nicht zu viel und nicht zu wenig."
+      },
+      {
+        "zh": "到 了 夏季 ， 花 都 开 了 ， 家里 还 吃 上 了 自己 种|zhòng 的 黄瓜 。",
+        "de": "Im Sommer blühten alle Blumen, und die Familie aß sogar selbst angebaute Gurken."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum wurden die Blätter gelb?",
+        "options": [
+          "zu viel Wasser",
+          "zu wenig Sonne",
+          "zu kalt"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was aß die Familie im Sommer?",
+        "options": [
+          "eigene Gurken",
+          "eigene Äpfel",
+          "eigenen Reis"
+        ],
+        "answer": 0
+      }
+    ],
+    "glossary": {
+      "西红柿": "Tomate",
+      "浇": "gießen"
+    }
+  },
+  {
+    "id": "h4-dang-fan-yi",
+    "level": 4,
+    "theme": "sprache",
+    "series": "wang",
+    "title": {
+      "zh": "小月 当 翻译",
+      "de": "Xiaoyue dolmetscht"
+    },
+    "names": [
+      "小月",
+      "马克"
+    ],
+    "sentences": [
+      {
+        "zh": "马克 的 大学 请 了 一 位 德国 教授 来 开 讲座 。",
+        "de": "Marks Universität hatte einen deutschen Professor zu einem Vortrag eingeladen."
+      },
+      {
+        "zh": "学校 需要 一 个 翻译 ， 马克 就 介绍 了 小月 。",
+        "de": "Die Uni brauchte jemanden zum Übersetzen, und Mark empfahl Xiaoyue."
+      },
+      {
+        "zh": "小月 学 德语 已经 三 年 了 ， 可是 她 从来 没有 当 过 翻译 。",
+        "de": "Xiaoyue lernt schon seit drei Jahren Deutsch, hat aber noch nie gedolmetscht."
+      },
+      {
+        "zh": "讲座 以前 ， 她 花 了 很多 时间 准备 专业 词汇 。",
+        "de": "Vor dem Vortrag verbrachte sie viel Zeit damit, die Fachwörter vorzubereiten."
+      },
+      {
+        "zh": "那天 台 下 坐 着 两百 多 个 学生 ， 她 紧张 得 手 都 冷 了 。",
+        "de": "An dem Tag saßen über zweihundert Studenten im Saal, sie war so nervös, dass ihre Hände kalt wurden."
+      },
+      {
+        "zh": "但是 教授 一 开口 ， 她 就 忘 了 紧张 ， 专心 地 翻译 。",
+        "de": "Aber sobald der Professor zu sprechen begann, vergaß sie die Nervosität und übersetzte konzentriert."
+      },
+      {
+        "zh": "讲座 结束 以后 ， 教授 拉 着 她 的 手 说 ， 她 翻译 得 非常 好 。",
+        "de": "Nach dem Vortrag drückte ihr der Professor die Hand und sagte, sie habe sehr gut übersetzt."
+      },
+      {
+        "zh": "小月 觉得 ， 这 是 她 最 有 收获 的 一 天 。",
+        "de": "Xiaoyue fand, das war der lohnendste Tag für sie."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wie hat sich Xiaoyue vorbereitet?",
+        "options": [
+          "Sie lernte die Fachwörter.",
+          "Sie las ein Buch über Deutschland.",
+          "Gar nicht."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wie viele Studenten waren im Saal?",
+        "options": [
+          "über zweihundert",
+          "etwa zwanzig",
+          "tausend"
+        ],
+        "answer": 0
+      }
+    ],
+    "glossary": {
+      "德国": "Deutschland",
+      "德语": "Deutsch (Sprache)"
+    }
+  },
+  {
+    "id": "h4-chi-hai-xian",
+    "level": 4,
+    "theme": "essen",
+    "series": "wang",
+    "title": {
+      "zh": "在 海边 吃 海鲜",
+      "de": "Meeresfrüchte am Meer"
+    },
+    "names": [
+      "王明",
+      "马克",
+      "上海"
+    ],
+    "sentences": [
+      {
+        "zh": "在 上海 的 最后 一 天 ， 王明 带 马克 去 海边 吃 海鲜 。",
+        "de": "Am letzten Tag in Shanghai nahm Wang Ming Mark zum Meeresfrüchte-Essen ans Meer mit."
+      },
+      {
+        "zh": "饭馆 门口 放着 很多 箱子 ， 里面 都 是 活 的 鱼 和 虾 。",
+        "de": "Vor dem Restaurant standen viele Kisten, darin waren lebende Fische und Garnelen."
+      },
+      {
+        "zh": "服务员 说 ， 这些 海鲜 都 是 今天 早上 刚 打 上来 的 ， 非常 新鲜 。",
+        "de": "Die Bedienung sagte, all diese Meeresfrüchte seien erst heute Morgen gefangen worden und sehr frisch."
+      },
+      {
+        "zh": "他们 点 了 一 个 两 人 套餐 ， 价格 也 不 贵 。",
+        "de": "Sie bestellten ein Menü für zwei Personen, und der Preis war auch nicht hoch."
+      },
+      {
+        "zh": "马克 不 太 能 吃 辣 的 ， 王明 就 让 服务员 告诉 厨房 少 放 辣 的 。",
+        "de": "Mark kann nicht gut scharf essen, also bat Wang Ming die Bedienung, der Küche zu sagen, weniger Scharfes hineinzutun."
+      },
+      {
+        "zh": "鱼 有点儿 咸 ， 可是 味道 好 极 了 。",
+        "de": "Der Fisch war etwas salzig, aber er schmeckte großartig."
+      },
+      {
+        "zh": "马克 一边 吃 ， 一边 说 ： “ 这 是 我 在 中国 吃 过 的 最 好 吃 的 一 顿 饭 ！ ”",
+        "de": "Mark sagte beim Essen: „Das ist das beste Essen, das ich in China gegessen habe!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum waren die Meeresfrüchte so frisch?",
+        "options": [
+          "Sie wurden am Morgen gefangen.",
+          "Sie kamen aus dem Kühlschrank.",
+          "Sie waren gefroren."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wie war der Fisch?",
+        "options": [
+          "etwas salzig, aber sehr lecker",
+          "zu scharf",
+          "kalt"
+        ],
+        "answer": 0
+      }
+    ],
+    "glossary": {
+      "虾": "Garnele",
+      "厨房": "Küche"
+    }
+  }
+]

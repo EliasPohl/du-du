@@ -1,5 +1,6 @@
 // Baut assets/data/texts.json aus tools/texts-src/*.json.
 // - Pinyin pro Wort mit Ton-Sandhi (一, 不, 3.+3. Ton) über pinyin-pro
+// - Mehrdeutige Zeichen bekommen im Quelltext die Lesung direkt: "种|zhòng", "长|zhǎng"
 // - Kulturwörter außerhalb der HSK-Liste stehen im Feld glossary mit deutscher Bedeutung
 // - Prüft, wie viele Wörter eines Textes aus der HSK-Liste bis zu seiner Stufe stammen
 // Aufruf: node tools/build-texts.mjs   (bricht mit Fehler ab, wenn ein Text unter MIN_COVERAGE liegt)
@@ -61,10 +62,12 @@ for (const file of files) {
     let total = 0, known = 0;
     const unknown = new Set();
     const sentences = src.sentences.map((s) => {
-      const tokens = s.zh.split(/\s+/).filter(Boolean);
-      const words = tokens.map((w, k) => {
+      const raw = s.zh.split(/\s+/).filter(Boolean);
+      const tokens = raw.map((t) => t.split('|')[0]);
+      const words = raw.map((t, k) => {
+        const [w, forced] = t.split('|');
         if (PUNCT.test(w)) return { w };
-        const p = wordPinyin(w, tokens[k + 1]);
+        const p = forced ?? wordPinyin(w, tokens[k + 1]);
         total++;
         const lvl = names.includes(w) ? 0 : levelOf.get(w) ?? null;
         if (glossary[w] || knownAt(w, src.level, names)) known++; else unknown.add(w);

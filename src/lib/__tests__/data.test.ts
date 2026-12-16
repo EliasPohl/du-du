@@ -67,3 +67,12 @@ describe('Siegel', () => {
     expect(levelChar(6)).toBe('六');
   });
 });
+
+describe('Siegel je Stufe', () => {
+  it('sind innerhalb einer Stufe verschieden', () => {
+    for (const level of levelsWithTexts()) {
+      const chars = TEXTS.filter((t) => t.level === level).map(sealChar);
+      expect(new Set(chars).size, `HSK ${level}: ${chars.join('')}`).toBe(chars.length);
+    }
+  });
+});

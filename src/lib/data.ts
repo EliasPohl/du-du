@@ -34,7 +34,10 @@ export function shortMeaning(meaning: string, n = 2): string {
   return (plain.length ? plain : parts).slice(0, n).join('; ');
 }
 
-const SEAL_OVERRIDE: Record<string, string> = { 'h1-zao-shang': '早', 'h2-xue-zuo-cai': '饺', 'h2-ba-ba-de-gong-zuo': '工', 'h3-zhao-gong-zuo': '找' };
+const SEAL_OVERRIDE: Record<string, string> = {
+  'h1-zao-shang': '早', 'h2-xue-zuo-cai': '饺', 'h2-ba-ba-de-gong-zuo': '工', 'h3-zhao-gong-zuo': '找',
+  'h3-gan-mao': '冷', 'h4-zhuang-xiu': '装', 'h4-hui-lao-jia': '乡', 'h4-zhong-zhi-wu': '植',
+};
 const SEAL_SKIP = new Set(['了', '的', '吗', '呢', '吧']);
 
 /** Zeichen auf dem Siegel eines Textes: letztes Zeichen des letzten Inhaltsworts im Titel. */

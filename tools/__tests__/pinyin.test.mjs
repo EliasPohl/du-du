@@ -5,9 +5,20 @@ const { texts } = JSON.parse(readFileSync(new URL('../../assets/data/texts.json'
 const words = texts.flatMap((t) => t.sentences.flatMap((s) => s.words)).filter((w) => w.p);
 
 describe('Pinyin der Lesetexte', () => {
-  it('Partikeln stehen im neutralen Ton', () => {
-    const bad = words.filter((w) => ['了', '的', '得', '地', '着', '吗', '呢', '吧'].includes(w.w) && /[āáǎàēéěèīíǐìōóǒòūúǔù]/.test(w.p));
+  it('Partikeln stehen im neutralen Ton (地 als Nomen „Feld“ ausgenommen)', () => {
+    const NOUN_DI = new Set(['玉米']);
+    const bad = texts.flatMap((t) => t.sentences.flatMap((s) => s.words.filter((w, i) =>
+      w.p && ['了', '的', '得', '地', '着', '吗', '呢', '吧'].includes(w.w) && /[āáǎàēéěèīíǐìōóǒòūúǔù]/.test(w.p)
+      && !(w.w === '地' && NOUN_DI.has(s.words[i - 1]?.w)))));
     expect(bad.map((w) => `${w.w}/${w.p}`)).toEqual([]);
+  });
+
+  it('festgelegte Lesungen aus dem Quelltext kommen an (种|zhòng, 长|zhǎng, 只|zhǐ)', () => {
+    const t = (id) => texts.find((x) => x.id === id).sentences.flatMap((s) => s.words);
+    expect(t('h4-zhong-zhi-wu').filter((w) => w.w === '种').map((w) => w.p)).toEqual(['zhòng', 'zhǒng', 'zhòng']);
+    expect(t('h4-zhong-zhi-wu').find((w) => w.w === '长').p).toBe('zhǎng');
+    expect(t('h4-jian-fei').find((w) => w.w === '只').p).toBe('zhǐ');
+    expect(words.some((w) => w.w.includes('|'))).toBe(false);
   });
 
   it('jede Silbe hat genau ein Zeichen', () => {
