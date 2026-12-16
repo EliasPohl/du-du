@@ -13,18 +13,21 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Icon und Startbildschirm:** rotes Siegel mit 读. (ADR 0004)
 
 ### Geändert
+- **HSK 4:** 10 neue Texte der Familie Wang (Vorstellungsgespräch, Renovieren, Abnehmen, Klassentreffen, Schnellzug, Online-Shopping, Heimatbesuch, Gemüsegarten, Dolmetschen, Meeresfrüchte), jeweils mit Quiz.
 - **Ruhigere, glattere Oberfläche:** Ränder um Karten, Chips und Felder ersetzt durch ruhige Flächen, flache Knöpfe ohne Unterkante, gewählte Filter dunkel statt rot, Auswahl gleitet sanft, Tab-Leiste mit weicher Markierung hinter dem Zeichen. Die Lektion hat eine einzeilige Leiste für Pinyin, Deutsch und Langsam. Die HSK-Stufe wählst du in einer Zeile, das Mikrofon ist ein voller roter Knopf. Dunkelmodus mit kräftigerem Rot.
 - **Eigener Charakter: Lesepult und Siegel.** Schriftzeichen stehen jetzt überall in einer Song-Schrift wie in einem Buch. Jeder gelesene und nachgesprochene Text bekommt ein rotes Siegel mit seinem Zeichen. Auf der Startseite sammelst du sie im Siegelbuch und kannst jeden Text dort direkt öffnen. Am Ende einer Lektion wird das Siegel mit einem spürbaren Stempel aufs Papier gedrückt. Der Lesetext ist eine zusammenhängende Seite, der Einstieg begrüßt mit 你好 statt einer roten Fläche, und Etiketten in Großbuchstaben sind verschwunden.
 - **Neue Oberfläche:** echte Symbole statt Emoji, eigene ruhige Schrift (Figtree), klare Startseite mit Tagesziel und einem großen Startknopf, Sätze als Karten mit eigenem Anhören-Knopf, Zurück-Knopf auf jeder Unterseite, Mikrofon zum Antippen statt Gedrückthalten, freundliche Leerzustände, durchdachter Dunkelmodus. Alle Knöpfe mindestens 48 dp groß, Texte mit ausreichendem Kontrast. Satzzeichen stehen nie mehr allein am Zeilenanfang.
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Doppeltes Siegel bei HSK 3:** „Erkältung“ hatte dasselbe Siegel wie ein anderer Text, jetzt 冷.
 - **„Zur Startseite“ nach einer Lektion** tat nichts, wenn das Nachsprechen direkt geöffnet wurde. Jetzt geht es immer zur Startseite.
 - **Falsche Aussprache in der Wörterliste:** Rund 300 Wörter zeigten eine seltene Lesart oder einen Ortsnamen, z. B. 读 „dòu“ statt „dú“, 听 „yǐn“ statt „tīng“, 成功 als Ortsname statt „Erfolg“. Jetzt wird die übliche Lesart gewählt.
 - **Absturzgefahr auf dem Handy:** fehlendes Paket expo-asset nachinstalliert, das expo-audio (Aufnahme anhören) braucht.
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- Lesart im Quelltext erzwingbar (`种|zhòng`), Test gegen Reste von `|` in den Daten; Test, dass Siegel je Stufe verschieden sind.
 - **Schrift für Schriftzeichen** auf die 1.811 Zeichen der App verkleinert (je Stärke rund 690 KB statt 14,8 MB). `tools/check-font.mjs` in `content:check` meldet fehlende Zeichen. Neuer E2E-Test für den Siegel-Ablauf.
 - **App-Guidelines übernommen:** sieben Leitlinien aus dem Brain unter `wissen/guidelines/` (Einstieg, Definition of Done, UX/UI, Design, Referenz-Apps, Technik, Sicherheit). AGENTS.md verlangt sie als Pflichtlektüre, die PR-Vorlage enthält die Definition of Done.
 - **Gestaltungs-Leitlinie** `wissen/gestaltung.md` mit messbaren Regeln, Kontrast-Tests, Playwright-Tests für Knopfgrößen und Zurück-Knopf, `tools/screens.mjs` für Vorher/Nachher-Bilder (hell, dunkel, 360 dp, große Schrift).
