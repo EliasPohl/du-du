@@ -33,10 +33,17 @@ test('Wortliste mit 5.000 Wörtern lädt und scrollt auf langsamem Handy', async
   await slowCpu(page);
   const t0 = Date.now();
   await page.goto('/words');
-  await expect(page.getByRole('button', { name: 'Merken', exact: true }).first()).toBeVisible({ timeout: 15_000 });
+  // Übersicht: Stand und Themen-Kacheln (zählt alle Wörter der Stufe je Thema).
+  await expect(page.getByRole('button', { name: /^Alle Wörter, / })).toBeVisible({ timeout: 15_000 });
   const ms = Date.now() - t0;
-  console.log(`Wortliste: ${ms} ms`);
+  console.log(`Wortliste, Übersicht: ${ms} ms`);
   expect(ms).toBeLessThan(BUDGET_MS);
+  const tList = Date.now();
+  await page.getByRole('button', { name: /^Alle Wörter, / }).click();
+  await expect(page.getByRole('button', { name: 'Merken', exact: true }).first()).toBeVisible({ timeout: 15_000 });
+  const msList = Date.now() - tList;
+  console.log(`Wortliste, Liste: ${msList} ms`);
+  expect(msList).toBeLessThan(BUDGET_MS);
   const t1 = Date.now();
   await page.mouse.wheel(0, 4000);
   await page.mouse.wheel(0, 4000);

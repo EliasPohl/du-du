@@ -128,23 +128,40 @@ test('Wörter: Suche auf Deutsch, Themenfilter, Merken und Wiederholen', async (
   expect(errors).toEqual([]);
 });
 
-test('Wortliste: Stufe folgt der Einstellung, Thema im Auswahlfenster', async ({ page }) => {
+test('Wortliste: Stufe folgt der Einstellung, Themen als Kacheln mit Stand', async ({ page }) => {
   const errors = watchErrors(page);
   await onboard(page);
   await page.goto('/words');
-  await expect(page.getByText(/^506 Wörter/)).toBeVisible();
+  await expect(page.getByText('506 Wörter in HSK 1')).toBeVisible();
   await page.goto('/me');
   await page.getByRole('radio', { name: 'HSK 3' }).click();
   await page.getByRole('tab', { name: /Wörter/ }).click();
-  await expect(page.getByText(/^953 Wörter/)).toBeVisible();
-  await page.getByRole('button', { name: /Thema: alle/ }).click();
-  await expect(page.getByText('Thema wählen')).toBeVisible();
+  await expect(page.getByText('953 Wörter in HSK 3')).toBeVisible();
   await page.screenshot({ path: 'e2e/screens/themen.png' });
-  await page.getByRole('radio', { name: /^Essen/ }).click();
-  await expect(page.getByText('Thema wählen')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: /Thema: Essen/ })).toBeVisible();
-  await page.getByRole('button', { name: 'Thema zurücksetzen' }).click();
+  await page.getByRole('button', { name: /^Essen & Trinken, \d+ Wörter/ }).click();
+  await expect(page.getByText(/^\d+ Wörter\. Antippen/)).toBeVisible();
+  await page.getByRole('button', { name: 'Zurück zur Übersicht' }).click();
+  await page.getByRole('button', { name: /^Alle Wörter, 953 Wörter/ }).click();
   await expect(page.getByText(/^953 Wörter/)).toBeVisible();
+  // Filter „offen“: am Anfang ist alles offen.
+  await page.getByRole('radio', { name: /^953 offen/ }).click();
+  await expect(page.getByText(/^953 Wörter/)).toBeVisible();
+  await page.getByRole('radio', { name: /^0 sicher/ }).click();
+  await expect(page.getByText('Hier ist gerade nichts')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('Stand zeigt Wortschatz je Stufe und Verlauf', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page);
+  await page.goto('/words');
+  await page.getByPlaceholder(/Suchen/).fill('Tee');
+  await page.getByRole('button', { name: 'Merken', exact: true }).first().click();
+  await page.goto('/me');
+  await expect(page.getByText('Wortschatz')).toBeVisible();
+  await expect(page.getByText('Heute')).toBeVisible();
+  await expect(page.getByRole('button', { name: /^茶, chá, am Lernen/ })).toBeVisible();
+  await expect(page.getByText('1 von 506 gelernt')).toBeVisible();
   expect(errors).toEqual([]);
 });
 
