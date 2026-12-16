@@ -48,6 +48,7 @@ Gilt für jede sichtbare Änderung. Quellen: [Material Design 3](https://m3.mate
 12. **Knöpfe flach**, 56 dp hoch, ohne Unterkante. Rot nur für die Hauptaktion; gewählte Filter in Tusche (dunkel).
 13. **Bewegung zeigt, was sich ändert:** Auswahl gleitet mit Feder (`Segmented`), Drücken federt und dunkelt leicht ab.
 14. **Werkzeuge in einer Zeile** (`ToggleBar`), nie umbrechende Chip-Reihen.
+15. **Text-Knöpfe ohne Pfeil** (Elias 16.12.): „Weiter“, „Zurück“, „Los geht's“ sagen schon die Richtung. Symbole nur, wo sie Bedeutung tragen (Vorlesen, Mikrofon) oder ein Knopf ganz ohne Text auskommt (Zurück oben, Vor/Zurück beim Wiederholen). Listenzeilen behalten den Chevron als Hinweis, dass sie sich öffnen.
 
 ## Woran wir uns orientieren
 

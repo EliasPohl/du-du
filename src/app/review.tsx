@@ -29,7 +29,7 @@ export default function Review() {
               action={{ title: 'Fertig', icon: 'check', onPress: () => router.back() }} />
           ) : (
             <EmptyState icon="coffee-outline" title="Gerade ist nichts fällig" text="Merke dir Wörter mit dem Stern, und nach jedem Siegel kommen die neuen Wörter der Geschichte dazu. Sie tauchen hier zur richtigen Zeit wieder auf."
-              action={{ title: 'Zurück', icon: 'arrow-left', onPress: () => router.back() }} />
+              action={{ title: 'Zurück', onPress: () => router.back() }} />
           )}
         </Animated.View>
       </Screen>
@@ -78,7 +78,7 @@ export default function Review() {
       {done !== undefined ? (
         <Row>
           <T variant="label" color={done ? c.jade : c.gold} style={{ flex: 1 }}>{done ? 'Schon bewertet: gewusst' : 'Schon bewertet: nochmal'}</T>
-          <Button title="Weiter" icon="arrow-right" onPress={() => goTo(i + 1)} />
+          <Button title="Weiter" onPress={() => goTo(i + 1)} />
         </Row>
       ) : shown ? (
         <Row>

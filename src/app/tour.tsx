@@ -172,7 +172,7 @@ export default function Tour() {
         </Row>
         <Row>
           {page > 0 && <Button title="Zurück" kind="secondary" style={{ flex: 1 }} onPress={() => go(page - 1)} />}
-          <Button title={last ? "Los geht's" : 'Weiter'} icon={last ? 'check' : 'arrow-right'} style={{ flex: 1 }}
+          <Button title={last ? "Los geht's" : 'Weiter'} style={{ flex: 1 }}
             onPress={() => (last ? finish() : go(page + 1))} />
         </Row>
       </View>
