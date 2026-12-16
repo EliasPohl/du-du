@@ -46,7 +46,7 @@ export default function Onboarding() {
         ))}
       </View>
       <T variant="small" color={c.soft}>Unsicher? Nimm lieber eine Stufe leichter. Du kannst sie jederzeit unter „Stand“ ändern.</T>
-      <Button title="Los geht's" icon="arrow-right" disabled={level == null} onPress={() => { actions.updateSettings({ level }); router.replace('/'); }} />
+      <Button title="Los geht's" icon="arrow-right" disabled={level == null} onPress={() => { actions.updateSettings({ level }); router.replace('/tour'); }} />
     </Screen>
   );
 }

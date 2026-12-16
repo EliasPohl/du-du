@@ -47,6 +47,7 @@ export default function RootLayout() {
       }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="onboarding" options={{ headerShown: false, gestureEnabled: false, animation: 'fade' }} />
+        <Stack.Screen name="tour" options={{ headerShown: false, animation: 'fade' }} />
         <Stack.Screen name="lesson/[id]" options={{ title: 'Lesen' }} />
         <Stack.Screen name="speak/[id]" options={{ title: 'Nachsprechen' }} />
         <Stack.Screen name="review" options={{ title: 'Wiederholen' }} />
