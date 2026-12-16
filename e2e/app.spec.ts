@@ -35,7 +35,7 @@ test('Lesen: Pinyin, Übersetzung, Wort-Popup mit deutscher Bedeutung', async ({
   await expect(page.getByText('jiào').first()).toBeVisible();
   await page.getByText('Übersetzung zeigen').first().click();
   await expect(page.getByText('Ich heiße Wang Ming.')).toBeVisible();
-  await page.getByText('猫', { exact: true }).filter({ visible: true }).first().click();
+  await page.getByRole('button', { name: '猫, māo', exact: true }).click();
   await expect(page.getByText('Katze', { exact: true })).toBeVisible();
   await expect(page.getByText(/HSK 2, neu/)).toBeVisible();
   await page.screenshot({ path: 'e2e/screens/lesson-word.png' });
@@ -47,7 +47,7 @@ test('Wort-Fenster zeichnet die Strichfolge', async ({ page }) => {
   await onboard(page);
   await page.getByText('Lektion starten').click();
   await expect(page.getByText('王明的家').filter({ visible: true })).toBeVisible();
-  await page.getByText('猫', { exact: true }).filter({ visible: true }).first().click();
+  await page.getByRole('button', { name: '猫, māo', exact: true }).click();
   const so = page.getByTestId('strichfolge');
   await expect(so).toBeVisible();
   await expect(page.getByText('Strichfolge, 11 Striche')).toBeVisible();
