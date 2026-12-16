@@ -611,5 +611,649 @@
         "answer": 0
       }
     ]
+  },
+  {
+    "id": "h1-tu-shu-guan",
+    "level": 1,
+    "theme": "arbeit",
+    "series": "wang",
+    "title": {
+      "zh": "去 图书馆",
+      "de": "In der Bibliothek"
+    },
+    "names": [
+      "王明",
+      "马克"
+    ],
+    "sentences": [
+      {
+        "zh": "星期三 下午 ， 王明 和 马克 去 图书馆 。",
+        "de": "Am Mittwochnachmittag gehen Wang Ming und Mark in die Bibliothek."
+      },
+      {
+        "zh": "图书馆 在 学校 的 西边 。",
+        "de": "Die Bibliothek liegt im Westen der Schule."
+      },
+      {
+        "zh": "那里 有 很 多 书 ， 人 也 很 多 。",
+        "de": "Dort gibt es viele Bücher und auch viele Leute."
+      },
+      {
+        "zh": "马克 想 找 一 本 汉语 书 。",
+        "de": "Mark möchte ein Chinesischbuch suchen."
+      },
+      {
+        "zh": "王明 帮 他 找到 了 。",
+        "de": "Wang Ming hilft ihm, und sie finden es."
+      },
+      {
+        "zh": "他们 在 图书馆 学习 了 两 个 小时 。",
+        "de": "Sie lernen zwei Stunden lang in der Bibliothek."
+      },
+      {
+        "zh": "马克 说 ： “ 今天 我 学 了 很 多 汉字 ！ ”",
+        "de": "Mark sagt: „Heute habe ich viele Schriftzeichen gelernt!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wo liegt die Bibliothek?",
+        "options": [
+          "im Osten der Schule",
+          "im Westen der Schule",
+          "im Norden der Schule"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wie lange lernen sie?",
+        "options": [
+          "eine Stunde",
+          "zwei Stunden",
+          "drei Stunden"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h1-kan-dian-ying",
+    "level": 1,
+    "theme": "freizeit",
+    "series": "wang",
+    "title": {
+      "zh": "看 电影",
+      "de": "Ins Kino"
+    },
+    "names": [
+      "王明",
+      "小月"
+    ],
+    "sentences": [
+      {
+        "zh": "星期六 晚上 ， 王明 想 去 看 电影 。",
+        "de": "Am Samstagabend möchte Wang Ming ins Kino gehen."
+      },
+      {
+        "zh": "他 问 小月 ： “ 你 想 不 想 去 ？ ”",
+        "de": "Er fragt Xiaoyue: „Willst du mitkommen?“"
+      },
+      {
+        "zh": "小月 很 高兴 ， 她 说 ： “ 想 ！ ”",
+        "de": "Xiaoyue freut sich sehr und sagt: „Ja!“"
+      },
+      {
+        "zh": "电影院 不 远 ， 他们 走路 去 。",
+        "de": "Das Kino ist nicht weit, sie gehen zu Fuß."
+      },
+      {
+        "zh": "电影 票 很 贵 ， 一 个 人 五十 块 。",
+        "de": "Die Kinokarten sind teuer, fünfzig Yuan pro Person."
+      },
+      {
+        "zh": "电影 非常 好看 ， 小月 笑 了 很 多 次 。",
+        "de": "Der Film ist sehr schön, Xiaoyue lacht oft."
+      },
+      {
+        "zh": "回家 的 路上 ， 小月 说 ： “ 哥哥 ， 谢谢 你 ！ ”",
+        "de": "Auf dem Heimweg sagt Xiaoyue: „Danke, großer Bruder!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wie kommen sie zum Kino?",
+        "options": [
+          "zu Fuß",
+          "mit dem Bus",
+          "mit dem Taxi"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was kostet eine Karte?",
+        "options": [
+          "vierzig Yuan",
+          "fünfzig Yuan",
+          "hundert Yuan"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h1-ye-ye-nai-nai",
+    "level": 1,
+    "theme": "familie",
+    "series": "wang",
+    "title": {
+      "zh": "去 爷爷 奶奶 家",
+      "de": "Bei Oma und Opa"
+    },
+    "names": [
+      "王明",
+      "小月"
+    ],
+    "sentences": [
+      {
+        "zh": "爷爷 和 奶奶 住 在 一 个 小 地方 。",
+        "de": "Opa und Oma wohnen in einem kleinen Ort."
+      },
+      {
+        "zh": "他们 的 房子 旁边 有 山 ， 也 有 很 多 树 。",
+        "de": "Neben ihrem Haus gibt es Berge und viele Bäume."
+      },
+      {
+        "zh": "星期天|xīng~qī~tiān ， 王明 一 家 开车 去 看 他们 。",
+        "de": "Am Sonntag fährt Familie Wang mit dem Auto zu ihnen."
+      },
+      {
+        "zh": "奶奶 做 了 包子 ， 爷爷 送 给 小月 一 个 新 书包 。",
+        "de": "Oma hat Baozi gemacht, Opa schenkt Xiaoyue einen neuen Schulranzen."
+      },
+      {
+        "zh": "小月 说 ： “ 谢谢 爷爷 ！ 我 明天 就 用 ！ ”",
+        "de": "Xiaoyue sagt: „Danke, Opa! Ich benutze ihn gleich morgen!“"
+      },
+      {
+        "zh": "爷爷 今年 七十 岁 了 ， 身体 还 很 好 。",
+        "de": "Opa ist dieses Jahr siebzig geworden und noch sehr gesund."
+      },
+      {
+        "zh": "回家 的 时候 ， 奶奶 说 ： “ 下次 再 来 ！ ”",
+        "de": "Beim Abschied sagt Oma: „Kommt bald wieder!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was hat Oma gemacht?",
+        "options": [
+          "Jiaozi",
+          "Baozi",
+          "Nudeln"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wie alt ist Opa?",
+        "options": [
+          "sechzig",
+          "siebzig",
+          "achtzig"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h1-da-qiu",
+    "level": 1,
+    "theme": "freizeit",
+    "series": "wang",
+    "title": {
+      "zh": "打球",
+      "de": "Ballspielen"
+    },
+    "names": [
+      "王明",
+      "马克"
+    ],
+    "sentences": [
+      {
+        "zh": "王明 的 爱好 是 打球 。",
+        "de": "Wang Mings Hobby ist Ballspielen."
+      },
+      {
+        "zh": "下课 后 ， 他 常常 和 同学 一起 打球 。",
+        "de": "Nach dem Unterricht spielt er oft mit Mitschülern Ball."
+      },
+      {
+        "zh": "今天 马克 也 来 了 。",
+        "de": "Heute ist auch Mark dabei."
+      },
+      {
+        "zh": "马克 跑 得 很 快 ， 同学 都 说 他 打 得 很 好 。",
+        "de": "Mark läuft sehr schnell, alle sagen, dass er gut spielt."
+      },
+      {
+        "zh": "打 了 一 个 小时 ， 他们 都 很 累 。",
+        "de": "Nach einer Stunde sind alle sehr müde."
+      },
+      {
+        "zh": "王明 说 ： “ 我 渴 了 ， 我们 去 买 水 吧 ！ ”",
+        "de": "Wang Ming sagt: „Ich habe Durst, lass uns Wasser kaufen!“"
+      },
+      {
+        "zh": "商店 就 在 学校 门口 。",
+        "de": "Der Laden ist direkt am Schultor."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was ist Wang Mings Hobby?",
+        "options": [
+          "Singen",
+          "Ballspielen",
+          "Lesen"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wo ist der Laden?",
+        "options": [
+          "am Schultor",
+          "neben dem Krankenhaus",
+          "am Bahnhof"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h1-xing-qi-tian",
+    "level": 1,
+    "theme": "zeit",
+    "series": "wang",
+    "title": {
+      "zh": "星期天",
+      "de": "Ein Sonntag"
+    },
+    "names": [
+      "王明",
+      "马克"
+    ],
+    "sentences": [
+      {
+        "zh": "星期天|xīng~qī~tiān 早上 ， 王明 九 点 起床 。",
+        "de": "Am Sonntagmorgen steht Wang Ming um neun Uhr auf."
+      },
+      {
+        "zh": "他 先 洗 手 ， 再 吃 早饭 。",
+        "de": "Zuerst wäscht er sich die Hände, dann frühstückt er."
+      },
+      {
+        "zh": "上午 ， 他 在 家里 看 书 、 写 字 。",
+        "de": "Am Vormittag liest er zu Hause und schreibt Schriftzeichen."
+      },
+      {
+        "zh": "中午 ， 他们 去 饭店 吃 午饭 。",
+        "de": "Mittags gehen sie ins Restaurant zum Mittagessen."
+      },
+      {
+        "zh": "下午 下雨 了 ， 王明 在 房间 里 睡 了 一 个 小时 。",
+        "de": "Am Nachmittag regnet es, Wang Ming schläft eine Stunde in seinem Zimmer."
+      },
+      {
+        "zh": "晚上 ， 他 给 马克 打电话 。",
+        "de": "Am Abend ruft er Mark an."
+      },
+      {
+        "zh": "他 说 ： “ 明天 要 上学 ， 今天 要 早 睡 。 ”",
+        "de": "Er sagt: „Morgen ist Schule, heute gehe ich früh schlafen.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wann steht Wang Ming auf?",
+        "options": [
+          "um sieben",
+          "um acht",
+          "um neun"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Wen ruft er am Abend an?",
+        "options": [
+          "Mark",
+          "Xiaoyue",
+          "Oma"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h1-xin-shou-ji",
+    "level": 1,
+    "theme": "einkaufen",
+    "series": "wang",
+    "title": {
+      "zh": "新 手机",
+      "de": "Das neue Handy"
+    },
+    "names": [
+      "王明"
+    ],
+    "sentences": [
+      {
+        "zh": "爸爸 的 手机 太 老 了 ， 他 想 买 一 个 新 的 。",
+        "de": "Papas Handy ist zu alt, er möchte ein neues kaufen."
+      },
+      {
+        "zh": "星期六 ， 王明 和 爸爸 去 商场 。",
+        "de": "Am Samstag gehen Wang Ming und Papa ins Einkaufszentrum."
+      },
+      {
+        "zh": "商场 里 的 手机 很 多 ， 也 很 贵 。",
+        "de": "Im Einkaufszentrum gibt es viele Handys, und sie sind teuer."
+      },
+      {
+        "zh": "爸爸 问 ： “ 这个 多少 钱 ？ ”",
+        "de": "Papa fragt: „Wie viel kostet das hier?“"
+      },
+      {
+        "zh": "那 个 人 说 ： “ 九百 块 。 ”",
+        "de": "Der Verkäufer sagt: „Neunhundert Yuan.“"
+      },
+      {
+        "zh": "爸爸 觉得 不 贵 ， 就 买 了 。",
+        "de": "Papa findet das nicht teuer und kauft es."
+      },
+      {
+        "zh": "回到 家 ， 王明 教|jiāo 爸爸 用 新 手机 。",
+        "de": "Zu Hause zeigt Wang Ming Papa, wie das neue Handy funktioniert."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wohin gehen sie?",
+        "options": [
+          "ins Einkaufszentrum",
+          "in die Schule",
+          "in den Park"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was kostet das Handy?",
+        "options": [
+          "neunhundert Yuan",
+          "zweihundert Yuan",
+          "neunzig Yuan"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h1-zai-fan-dian",
+    "level": 1,
+    "theme": "essen",
+    "series": "wang",
+    "title": {
+      "zh": "在 饭店",
+      "de": "Im Restaurant"
+    },
+    "names": [
+      "王明",
+      "马克"
+    ],
+    "sentences": [
+      {
+        "zh": "中午 ， 王明 和 马克 去 饭店 吃饭 。",
+        "de": "Mittags gehen Wang Ming und Mark ins Restaurant."
+      },
+      {
+        "zh": "饭店 不 大 ， 菜 很 好吃 。",
+        "de": "Das Restaurant ist nicht groß, aber das Essen ist sehr lecker."
+      },
+      {
+        "zh": "马克 问 ： “ 这个 菜 是 什么 ？ ”",
+        "de": "Mark fragt: „Was ist dieses Gericht?“"
+      },
+      {
+        "zh": "王明 说 ： “ 这 是 包子 ， 里边 有 肉 。 ”",
+        "de": "Wang Ming sagt: „Das sind Baozi, da ist Fleisch drin.“"
+      },
+      {
+        "zh": "马克 吃 了 三 个 包子 ， 还 喝 了 一 杯 茶 。",
+        "de": "Mark isst drei Baozi und trinkt dazu eine Tasse Tee."
+      },
+      {
+        "zh": "吃饭 后 ， 马克 要 给 钱 。",
+        "de": "Nach dem Essen will Mark bezahlen."
+      },
+      {
+        "zh": "王明 说 ： “ 不用 ， 今天 我 请 你 ！ ”",
+        "de": "Wang Ming sagt: „Nicht nötig, heute lade ich dich ein!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was ist in den Baozi?",
+        "options": [
+          "Fleisch",
+          "Gemüse",
+          "Ei"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wer bezahlt?",
+        "options": [
+          "Mark",
+          "Wang Ming",
+          "beide"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h1-mao-zai-na-li",
+    "level": 1,
+    "theme": "wohnen",
+    "series": "wang",
+    "title": {
+      "zh": "猫 在 哪里 ？",
+      "de": "Wo ist die Katze?"
+    },
+    "names": [
+      "小月"
+    ],
+    "glossary": {
+      "猫": "Katze"
+    },
+    "sentences": [
+      {
+        "zh": "早上 ， 小月 找 不 到 家里 的 猫 了 。",
+        "de": "Am Morgen findet Xiaoyue die Katze nicht mehr."
+      },
+      {
+        "zh": "她 问 妈妈 ： “ 妈妈 ， 猫 在 哪里 ？ ”",
+        "de": "Sie fragt Mama: „Mama, wo ist die Katze?“"
+      },
+      {
+        "zh": "妈妈 说 ： “ 我 不 知道 ， 你 去 房间 里 看看|kàn~kan 。 ”",
+        "de": "Mama sagt: „Ich weiß es nicht, schau mal in den Zimmern nach.“"
+      },
+      {
+        "zh": "小月 找 了 床 下边 ， 也 找 了 桌子 下边 ， 都 没有 。",
+        "de": "Xiaoyue sucht unter dem Bett und unter dem Tisch, aber nirgends ist sie."
+      },
+      {
+        "zh": "哥哥 回来 了 ， 他 说 ： “ 你 看 ， 猫 在 那里 ！ ”",
+        "de": "Der große Bruder kommt nach Hause und sagt: „Schau, da ist die Katze!“"
+      },
+      {
+        "zh": "猫 在 门口 的 树 上 睡觉 呢 。",
+        "de": "Die Katze schläft auf dem Baum vor der Tür."
+      },
+      {
+        "zh": "小月 笑 了 ： “ 你 这个 坏 猫 ！ ”",
+        "de": "Xiaoyue lacht: „Du freche Katze!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wo ist die Katze?",
+        "options": [
+          "unter dem Bett",
+          "auf dem Baum",
+          "im Zimmer"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wer findet sie?",
+        "options": [
+          "Mama",
+          "der große Bruder",
+          "Xiaoyue"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h1-zai-ji-chang",
+    "level": 1,
+    "theme": "verkehr",
+    "series": "wang",
+    "title": {
+      "zh": "在 机场",
+      "de": "Am Flughafen"
+    },
+    "names": [
+      "王明",
+      "马克"
+    ],
+    "sentences": [
+      {
+        "zh": "马克 要 回 国 了 。",
+        "de": "Mark fliegt zurück in seine Heimat."
+      },
+      {
+        "zh": "他 的 飞机 是 明天 上午 十 点 的 。",
+        "de": "Sein Flug geht morgen um zehn Uhr vormittags."
+      },
+      {
+        "zh": "王明 和 爸爸 开车 送 他 去 机场 。",
+        "de": "Wang Ming und Papa bringen ihn mit dem Auto zum Flughafen."
+      },
+      {
+        "zh": "路上 车 很 多 ， 他们 走 得 很 慢 。",
+        "de": "Unterwegs ist viel Verkehr, sie kommen nur langsam voran."
+      },
+      {
+        "zh": "九 点 ， 他们 到 了 机场 。",
+        "de": "Um neun Uhr sind sie am Flughafen."
+      },
+      {
+        "zh": "马克 说 ： “ 谢谢 你们 ！ 我 明年 再 来 中国 。 ”",
+        "de": "Mark sagt: „Danke euch! Nächstes Jahr komme ich wieder nach China.“"
+      },
+      {
+        "zh": "王明 说 ： “ 好 ！ 到 家 了 给 我 打电话 。 ”",
+        "de": "Wang Ming sagt: „Gut! Ruf mich an, wenn du zu Hause bist.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wann geht Marks Flug?",
+        "options": [
+          "um acht",
+          "um zehn",
+          "um zwölf"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wann kommt Mark wieder?",
+        "options": [
+          "nächsten Monat",
+          "nächstes Jahr",
+          "nie"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h1-xin-nian-hao",
+    "level": 1,
+    "theme": "zeit",
+    "series": "wang",
+    "title": {
+      "zh": "新年 好",
+      "de": "Frohes neues Jahr"
+    },
+    "names": [
+      "王明",
+      "小月"
+    ],
+    "glossary": {
+      "红包": "rotes Geldkuvert (Geschenk zu Neujahr)"
+    },
+    "sentences": [
+      {
+        "zh": "新年 到 了 ， 王明 一 家 都 很 高兴 。",
+        "de": "Neujahr ist da, die ganze Familie Wang freut sich."
+      },
+      {
+        "zh": "他们 去 爷爷 奶奶 家 。",
+        "de": "Sie fahren zu Opa und Oma."
+      },
+      {
+        "zh": "晚上 ， 家人 坐 在 一起 吃饭 、 看 电视 。",
+        "de": "Am Abend sitzt die Familie zusammen, isst und sieht fern."
+      },
+      {
+        "zh": "奶奶 给 了 王明 和 小月 两 个 红包 。",
+        "de": "Oma gibt Wang Ming und Xiaoyue je ein rotes Geldkuvert."
+      },
+      {
+        "zh": "小月 打开 红包 ， 里边 有 一百 块 。",
+        "de": "Xiaoyue öffnet es, darin sind hundert Yuan."
+      },
+      {
+        "zh": "十二 点 ， 他们 都 说 ： “ 新年 好 ！ ”",
+        "de": "Um zwölf rufen alle: „Frohes neues Jahr!“"
+      },
+      {
+        "zh": "王明 说 ： “ 新 的 一 年 ， 我 要 好好 学习 。 ”",
+        "de": "Wang Ming sagt: „Im neuen Jahr will ich fleißig lernen.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was bekommen die Kinder?",
+        "options": [
+          "ein Buch",
+          "ein rotes Geldkuvert",
+          "ein Handy"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wie viel Geld ist darin?",
+        "options": [
+          "zehn Yuan",
+          "fünfzig Yuan",
+          "hundert Yuan"
+        ],
+        "answer": 2
+      }
+    ]
   }
 ]

@@ -23,8 +23,9 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Icon und Startbildschirm:** rotes Siegel mit 读. (ADR 0004)
 
 ### Geändert
+- **HSK 1:** 10 neue Texte der Familie Wang (Bibliothek, Kino, Oma und Opa, Ballspielen, ein Sonntag, das neue Handy, Restaurant, die verschwundene Katze, Flughafen, Neujahr), jetzt 20 Texte, jeweils mit Quiz und Aufnahmen in beiden Stimmen.
 - **HSK 5:** 10 neue Texte der Familie Wang (Kündigung, neue Nachbarn, Mondfest, Taifun, Kalligrafie, Allergie, Museum, Sofakauf, Papas Führerschein, Peking-Ente), jeweils mit Quiz und Aufnahmen in beiden Stimmen.
-- **Deutlich kleinere App:** Die APK enthält nur noch, was echte Handys brauchen, und die Aufnahmen sind platzsparender gespeichert (Opus). Erwartet: etwa 50 statt 112 MB.
+- **Deutlich kleinere App:** Die APK enthält nur noch, was echte Handys brauchen, und die Aufnahmen sind platzsparender gespeichert (Opus). Gemessen: 51 statt 112 MB.
 - **Natürliche Vorlese-Stimme:** Alle Sätze und Wörter der Texte sind jetzt mit einer ruhigen, natürlichen Stimme aufgenommen, normal und langsam, und klingen auf jedem Handy gleich, auch ohne Internet. Schwierige Zeichen wie 种 oder 长 werden richtig gelesen. Wörter, die in keinem Text vorkommen, liest weiter die Stimme des Handys. (ADR 0005)
 - **HSK 4:** 10 neue Texte der Familie Wang (Vorstellungsgespräch, Renovieren, Abnehmen, Klassentreffen, Schnellzug, Online-Shopping, Heimatbesuch, Gemüsegarten, Dolmetschen, Meeresfrüchte), jeweils mit Quiz.
 - **Ruhigere, glattere Oberfläche:** Ränder um Karten, Chips und Felder ersetzt durch ruhige Flächen, flache Knöpfe ohne Unterkante, gewählte Filter dunkel statt rot, Auswahl gleitet sanft, Tab-Leiste mit weicher Markierung hinter dem Zeichen. Die Lektion hat eine einzeilige Leiste für Pinyin, Deutsch und Langsam. Die HSK-Stufe wählst du in einer Zeile, das Mikrofon ist ein voller roter Knopf. Dunkelmodus mit kräftigerem Rot.

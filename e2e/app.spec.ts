@@ -35,7 +35,7 @@ test('Lesen: Pinyin, Übersetzung, Wort-Popup mit deutscher Bedeutung', async ({
   await expect(page.getByText('jiào').first()).toBeVisible();
   await page.getByText('Übersetzung zeigen').first().click();
   await expect(page.getByText('Ich heiße Wang Ming.')).toBeVisible();
-  await page.getByText('猫', { exact: true }).first().click();
+  await page.getByRole('button', { name: '猫, māo', exact: true }).click();
   await expect(page.getByText('Katze', { exact: true })).toBeVisible();
   await expect(page.getByText(/HSK 2, neu/)).toBeVisible();
   await page.screenshot({ path: 'e2e/screens/lesson-word.png' });
@@ -46,7 +46,8 @@ test('Wort-Fenster zeichnet die Strichfolge', async ({ page }) => {
   const errors = watchErrors(page);
   await onboard(page);
   await page.getByText('Lektion starten').click();
-  await page.getByText('猫', { exact: true }).first().click();
+  await expect(page.getByText('王明的家').filter({ visible: true })).toBeVisible();
+  await page.getByRole('button', { name: '猫, māo', exact: true }).click();
   const so = page.getByTestId('strichfolge');
   await expect(so).toBeVisible();
   await expect(page.getByText('Strichfolge, 11 Striche')).toBeVisible();
@@ -179,13 +180,13 @@ test('Einstellungen bleiben nach dem Neuladen erhalten', async ({ page }) => {
   await page.getByRole('radio', { name: 'HSK 3' }).click();
   await page.reload();
   await page.goto('/');
-  await expect(page.getByText('HSK 3: 0 von 10')).toBeVisible();
+  await expect(page.getByText(/^HSK 3: 0 von \d+$/)).toBeVisible();
 });
 
 test('Abschluss stempelt ein Siegel ins Siegelbuch', async ({ page }) => {
   const errors = watchErrors(page);
   await onboard(page);
-  await expect(page.getByText('HSK 1: 0 von 10')).toBeVisible();
+  await expect(page.getByText(/^HSK 1: 0 von \d+$/)).toBeVisible();
   await page.goto('/speak/h1-wang-jia');
   for (let i = 0; i < 7; i++) await page.getByText(/Satz überspringen|Weiter zum Quiz/).filter({ visible: true }).click();
   while (await page.getByText(/Frage \d+ von/).filter({ visible: true }).count()) {
@@ -195,7 +196,7 @@ test('Abschluss stempelt ein Siegel ins Siegelbuch', async ({ page }) => {
   await expect(page.getByText('Siegel verdient')).toBeVisible();
   await expect(page.getByLabel('Siegel 家')).toBeVisible();
   await page.getByText('Zur Startseite').click();
-  await expect(page.getByText('HSK 1: 1 von 10')).toBeVisible();
+  await expect(page.getByText(/^HSK 1: 1 von \d+$/)).toBeVisible();
   await expect(page.getByRole('button', { name: 'Wang Mings Familie, gelesen' })).toBeVisible();
   expect(errors).toEqual([]);
 });
