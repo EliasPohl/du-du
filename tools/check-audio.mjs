@@ -5,6 +5,8 @@ import { existsSync, readFileSync } from 'node:fs';
 
 const conf = JSON.parse(readFileSync('tools/audio/voice.json', 'utf8'));
 const { texts } = JSON.parse(readFileSync('assets/data/texts.json', 'utf8'));
+// Wörter mit Aufnahme: Texte und ganze HSK-Liste, geschrieben von tools/build-texts.mjs.
+const wordList = JSON.parse(readFileSync('tools/audio/words.json', 'utf8'));
 const index = existsSync('src/lib/audio-index.ts') ? readFileSync('src/lib/audio-index.ts', 'utf8') : '';
 
 const problems = [];
@@ -12,24 +14,18 @@ let count = 0;
 for (const v of conf.voices) {
   const mpath = `assets/audio/${v.id}/manifest.json`;
   const manifest = existsSync(mpath) ? JSON.parse(readFileSync(mpath, 'utf8')) : { items: {} };
-  const hash = (words, speed) =>
+  const hash = (words, speed, bitrate) =>
     createHash('sha1')
-      .update(JSON.stringify([conf.version, conf.codec, conf.bitrate, v.sid, speed, words]))
+      .update(JSON.stringify([conf.version, conf.codec, bitrate, v.sid, speed, words]))
       .digest('hex');
   const want = new Map();
-  const seen = new Set();
   for (const t of texts) {
     t.sentences.forEach((s, i) => {
       const words = s.words.map((w) => [w.w, w.p ?? '']);
-      want.set(`${t.id}/${i}/n`, hash(words, conf.speed));
-      for (const w of s.words) {
-        if (w.p && !seen.has(w.w)) {
-          seen.add(w.w);
-          want.set(`w/${w.w}`, hash([[w.w, w.p]], conf.wordSpeed));
-        }
-      }
+      want.set(`${t.id}/${i}/n`, hash(words, conf.speed, conf.bitrate));
     });
   }
+  for (const [w, p] of wordList) want.set(`w/${w}`, hash([[w, p]], conf.wordSpeed, conf.wordBitrate));
   for (const [key, h] of want) {
     const it = manifest.items[key];
     if (!it) problems.push(`${v.id} fehlt: ${key}`);
@@ -39,13 +35,15 @@ for (const v of conf.voices) {
   }
   // Wörter: eine Sammeldatei je Stimme (make-audio.py, build_sprite). Schlüssel wie dort berechnet.
   const words = [...want.keys()].filter((k) => k.startsWith('w/')).map((k) => [k.slice(2), want.get(k)]);
-  const spriteKey = createHash('sha1').update(JSON.stringify([conf.bitrate, 250, words])).digest('hex');
+  const spriteKey = createHash('sha1').update(JSON.stringify([conf.wordBitrate, 250, words])).digest('hex');
   const spath = `assets/audio/${v.id}/sprite.json`;
   const sprite = existsSync(spath) ? JSON.parse(readFileSync(spath, 'utf8')) : null;
   if (sprite?.key !== spriteKey || !existsSync(`assets/audio/${v.id}/words.ogg`)) problems.push(`${v.id} Wort-Sammeldatei veraltet (make-audio.py)`);
   else {
     if (!index.includes(`assets/audio/${v.id}/words.ogg'`)) problems.push(`${v.id} words.ogg nicht in audio-index.ts`);
-    if (words.some(([w]) => !index.includes(`'${w}': [${sprite.at[w]?.[0]}, ${sprite.at[w]?.[1]}]`))) problems.push(`${v.id} Wort-Zeiten in audio-index.ts veraltet`);
+    const keys = words.map(([w]) => w).join(' ');
+    const ms = words.map(([w]) => sprite.at[w][1] - sprite.at[w][0]).join(',');
+    if (!index.includes(`WORD_KEYS = '${keys}';`) || !index.includes(`  ${v.id}: [${ms}],`)) problems.push(`${v.id} Wort-Zeiten in audio-index.ts veraltet`);
   }
   for (const key of Object.keys(manifest.items)) if (!want.has(key)) problems.push(`${v.id} übrig: ${key}`);
   // Mitlesen: Zeitmarken müssen zur aktuellen Aufnahme passen (tools/audio/make-timing.py).

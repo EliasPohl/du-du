@@ -1,7 +1,7 @@
 import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
 import * as Speech from 'expo-speech';
 
-import { SENTENCE_AUDIO, WORD_AT, WORD_SPRITE } from './audio-index';
+import { SENTENCE_AUDIO, type VoiceId, WORD_GAP_MS, WORD_KEYS, WORD_MS, WORD_SPRITE } from './audio-index';
 import { canPlayRecordings } from './can-play';
 import { SENTENCE_TIMING } from './audio-timing';
 import { parseTiming, slowPlaybackRate, wordAt } from './timing';
@@ -117,10 +117,28 @@ export function speakSentence(
   speak(plain, { rate: opts.slow ? slowRate : 0.95, onDone: opts.onDone });
 }
 
-/** Liest ein einzelnes Wort: Aufnahme, wenn das Wort in einem Text vorkommt, sonst die Gerätestimme. */
+const wordRanges: Partial<Record<VoiceId, Map<string, [number, number]>>> = {};
+
+/** Start und Ende eines Worts in der Sammeldatei der Stimme, in ms. Wird beim ersten Wort einmal aufgebaut. */
+export function wordRange(voice: VoiceId, hanzi: string): [number, number] | undefined {
+  let map = wordRanges[voice];
+  if (!map) {
+    map = new Map();
+    const ms = WORD_MS[voice] ?? [];
+    let pos = WORD_GAP_MS;
+    WORD_KEYS.split(' ').forEach((w, k) => {
+      map!.set(w, [pos, pos + ms[k]]);
+      pos += ms[k] + WORD_GAP_MS;
+    });
+    wordRanges[voice] = map;
+  }
+  return map.get(hanzi);
+}
+
+/** Liest ein einzelnes Wort: eigene Aufnahme (alle Wörter der Texte und der HSK-Liste), sonst die Gerätestimme. */
 export function speakWord(hanzi: string, onDone?: () => void) {
   const voice = getState().settings.voice;
-  const at = WORD_AT[voice]?.[hanzi];
+  const at = wordRange(voice, hanzi);
   if (at && playAsset(WORD_SPRITE[voice], 1, onDone, undefined, at)) return;
   speak(hanzi, { rate: 0.7, onDone });
 }

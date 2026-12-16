@@ -43,6 +43,16 @@ export function wordPinyin(w, next) {
   return pinyin(w, { type: 'array', toneSandhi: true }).join(' ');
 }
 
+/**
+ * Pinyin eines Worts, das allein gesprochen wird (Wortliste). Einzelne Zeichen nach dem Wörterbuch,
+ * weil pinyin-pro ohne Zusammenhang bei Mehrfachlesungen rät. Erhua (Wörterbuch „…r5“) als eigene Silbe r.
+ */
+export function isolatedPinyin(w, dict) {
+  if (w.length === 1) return PARTICLES[w] && dict.endsWith('5') ? PARTICLES[w] : dict.replace(/5$/, '');
+  if (w.endsWith('儿') && /r5$/.test(dict)) return [...wordPinyin(w.slice(0, -1)).split(' '), 'r'].join(' ');
+  return wordPinyin(w);
+}
+
 // Zahlen, Uhrzeiten und Zusammensetzungen aus bekannten Teilen zählen als bekannt.
 function knownAt(word, level, names) {
   if (names.includes(word)) return true;
@@ -96,4 +106,16 @@ for (const file of files) {
 
 writeFileSync(join(root, 'assets/data/texts.json'), JSON.stringify({ texts }));
 console.log(`${texts.length} Texte geschrieben.`);
+
+// Wörter mit eigener Aufnahme (tools/audio/make-audio.py): zuerst jedes Wort der Texte mit der Lesart aus dem Text,
+// dann alle übrigen Wörter der HSK-Liste. Gleiche Reihenfolge für jede Stimme.
+const spoken = new Map();
+for (const t of texts) for (const s of t.sentences) for (const w of s.words) {
+  // 一 und 不 allein in Grundform (yī, bù), nicht mit dem Tonwechsel aus dem Satz.
+  if (w.p && !spoken.has(w.w)) spoken.set(w.w, w.w === '一' ? 'yī' : w.w === '不' ? 'bù' : w.p);
+}
+for (const [h, py] of vocab.words) if (!spoken.has(h)) spoken.set(h, isolatedPinyin(h, py));
+writeFileSync(join(root, 'tools/audio/words.json'),
+  '[\n' + [...spoken].map((e) => JSON.stringify(e)).join(',\n') + '\n]\n');
+console.log(`${spoken.size} Wörter für Aufnahmen.`);
 if (failed) { console.error(`Mindestens ein Text liegt unter ${MIN_COVERAGE * 100} %.`); process.exit(1); }

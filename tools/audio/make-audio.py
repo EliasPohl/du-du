@@ -38,31 +38,32 @@ ASR = os.path.join(MODELS, 'sherpa-onnx-paraformer-zh-int8-2025-10-07') + '/'
 CONF = json.load(open(os.path.join(os.path.dirname(__file__), 'voice.json'), encoding='utf8'))
 OUT = os.path.join(ROOT, 'assets', 'audio')
 INDEX = os.path.join(ROOT, 'src', 'lib', 'audio-index.ts')
+WORDS = os.path.join(os.path.dirname(__file__), 'words.json')
 SPRITE_GAP_MS = 250  # Stille vor und nach jedem Wort: Platz für die Abfrage der Abspielposition (80 ms)
 
 
-def item_hash(sid, words, speed):
-    s = json.dumps([CONF['version'], CONF['codec'], CONF['bitrate'], sid, speed, words], ensure_ascii=False,
+def item_hash(sid, words, speed, bitrate):
+    s = json.dumps([CONF['version'], CONF['codec'], bitrate, sid, speed, words], ensure_ascii=False,
                    separators=(',', ':'))
     return hashlib.sha1(s.encode('utf8')).hexdigest()
 
 
 def items(voice):
     texts = json.load(open(os.path.join(ROOT, 'assets', 'data', 'texts.json'), encoding='utf8'))['texts']
-    out, seen = [], set()
+    out = []
     for t in texts:
         for i, s in enumerate(t['sentences']):
             words = [[w['w'], w.get('p', '')] for w in s['words']]
             # Nur normales Tempo: „langsam“ spielt dieselbe Aufnahme langsamer ab (ADR 0005, Nachtrag 16.12.).
-            out.append({'key': f"{t['id']}/{i}/n", 'file': f"s/{t['id']}-{i}.ogg", 'words': words, 'speed': CONF['speed']})
-            for w in s['words']:
-                if w.get('p') and w['w'] not in seen:
-                    seen.add(w['w'])
-                    h = hashlib.sha1(w['w'].encode('utf8')).hexdigest()[:10]
-                    out.append({'key': f"w/{w['w']}", 'file': f'w/{h}.ogg', 'words': [[w['w'], w['p']]],
-                                'speed': CONF['wordSpeed']})
+            out.append({'key': f"{t['id']}/{i}/n", 'file': f"s/{t['id']}-{i}.ogg", 'words': words, 'speed': CONF['speed'],
+                        'bitrate': CONF['bitrate']})
+    # Jedes Wort der Texte und der HSK-Liste, Liste aus tools/build-texts.mjs (ADR 0005, Nachtrag 16.12. abends).
+    for w, p in json.load(open(WORDS, encoding='utf8')):
+        h = hashlib.sha1(w.encode('utf8')).hexdigest()[:10]
+        out.append({'key': f'w/{w}', 'file': f'w/{h}.ogg', 'words': [[w, p]], 'speed': CONF['wordSpeed'],
+                    'bitrate': CONF['wordBitrate']})
     for it in out:
-        it['hash'] = item_hash(voice['sid'], it['words'], it['speed'])
+        it['hash'] = item_hash(voice['sid'], it['words'], it['speed'], it['bitrate'])
     return out
 
 
@@ -95,7 +96,7 @@ class Engine:
             self.cache[key] = sherpa_onnx.OfflineTts(cfg)
         return self.cache[key]
 
-    def render(self, sid, words, speed, path):
+    def render(self, sid, words, speed, bitrate, path):
         txt, ov = overrides(words, self.lex, self.pmap)
         a = self.tts(ov).generate(txt, sid=sid, speed=float(speed))
         x = np.asarray(a.samples, dtype=np.float32)
@@ -109,7 +110,7 @@ class Engine:
         with tempfile.NamedTemporaryFile(suffix='.wav') as w:
             sf.write(w.name, x, a.sample_rate)
             subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', w.name, '-ac', '1', '-c:a', 'libopus',
-                            '-b:a', CONF['bitrate'], '-application', 'voip', '-map_metadata', '-1',
+                            '-b:a', bitrate, '-application', 'voip', '-map_metadata', '-1',
                             '-fflags', '+bitexact', '-flags:a', '+bitexact', path], check=True)
         return txt, ov
 
@@ -139,7 +140,7 @@ def verify(vid, entries, only=None):
 
 
 def sprite_key(words):
-    s = json.dumps([CONF['bitrate'], SPRITE_GAP_MS, [[it['key'][2:], it['hash']] for it in words]],
+    s = json.dumps([CONF['wordBitrate'], SPRITE_GAP_MS, [[it['key'][2:], it['hash']] for it in words]],
                    ensure_ascii=False, separators=(',', ':'))
     return hashlib.sha1(s.encode('utf8')).hexdigest()
 
@@ -160,13 +161,14 @@ def build_sprite(v, entries):
         pcm = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', os.path.join(vdir, it['file']), '-f', 'f32le',
                               '-ac', '1', '-ar', str(sr), '-'], check=True, capture_output=True).stdout
         x = np.frombuffer(pcm, dtype=np.float32)
-        at[it['key'][2:]] = [round(pos * 1000 / sr), round((pos + len(x)) * 1000 / sr)]
+        x = np.concatenate([x, np.zeros(-len(x) % (sr // 1000), dtype=np.float32)])  # ganze ms: Zeiten ohne Rundung
+        at[it['key'][2:]] = [pos * 1000 // sr, (pos + len(x)) * 1000 // sr]
         parts += [x, gap]
         pos += len(x) + len(gap)
     with tempfile.NamedTemporaryFile(suffix='.wav') as w:
         sf.write(w.name, np.concatenate(parts), sr)
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', w.name, '-ac', '1', '-c:a', 'libopus',
-                        '-b:a', CONF['bitrate'], '-application', 'voip', '-map_metadata', '-1',
+                        '-b:a', CONF['wordBitrate'], '-application', 'voip', '-map_metadata', '-1',
                         '-fflags', '+bitexact', '-flags:a', '+bitexact', os.path.join(vdir, 'words.ogg')], check=True)
     with open(spath, 'w', encoding='utf8') as f:
         json.dump({'key': key, 'file': 'words.ogg', 'at': at}, f, ensure_ascii=False, separators=(',', ':'))
@@ -199,13 +201,25 @@ def write_index():
               'export const WORD_SPRITE: Record<VoiceId, number> = {']
     for vid, _ in words:
         lines.append(f"  {vid}: require('../../assets/audio/{vid}/words.ogg'),")
-    lines += ['};', '', '/** Start und Ende jedes Worts in der Sammeldatei, in ms. */',
-              'export const WORD_AT: Record<VoiceId, Record<string, [number, number]>> = {']
-    for vid, _ in words:
+    # Wort-Zeiten kompakt (ADR 0005, Nachtrag 16.12. abends): Schlüssel einmal für alle Stimmen, je Stimme nur die Dauer
+    # in ms. Start = Ende des Vorgängers + WORD_GAP_MS. Spart gegenüber [Start, Ende] je Wort etwa die Hälfte im Bundle.
+    keys = [it['key'][2:] for it in words[0][1]]
+    lines += ['};', '', f'export const WORD_GAP_MS = {SPRITE_GAP_MS};', '',
+              '/** Wörter in der Reihenfolge der Sammeldatei, getrennt durch Leerzeichen. */',
+              f"export const WORD_KEYS = '{' '.join(keys)}';", '',
+              '/** Dauer jedes Worts in ms, gleiche Reihenfolge wie WORD_KEYS. */',
+              'export const WORD_MS: Record<VoiceId, number[]> = {']
+    for vid, ws in words:
+        assert [it['key'][2:] for it in ws] == keys
         at = json.load(open(os.path.join(OUT, vid, 'sprite.json'), encoding='utf8'))['at']
-        lines.append(f'  {vid}: {{')
-        lines += [f"    '{w}': [{s}, {e}]," for w, (s, e) in at.items()]
-        lines.append('  },')
+        if any(k not in at for k in keys):
+            print(f'audio-index.ts nicht geschrieben: Stimme {vid} ist noch nicht aktuell (make-audio.py --voice {vid}).')
+            return
+        pos = SPRITE_GAP_MS
+        for k in keys:
+            assert at[k][0] == pos, (vid, k)
+            pos = at[k][1] + SPRITE_GAP_MS
+        lines.append(f"  {vid}: [{','.join(str(at[k][1] - at[k][0]) for k in keys)}],")
     lines += ['};', '']
     open(INDEX, 'w', encoding='utf8').write('\n'.join(lines))
 
@@ -221,7 +235,7 @@ def run_voice(v, args):
     eng = Engine() if todo else None
     forced = {}
     for n, it in enumerate(todo, 1):
-        _, ov = eng.render(v['sid'], it['words'], it['speed'], os.path.join(vdir, it['file']))
+        _, ov = eng.render(v['sid'], it['words'], it['speed'], it['bitrate'], os.path.join(vdir, it['file']))
         if ov:
             forced[it['key']] = ov
         if n % 50 == 0:
