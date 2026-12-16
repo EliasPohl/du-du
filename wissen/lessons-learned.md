@@ -136,3 +136,8 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Unklar:** wie man Wort-Zeiten für Kokoro-Aufnahmen bekommt; Kokoro in sherpa-onnx liefert keine.
 - **Jetzt bekannt:** Das Paraformer-Modell `sherpa-onnx-paraformer-zh-2023-09-14` liefert Zeitstempel je Zeichen, das int8-Modell von 2025 nicht. Abgleich mit dem bekannten Text per difflib, Lücken interpolieren, 60 ms früher hervorheben. (Belegt im Web: Markierung läuft mit)
 - **Worauf achten:** Nach neuen Aufnahmen `make-timing.py` laufen lassen; `content:check` meldet es sonst.
+
+### Neue Texte: Siegel-Zeichen und Lesarten prüfen (16.12.2026)
+- **Unklar:** ob neue Texte ohne Nacharbeit durchlaufen.
+- **Jetzt bekannt:** Ein Titel mit Fragezeichen ergab das Siegel „？“, ein zweiter Titel mit 家 ein doppeltes Siegel. Der Test „Siegel je Stufe“ hat beides gefunden; `sealChar` nimmt jetzt nur Han-Zeichen. Wörterbuch-Pinyin hat Eigenheiten: 星期天 groß geschrieben, 看看 und 东西 ohne neutralen Ton, darum `|`-Lesart im Quelltext. Klingt ein Satz für die Spracherkennung in beiden Modellen falsch („王明和“ → „王敏额“), hilft Umformulieren.
+- **Worauf achten:** Nach neuen Texten die Pinyin-Liste der neuen Sätze einmal lesen und Siegel-Test laufen lassen.
