@@ -1,0 +1,62 @@
+name: APK-Größe messen
+
+# Lädt die neueste fertige Android-Build von EAS und zeigt, woraus die Größe besteht.
+# Manuell starten: Actions → „APK-Größe messen“ → Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      build_id:
+        description: 'EAS-Build-ID (leer = neueste fertige Android-Build)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - uses: actions/checkout@v4
+      - name: APK laden
+        run: |
+          if [ -n "${{ inputs.build_id }}" ]; then
+            eas build:view "${{ inputs.build_id }}" --json > build.json
+          else
+            eas build:list --platform android --status finished --limit 1 --json --non-interactive > list.json
+            node -e "const l=require('./list.json');require('fs').writeFileSync('build.json',JSON.stringify(l[0]))"
+          fi
+          URL=$(node -e "const b=require('./build.json');console.log(b.artifacts.buildUrl)")
+          node -e "const b=require('./build.json');console.log('Build', b.id, b.buildProfile, b.createdAt)"
+          curl -fsSL "$URL" -o app.apk
+      - name: Aufteilung
+        run: |
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import zipfile, collections, os
+          z = zipfile.ZipFile('app.apk')
+          g = collections.Counter(); gu = collections.Counter()
+          for i in z.infolist():
+              n = i.filename
+              if n.startswith('lib/'): k = 'Bibliotheken ' + n.split('/')[1]
+              elif n.startswith('assets/') and n.endswith(('.m4a', '.mp3', '.ogg', '.opus')): k = 'Audio'
+              elif n.endswith(('.ttf', '.otf')): k = 'Schriften'
+              elif n.startswith('assets/'): k = 'Sonstige Assets (JS-Bundle, Daten)'
+              elif n.endswith('.dex'): k = 'Java/Kotlin-Code (dex)'
+              elif n.startswith('res/') or n == 'resources.arsc': k = 'Android-Ressourcen'
+              else: k = 'Sonstiges'
+              g[k] += i.compress_size; gu[k] += i.file_size
+          mb = lambda b: f'{b/1e6:.1f} MB'
+          print('## APK-Größe\n')
+          print(f'**Download:** {mb(os.path.getsize("app.apk"))} · **entpackt:** {mb(sum(gu.values()))}\n')
+          print('| Teil | in der APK | entpackt |\n|---|---:|---:|')
+          for k, v in g.most_common():
+              print(f'| {k} | {mb(v)} | {mb(gu[k])} |')
+          PY
