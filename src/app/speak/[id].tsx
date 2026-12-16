@@ -85,6 +85,13 @@ export default function Speak() {
     player.current.play();
   };
 
+  const prev = () => {
+    tap();
+    if (phase === 'listening') ExpoSpeechRecognitionModule.abort();
+    stopSpeaking();
+    setScore(null); setHeard(''); setRecording(null); setError(null);
+    setI(Math.max(0, i - 1)); setPhase('idle');
+  };
   const next = () => {
     tap();
     setScore(null); setHeard(''); setRecording(null); setError(null);
@@ -200,8 +207,11 @@ export default function Speak() {
             </Row>
           </Card></Animated.View>
         )}
-        <Button title={i + 1 < text.sentences.length ? (score ? 'Nächster Satz' : 'Satz überspringen') : 'Weiter zum Quiz'} icon="arrow-right"
-          kind={score ? 'primary' : 'secondary'} onPress={next} />
+        <Row>
+          {i > 0 && <Button title="Zurück" icon="arrow-left" kind="secondary" onPress={prev} />}
+          <Button title={i + 1 < text.sentences.length ? (score ? 'Nächster Satz' : 'Satz überspringen') : 'Weiter zum Quiz'} icon="arrow-right"
+            kind={score ? 'primary' : 'secondary'} style={{ flex: 1 }} onPress={next} />
+        </Row>
       </ScrollView>
     </SafeAreaView>
   );

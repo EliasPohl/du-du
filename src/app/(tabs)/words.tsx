@@ -1,14 +1,15 @@
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { FlatList, ScrollView, Text, TextInput, View } from 'react-native';
+import { FlatList, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { LEVELS, meaningOf, THEMES, WORDS } from '@/lib/data';
+import { LEVELS, meaningOf, themeById, WORDS } from '@/lib/data';
 import { speakWord } from '@/lib/speech';
 import { dueCards, wordStatus } from '@/lib/srs';
 import { actions, useApp } from '@/lib/store';
-import { Button, Chip, EmptyState, Icon, IconButton, PressableScale, Row, T } from '@/ui/kit';
+import { Button, Chip, EmptyState, Icon, IconButton, PressableScale, Row, Segmented, T } from '@/ui/kit';
 import { font, useTheme, zh } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
+import { ThemePicker } from '@/ui/theme-picker';
 import { WordSheet } from '@/ui/word-sheet';
 import type { TextToken } from '@/lib/types';
 
@@ -18,10 +19,24 @@ export default function Words() {
   const cards = useApp((s) => s.cards);
   const starred = useApp((s) => s.starred);
   const [level, setLevel] = useState<number | 'mine'>(myLevel);
+  // Ändert sich die Stufe unter „Stand“, folgt die Liste (der Tab bleibt sonst mit der alten Stufe stehen).
+  const [seenLevel, setSeenLevel] = useState(myLevel);
+  if (seenLevel !== myLevel) { setSeenLevel(myLevel); setLevel(myLevel); }
+  const [picker, setPicker] = useState(false);
   const [theme, setTheme] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [sheet, setSheet] = useState<TextToken | null>(null);
   const due = dueCards(Object.values(cards)).length;
+
+  const levelWords = useMemo(
+    () => WORDS.filter((w) => (level === 'mine' ? !!cards[w.hanzi] : w.level === level)),
+    [level, cards],
+  );
+  const themeCounts = useMemo(() => {
+    const n: Record<string, number> = {};
+    for (const w of levelWords) for (const t of w.themes) n[t] = (n[t] ?? 0) + 1;
+    return n;
+  }, [levelWords]);
 
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -49,15 +64,28 @@ export default function Words() {
             style={{ flex: 1, paddingHorizontal: 10, minHeight: 52, fontSize: 18, color: c.ink, fontFamily: font[400] }} />
           {!!query && <IconButton icon="close-circle" label="Suche löschen" color={c.soft} onPress={() => setQuery('')} />}
         </View>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
-          <Chip icon="star-outline" label={`Meine (${Object.keys(cards).length})`} active={level === 'mine'} onPress={() => setLevel('mine')} />
-          {LEVELS.map((l) => <Chip key={l} label={`HSK ${l}`} active={level === l} onPress={() => setLevel(l)} />)}
-        </ScrollView>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
-          <Chip label="Alle Themen" active={!theme} onPress={() => setTheme(null)} />
-          {THEMES.map((t) => <Chip key={t.id} icon={themeIcon(t.id)} label={t.label} active={theme === t.id} onPress={() => setTheme(t.id)} />)}
-        </ScrollView>
-        <T variant="small" color={c.soft}>{list.length} Wörter. Antippen zum Anhören.</T>
+        <View style={{ gap: 6 }}>
+          <T variant="small" color={c.soft}>HSK-Stufe</T>
+          <Segmented options={LEVELS.map((l) => ({ value: l as number | 'mine', label: String(l), a11y: `HSK ${l}` }))} value={level}
+            onChange={(l) => setLevel(l)} />
+        </View>
+        <Row gap={8}>
+          <Chip icon={level === 'mine' ? 'star' : 'star-outline'} label={`Meine (${Object.keys(cards).length})`} active={level === 'mine'}
+            onPress={() => setLevel(level === 'mine' ? myLevel : 'mine')} />
+          <View style={{ flex: 1 }}>
+            <PressableScale onPress={() => setPicker(true)} label={`Thema: ${theme ? themeById(theme)?.label : 'alle'}. Ändern`}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 14, minHeight: 48, borderRadius: 16,
+                backgroundColor: theme ? c.ink : c.card }}>
+              <Icon name={theme ? themeIcon(theme) : 'shape-outline'} size={20} color={theme ? c.paper : c.soft} />
+              <Text numberOfLines={1} style={{ flex: 1, fontFamily: font[600], fontSize: 16, color: theme ? c.paper : c.ink }}>
+                {theme ? themeById(theme)?.label : 'Alle Themen'}
+              </Text>
+              <Icon name="chevron-down" size={22} color={theme ? c.paper : c.soft} />
+            </PressableScale>
+          </View>
+          {theme && <IconButton icon="close-circle" label="Thema zurücksetzen" color={c.soft} onPress={() => setTheme(null)} />}
+        </Row>
+        <T variant="small" color={c.soft}>{list.length} Wörter. Antippen zum Anhören und für Details.</T>
       </View>
       <FlatList
         data={list}
@@ -90,6 +118,7 @@ export default function Words() {
         }}
       />
       <WordSheet token={sheet} onClose={() => setSheet(null)} />
+      <ThemePicker visible={picker} value={theme} counts={themeCounts} total={levelWords.length} onPick={setTheme} onClose={() => setPicker(false)} />
     </SafeAreaView>
   );
 }
