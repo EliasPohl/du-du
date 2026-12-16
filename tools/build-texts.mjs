@@ -34,7 +34,12 @@ export function wordPinyin(w, next) {
     return pinyin(w + next, { type: 'array', toneSandhi: true })[0];
   }
   const dict = pinyinOf.get(w);
-  if (w.length > 1 && dict && !/[一不]/.test(w) && dict.split(' ').length === w.length) return dict;
+  if (w.length > 1 && dict && dict.split(' ').length === w.length) {
+    // 一/不 im Wort: Wörterbuch nur, wenn es dort tonlos ist (舍不得 shě bu de); sonst gilt der Tonwechsel.
+    const syl = dict.split(' ');
+    const sandhi = [...w].some((ch, i) => (ch === '一' || ch === '不') && !/^(yi|bu)$/.test(syl[i]));
+    if (!sandhi) return dict;
+  }
   return pinyin(w, { type: 'array', toneSandhi: true }).join(' ');
 }
 
