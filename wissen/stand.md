@@ -12,7 +12,7 @@ sicherheit: belegt
   Nachsprechen mit Bewertung pro Silbe, Quiz, Wörterliste nach Stufe und Thema, Wiederholen (FSRS, zwei Knöpfe),
   Stand und Einstellungen.
 - 5.363 HSK-Wörter (HSK 3.0, Stufe 1–6), 5.163 davon mit deutscher Bedeutung, 14 Themenfelder.
-- 105 Lesetexte „Familie Wang“: HSK 1 bis 5 je 20, HSK 6 die ersten 5. Jedes Siegel-Zeichen nur einmal. Mehrdeutige Zeichen mit fester Lesart (`种|zhòng`, `过|guò`). Pinyin je Wort aus dem Wörterbuch, Sandhi für 一 und 不, Partikeln neutral.
+- 120 Lesetexte „Familie Wang“: HSK 1 bis 6 je 20. Jedes Siegel-Zeichen nur einmal. Mehrdeutige Zeichen mit fester Lesart (`种|zhòng`, `过|guò`). Pinyin je Wort aus dem Wörterbuch, Sandhi für 一 und 不, Partikeln neutral.
 - Vorlese-Stimme: alle Sätze und rund 1.400 Wörter der Texte als Aufnahme (Wörter in einer Sammeldatei je Stimme, „langsam“ = Abspieltempo), Frau (57) oder Mann (60) wählbar, Opus (Kokoro, `tools/audio/`), Handy-Stimme nur als Rückfall. (ADR 0005)
 - Größe: APK vorher 112 MB, jetzt 51,0 MB (Build 43dca45a, 16.12., mit Strichfolge und HSK 5); nur ARM-Bibliotheken, gepackt (ADR 0001). Messen: Workflow „APK-Größe messen“. Seit #51 nur noch normale Aufnahmen (langsam = Abspieltempo), jeder neue Text kostet etwa 0,15 MB Audio für beide Stimmen.
 - Strichfolge für alle 1.812 Zeichen der App im Wort-Fenster (Lektion und Wortliste), offline. (ADR 0006)

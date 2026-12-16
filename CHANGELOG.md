@@ -6,7 +6,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 ## Unveröffentlicht
 
 ### Neu
-- **Erste Texte für HSK 6:** 5 Geschichten der Familie Wang (Opas Familienchronik, Wang Ming gründet eine Firma, Streit zwischen Mama und Xiaoyue, Neujahr im Wandel, Marks Eindrücke von China), mit Quiz und Aufnahmen in beiden Stimmen.
+- **20 Texte für HSK 6:** Geschichten der Familie Wang, unter anderem Opas Familienchronik, Wang Mings Firmengründung, Xiaoyues Prüfungsdruck, Opas 80. Geburtstag, ein Jahr als Lehrerin in den Bergen, Marks Hochzeit, der Schnellzug, Lärm beim Nachbarn und ein Marathon. Mit Quiz und Aufnahmen in beiden Stimmen.
 - **Lernstand der Wörter:** Unter „Wörter“ siehst du für jede HSK-Stufe, wie viele Wörter sicher sitzen, am Lernen sind und noch offen. Ein Antippen zeigt genau diese Wörter. Unter „Stand“ gibt es den Wortschatz je Stufe und einen Verlauf, welche Wörter du an welchem Tag geübt hast.
 - **Zwischen den Tabs wischen:** Lesen, Wörter und Stand wechselst du jetzt auch mit einem Wisch zur Seite. Die Markierung in der Leiste wandert mit. Im Browser bleibt es beim Antippen. Braucht die neue APK. (ADR 0007)
 - **Feedback geben:** Unter „Stand“ → „Feedback geben“ schreibst oder diktierst du, was dir auffällt, und schickst es per Nachricht oder direkt als Eintrag ins Projekt. Nichts wird ohne Antippen gesendet.

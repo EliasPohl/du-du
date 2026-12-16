@@ -35,6 +35,8 @@ export function shortMeaning(meaning: string, n = 2): string {
 }
 
 const SEAL_OVERRIDE: Record<string, string> = {
+  'h6-ye-ye-shou-yan': '爷', 'h6-zhi-jiao': '支', 'h6-cha-guan': '茶', 'h6-hu-lian-wang-yi-liao': '网',
+  'h6-gu-wan-shi-chang': '逛', 'h6-shou-ji-yi-lai': '放',
   'h1-zao-shang': '早', 'h2-xue-zuo-cai': '饺', 'h2-ba-ba-de-gong-zuo': '工', 'h3-zhao-gong-zuo': '找',
   'h3-gan-mao': '冷', 'h4-zhuang-xiu': '装', 'h4-hui-lao-jia': '乡', 'h4-zhong-zhi-wu': '植',
   'h1-ye-ye-nai-nai': '奶', 'h1-mao-zai-na-li': '猫',
