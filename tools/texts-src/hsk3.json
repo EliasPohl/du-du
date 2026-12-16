@@ -97,7 +97,7 @@
         "de": "Papa sagt lachend: „Du bist besser als ein Arzt!“"
       },
       {
-        "zh": "过 了 三 天 ， 爸爸 的 病 就 好 了 。",
+        "zh": "过|guò 了 三 天 ， 爸爸 的 病 就 好 了 。",
         "de": "Nach drei Tagen ist Papa wieder gesund."
       }
     ],
@@ -646,6 +646,692 @@
           "Blau"
         ],
         "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h3-xue-you-yong",
+    "level": 3,
+    "theme": "freizeit",
+    "series": "wang",
+    "title": {
+      "zh": "学 游泳",
+      "de": "Schwimmen lernen"
+    },
+    "names": [
+      "小月"
+    ],
+    "sentences": [
+      {
+        "zh": "夏天 到 了 ， 天气 越来越 热 。",
+        "de": "Der Sommer ist da, es wird immer heißer."
+      },
+      {
+        "zh": "小月 一直 想 学 游泳 ， 可是 她 很 怕 水 。",
+        "de": "Xiaoyue wollte schon lange schwimmen lernen, aber sie hat Angst vor Wasser."
+      },
+      {
+        "zh": "妈妈 给 她 找 了 一 位 游泳 老师 。",
+        "de": "Mama hat ihr einen Schwimmlehrer gesucht."
+      },
+      {
+        "zh": "第一 次 上课 ， 小月 紧张 极了 ， 不 敢 下 水 。",
+        "de": "In der ersten Stunde ist Xiaoyue furchtbar nervös und traut sich nicht ins Wasser."
+      },
+      {
+        "zh": "老师 笑 着 说 ： “ 别 怕 ， 我们 慢慢 来 。 ”",
+        "de": "Der Lehrer sagt lächelnd: „Keine Angst, wir machen es langsam.“"
+      },
+      {
+        "zh": "老师 先 让 她 在 水 里 走 ， 然后 教|jiāo 她 把 头 放 进 水 里 。",
+        "de": "Zuerst lässt er sie im Wasser gehen, dann bringt er ihr bei, den Kopf ins Wasser zu tauchen."
+      },
+      {
+        "zh": "一 个 月 以后 ， 小月 终于 能 自己 游 二十 米 了 。",
+        "de": "Einen Monat später kann Xiaoyue endlich allein zwanzig Meter schwimmen."
+      },
+      {
+        "zh": "她 高兴 地 说 ： “ 原来 游泳 一点 也 不 难 ！ ”",
+        "de": "Sie sagt fröhlich: „Schwimmen ist ja gar nicht schwer!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was passiert in der ersten Stunde?",
+        "options": [
+          "Sie traut sich nicht ins Wasser.",
+          "Sie schwimmt sofort los.",
+          "Sie kommt zu spät."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wie weit schwimmt sie nach einem Monat?",
+        "options": [
+          "zehn Meter",
+          "zwanzig Meter",
+          "fünfzig Meter"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h3-shou-ji-huai-le",
+    "level": 3,
+    "theme": "einkaufen",
+    "series": "wang",
+    "title": {
+      "zh": "手机 坏 了",
+      "de": "Das Handy ist kaputt"
+    },
+    "names": [
+      "王明"
+    ],
+    "glossary": {
+      "电池": "Akku, Batterie"
+    },
+    "sentences": [
+      {
+        "zh": "昨天 晚上 ， 王明 的 手机 突然 坏 了 。",
+        "de": "Gestern Abend ist Wang Mings Handy plötzlich kaputtgegangen."
+      },
+      {
+        "zh": "不论 他 怎么 按 ， 手机 都 没有 反应 。",
+        "de": "Egal, was er drückt, das Handy reagiert nicht."
+      },
+      {
+        "zh": "手机 里 有 很 多 重要 的 照片 和 文件 。",
+        "de": "Auf dem Handy sind viele wichtige Fotos und Dateien."
+      },
+      {
+        "zh": "第二 天 ， 他 把 手机 拿 到 一 家 修 手机 的 店 。",
+        "de": "Am nächsten Tag bringt er es in einen Handy-Reparaturladen."
+      },
+      {
+        "zh": "店 里 的 人 检查 了 一下 ， 说 ： “ 问题 不 大 ， 只是 电池 坏 了 。 ”",
+        "de": "Der Mann im Laden schaut es sich an und sagt: „Nicht schlimm, nur der Akku ist kaputt.“"
+      },
+      {
+        "zh": "“ 换 一 个 新 的 ， 一百五十 块 ， 半 个 小时 就 好 。 ”",
+        "de": "„Ein neuer kostet 150 Yuan, in einer halben Stunde ist es fertig.“"
+      },
+      {
+        "zh": "半 个 小时 以后 ， 手机 修 好 了 ， 照片 也 都 在 。",
+        "de": "Eine halbe Stunde später ist das Handy repariert, und alle Fotos sind noch da."
+      },
+      {
+        "zh": "王明 想 ： “ 以后 要 经常 把 照片 存 到 电脑 里 。 ”",
+        "de": "Wang Ming denkt: „Ab jetzt speichere ich die Fotos regelmäßig auf dem Computer.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was war kaputt?",
+        "options": [
+          "der Akku",
+          "der Bildschirm",
+          "die Kamera"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was kostet die Reparatur?",
+        "options": [
+          "50 Yuan",
+          "150 Yuan",
+          "500 Yuan"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h3-kan-jing-ju",
+    "level": 3,
+    "theme": "freizeit",
+    "series": "wang",
+    "title": {
+      "zh": "看 京剧",
+      "de": "In der Peking-Oper"
+    },
+    "names": [
+      "王明"
+    ],
+    "sentences": [
+      {
+        "zh": "爷爷 年轻 的 时候 就 很 喜欢 京剧|jīng~jù 。",
+        "de": "Schon als junger Mann liebte Opa die Peking-Oper."
+      },
+      {
+        "zh": "这个 周末 ， 他 买 了 两 张 票 ， 请 王明 一起 去 看 。",
+        "de": "Dieses Wochenende kauft er zwei Karten und lädt Wang Ming ein."
+      },
+      {
+        "zh": "王明 以前 从来 没 看 过 京剧|jīng~jù ， 觉得 一定 很 没意思 。",
+        "de": "Wang Ming war noch nie in der Peking-Oper und denkt, es wird bestimmt langweilig."
+      },
+      {
+        "zh": "剧场 里 坐 满 了 人 ， 有 很 多 老人 ， 也 有 不少 年轻人 。",
+        "de": "Das Theater ist voll, viele ältere Leute, aber auch einige junge."
+      },
+      {
+        "zh": "演出 开始 以后 ， 演员 们 穿 着 漂亮 的 衣服 ， 又 唱 又 打 。",
+        "de": "Die Aufführung beginnt, die Schauspieler tragen prächtige Kostüme, singen und kämpfen."
+      },
+      {
+        "zh": "爷爷 小声 地 给 王明 讲 故事 的 内容 。",
+        "de": "Opa erklärt Wang Ming leise, worum es in der Geschichte geht."
+      },
+      {
+        "zh": "演出 结束 了 ， 观众 们 都 很 满意 。",
+        "de": "Die Aufführung ist vorbei, das Publikum ist sehr zufrieden."
+      },
+      {
+        "zh": "王明 对 爷爷 说 ： “ 京剧|jīng~jù 比 我 想 的 有意思 多 了 ！ ”",
+        "de": "Wang Ming sagt zu Opa: „Die Peking-Oper ist viel spannender, als ich dachte!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was dachte Wang Ming vorher?",
+        "options": [
+          "Es wird langweilig.",
+          "Es wird spannend.",
+          "Es ist zu teuer."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wer erklärt ihm die Geschichte?",
+        "options": [
+          "Opa",
+          "ein Schauspieler",
+          "Mark"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h3-nai-nai-tiao-wu",
+    "level": 3,
+    "theme": "familie",
+    "series": "wang",
+    "title": {
+      "zh": "奶奶 跳舞",
+      "de": "Oma tanzt"
+    },
+    "names": [
+      "小月"
+    ],
+    "sentences": [
+      {
+        "zh": "奶奶 退休 以后 ， 生活 变 得 更 丰富 了 。",
+        "de": "Seit Oma in Rente ist, ist ihr Leben reicher geworden."
+      },
+      {
+        "zh": "每天 晚上 吃 完 饭 ， 她 都 去 楼 下 的 广场 跳舞 。",
+        "de": "Jeden Abend nach dem Essen geht sie unten auf den Platz zum Tanzen."
+      },
+      {
+        "zh": "广场 上 有 几十 个 老太太 ， 大家 跟 着 音乐 一起 跳 。",
+        "de": "Auf dem Platz tanzen Dutzende ältere Damen gemeinsam zur Musik."
+      },
+      {
+        "zh": "奶奶 说 ， 跳舞 不但 对 身体 好 ， 还 能 认识 很 多 新 朋友 。",
+        "de": "Oma sagt, Tanzen ist nicht nur gesund, man lernt auch viele neue Freunde kennen."
+      },
+      {
+        "zh": "有 一 天 ， 小月 也 跟 着 奶奶 去 了 。",
+        "de": "Eines Tages geht auch Xiaoyue mit Oma mit."
+      },
+      {
+        "zh": "她 学 得 很 快 ， 没 多久 就 跳 得 很 好 了 。",
+        "de": "Sie lernt schnell und tanzt bald richtig gut."
+      },
+      {
+        "zh": "老太太 们 都 说 ： “ 这个 小 姑娘 跳 得 真 漂亮 ！ ”",
+        "de": "Die Damen sagen: „Das kleine Mädchen tanzt wirklich schön!“"
+      },
+      {
+        "zh": "奶奶 听 了 ， 心里 特别 高兴 。",
+        "de": "Als Oma das hört, freut sie sich riesig."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wo tanzt Oma?",
+        "options": [
+          "auf dem Platz vor dem Haus",
+          "im Park",
+          "zu Hause"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was ist für Oma gut am Tanzen?",
+        "options": [
+          "Gesundheit und neue Freunde",
+          "Es ist billig.",
+          "Sie verdient Geld."
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h3-zhi-yuan-zhe",
+    "level": 3,
+    "theme": "arbeit",
+    "series": "wang",
+    "title": {
+      "zh": "当 志愿者",
+      "de": "Helfer beim Marathon"
+    },
+    "names": [
+      "王明"
+    ],
+    "glossary": {
+      "马拉松": "Marathon"
+    },
+    "sentences": [
+      {
+        "zh": "这个 月 ， 城市 里 要 举办 一 场 马拉松 比赛 。",
+        "de": "Diesen Monat findet in der Stadt ein Marathon statt."
+      },
+      {
+        "zh": "王明 报名 当 了 志愿者 。",
+        "de": "Wang Ming hat sich als freiwilliger Helfer gemeldet."
+      },
+      {
+        "zh": "比赛 那天 ， 他 早上 五 点 就 起床 了 。",
+        "de": "Am Tag des Rennens steht er schon um fünf Uhr auf."
+      },
+      {
+        "zh": "他 的 任务 是 给 选手 送 水 。",
+        "de": "Seine Aufgabe ist es, den Läufern Wasser zu reichen."
+      },
+      {
+        "zh": "天气 很 热 ， 很 多 选手 跑 得 很 累 。",
+        "de": "Es ist heiß, viele Läufer sind sehr erschöpft."
+      },
+      {
+        "zh": "王明 一边 送 水 ， 一边 大声 说 ： “ 加油 ！ 加油 ！ ”",
+        "de": "Wang Ming reicht Wasser und ruft laut: „Weiter so! Weiter so!“"
+      },
+      {
+        "zh": "一 位 老 选手 拿 了 水 ， 对 他 说 ： “ 谢谢 你 ， 年轻人 ！ ”",
+        "de": "Ein älterer Läufer nimmt das Wasser und sagt: „Danke, junger Mann!“"
+      },
+      {
+        "zh": "虽然 很 累 ， 可是 王明 觉得 这 一 天 很 有 意义 。",
+        "de": "Obwohl er müde ist, findet Wang Ming den Tag sehr sinnvoll."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was ist Wang Mings Aufgabe?",
+        "options": [
+          "Wasser reichen",
+          "Fotos machen",
+          "mitlaufen"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wann steht er auf?",
+        "options": [
+          "um fünf",
+          "um sechs",
+          "um sieben"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h3-xue-gong-fu",
+    "level": 3,
+    "theme": "koerper",
+    "series": "wang",
+    "title": {
+      "zh": "学 功夫",
+      "de": "Kung-Fu lernen"
+    },
+    "names": [
+      "马克"
+    ],
+    "sentences": [
+      {
+        "zh": "马克 从小 就 对 中国 功夫 很 好奇 。",
+        "de": "Schon als Kind war Mark neugierig auf chinesisches Kung-Fu."
+      },
+      {
+        "zh": "来 中国 以后 ， 他 终于 找到 了 一 位 武术 老师 。",
+        "de": "In China hat er endlich einen Kampfkunstlehrer gefunden."
+      },
+      {
+        "zh": "老师 已经 六十 多 岁 了 ， 可是 动作 又 快 又 有 力量 。",
+        "de": "Der Lehrer ist schon über sechzig, aber seine Bewegungen sind schnell und kraftvoll."
+      },
+      {
+        "zh": "第一 节 课 ， 老师 没有 教|jiāo 他 打 人 ， 只是 让 他 站 了 一 个 小时 。",
+        "de": "In der ersten Stunde lehrt er ihn nicht zu kämpfen, sondern lässt ihn eine Stunde lang stehen."
+      },
+      {
+        "zh": "马克 的 腿 疼 极了 ， 心里 很 不 明白 。",
+        "de": "Marks Beine tun furchtbar weh, und er versteht es nicht."
+      },
+      {
+        "zh": "老师 说 ： “ 学 功夫 ， 首先 要 学 的 是 坚持 。 ”",
+        "de": "Der Lehrer sagt: „Beim Kung-Fu lernt man zuerst Ausdauer.“"
+      },
+      {
+        "zh": "三 个 月 以后 ， 马克 的 身体 比 以前 强 多 了 。",
+        "de": "Drei Monate später ist Mark viel kräftiger als vorher."
+      },
+      {
+        "zh": "他 明白 了 ： 功夫 不 只是 打 ， 也 是 一 种 精神 。",
+        "de": "Er versteht: Kung-Fu ist nicht nur Kämpfen, sondern auch eine Haltung."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was muss Mark in der ersten Stunde tun?",
+        "options": [
+          "eine Stunde stehen",
+          "kämpfen",
+          "laufen"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was lernt man laut Lehrer zuerst?",
+        "options": [
+          "Ausdauer",
+          "Kraft",
+          "Schnelligkeit"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h3-mi-lu",
+    "level": 3,
+    "theme": "orte",
+    "series": "wang",
+    "title": {
+      "zh": "迷路",
+      "de": "Verlaufen"
+    },
+    "names": [
+      "马克"
+    ],
+    "glossary": {
+      "口音": "Akzent, Dialekt"
+    },
+    "sentences": [
+      {
+        "zh": "马克 第一 次 去 南方 的 一 个 小 城市 旅游 。",
+        "de": "Mark reist zum ersten Mal in eine kleine Stadt im Süden."
+      },
+      {
+        "zh": "那里 的 路 又 小 又 多 ， 没 过|guò 多久 他 就 迷路 了 。",
+        "de": "Die Gassen dort sind eng und zahlreich, und bald hat er sich verlaufen."
+      },
+      {
+        "zh": "更 麻烦 的 是 ， 他 的 手机 也 没 电 了 。",
+        "de": "Noch schlimmer: Sein Handy-Akku ist leer."
+      },
+      {
+        "zh": "他 只好 去 问 路边 的 人 。",
+        "de": "Ihm bleibt nichts anderes übrig, als Leute am Straßenrand zu fragen."
+      },
+      {
+        "zh": "可是 那里 的 人 说话 有 口音 ， 他 听 不 太 懂 。",
+        "de": "Aber die Leute dort sprechen mit starkem Akzent, er versteht sie kaum."
+      },
+      {
+        "zh": "这时候 ， 一 个 小 姑娘 走 过来 ， 用 普通话 问 他 ： “ 你 要 去 哪里 ？ ”",
+        "de": "Da kommt ein kleines Mädchen und fragt ihn auf Hochchinesisch: „Wohin willst du?“"
+      },
+      {
+        "zh": "小 姑娘 不但 告诉|gào~su 了 他 路 ， 还 带 他 走 到 了 旅馆 门口 。",
+        "de": "Sie erklärt ihm nicht nur den Weg, sondern bringt ihn bis vor sein Hotel."
+      },
+      {
+        "zh": "马克 非常 感动 ， 他 觉得 这里 的 人 真 热情 。",
+        "de": "Mark ist sehr gerührt, er findet die Menschen hier unglaublich herzlich."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum kann Mark nicht aufs Handy schauen?",
+        "options": [
+          "Der Akku ist leer.",
+          "Er hat es verloren.",
+          "Es gibt kein Internet."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wer hilft ihm?",
+        "options": [
+          "ein kleines Mädchen",
+          "ein Polizist",
+          "ein Taxifahrer"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h3-tian-qi-yu-bao",
+    "level": 3,
+    "theme": "natur",
+    "series": "wang",
+    "title": {
+      "zh": "天气 预报",
+      "de": "Die Wettervorhersage"
+    },
+    "names": [
+      "王明",
+      "小月"
+    ],
+    "sentences": [
+      {
+        "zh": "王明 一 家 人 打算 周末 去 爬山 。",
+        "de": "Familie Wang will am Wochenende wandern gehen."
+      },
+      {
+        "zh": "星期五 晚上 ， 爸爸 看 了 天气 预报 ， 说 星期六 会 下 大 雨 。",
+        "de": "Am Freitagabend schaut Papa die Wettervorhersage: Am Samstag soll es stark regnen."
+      },
+      {
+        "zh": "小月 听 了 ， 很 难过 。",
+        "de": "Xiaoyue ist traurig, als sie das hört."
+      },
+      {
+        "zh": "妈妈 说 ： “ 没关系 ， 我们 可以 在 家里 包 饺子 、 看 电影 。 ”",
+        "de": "Mama sagt: „Macht nichts, wir können zu Hause Jiaozi machen und einen Film schauen.“"
+      },
+      {
+        "zh": "可是 第二 天 早上 ， 天空 非常 蓝 ， 太阳 也 出来 了 。",
+        "de": "Aber am nächsten Morgen ist der Himmel strahlend blau, und die Sonne scheint."
+      },
+      {
+        "zh": "原来 天气 预报 错 了 ！",
+        "de": "Die Vorhersage war also falsch!"
+      },
+      {
+        "zh": "他们 马上 准备 好 东西|dōng~xi ， 开车 去 了 山 上 。",
+        "de": "Sie packen schnell ihre Sachen und fahren in die Berge."
+      },
+      {
+        "zh": "王明 笑 着 说 ： “ 看来 ， 天气 预报 也 不 一定 准 啊 。 ”",
+        "de": "Wang Ming lacht: „Die Wettervorhersage stimmt wohl auch nicht immer.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was sagte die Vorhersage?",
+        "options": [
+          "starker Regen",
+          "Schnee",
+          "Sonne"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was macht die Familie am Samstag?",
+        "options": [
+          "Sie wandern in den Bergen.",
+          "Sie machen Jiaozi.",
+          "Sie gehen ins Kino."
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h3-chi-huo-guo",
+    "level": 3,
+    "theme": "essen",
+    "series": "wang",
+    "title": {
+      "zh": "吃 火锅",
+      "de": "Hotpot essen"
+    },
+    "names": [
+      "王明",
+      "马克"
+    ],
+    "glossary": {
+      "火锅": "Feuertopf (Hotpot)",
+      "辣": "scharf"
+    },
+    "sentences": [
+      {
+        "zh": "冬天 最 适合 吃 火锅 。",
+        "de": "Im Winter passt Hotpot am besten."
+      },
+      {
+        "zh": "星期五 下课 以后 ， 王明 请 马克 去 吃 火锅 。",
+        "de": "Am Freitag nach dem Unterricht lädt Wang Ming Mark zum Hotpot ein."
+      },
+      {
+        "zh": "饭馆 里 坐 满 了 人 ， 他们 等 了 二十 分钟 才 有 座位 。",
+        "de": "Das Restaurant ist voll, sie warten zwanzig Minuten auf einen Platz."
+      },
+      {
+        "zh": "王明 点 了 很 多 菜 ， 有 牛肉 、 羊肉 、 白菜 和 面条 。",
+        "de": "Wang Ming bestellt viel: Rindfleisch, Lammfleisch, Chinakohl und Nudeln."
+      },
+      {
+        "zh": "马克 吃 了 一 口 ， 马上 喝 了 一 大 杯 水 。",
+        "de": "Mark nimmt einen Bissen und trinkt sofort ein großes Glas Wasser."
+      },
+      {
+        "zh": "“ 太 辣 了 ！ 我 的 嘴 都 红 了 ！ ”",
+        "de": "„Viel zu scharf! Mein Mund ist ganz rot!“"
+      },
+      {
+        "zh": "王明 笑 着 给 他 要 了 一 杯 牛奶 ， 说 ： “ 喝 牛奶 就 不 辣 了 。 ”",
+        "de": "Wang Ming bestellt ihm lachend eine Milch: „Mit Milch ist es nicht mehr scharf.“"
+      },
+      {
+        "zh": "那天 晚上 ， 马克 吃 得 很 饱 ， 他 说 火锅 是 他 最 喜欢 的 中国 菜 。",
+        "de": "An dem Abend isst Mark sich satt und sagt, Hotpot sei sein chinesisches Lieblingsessen."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum trinkt Mark so viel Wasser?",
+        "options": [
+          "Das Essen ist zu scharf.",
+          "Es ist zu salzig.",
+          "Er hat Durst vom Sport."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was bestellt Wang Ming für ihn?",
+        "options": [
+          "Milch",
+          "Tee",
+          "Bier"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h3-zu-fang-zi",
+    "level": 3,
+    "theme": "wohnen",
+    "series": "wang",
+    "title": {
+      "zh": "租 房子",
+      "de": "Eine Wohnung mieten"
+    },
+    "names": [
+      "马克",
+      "王明"
+    ],
+    "sentences": [
+      {
+        "zh": "马克 在 北京 找到 了 工作 ， 他 需要 租 一 套 房子 。",
+        "de": "Mark hat in Peking Arbeit gefunden und braucht eine Wohnung."
+      },
+      {
+        "zh": "他 在 网上 看 了 很 多 房子 ， 有 的 太 贵 ， 有 的 太 远 。",
+        "de": "Er sieht sich online viele Wohnungen an, manche sind zu teuer, manche zu weit weg."
+      },
+      {
+        "zh": "最后 ， 他 找到 了 一 套 离 公司 很 近 的 房子 。",
+        "de": "Schließlich findet er eine Wohnung nah bei der Firma."
+      },
+      {
+        "zh": "房子 不 大 ， 可是 很 干净 ， 家具 也 很 新 。",
+        "de": "Sie ist nicht groß, aber sauber, und die Möbel sind neu."
+      },
+      {
+        "zh": "房东 是 一 位 老太太 ， 人 非常 好 。",
+        "de": "Die Vermieterin ist eine ältere Dame und sehr nett."
+      },
+      {
+        "zh": "她 说 ： “ 房租 每个 月 三千 块 ， 水 电 费 自己 付 。 ”",
+        "de": "Sie sagt: „Die Miete ist 3000 Yuan im Monat, Wasser und Strom zahlst du selbst.“"
+      },
+      {
+        "zh": "马克 觉得 价格 很 合适 ， 当天 就 决定 租 了 。",
+        "de": "Mark findet den Preis angemessen und entscheidet sich noch am selben Tag."
+      },
+      {
+        "zh": "搬家 那天 ， 王明 也 来 帮忙 ， 他们 一起 整理 了 房间 。",
+        "de": "Am Umzugstag hilft Wang Ming, und sie räumen zusammen die Zimmer ein."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was kostet die Miete?",
+        "options": [
+          "2000 Yuan",
+          "3000 Yuan",
+          "4000 Yuan"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wer hilft beim Umzug?",
+        "options": [
+          "Wang Ming",
+          "die Vermieterin",
+          "Xiaoyue"
+        ],
+        "answer": 0
       }
     ]
   }
