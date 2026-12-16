@@ -6,6 +6,7 @@ import { wordStatus } from '@/lib/srs';
 import type { TextToken } from '@/lib/types';
 import { Button, Chip, Hz, IconButton, Row, T } from './kit';
 import { useTheme } from './theme';
+import { StrokeOrder } from './stroke-order';
 import { themeIcon } from './theme-icons';
 
 const STATUS = { new: 'neu', learning: 'wird gelernt', known: 'bekannt' } as const;
@@ -34,6 +35,7 @@ export function WordSheet({ token, onClose }: { token: TextToken | null; onClose
           <IconButton icon="close" label="Schließen" color={c.soft} onPress={onClose} />
         </Row>
         <T>{meaning}</T>
+        <StrokeOrder word={token.w} />
         {entry && (
           <Row gap={8} style={{ flexWrap: 'wrap' }}>
             {entry.themes.map((t) => <Chip key={t} icon={themeIcon(t)} label={themeById(t)?.label ?? t} />)}

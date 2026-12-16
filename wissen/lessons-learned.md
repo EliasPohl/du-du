@@ -116,3 +116,8 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Unklar:** ob Stimme 60 so klar ist wie 57.
 - **Jetzt bekannt:** Die Spracherkennung stolpert bei Stimme 60 häufiger, vor allem bei 小月 am Satzanfang (13 statt 10 auffällige Sätze). Frau bleibt Standard. (Belegt, aber Spracherkennung ist nur ein Hinweis)
 - **Worauf achten:** Wenn Elias die Männerstimme mag, einzelne Sätze anhören; sonst eine andere Männerstimme vergleichen.
+
+### Strichdaten: y-Achse und Strichenden (16.12.2026)
+- **Unklar:** wie man Make-Me-a-Hanzi-Daten in React Native zeichnet, ohne hanzi-writer (braucht DOM).
+- **Jetzt bekannt:** Die Pfade haben y nach oben (`translate(0,900) scale(1,-1)`). Mittellinien reichen nicht immer bis ans Strichende; den echten Umriss nach jedem Strich darüberlegen. Daten nach Codepunkt auf kleine Dateien verteilen, dann liest die App nur, was sie braucht. (Belegt im Web-Test, hell und dunkel)
+- **Worauf achten:** Auf dem echten Android-Handy prüfen, ob ClipPath mit Transform richtig sitzt.

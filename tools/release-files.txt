@@ -9,6 +9,9 @@ src/lib/kv.web.ts
 src/lib/scoring.ts
 src/lib/speech.ts
 src/lib/srs.ts
+src/lib/stroke-files.ts
+src/lib/strokes-math.ts
+src/lib/strokes.ts
 src/lib/store.ts
 src/lib/textbank.ts
 src/lib/types.ts

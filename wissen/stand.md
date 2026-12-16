@@ -15,12 +15,13 @@ sicherheit: belegt
 - 40 Lesetexte „Familie Wang“: HSK 1, 2, 3 und 4 je 10. Mehrdeutige Zeichen mit fester Lesart (`种|zhòng`). Pinyin je Wort aus dem Wörterbuch, Sandhi für 一 und 不, Partikeln neutral.
 - Vorlese-Stimme: alle Sätze (normal und langsam) und 659 Wörter als Aufnahme, Frau (57) oder Mann (60) wählbar, Opus (Kokoro, `tools/audio/`), Handy-Stimme nur als Rückfall. (ADR 0005)
 - Größe: APK vorher 112 MB; nur ARM-Bibliotheken, gepackt (ADR 0001). Messen: Workflow „APK-Größe messen“.
+- Strichfolge für alle 1.812 Zeichen der App im Wort-Fenster (Lektion und Wortliste), offline. (ADR 0006)
 - Icon „rotes Siegel 读“, Startbildschirm.
 - Neue Oberfläche nach `wissen/gestaltung.md`: Symbole, Figtree, 48-dp-Knöpfe, Zurück-Knopf, Leerzustände, Dunkelmodus.
 - Eigener Charakter: Schriftzeichen in Noto Serif SC, Siegelbuch auf der Startseite, Stempel beim Abschluss.
 - Ruhige Oberfläche nach Material 3: Flächen statt Ränder, flache Knöpfe, gleitende Auswahl, Werkzeugzeile in der Lektion.
-- Prüfungen: Lint, Typen, 59 Unit-Tests mit Mindestabdeckung, Inhaltsprüfung, Wissensprüfung, Android-Bundle,
-  17 Playwright-Tests (davon 10 für Knopfgrößen und Zurück-Knopf). GitHub Actions, Pre-Push-Hook.
+- Prüfungen: Lint, Typen, 64 Unit-Tests mit Mindestabdeckung, Inhaltsprüfung, Wissensprüfung, Android-Bundle,
+  18 Playwright-Tests (davon 10 für Knopfgrößen und Zurück-Knopf). GitHub Actions, Pre-Push-Hook.
 
 ## Nächste Schritte
 1. Elias: Siegel-Gestaltung auf dem Handy ansehen (neuer Preview-Build).

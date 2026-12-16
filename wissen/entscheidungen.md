@@ -17,6 +17,7 @@ Neueste oben. Format: Datum · Entscheidung · Warum · Status · Verweis.
 | 15.12.2026 | Name „Dúdu“ (读读, „ein bisschen lesen“) | kurz, passt zum Kern Lesen | angenommen | – |
 | 15.12.2026 | Icon A: rotes Siegel mit 读 | Elias' Wahl | angenommen | [ADR 0004](../docs/adr/0004-gestaltung.md) |
 | 15.12.2026 | Kein Play Store vorerst: APK + EAS Update | erst wenn es wirklich gut ist | angenommen | [ADR 0001](../docs/adr/0001-expo-und-apk.md) |
+| 16.12.2026 | Strichfolge mit Make-Me-a-Hanzi-Daten, nur Zeichen der App in 32 Dateien, ClipPath-Animation wie hanzi-writer | Best Practice (Pleco, Skritter, HelloChinese), offline, leicht für schwache Handys | angenommen | [ADR 0006](../docs/adr/0006-strichfolge.md) |
 | 15.12.2026 | Kein Login, alle Daten auf dem Gerät | einfach, privat; Login evtl. später | angenommen | [ADR 0001](../docs/adr/0001-expo-und-apk.md) |
 | 15.12.2026 | FSRS-6 mit zwei Knöpfen, Bewertung pro Silbe ohne Rot | Lerneffekt, Wohlfühlfaktor | angenommen | [ADR 0003](../docs/adr/0003-lernlogik.md) |
 | 16.12.2026 | Schrift Figtree, Symbole Material Community Icons, Mikrofon antippen statt halten | ruhig, gut lesbar, Android-typisch; Halten ist für Ältere schwer | angenommen | [ADR 0004](../docs/adr/0004-gestaltung.md) |
