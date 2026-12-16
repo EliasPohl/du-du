@@ -152,3 +152,8 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Unklar:** ob eigens langsam erzeugte Aufnahmen besser klingen als gedehnte normale.
 - **Jetzt bekannt:** Kokoro wird bei Tempo 0,7 undeutlicher (Spracherkennung 8–10 % Fehler statt 1,5 %). Normale Aufnahme beim Abspielen mit Tonhöhenkorrektur dehnen bleibt bei 1,5 % und halbiert die Größe. (Belegt, ADR 0005)
 - **Worauf achten:** Qualität von Audio-Varianten mit Spracherkennung über viele Sätze vergleichen. Nie den Branch wechseln oder stashen, während ein Hintergrundjob in den Arbeitsbaum schreibt (make-timing brach dabei ab); für Parallelarbeit `git worktree` nutzen.
+
+### 过 ist nicht immer die Partikel guo (16.12.2026)
+- **Unklar:** ob die Partikel-Regel in `build-texts.mjs` (过 → guo) immer stimmt.
+- **Jetzt bekannt:** Als Verb heißt es guò: „过了三天“, „没过多久“, „过圣诞节“. Ebenso 得 dé in „得了亚军“, 只 zhǐ statt zhī, 了 liǎo in „去不了“. Ein Durchlauf über alle Texte fand zwei alte Fehler.
+- **Worauf achten:** Bei 过, 得, 了, 着 und 只 die Pinyin-Liste neuer Sätze lesen und im Zweifel `|`-Lesart setzen.

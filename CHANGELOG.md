@@ -23,6 +23,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Icon und Startbildschirm:** rotes Siegel mit 读. (ADR 0004)
 
 ### Geändert
+- **HSK 3:** 10 neue Texte der Familie Wang (Schwimmen lernen, Handy kaputt, Peking-Oper, Oma tanzt, Marathon-Helfer, Kung-Fu, Verlaufen, Wettervorhersage, Hotpot, Wohnung mieten), jetzt 20 Texte, mit Quiz und Aufnahmen in beiden Stimmen.
 - **Ruhigere Knöpfe:** Text-Knöpfe wie „Weiter“, „Nächster Satz“ oder „Los geht's“ kommen ohne Pfeil aus. Knöpfe nur mit Symbol bleiben.
 - **Deutlicheres „Langsam“ und kleinere App:** Langsam spielt jetzt die normale Aufnahme langsamer ab, mit gleicher Tonhöhe. Das klingt deutlicher als die bisherige eigene langsame Aufnahme und spart rund 11 MB. Die Einstellung „Sehr / Mittel / Etwas“ wirkt wie bisher. (ADR 0005)
 - **HSK 2:** 10 neue Texte der Familie Wang (Fahrradfahren lernen, Supermarkt, Kopfschmerzen, Zoo, Schnee, nach dem Weg fragen, Schulfest, Englischprüfung, Opa bleibt fit, Nachricht von Mark), jetzt 20 Texte, mit Quiz und Aufnahmen in beiden Stimmen.
@@ -37,6 +38,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Lesart von 过:** In „过了三天“ und „没过多久“ steht jetzt guò statt der Partikel guo, auch in der Aufnahme.
 - **Nachsprechen ehrlich:** Während der Aufnahme lässt sich der Satz nicht mehr vorlesen. So bewertet die App nicht ihre eigene Stimme.
 - **Wortliste folgt der Stufe:** Ändert man die HSK-Stufe unter „Stand“, zeigt die Wortliste jetzt diese Stufe (vorher blieb sie bei der ersten, z. B. immer 953 Wörter von HSK 3).
 - **Stern zurücknehmen:** Ein Wort verschwindet jetzt wieder aus „Meine“ und aus der Wiederholung. Antippen beim Lesen merkt kein Wort mehr ungefragt.
