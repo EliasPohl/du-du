@@ -16,6 +16,7 @@ sicherheit: belegt
 - Vorlese-Stimme: alle Sätze (normal und langsam) und 659 Wörter als Aufnahme, Frau (57) oder Mann (60) wählbar, Opus (Kokoro, `tools/audio/`), Handy-Stimme nur als Rückfall. (ADR 0005)
 - Größe: APK vorher 112 MB; nur ARM-Bibliotheken, gepackt (ADR 0001). Messen: Workflow „APK-Größe messen“.
 - Strichfolge für alle 1.812 Zeichen der App im Wort-Fenster (Lektion und Wortliste), offline. (ADR 0006)
+- Web-Vorschau für iPhone-Tester auf GitHub Pages (https://eliaspohl.github.io/du-du/, Workflow „Web-Vorschau“) mit Feedback-Bildschirm (Text, Diktat, Teilen oder GitHub-Issue), auch unter „Stand“.
 - Kurze Einführung (4 Seiten) nach der Stufenwahl, unter „Stand“ wieder aufrufbar.
 - Mitlesen beim Vorlesen: Zeitmarken je Wort aus den Aufnahmen (ADR 0005, Nachtrag).
 - Icon „rotes Siegel 读“, Startbildschirm.

@@ -9,6 +9,7 @@ Neueste oben. Format: Datum · Entscheidung · Warum · Status · Verweis.
 
 | Datum | Entscheidung | Warum | Status | Verweis |
 |---|---|---|---|---|
+| 16.12.2026 | Web-Vorschau auf GitHub Pages (PWA) für iPhone-Tester; Feedback nur per Teilen oder vorausgefülltem Issue-Link, kein Server, kein Schlüssel | kostenlos, ohne Apple-Konto; keine Geheimnisse im Client, nichts geht ohne Antippen raus | angenommen | Issue #44, `tools/web-pages.mjs` |
 | 15.12.2026 | Release nach `main` als Release-Commit aus Positivliste, nicht per Merge | `main` enthält nur das Produkt | angenommen | [AGENTS.md](../AGENTS.md#git-und-pull-requests) |
 | 15.12.2026 | Repo öffentlich unter EliasPohl/du-du, MIT | Open Source gewünscht, Actions kostenlos | angenommen | [README](../README.md) |
 | 15.12.2026 | Deutsche Bedeutungen aus HanDeDict (CC BY-SA 2.0), Englisch als Rückfall | Vater liest Deutsch | angenommen | [ADR 0002](../docs/adr/0002-inhalte-vorab-gebaut.md) |

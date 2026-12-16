@@ -5,6 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { prepareVoice } from '@/lib/speech';
 import { getState } from '@/lib/store';
+import { FeedbackTab } from '@/ui/feedback-tab';
 import { IconButton } from '@/ui/kit';
 import { font, useTheme } from '@/ui/theme';
 
@@ -51,7 +52,9 @@ export default function RootLayout() {
         <Stack.Screen name="lesson/[id]" options={{ title: 'Lesen' }} />
         <Stack.Screen name="speak/[id]" options={{ title: 'Nachsprechen' }} />
         <Stack.Screen name="review" options={{ title: 'Wiederholen' }} />
+        <Stack.Screen name="feedback" options={{ title: 'Feedback' }} />
       </Stack>
+      <FeedbackTab />
     </>
   );
 }

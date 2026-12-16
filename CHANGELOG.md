@@ -6,6 +6,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 ## Unveröffentlicht
 
 ### Neu
+- **Feedback geben:** Unter „Stand“ → „Feedback geben“ schreibst oder diktierst du, was dir auffällt, und schickst es per Nachricht oder direkt als Eintrag ins Projekt. Nichts wird ohne Antippen gesendet.
+- **Web-Version fürs iPhone:** Dúdu läuft auch im Browser unter eliaspohl.github.io/du-du und lässt sich in Safari zum Home-Bildschirm hinzufügen. Dort gibt es oben rechts einen Feedback-Knopf.
 - **Mitlesen:** Beim Vorlesen leuchtet das Wort auf, das gerade gesprochen wird, und die Lektion scrollt mit. Funktioniert mit beiden Stimmen, normal und langsam.
 - **Nachsprechen vor und zurück:** Neben „Nächster Satz“ gibt es jetzt „Zurück“ zum vorigen Satz.
 - **Ruhigere Wortliste:** HSK-Stufe in einer Zeile (1 bis 6), Themen in einem Auswahlfenster mit Symbolen und Anzahl der Wörter statt einer langen Zeile zum Wischen.
