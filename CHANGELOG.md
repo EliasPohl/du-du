@@ -6,6 +6,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 ## Unveröffentlicht
 
 ### Neu
+- **Jedes Wort mit Aufnahme:** Alle 5.363 Wörter der HSK-Liste haben jetzt eine eigene Aufnahme in beiden Stimmen, nicht nur die Wörter aus den Texten. Antippen in der Wortliste oder beim Wiederholen spielt sie ab, auch auf Handys ohne chinesische Systemstimme. (ADR 0005)
 - **20 Texte für HSK 6:** Geschichten der Familie Wang, unter anderem Opas Familienchronik, Wang Mings Firmengründung, Xiaoyues Prüfungsdruck, Opas 80. Geburtstag, ein Jahr als Lehrerin in den Bergen, Marks Hochzeit, der Schnellzug, Lärm beim Nachbarn und ein Marathon. Mit Quiz und Aufnahmen in beiden Stimmen.
 - **Lernstand der Wörter:** Unter „Wörter“ siehst du für jede HSK-Stufe, wie viele Wörter sicher sitzen, am Lernen sind und noch offen. Ein Antippen zeigt genau diese Wörter. Unter „Stand“ gibt es den Wortschatz je Stufe und einen Verlauf, welche Wörter du an welchem Tag geübt hast.
 - **Zwischen den Tabs wischen:** Lesen, Wörter und Stand wechselst du jetzt auch mit einem Wisch zur Seite. Die Markierung in der Leiste wandert mit. Im Browser bleibt es beim Antippen. Braucht die neue APK. (ADR 0007)
@@ -58,6 +59,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- Aufnahmen kleiner: Sätze Opus 16 kbit/s statt 20, Wörter 12 kbit/s, gemessen ohne Verlust an Erkennbarkeit. Wort-Zeiten im Bundle kompakt (gemeinsame Schlüssel, Dauer je Stimme). Wortliste für Aufnahmen schreibt `tools/build-texts.mjs` nach `tools/audio/words.json`.
 - **Updates nur für passende APKs:** `runtimeVersion` richtet sich jetzt nach den nativen Paketen (`fingerprint`), damit ein Update nie eine ältere APK ohne diese Pakete erreicht. (ADR 0007)
 - **Wort-Aufnahmen als eine Datei je Stimme** (Audio-Sprite mit Zeitbereichen statt 2.100 Einzeldateien): Hermes-Bundle 6,3 statt 6,8 MB. (ADR 0005)
 - Workflow „APK-Größe messen“: lädt die neueste APK von EAS und zeigt die Aufteilung.

@@ -66,7 +66,7 @@
     "content": "node tools/build-vocab.mjs && node tools/build-texts.mjs",
     "icons": "node tools/make-icons.mjs",
     "test:coverage": "vitest run --coverage",
-    "content:check": "node tools/build-texts.mjs && git diff --exit-code -- assets/data/texts.json && node tools/check-font.mjs && node tools/check-audio.mjs && node tools/build-strokes.mjs && git diff --exit-code -- assets/strokes src/lib/stroke-files.ts",
+    "content:check": "node tools/build-texts.mjs && git diff --exit-code -- assets/data/texts.json tools/audio/words.json && node tools/check-font.mjs && node tools/check-audio.mjs && node tools/build-strokes.mjs && git diff --exit-code -- assets/strokes src/lib/stroke-files.ts",
     "build:web": "expo export --platform web --output-dir dist-web",
     "build:android-bundle": "expo export --platform android --output-dir dist-android",
     "e2e": "playwright test",

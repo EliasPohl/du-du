@@ -72,7 +72,7 @@ sofort repariert, nie abgeschaltet. (Allgemein)
   etwa fünf Jahre alt, 32- oder 64-Bit-ARM. Daraus folgt: keine Rechenmodelle auf dem Gerät (Stimme vorab
   aufgenommen, Spracherkennung vom System), Listen virtualisiert, Daten vorab gebaut statt zur Laufzeit berechnet,
   Animationen nur über Reanimated auf dem UI-Thread. (Vermutung, bis auf echtem Gerät gemessen)
-- **Budgets, automatisch geprüft:** APK-Download höchstens 60 MB (Workflow „APK-Größe messen“), JS-Bundle (Hermes-Bytecode) höchstens
+- **Budgets, automatisch geprüft:** APK-Download höchstens 70 MB (Workflow „APK-Größe messen“; am 16.12.2026 von 60 auf 70 MB angehoben, damit jedes Wort der HSK-Liste eine Aufnahme hat, ADR 0005), JS-Bundle (Hermes-Bytecode) höchstens
   7 MB (Stand 16.12.2026: 6,2 MB; Bytecode wird vom Handy direkt eingeblendet, nicht geparst), Startseite und Wortliste mit sechsfach gedrosselter CPU in höchstens 3 s bedienbar (Playwright-Test
   `e2e/leistung.spec.ts`). Ein Budget wird nur mit Begründung im PR angehoben. (Allgemein)
 - **Qualitätsgrenzen von Google Play (Android vitals):** Absturzrate höchstens 1,09 %, ANR-Rate (App reagiert

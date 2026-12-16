@@ -242,6 +242,18 @@ test('Wort antippen spielt seinen Abschnitt der Wort-Aufnahme', async ({ page })
   expect(errors).toEqual([]);
 });
 
+test('Wortliste: auch Wörter ohne Text haben eine Aufnahme', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page);
+  await page.goto('/words');
+  await page.getByPlaceholder(/Suchen/).fill('号');
+  // 号 (hào, HSK 1) kommt in keinem Text vor: früher Gerätestimme, jetzt Ausschnitt aus words.ogg.
+  const audio = page.waitForRequest((r) => /audio\/f\/.*words/.test(r.url()));
+  await page.getByRole('button', { name: /^号, hào/ }).first().click();
+  await audio;
+  expect(errors).toEqual([]);
+});
+
 test('Mitlesen: beim Vorlesen wird das gesprochene Wort markiert', async ({ page }) => {
   const errors = watchErrors(page);
   await onboard(page);

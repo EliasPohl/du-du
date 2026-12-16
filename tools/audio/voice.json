@@ -2,7 +2,8 @@
   "version": 2,
   "engine": "Kokoro v1.1-zh (Apache 2.0) über sherpa-onnx",
   "codec": "opus",
-  "bitrate": "20k",
+  "bitrate": "16k",
+  "wordBitrate": "12k",
   "speed": "1.0",
   "wordSpeed": "0.85",
   "voices": [
