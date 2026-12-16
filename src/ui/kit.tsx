@@ -19,26 +19,36 @@ export function Icon({ name, size = 24, color }: { name: IconName; size?: number
 
 const APressable = Animated.createAnimatedComponent(Pressable);
 
-/** Drückbare Fläche, die beim Drücken leicht federt und Haptik gibt. */
+/**
+ * Drückbare Fläche. Beim Drücken legt sich eine leichte Tönung darüber (Material 3: Zustandsebene)
+ * und die Fläche gibt höchstens 2 dp je Seite nach. Große Flächen wie Listenzeilen bewegen sich so kaum,
+ * kleine Knöpfe spürbar, aber dezent.
+ */
 export function PressableScale({ children, onPress, onLongPress, style, disabled, label, role = 'button', testID, checked }: {
   children: ReactNode; onPress?: () => void; onLongPress?: () => void; style?: StyleProp<ViewStyle>;
   disabled?: boolean; label?: string; role?: 'button' | 'link' | 'tab' | 'radio' | 'checkbox'; testID?: string;
   /** Für Auswahlfelder: Screenreader sagen „ausgewählt“. */
   checked?: boolean;
 }) {
-  const s = useSharedValue(1);
-  const anim = useAnimatedStyle(() => ({ transform: [{ scale: s.get() }], opacity: 0.82 + 0.18 * Math.min(1, (s.get() - 0.96) / 0.04) }));
+  const { c } = useTheme();
+  const p = useSharedValue(0);
+  const w = useSharedValue(200);
+  const anim = useAnimatedStyle(() => ({ transform: [{ scale: 1 - p.get() * Math.min(0.02, 4 / Math.max(w.get(), 1)) }] }));
+  const layer = useAnimatedStyle(() => ({ opacity: p.get() * 0.08 }));
+  const r = StyleSheet.flatten(style)?.borderRadius;
   return (
     <APressable
       accessibilityRole={role} accessibilityLabel={label} testID={testID}
       aria-checked={checked} aria-disabled={disabled}
       disabled={disabled}
-      onPressIn={() => { s.set(withSpring(0.96, { damping: 20, stiffness: 420 })); }}
-      onPressOut={() => { s.set(withSpring(1, { damping: 14, stiffness: 300 })); }}
+      onLayout={(e) => w.set(e.nativeEvent.layout.width)}
+      onPressIn={() => { p.set(withTiming(1, { duration: 90 })); }}
+      onPressOut={() => { p.set(withTiming(0, { duration: 180 })); }}
       onPress={onPress ? () => { tap(); onPress(); } : undefined}
       onLongPress={onLongPress ? () => { tap(); onLongPress(); } : undefined}
       style={[anim, style]}>
       {children}
+      <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: c.ink, borderRadius: r }, layer]} />
     </APressable>
   );
 }

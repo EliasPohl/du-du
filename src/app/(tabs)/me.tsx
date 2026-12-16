@@ -2,13 +2,18 @@ import { router } from 'expo-router';
 import * as Updates from 'expo-updates';
 import { VOICES } from '@/lib/audio-index';
 import { speakSentence } from '@/lib/speech';
-import { Switch, View } from 'react-native';
-import { LEVELS, levelsWithTexts } from '@/lib/data';
+import { useMemo, useState } from 'react';
+import { Switch, Text, View } from 'react-native';
+import { LEVELS, levelsWithTexts, lookupWord, WORDS } from '@/lib/data';
+import { dayLabel, recentDays, tally } from '@/lib/progress';
 import { currentStreak } from '@/lib/days';
 import { wordStatus } from '@/lib/srs';
 import { actions, useApp, type PinyinMode } from '@/lib/store';
-import { Card, Icon, ListItem, Screen, Section, Segmented, T, type IconName } from '@/ui/kit';
-import { useTheme } from '@/ui/theme';
+import { Card, Icon, ListItem, PressableScale, Row, Screen, Section, Segmented, T, type IconName } from '@/ui/kit';
+import { TallyBar, TallyLegend, tallyText } from '@/ui/progress';
+import { useTheme, zh } from '@/ui/theme';
+import { WordSheet } from '@/ui/word-sheet';
+import type { TextToken } from '@/lib/types';
 
 const PINYIN: { value: PinyinMode; label: string }[] = [{ value: 'all', label: 'Immer' }, { value: 'new', label: 'Neue' }, { value: 'off', label: 'Aus' }];
 const SIZES = [{ value: 1, label: 'Normal' }, { value: 1.2, label: 'Groß' }, { value: 1.4, label: 'Sehr groß' }];
@@ -23,6 +28,68 @@ function Stat({ value, label, icon, color }: { value: number; label: string; ico
       <T size={30} weight="800" color={c.ink} style={{ lineHeight: 38 }}>{value}</T>
       <T size={15} color={c.soft} center>{label}</T>
     </View>
+  );
+}
+
+const WORDS_BY_LEVEL = LEVELS.map((l) => WORDS.filter((w) => w.level === l));
+
+/** Wortschatz je HSK-Stufe und Verlauf der zuletzt geübten Wörter. */
+function Vocabulary() {
+  const { c, hz } = useTheme();
+  const cards = useApp((x) => x.cards);
+  const [sheet, setSheet] = useState<TextToken | null>(null);
+  const levels = useMemo(() => LEVELS.map((l, i) => ({ l, t: tally(WORDS_BY_LEVEL[i], cards) })), [cards]);
+  const days = useMemo(() => recentDays(cards, 5), [cards]);
+  const all = levels.reduce((a, { t }) => ({ known: a.known + t.known, learning: a.learning + t.learning, open: a.open + t.open, total: a.total + t.total }),
+    { known: 0, learning: 0, open: 0, total: 0 });
+  return (
+    <>
+      <View style={{ gap: 8 }}>
+        <T variant="heading" style={{ marginLeft: 4, marginTop: 12 }}>Wortschatz</T>
+        <Card style={{ gap: 14 }}>
+          <TallyLegend t={all} />
+          {levels.map(({ l, t }) => (
+            <View key={l} accessible accessibilityLabel={`HSK ${l}: ${t.total} Wörter, ${tallyText(t)}`} style={{ gap: 6 }}>
+              <Row style={{ justifyContent: 'space-between' }}>
+                <T variant="label">HSK {l}</T>
+                <T variant="small" color={c.soft}>{t.known + t.learning} von {t.total} gelernt</T>
+              </Row>
+              <TallyBar t={t} />
+            </View>
+          ))}
+        </Card>
+        <T variant="small" color={c.soft} style={{ marginLeft: 4 }}>„Am Lernen“ heißt: Das Wort ist in deiner Wiederholung. „Sicher“ wird es, wenn du es über mehrere Wochen gewusst hast.</T>
+      </View>
+      <View style={{ gap: 8 }}>
+        <T variant="heading" style={{ marginLeft: 4, marginTop: 12 }}>Verlauf</T>
+        <Card style={{ gap: 16 }}>
+          {days.length === 0 && <T color={c.soft}>Hier erscheinen die Wörter, die du liest und wiederholst, Tag für Tag.</T>}
+          {days.map((d) => (
+            <View key={d.day} style={{ gap: 8 }}>
+              <Row style={{ justifyContent: 'space-between' }}>
+                <T variant="label">{dayLabel(d.day)}</T>
+                <T variant="small" color={c.soft}>{d.words.length} {d.words.length === 1 ? 'Wort' : 'Wörter'}</T>
+              </Row>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+                {d.words.slice(0, 24).map((w) => {
+                  const info = lookupWord(w.hanzi);
+                  return (
+                    <PressableScale key={w.hanzi} label={`${w.hanzi}${info ? `, ${info.pinyin}` : ''}, ${w.status === 'known' ? 'sicher' : 'am Lernen'}`}
+                      onPress={() => setSheet({ w: w.hanzi, p: info?.pinyin ?? '', l: info?.level })}
+                      style={{ minHeight: 48, minWidth: 48, paddingHorizontal: 10, borderRadius: 12, alignItems: 'center', justifyContent: 'center',
+                        backgroundColor: w.status === 'known' ? c.jadeBg : c.goldBg }}>
+                      <Text style={{ fontFamily: zh[500], fontSize: hz(22), lineHeight: hz(30), color: c.ink }}>{w.hanzi}</Text>
+                    </PressableScale>
+                  );
+                })}
+                {d.words.length > 24 && <T variant="small" color={c.soft} style={{ alignSelf: 'center', marginLeft: 4 }}>und {d.words.length - 24} weitere</T>}
+              </View>
+            </View>
+          ))}
+        </Card>
+      </View>
+      <WordSheet token={sheet} onClose={() => setSheet(null)} />
+    </>
   );
 }
 
@@ -57,6 +124,8 @@ export default function Me() {
         <View style={{ width: 1, backgroundColor: c.line }} />
         <Stat value={known} label="Wörter sicher" icon="check-decagram" color={c.jade} />
       </Card>
+
+      <Vocabulary />
 
       <Section title="Lernen">
         <Setting title="Meine HSK-Stufe" hint={levelHint}>

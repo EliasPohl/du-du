@@ -6,6 +6,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 ## Unveröffentlicht
 
 ### Neu
+- **Lernstand der Wörter:** Unter „Wörter“ siehst du für jede HSK-Stufe, wie viele Wörter sicher sitzen, am Lernen sind und noch offen. Ein Antippen zeigt genau diese Wörter. Unter „Stand“ gibt es den Wortschatz je Stufe und einen Verlauf, welche Wörter du an welchem Tag geübt hast.
 - **Zwischen den Tabs wischen:** Lesen, Wörter und Stand wechselst du jetzt auch mit einem Wisch zur Seite. Die Markierung in der Leiste wandert mit. Im Browser bleibt es beim Antippen. Braucht die neue APK. (ADR 0007)
 - **Feedback geben:** Unter „Stand“ → „Feedback geben“ schreibst oder diktierst du, was dir auffällt, und schickst es per Nachricht oder direkt als Eintrag ins Projekt. Nichts wird ohne Antippen gesendet.
 - **Web-Version fürs iPhone:** Dúdu läuft auch im Browser unter eliaspohl.github.io/du-du und lässt sich in Safari zum Home-Bildschirm hinzufügen. Dort gibt es oben rechts einen Feedback-Knopf.
@@ -24,6 +25,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Icon und Startbildschirm:** rotes Siegel mit 读. (ADR 0004)
 
 ### Geändert
+- **Themen als Kacheln:** Die Wortliste beginnt mit einer Übersicht aller Themen als Kacheln mit Symbol, Wortzahl und Fortschrittsbalken. Antippen öffnet die Wörter des Themas, Zurück (auch die Android-Taste) führt zur Übersicht.
+- **Dezenteres Drücken:** Knöpfe und Zeilen tönen sich beim Drücken nur leicht und geben kaum nach, statt deutlich zu schrumpfen und blass zu werden.
 - **HSK 5:** 10 weitere Texte der Familie Wang (Café, Opa im Krankenhaus, Betrugsanruf, Umzug aufs Land, Fotografieren lernen, Neujahrsvorsätze, Weihnachten in Deutschland, Badminton, Heiratsantrag, Silvesteressen), jetzt 20 Texte, mit Quiz und Aufnahmen in beiden Stimmen.
 - **HSK 4:** 10 neue Texte der Familie Wang (Pendeln, Paketdienst, Ferienjob, Zahnschmerzen, Opa im Bus, Zugtickets kaufen, verlorene Geldbörse, Mülltrennung, Oma lernt das Handy, Fremdenführer), jetzt 20 Texte, mit Quiz und Aufnahmen in beiden Stimmen.
 - **HSK 3:** 10 neue Texte der Familie Wang (Schwimmen lernen, Handy kaputt, Peking-Oper, Oma tanzt, Marathon-Helfer, Kung-Fu, Verlaufen, Wettervorhersage, Hotpot, Wohnung mieten), jetzt 20 Texte, mit Quiz und Aufnahmen in beiden Stimmen.
