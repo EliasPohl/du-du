@@ -38,6 +38,11 @@ const SEAL_OVERRIDE: Record<string, string> = {
   'h1-zao-shang': '早', 'h2-xue-zuo-cai': '饺', 'h2-ba-ba-de-gong-zuo': '工', 'h3-zhao-gong-zuo': '找',
   'h3-gan-mao': '冷', 'h4-zhuang-xiu': '装', 'h4-hui-lao-jia': '乡', 'h4-zhong-zhi-wu': '植',
   'h1-ye-ye-nai-nai': '奶', 'h1-mao-zai-na-li': '猫',
+  // Jedes Siegel nur einmal (Test in data.test.ts): bei Gleichstand bekommt der spätere Text ein anderes Zeichen seines Titels.
+  'h2-ban-jia': '搬', 'h2-tian-qi': '下', 'h2-wan-hui': '晚', 'h2-kao-shi': '考', 'h3-mi-lu': '迷',
+  'h4-wang-shang-gou-wu': '购', 'h4-dang-dao-you': '导', 'h4-shu-jia-da-gong': '暑', 'h4-du-che': '堵', 'h4-ya-teng': '牙',
+  'h4-jiao-nai-nai': '教', 'h5-tai-feng': '台', 'h5-nian-ye-fan': '夜', 'h5-bo-wu-guan': '博', 'h5-xue-she-ying': '摄',
+  'h5-sheng-dan-jie': '诞', 'h5-yu-mao-qiu': '羽', 'h5-qiu-hun': '求', 'h5-pian-zi': '骗', 'h5-ka-fei-guan': '咖',
 };
 const SEAL_SKIP = new Set(['了', '的', '吗', '呢', '吧']);
 const HAN = /^\p{Script=Han}$/u;
