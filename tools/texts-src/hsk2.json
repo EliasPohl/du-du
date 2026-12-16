@@ -642,5 +642,637 @@
         "answer": 1
       }
     ]
+  },
+  {
+    "id": "h2-xue-qi-che",
+    "level": 2,
+    "theme": "verkehr",
+    "series": "wang",
+    "title": {
+      "zh": "学 骑 自行车",
+      "de": "Fahrradfahren lernen"
+    },
+    "names": [
+      "小月"
+    ],
+    "sentences": [
+      {
+        "zh": "小月 一直 想 学 骑 自行车 。",
+        "de": "Xiaoyue wollte schon lange Fahrradfahren lernen."
+      },
+      {
+        "zh": "星期六 ， 爸爸 带 她 去 公园 练习 。",
+        "de": "Am Samstag geht Papa mit ihr zum Üben in den Park."
+      },
+      {
+        "zh": "她 很 怕 ， 骑 得 也 很 慢 。",
+        "de": "Sie hat Angst und fährt sehr langsam."
+      },
+      {
+        "zh": "爸爸 在 后边 说 ： “ 别 怕 ， 看 前边 ！ ”",
+        "de": "Papa sagt von hinten: „Keine Angst, schau nach vorn!“"
+      },
+      {
+        "zh": "她 练习 了 一 个 下午 ， 越 骑 越 快 。",
+        "de": "Sie übt den ganzen Nachmittag und fährt immer schneller."
+      },
+      {
+        "zh": "后来 ， 爸爸 放开 了 手 ， 她 自己 骑 了 很 远 。",
+        "de": "Später lässt Papa los, und sie fährt allein ein weites Stück."
+      },
+      {
+        "zh": "小月 大声 说 ： “ 我 会 骑 自行车 了 ！ ”",
+        "de": "Xiaoyue ruft laut: „Ich kann Fahrrad fahren!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wo üben sie?",
+        "options": [
+          "im Park",
+          "in der Schule",
+          "auf der Straße"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was ruft Papa?",
+        "options": [
+          "Keine Angst!",
+          "Schneller!",
+          "Halt an!"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h2-chao-shi",
+    "level": 2,
+    "theme": "einkaufen",
+    "series": "wang",
+    "title": {
+      "zh": "去 超市",
+      "de": "Im Supermarkt"
+    },
+    "names": [
+      "王明"
+    ],
+    "sentences": [
+      {
+        "zh": "周末 ， 妈妈 让 王明 去 超市 买 东西|dōng~xi 。",
+        "de": "Am Wochenende schickt Mama Wang Ming zum Einkaufen in den Supermarkt."
+      },
+      {
+        "zh": "她 给 王明 发 了 一 个 短信 ： 鸡蛋 、 牛奶 、 面包 。",
+        "de": "Sie schickt ihm eine Nachricht: Eier, Milch, Brot."
+      },
+      {
+        "zh": "超市 里 人 很 多 ， 要 排队 。",
+        "de": "Im Supermarkt sind viele Leute, man muss anstehen."
+      },
+      {
+        "zh": "王明 买 了 鸡蛋 、 牛奶 和 面包 ， 一共 八十 块 。",
+        "de": "Wang Ming kauft Eier, Milch und Brot, zusammen achtzig Yuan."
+      },
+      {
+        "zh": "他 用 手机 给 钱 ， 非常 方便 。",
+        "de": "Er bezahlt mit dem Handy, das ist sehr praktisch."
+      },
+      {
+        "zh": "回家 的 路上 ， 他 又 买 了 一 瓶 水 。",
+        "de": "Auf dem Heimweg kauft er noch eine Flasche Wasser."
+      },
+      {
+        "zh": "妈妈 说 ： “ 都 买 对 了 ， 谢谢 你 ！ ”",
+        "de": "Mama sagt: „Alles richtig gekauft, danke dir!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was kostet der Einkauf?",
+        "options": [
+          "achtzig Yuan",
+          "achtzehn Yuan",
+          "hundert Yuan"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wie bezahlt Wang Ming?",
+        "options": [
+          "bar",
+          "mit dem Handy",
+          "mit Karte"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h2-tou-teng",
+    "level": 2,
+    "theme": "koerper",
+    "series": "wang",
+    "title": {
+      "zh": "头 疼",
+      "de": "Kopfschmerzen"
+    },
+    "names": [
+      "王明"
+    ],
+    "sentences": [
+      {
+        "zh": "星期一 早上 ， 王明 觉得 头 很 疼 。",
+        "de": "Am Montagmorgen hat Wang Ming starke Kopfschmerzen."
+      },
+      {
+        "zh": "妈妈 说 ： “ 你 今天 别 去 上学 了 ， 我们 去 看病 吧 。 ”",
+        "de": "Mama sagt: „Geh heute nicht zur Schule, wir gehen zum Arzt.“"
+      },
+      {
+        "zh": "医生 问 他 ： “ 你 怎么 了 ？ ”",
+        "de": "Der Arzt fragt ihn: „Was fehlt dir?“"
+      },
+      {
+        "zh": "王明 说 ： “ 我 头 疼 ， 也 不 想 吃饭 。 ”",
+        "de": "Wang Ming sagt: „Ich habe Kopfschmerzen und keinen Appetit.“"
+      },
+      {
+        "zh": "医生 检查 了 一下 ， 说 ： “ 不 是 大 问题 ， 你 太 累 了 。 ”",
+        "de": "Der Arzt untersucht ihn und sagt: „Nichts Schlimmes, du bist nur zu müde.“"
+      },
+      {
+        "zh": "他 给 王明 开 了 一些 药 ， 让 他 多 喝 水 、 多 休息 。",
+        "de": "Er verschreibt Wang Ming etwas Medizin und sagt, er soll viel trinken und sich ausruhen."
+      },
+      {
+        "zh": "两 天 以后 ， 王明 的 头 不 疼 了 。",
+        "de": "Zwei Tage später sind die Kopfschmerzen weg."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was fehlt Wang Ming?",
+        "options": [
+          "Kopfschmerzen",
+          "Bauchschmerzen",
+          "Fieber"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Warum hat er Kopfschmerzen?",
+        "options": [
+          "Er ist zu müde.",
+          "Es ist zu kalt.",
+          "Er hat zu viel gegessen."
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h2-dong-wu-yuan",
+    "level": 2,
+    "theme": "natur",
+    "series": "wang",
+    "title": {
+      "zh": "动物园",
+      "de": "Im Zoo"
+    },
+    "names": [
+      "王明",
+      "小月"
+    ],
+    "glossary": {
+      "熊猫": "Panda"
+    },
+    "sentences": [
+      {
+        "zh": "今天 天气 很 好 ， 爸爸 带 孩子 们 去 动物园 。",
+        "de": "Heute ist schönes Wetter, Papa geht mit den Kindern in den Zoo."
+      },
+      {
+        "zh": "动物园 很 大 ， 里边 有 很 多 动物 。",
+        "de": "Der Zoo ist groß, es gibt viele Tiere."
+      },
+      {
+        "zh": "小月 最 喜欢 熊猫 ， 熊猫 一直 在 吃 东西|dōng~xi 。",
+        "de": "Xiaoyue mag die Pandas am liebsten, sie fressen die ganze Zeit."
+      },
+      {
+        "zh": "王明 喜欢 看 鸟 ， 有 的 鸟 是 红色 的 ， 有 的 是 蓝色 的 。",
+        "de": "Wang Ming schaut gern die Vögel an, manche sind rot, manche blau."
+      },
+      {
+        "zh": "中午 ， 他们 在 草地 上 吃 了 面包 。",
+        "de": "Mittags essen sie auf der Wiese Brot."
+      },
+      {
+        "zh": "下午 四 点 ， 他们 累 了 ， 就 坐 公交车 回家 。",
+        "de": "Um vier Uhr nachmittags sind sie müde und fahren mit dem Bus nach Hause."
+      },
+      {
+        "zh": "小月 说 ： “ 下次 我 还 想 来 ！ ”",
+        "de": "Xiaoyue sagt: „Nächstes Mal will ich wieder hin!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Welche Tiere mag Xiaoyue am liebsten?",
+        "options": [
+          "Pandas",
+          "Vögel",
+          "Fische"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wie fahren sie nach Hause?",
+        "options": [
+          "mit dem Bus",
+          "mit dem Taxi",
+          "mit der U-Bahn"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h2-xia-xue",
+    "level": 2,
+    "theme": "natur",
+    "series": "wang",
+    "title": {
+      "zh": "下雪 了",
+      "de": "Es schneit"
+    },
+    "names": [
+      "王明",
+      "小月"
+    ],
+    "sentences": [
+      {
+        "zh": "冬天 到 了 ， 天气 越来越 冷 。",
+        "de": "Der Winter ist da, es wird immer kälter."
+      },
+      {
+        "zh": "今天 早上 ， 外边 下雪 了 。",
+        "de": "Heute Morgen schneit es draußen."
+      },
+      {
+        "zh": "地上 、 树 上 都 是 白色 的 。",
+        "de": "Der Boden und die Bäume sind ganz weiß."
+      },
+      {
+        "zh": "小月 很 开心 ， 马上 穿 上 大衣 跑 出去 。",
+        "de": "Xiaoyue freut sich, zieht schnell den Mantel an und rennt hinaus."
+      },
+      {
+        "zh": "王明 和 小月 在 院子 里 跑 来 跑 去 。",
+        "de": "Wang Ming und Xiaoyue rennen im Hof hin und her."
+      },
+      {
+        "zh": "妈妈 在 门口 喊 ： “ 外边 很 冷 ， 快 回来 喝 热 茶 ！ ”",
+        "de": "Mama ruft an der Tür: „Draußen ist es kalt, kommt rein und trinkt heißen Tee!“"
+      },
+      {
+        "zh": "他们 回到 家里 ， 喝 了 热 茶 ， 真 舒服 。",
+        "de": "Sie gehen nach Hause und trinken heißen Tee, wie gemütlich."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Welche Jahreszeit ist es?",
+        "options": [
+          "Sommer",
+          "Herbst",
+          "Winter"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Was trinken sie danach?",
+        "options": [
+          "Tee",
+          "Milch",
+          "Kaffee"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h2-wen-lu",
+    "level": 2,
+    "theme": "orte",
+    "series": "wang",
+    "title": {
+      "zh": "问路",
+      "de": "Nach dem Weg fragen"
+    },
+    "names": [
+      "马克"
+    ],
+    "sentences": [
+      {
+        "zh": "马克 想 去 北京 的 一 个 公园 。",
+        "de": "Mark will in einen Park in Peking."
+      },
+      {
+        "zh": "他 找 不 到 路 ， 就 问 路边 的 一 位 老人 。",
+        "de": "Er findet den Weg nicht und fragt einen älteren Herrn am Straßenrand."
+      },
+      {
+        "zh": "“ 请问 ， 去 公园 怎么 走 ？ ”",
+        "de": "„Entschuldigung, wie komme ich zum Park?“"
+      },
+      {
+        "zh": "老人 说 ： “ 一直 往 前 走 ， 到 第二 个 路口 往 右 走 。 ”",
+        "de": "Der Mann sagt: „Immer geradeaus, an der zweiten Kreuzung rechts.“"
+      },
+      {
+        "zh": "“ 远 不 远 ？ ” “ 不 远 ， 走路 十 分钟 就 到 了 。 ”",
+        "de": "„Ist es weit?“ – „Nein, zu Fuß sind es zehn Minuten.“"
+      },
+      {
+        "zh": "马克 说 ： “ 谢谢 您 ！ ” 老人 说 ： “ 不客气 ！ ”",
+        "de": "Mark sagt: „Vielen Dank!“ Der Mann sagt: „Gern geschehen!“"
+      },
+      {
+        "zh": "十 分钟 以后 ， 马克 真的 到 了 公园 。",
+        "de": "Zehn Minuten später ist Mark tatsächlich am Park."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wen fragt Mark nach dem Weg?",
+        "options": [
+          "einen älteren Herrn",
+          "einen Polizisten",
+          "ein Kind"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wie lange geht man zu Fuß?",
+        "options": [
+          "fünf Minuten",
+          "zehn Minuten",
+          "zwanzig Minuten"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h2-wan-hui",
+    "level": 2,
+    "theme": "freizeit",
+    "series": "wang",
+    "title": {
+      "zh": "新年 晚会",
+      "de": "Das Neujahrsfest in der Schule"
+    },
+    "names": [
+      "小月"
+    ],
+    "sentences": [
+      {
+        "zh": "学校 要 举行 新年 晚会 ， 小月 要 唱歌 。",
+        "de": "Die Schule feiert ein Neujahrsfest, Xiaoyue soll singen."
+      },
+      {
+        "zh": "她 天天 在 家里 练习 。",
+        "de": "Sie übt jeden Tag zu Hause."
+      },
+      {
+        "zh": "晚会 那天 ， 爸爸 妈妈 都 来 了 。",
+        "de": "Am Tag des Festes kommen Papa und Mama."
+      },
+      {
+        "zh": "唱歌 以前 ， 小月 有些 怕 。",
+        "de": "Vor dem Singen hat Xiaoyue ein bisschen Angst."
+      },
+      {
+        "zh": "妈妈 说 ： “ 别 怕 ， 你 唱 得 很 好 ！ ”",
+        "de": "Mama sagt: „Keine Angst, du singst sehr schön!“"
+      },
+      {
+        "zh": "她 唱 完 以后 ， 大家 都 说 她 唱 得 真 好 。",
+        "de": "Nach ihrem Lied sagen alle, dass sie wirklich schön gesungen hat."
+      },
+      {
+        "zh": "小月 笑 了 ， 她 觉得 这 是 最 快乐 的 一 天 。",
+        "de": "Xiaoyue lacht, für sie ist es der schönste Tag."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was macht Xiaoyue beim Fest?",
+        "options": [
+          "singen",
+          "tanzen",
+          "malen"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wer kommt zum Fest?",
+        "options": [
+          "Papa und Mama",
+          "Oma und Opa",
+          "Mark"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h2-kao-shi",
+    "level": 2,
+    "theme": "arbeit",
+    "series": "wang",
+    "title": {
+      "zh": "考试",
+      "de": "Die Prüfung"
+    },
+    "names": [
+      "王明"
+    ],
+    "sentences": [
+      {
+        "zh": "下周 王明 有 英语 考试 。",
+        "de": "Nächste Woche hat Wang Ming eine Englischprüfung."
+      },
+      {
+        "zh": "这 几 天 ， 他 一直 在 复习 ， 很 晚 才 睡觉 。",
+        "de": "In diesen Tagen lernt er ständig und geht erst spät schlafen."
+      },
+      {
+        "zh": "妈妈 说 ： “ 别 太 累 了 ， 身体 最 重要 。 ”",
+        "de": "Mama sagt: „Überanstreng dich nicht, die Gesundheit ist das Wichtigste.“"
+      },
+      {
+        "zh": "考试 那天 ， 题 不 难 ， 他 很 快 就 写 完 了 。",
+        "de": "Am Prüfungstag sind die Aufgaben nicht schwer, er ist schnell fertig."
+      },
+      {
+        "zh": "一 周 以后 ， 老师 说 他 考 了 九十五 分 。",
+        "de": "Eine Woche später sagt der Lehrer, dass er 95 Punkte hat."
+      },
+      {
+        "zh": "王明 非常 高兴 ， 回家 马上 告诉|gào~su 了 爸爸 妈妈 。",
+        "de": "Wang Ming freut sich sehr und erzählt es gleich zu Hause seinen Eltern."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Welche Prüfung hat Wang Ming?",
+        "options": [
+          "Englisch",
+          "Chinesisch",
+          "Mathe"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wie viele Punkte hat er?",
+        "options": [
+          "85",
+          "95",
+          "100"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h2-ye-ye-yun-dong",
+    "level": 2,
+    "theme": "koerper",
+    "series": "wang",
+    "title": {
+      "zh": "爷爷 的 运动",
+      "de": "Opa bleibt fit"
+    },
+    "names": [
+      "王明"
+    ],
+    "sentences": [
+      {
+        "zh": "爷爷 七十 岁 了 ， 可是 身体 非常 健康 。",
+        "de": "Opa ist siebzig, aber sehr gesund."
+      },
+      {
+        "zh": "他 天天 早上 六 点 起床 ， 去 公园 运动 。",
+        "de": "Jeden Morgen steht er um sechs auf und macht Sport im Park."
+      },
+      {
+        "zh": "公园 里 有 很 多 老人 ， 有 的 打球 ， 有 的 唱歌 。",
+        "de": "Im Park sind viele ältere Leute, manche spielen Ball, manche singen."
+      },
+      {
+        "zh": "爷爷 说 ： “ 运动 对 身体 好 ， 也 让 人 心情 好 。 ”",
+        "de": "Opa sagt: „Sport ist gut für den Körper und macht gute Laune.“"
+      },
+      {
+        "zh": "这个 周末 ， 王明 也 跟 爷爷 去 了 公园 。",
+        "de": "Dieses Wochenende geht Wang Ming mit Opa in den Park."
+      },
+      {
+        "zh": "他们 走 了 一 个 小时 ， 王明 累 了 ， 爷爷 还 不 累 。",
+        "de": "Sie gehen eine Stunde, Wang Ming ist müde, Opa aber noch nicht."
+      },
+      {
+        "zh": "王明 说 ： “ 爷爷 ， 您 比 我 还 年轻 ！ ”",
+        "de": "Wang Ming sagt: „Opa, du bist ja jünger als ich!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wann steht Opa auf?",
+        "options": [
+          "um sechs",
+          "um sieben",
+          "um acht"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wer ist zuerst müde?",
+        "options": [
+          "Opa",
+          "Wang Ming",
+          "beide"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h2-ma-ke-de-duan-xin",
+    "level": 2,
+    "theme": "sprache",
+    "series": "wang",
+    "title": {
+      "zh": "马克 的 短信",
+      "de": "Nachricht von Mark"
+    },
+    "names": [
+      "王明",
+      "马克"
+    ],
+    "sentences": [
+      {
+        "zh": "马克 回国 以后 ， 给 王明 发 了 一 个 短信 。",
+        "de": "Nach seiner Heimreise schickt Mark Wang Ming eine Nachricht."
+      },
+      {
+        "zh": "“ 王明 ， 你 好 ！ 我 已经 到 家 了 。 ”",
+        "de": "„Hallo Wang Ming! Ich bin schon zu Hause.“"
+      },
+      {
+        "zh": "“ 我 很 想 你们 ， 也 很 想 中国 菜 。 ”",
+        "de": "„Ich vermisse euch sehr, und auch das chinesische Essen.“"
+      },
+      {
+        "zh": "“ 现在 我 在 大学 里 教|jiāo 朋友 们 说 汉语 。 ”",
+        "de": "„Jetzt bringe ich an der Uni Freunden Chinesisch bei.“"
+      },
+      {
+        "zh": "“ 他们 觉得 汉字 很 难 ， 可是 很 有意思 。 ”",
+        "de": "„Sie finden Schriftzeichen schwer, aber sehr interessant.“"
+      },
+      {
+        "zh": "“ 明年 夏天 我 还 去 中国 ， 我们 再 见面 吧 ！ ”",
+        "de": "„Nächsten Sommer komme ich wieder nach China, dann sehen wir uns!“"
+      },
+      {
+        "zh": "王明 马上 回 了 短信 ： “ 太 好 了 ， 我 等 你 ！ ”",
+        "de": "Wang Ming antwortet sofort: „Super, ich warte auf dich!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was vermisst Mark?",
+        "options": [
+          "das chinesische Essen",
+          "den Tee",
+          "das Wetter"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wann kommt Mark wieder?",
+        "options": [
+          "im Sommer",
+          "im Winter",
+          "im Frühling"
+        ],
+        "answer": 0
+      }
+    ]
   }
 ]

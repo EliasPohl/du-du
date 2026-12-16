@@ -23,6 +23,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Icon und Startbildschirm:** rotes Siegel mit 读. (ADR 0004)
 
 ### Geändert
+- **HSK 2:** 10 neue Texte der Familie Wang (Fahrradfahren lernen, Supermarkt, Kopfschmerzen, Zoo, Schnee, nach dem Weg fragen, Schulfest, Englischprüfung, Opa bleibt fit, Nachricht von Mark), jetzt 20 Texte, mit Quiz und Aufnahmen in beiden Stimmen.
 - **HSK 1:** 10 neue Texte der Familie Wang (Bibliothek, Kino, Oma und Opa, Ballspielen, ein Sonntag, das neue Handy, Restaurant, die verschwundene Katze, Flughafen, Neujahr), jetzt 20 Texte, jeweils mit Quiz und Aufnahmen in beiden Stimmen.
 - **HSK 5:** 10 neue Texte der Familie Wang (Kündigung, neue Nachbarn, Mondfest, Taifun, Kalligrafie, Allergie, Museum, Sofakauf, Papas Führerschein, Peking-Ente), jeweils mit Quiz und Aufnahmen in beiden Stimmen.
 - **Deutlich kleinere App:** Die APK enthält nur noch, was echte Handys brauchen, und die Aufnahmen sind platzsparender gespeichert (Opus). Gemessen: 51 statt 112 MB.
