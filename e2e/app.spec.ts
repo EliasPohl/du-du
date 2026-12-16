@@ -212,6 +212,19 @@ test('Vorlesen nutzt die mitgelieferte Aufnahme', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('Wort antippen spielt seinen Abschnitt der Wort-Aufnahme', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page);
+  await page.goto('/lesson/h1-wang-jia');
+  await expect(page.getByText('王明的家').first()).toBeVisible();
+  const audio = page.waitForRequest((r) => /audio\/f\/.*words/.test(r.url()));
+  await page.getByRole('button', { name: '家, jiā', exact: true }).first().click();
+  await audio;
+  await page.getByRole('button', { name: 'Anhören', exact: true }).click();
+  await page.waitForTimeout(800);
+  expect(errors).toEqual([]);
+});
+
 test('Mitlesen: beim Vorlesen wird das gesprochene Wort markiert', async ({ page }) => {
   const errors = watchErrors(page);
   await onboard(page);

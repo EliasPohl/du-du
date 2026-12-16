@@ -42,3 +42,9 @@ Bisher las die Stimme des Handys (expo-speech). Sie klingt je nach Gerät sehr u
 - **Entscheidung:** Nur noch eine Aufnahme je Satz. „Langsam“ spielt sie mit `playbackRate` = Einstellung (0,5 / 0,7 / 0,85) und `shouldCorrectPitch` ab (Android: Media3 mit Sonic, Web: `preservesPitch`). Wie Du Chinese und Pleco, die Tempo ebenfalls über das Abspielen regeln.
 - **Folgen:** rund 11 MB weniger bei 70 Texten, jeder neue Text kostet nur noch etwa 0,15 MB. Mitlesen nutzt die Zeitmarken der normalen Aufnahme: Sie sind Positionen in der Datei und gelten bei jedem Tempo. `audio-timing.ts` halb so groß.
 - **Offen:** Klang der Dehnung auf einem echten Android-Gerät anhören.
+
+## Nachtrag 16.12.2026: Wort-Aufnahmen als eine Datei je Stimme
+- **Anlass:** Jede Wort-Aufnahme war ein eigenes Modul im Hermes-Bundle (rund 285 Byte je Eintrag, 0,52 MB für 1.053 Wörter je Stimme). Mit 20 Texten je Stufe hätte das Bundle das Budget von 7 MB gerissen.
+- **Entscheidung:** `make-audio.py` legt die einzelnen Wort-Aufnahmen zusätzlich zu einer Datei `words.ogg` je Stimme zusammen (Opus, gleiche Bitrate, 250 ms Stille vor und nach jedem Wort). `WORD_AT` kennt Anfang und Ende jedes Worts. Die App springt an den Anfang, spielt und hält am Ende an. Das ist das übliche Audio-Sprite-Verfahren von Spielen und Lern-Apps.
+- **Folgen:** Bundle 6,32 statt 6,83 MB, neue Wörter kosten im Bundle fast nichts mehr. Die Einzeldateien bleiben nur als Zwischenstand im Werkzeug (Cache). `check-audio.mjs` prüft, dass die Datei zu den aktuellen Wörtern passt (Schlüssel aus Bitrate, Abstand und Hash jeder Aufnahme), `tools/sprite-data.test.mjs`, dass sich keine Bereiche überlappen.
+- **Offen:** Genauigkeit des Springens auf einem echten Android-Gerät prüfen (Opus-Seek, Abstand 250 ms als Puffer).

@@ -35,7 +35,17 @@ for (const v of conf.voices) {
     if (!it) problems.push(`${v.id} fehlt: ${key}`);
     else if (it.hash !== h) problems.push(`${v.id} veraltet: ${key}`);
     else if (!existsSync(`assets/audio/${v.id}/${it.file}`)) problems.push(`${v.id} Datei fehlt: ${it.file}`);
-    else if (!index.includes(`assets/audio/${v.id}/${it.file}'`)) problems.push(`${v.id} nicht in audio-index.ts: ${it.file}`);
+    else if (!key.startsWith('w/') && !index.includes(`assets/audio/${v.id}/${it.file}'`)) problems.push(`${v.id} nicht in audio-index.ts: ${it.file}`);
+  }
+  // Wörter: eine Sammeldatei je Stimme (make-audio.py, build_sprite). Schlüssel wie dort berechnet.
+  const words = [...want.keys()].filter((k) => k.startsWith('w/')).map((k) => [k.slice(2), want.get(k)]);
+  const spriteKey = createHash('sha1').update(JSON.stringify([conf.bitrate, 250, words])).digest('hex');
+  const spath = `assets/audio/${v.id}/sprite.json`;
+  const sprite = existsSync(spath) ? JSON.parse(readFileSync(spath, 'utf8')) : null;
+  if (sprite?.key !== spriteKey || !existsSync(`assets/audio/${v.id}/words.ogg`)) problems.push(`${v.id} Wort-Sammeldatei veraltet (make-audio.py)`);
+  else {
+    if (!index.includes(`assets/audio/${v.id}/words.ogg'`)) problems.push(`${v.id} words.ogg nicht in audio-index.ts`);
+    if (words.some(([w]) => !index.includes(`'${w}': [${sprite.at[w]?.[0]}, ${sprite.at[w]?.[1]}]`))) problems.push(`${v.id} Wort-Zeiten in audio-index.ts veraltet`);
   }
   for (const key of Object.keys(manifest.items)) if (!want.has(key)) problems.push(`${v.id} übrig: ${key}`);
   // Mitlesen: Zeitmarken müssen zur aktuellen Aufnahme passen (tools/audio/make-timing.py).

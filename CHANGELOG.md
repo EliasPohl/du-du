@@ -50,6 +50,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- **Wort-Aufnahmen als eine Datei je Stimme** (Audio-Sprite mit Zeitbereichen statt 2.100 Einzeldateien): Hermes-Bundle 6,3 statt 6,8 MB. (ADR 0005)
 - Workflow „APK-Größe messen“: lädt die neueste APK von EAS und zeigt die Aufteilung.
 - `tools/audio/`: Aufnahmen erzeugen (Kokoro über sherpa-onnx), Lesart aus unserem Pinyin erzwingen, Gegenprüfung per Spracherkennung. `tools/check-audio.mjs` in content:check.
 - Lesart im Quelltext erzwingbar (`种|zhòng`), Test gegen Reste von `|` in den Daten; Test, dass Siegel je Stufe verschieden sind.

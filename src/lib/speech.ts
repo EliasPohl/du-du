@@ -1,7 +1,7 @@
 import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
 import * as Speech from 'expo-speech';
 
-import { SENTENCE_AUDIO, WORD_AUDIO } from './audio-index';
+import { SENTENCE_AUDIO, WORD_AT, WORD_SPRITE } from './audio-index';
 import { canPlayRecordings } from './can-play';
 import { SENTENCE_TIMING } from './audio-timing';
 import { parseTiming, slowPlaybackRate, wordAt } from './timing';
@@ -11,6 +11,10 @@ const LANG = 'zh-CN';
 let voiceId: string | undefined;
 let checked = false;
 let player: AudioPlayer | null = null;
+/** Quelle, die der Spieler gerade geladen hat: Bei der Wort-Sammeldatei wird nur gesprungen, nicht neu geladen. */
+let loaded: number | null = null;
+/** Zählt Wiedergaben, damit ein verspäteter Sprung keine abgebrochene Wiedergabe startet. */
+let playId = 0;
 let sub: { remove(): void } | null = null;
 let doneCb: (() => void) | undefined;
 /** Mitlesen: meldet das gerade gesprochene Wort (Index im Satz) oder null. */
@@ -43,26 +47,43 @@ export function speak(text: string, opts: { rate?: number; onDone?: () => void }
   });
 }
 
-function playAsset(src: number, rate: number, onDone?: () => void, onTime?: (sec: number) => void): boolean {
-  if (!canPlayRecordings()) return false;
+/**
+ * Spielt eine Aufnahme. Mit `range` (ms) nur diesen Ausschnitt: für Wörter aus der Sammeldatei.
+ * Das Ende erkennt die Positionsabfrage (alle 80 ms); 250 ms Stille nach jedem Wort fangen das auf.
+ */
+function playAsset(
+  src: number, rate: number, onDone?: () => void, onTime?: (sec: number) => void, range?: [number, number],
+): boolean {
   try {
     stopSpeaking();
-    if (player) player.replace(src);
-    else player = createAudioPlayer(src, { updateInterval: 80 });
+    if (!player) player = createAudioPlayer(src, { updateInterval: 80 });
+    else if (loaded !== src) player.replace(src);
+    loaded = src;
     const p = player;
+    const id = ++playId;
     doneCb = onDone;
-    sub = p.addListener('playbackStatusUpdate', (s) => {
-      if (!s.didJustFinish) { if (s.playing) onTime?.(s.currentTime); return; }
+    const finish = () => {
       const cb = doneCb;
       doneCb = undefined;
       sub?.remove();
       sub = null;
       cb?.();
+    };
+    // Erst nach einer Position im Ausschnitt aufs Ende achten: Meldungen von vor dem Sprung zählen nicht.
+    let inRange = !range;
+    sub = p.addListener('playbackStatusUpdate', (s) => {
+      if (range) {
+        const ms = s.currentTime * 1000;
+        if (!inRange && ms >= range[0] - 100 && ms < range[1]) inRange = true;
+        if (inRange && s.playing && ms >= range[1]) { p.pause(); finish(); return; }
+      }
+      if (!s.didJustFinish) { if (s.playing) onTime?.(s.currentTime); return; }
+      finish();
     });
     p.shouldCorrectPitch = true;
     p.setPlaybackRate(rate, 'high');
-    p.seekTo(0);
-    p.play();
+    const start = range ? range[0] / 1000 : 0;
+    void p.seekTo(start).then(() => { if (id === playId) p.play(); }, () => { if (id === playId) p.play(); });
     return true;
   } catch {
     return false;
@@ -98,14 +119,16 @@ export function speakSentence(
 
 /** Liest ein einzelnes Wort: Aufnahme, wenn das Wort in einem Text vorkommt, sonst die Gerätestimme. */
 export function speakWord(hanzi: string, onDone?: () => void) {
-  const a = WORD_AUDIO[getState().settings.voice]?.[hanzi];
-  if (a !== undefined && playAsset(a, 1, onDone)) return;
+  const voice = getState().settings.voice;
+  const at = WORD_AT[voice]?.[hanzi];
+  if (at && playAsset(WORD_SPRITE[voice], 1, onDone, undefined, at)) return;
   speak(hanzi, { rate: 0.7, onDone });
 }
 
 
 /** Hält jede Wiedergabe an. Rückrufe laufen danach nicht mehr. */
 export function stopSpeaking() {
+  playId++;
   doneCb = undefined;
   wordCb?.(null);
   wordCb = undefined;
