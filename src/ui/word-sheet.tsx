@@ -12,7 +12,7 @@ import { themeIcon } from './theme-icons';
 const STATUS = { new: 'neu', learning: 'wird gelernt', known: 'bekannt' } as const;
 
 /** Wort-Popup: Pinyin, Bedeutung, Stufe, Themen, Vorlesen, Merken. */
-export function WordSheet({ token, onClose }: { token: TextToken | null; onClose: () => void }) {
+export function WordSheet({ token, onClose, textId }: { token: TextToken | null; onClose: () => void; textId?: string }) {
   const { c, hz } = useTheme();
   const card = useApp((s) => (token ? s.cards[token.w] : undefined));
   const starred = useApp((s) => (token ? s.starred.includes(token.w) : false));
@@ -45,7 +45,7 @@ export function WordSheet({ token, onClose }: { token: TextToken | null; onClose
           <Button title="Anhören" icon="volume-high" kind="secondary" style={{ flex: 1 }} onPress={() => speakWord(token.w)} />
           {!token.name && (
             <Button title={starred ? 'Gemerkt' : 'Merken'} icon={starred ? 'star' : 'star-outline'} kind={starred ? 'primary' : 'secondary'} style={{ flex: 1 }}
-              onPress={() => actions.toggleStar(token.w)} />
+              onPress={() => actions.toggleStar(token.w, textId)} />
           )}
         </Row>
       </View>

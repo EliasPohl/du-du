@@ -36,3 +36,18 @@ export function pickNextText(texts: readonly ReadingText[], opts: PickOptions): 
   }
   return null;
 }
+
+/**
+ * Wörter, die nach dem Siegel eines Textes in die Wiederholung kommen: alle Wörter auf der Stufe des Textes
+ * oder darüber, dazu Wörter mit eigener Erklärung. Keine Namen, keine leichteren Wörter, keine Doppelten.
+ */
+export function wordsToReview(text: ReadingText): string[] {
+  const out: string[] = [];
+  for (const s of text.sentences) {
+    for (const t of s.words) {
+      if (!t.p || t.name || out.includes(t.w)) continue;
+      if (t.g || t.l == null || t.l >= text.level) out.push(t.w);
+    }
+  }
+  return out;
+}

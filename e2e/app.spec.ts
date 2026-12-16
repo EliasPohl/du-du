@@ -37,7 +37,7 @@ test('Lesen: Pinyin, Übersetzung, Wort-Popup mit deutscher Bedeutung', async ({
   await expect(page.getByText('Ich heiße Wang Ming.')).toBeVisible();
   await page.getByText('猫', { exact: true }).first().click();
   await expect(page.getByText('Katze', { exact: true })).toBeVisible();
-  await expect(page.getByText(/HSK 2, wird gelernt/)).toBeVisible();
+  await expect(page.getByText(/HSK 2, neu/)).toBeVisible();
   await page.screenshot({ path: 'e2e/screens/lesson-word.png' });
   expect(errors).toEqual([]);
 });
@@ -115,6 +115,38 @@ test('Wörter: Suche auf Deutsch, Themenfilter, Merken und Wiederholen', async (
   await expect(page.getByText('māo')).toBeVisible();
   await page.getByText('Gewusst').click();
   await expect(page.getByText('Alles wiederholt!')).toBeVisible();
+  // Stern zurücknehmen entfernt das Wort wieder aus „Meine“.
+  await page.goto('/words');
+  await expect(page.getByText('Meine (1)')).toBeVisible();
+  await page.getByText('Meine (1)').click();
+  await page.getByRole('button', { name: 'Nicht mehr merken' }).first().click();
+  await expect(page.getByText('Meine (0)')).toBeVisible();
+  await expect(page.getByText('Noch keine eigenen Wörter')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('Wiederholen: vor und zurück springen, Übersprungene bleiben fällig', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page);
+  await page.goto('/words');
+  for (const q of ['Tee', 'Wasser']) {
+    await page.getByPlaceholder(/Suchen/).fill(q);
+    await page.getByRole('button', { name: 'Merken', exact: true }).first().click();
+  }
+  await page.goto('/review');
+  await expect(page.getByText('1 von 2')).toBeVisible();
+  await page.getByRole('button', { name: 'Wort überspringen' }).click();
+  await expect(page.getByText('2 von 2')).toBeVisible();
+  await page.getByRole('button', { name: 'Vorheriges Wort' }).click();
+  await expect(page.getByText('1 von 2')).toBeVisible();
+  await page.getByText('Aufdecken', { exact: true }).click();
+  await page.getByText('Gewusst').click();
+  await expect(page.getByText('2 von 2')).toBeVisible();
+  await page.getByRole('button', { name: 'Vorheriges Wort' }).click();
+  await expect(page.getByText('Schon bewertet: gewusst')).toBeVisible();
+  await page.getByRole('button', { name: 'Nächstes Wort' }).click();
+  await page.getByRole('button', { name: 'Wort überspringen' }).click();
+  await expect(page.getByText(/1 übersprungen/)).toBeVisible();
   expect(errors).toEqual([]);
 });
 
