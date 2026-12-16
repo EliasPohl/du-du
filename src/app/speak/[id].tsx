@@ -7,7 +7,7 @@ import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { sealChar, textById, TEXTS } from '@/lib/data';
 import { feedback, scoreAttempt, type Score, type SyllableStatus } from '@/lib/scoring';
-import { speak, stopSpeaking } from '@/lib/speech';
+import { speakSentence, stopSpeaking } from '@/lib/speech';
 import { actions, useApp } from '@/lib/store';
 import { isWord } from '@/lib/types';
 import { Button, Card, Icon, PressableScale, ProgressBar, Row, Stamp, success, T, tap } from '@/ui/kit';
@@ -150,8 +150,8 @@ export default function Speak() {
         <T color={c.soft} center>{sentence.de}</T>
         </Card>
         <Row>
-          <Button title="Anhören" icon="volume-high" kind="secondary" style={{ flex: 1 }} onPress={() => speak(plain, { rate: 0.95 })} />
-          <Button title="Langsam" icon="tortoise" kind="secondary" style={{ flex: 1 }} onPress={() => speak(plain, { rate: slowRate })} />
+          <Button title="Anhören" icon="volume-high" kind="secondary" style={{ flex: 1 }} onPress={() => speakSentence(text.id, i, plain)} />
+          <Button title="Langsam" icon="tortoise" kind="secondary" style={{ flex: 1 }} onPress={() => speakSentence(text.id, i, plain, { slow: true, slowRate })} />
         </Row>
 
         <View style={{ alignItems: 'center', justifyContent: 'center', height: 170 }}>
@@ -194,7 +194,7 @@ export default function Speak() {
             </View>
             <Row>
               <Button title="Mich anhören" icon="account-voice" kind="secondary" style={{ flex: 1 }} disabled={!recording} onPress={playMine} />
-              <Button title="Original" icon="volume-high" kind="secondary" style={{ flex: 1 }} onPress={() => speak(plain, { rate: slowRate })} />
+              <Button title="Original" icon="volume-high" kind="secondary" style={{ flex: 1 }} onPress={() => speakSentence(text.id, i, plain, { slow: true, slowRate })} />
             </Row>
           </Card></Animated.View>
         )}

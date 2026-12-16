@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "engine": "Kokoro v1.1-zh (Apache 2.0) über sherpa-onnx",
+  "voice": "kokoro-zh-57",
+  "sid": 57,
+  "speed": "1.0",
+  "slowSpeed": "0.7",
+  "wordSpeed": "0.85",
+  "bitrate": "32k"
+}

@@ -60,7 +60,7 @@
     "content": "node tools/build-vocab.mjs && node tools/build-texts.mjs",
     "icons": "node tools/make-icons.mjs",
     "test:coverage": "vitest run --coverage",
-    "content:check": "node tools/build-texts.mjs && git diff --exit-code -- assets/data/texts.json && node tools/check-font.mjs",
+    "content:check": "node tools/build-texts.mjs && git diff --exit-code -- assets/data/texts.json && node tools/check-font.mjs && node tools/check-audio.mjs",
     "build:web": "expo export --platform web --output-dir dist-web",
     "build:android-bundle": "expo export --platform android --output-dir dist-android",
     "e2e": "playwright test",

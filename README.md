@@ -63,4 +63,6 @@ die Spracherkennung des Handys (bei Google-Geräten ggf. online).
 Code: MIT. Vokabeln: complete-hsk-vocabulary (MIT), englische Bedeutungen aus CC-CEDICT (CC BY-SA 4.0), deutsche
 Bedeutungen aus [HanDeDict](https://github.com/gugray/HanDeDict) (CC BY-SA 2.0). `assets/data/vocab.json` steht deshalb
 unter CC BY-SA.
+Vorlese-Stimme: Aufnahmen erzeugt mit [Kokoro v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) (Apache 2.0) über [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (Apache 2.0), offline und vorab (`tools/audio/`). Fehlt eine Aufnahme, liest die Stimme des Handys.
+
 Schriften (SIL Open Font License): Figtree für lateinische Texte, Noto Serif SC für Schriftzeichen, verkleinert auf die Zeichen der App (`tools/subset-hanzi-font.py`, geprüft mit `tools/check-font.mjs`). Das Icon nutzt ebenfalls Noto Serif SC.

@@ -1,6 +1,7 @@
 # Positivliste: nur diese Dateien und Ordner kommen nach main (Release-Commit).
 # Neue Produktdateien hier bewusst eintragen. Tests, Werkzeuge und Wissen bleiben auf develop.
 src/app/
+src/lib/audio-index.ts
 src/lib/data.ts
 src/lib/days.ts
 src/lib/kv.ts

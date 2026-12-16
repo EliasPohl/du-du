@@ -108,3 +108,13 @@ test('Abschluss stempelt ein Siegel ins Siegelbuch', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+
+test('Vorlesen nutzt die mitgelieferte Aufnahme', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page);
+  await page.goto('/lesson/h1-wang-jia');
+  const audio = page.waitForRequest((r) => /\.m4a(\?|$)/.test(r.url()));
+  await page.getByRole('button', { name: 'Satz 1 anhören' }).click();
+  expect((await audio).url()).toMatch(/h1-wang-jia-0/);
+  expect(errors).toEqual([]);
+});

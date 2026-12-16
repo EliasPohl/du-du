@@ -22,3 +22,4 @@ Neueste oben. Format: Datum · Entscheidung · Warum · Status · Verweis.
 | 16.12.2026 | Schrift Figtree, Symbole Material Community Icons, Mikrofon antippen statt halten | ruhig, gut lesbar, Android-typisch; Halten ist für Ältere schwer | angenommen | [ADR 0004](../docs/adr/0004-gestaltung.md) |
 | 16.12.2026 | Song-Schrift für Zeichen, Siegel als Fortschritt, Stempel beim Abschluss | Charakter aus der Sache statt Baukasten-Look | angenommen | [ADR 0004](../docs/adr/0004-gestaltung.md) |
 | 16.12.2026 | Flächen statt Ränder, flache Knöpfe, Filter in Tusche, gleitende Auswahl | Material 3, ruhiger, weniger Baukasten-Look | angenommen | [ADR 0004](../docs/adr/0004-gestaltung.md) |
+| 16.12.2026 | Vorlese-Stimme als mitgelieferte Aufnahmen (Kokoro, Stimme 57), Handy-Stimme nur als Rückfall | natürlich, gleich auf jedem Gerät, offline, kostenlos | angenommen | [ADR 0005](../docs/adr/0005-vorlese-stimme.md) |
