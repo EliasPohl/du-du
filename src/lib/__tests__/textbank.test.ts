@@ -10,7 +10,8 @@ describe('pickNextText', () => {
   });
 
   it('fällt auf niedrigere Stufen zurück, wenn es keine Texte gibt', () => {
-    const t = pickNextText(TEXTS, { level: 6, read: new Set() });
+    const withoutSix = TEXTS.filter((x) => x.level < 6);
+    const t = pickNextText(withoutSix, { level: 6, read: new Set() });
     expect(t).not.toBeNull();
     expect(t!.level).toBeLessThan(6);
   });

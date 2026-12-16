@@ -1,0 +1,115 @@
+[
+  {
+    "id": "h6-jia-pu",
+    "level": 6,
+    "theme": "familie",
+    "series": "wang",
+    "title": { "zh": "爷爷 的 家谱", "de": "Opas Familienchronik" },
+    "names": ["王明", "小月"],
+    "glossary": { "家谱": "Familienchronik", "祖先": "Vorfahren", "亲戚": "Verwandte" },
+    "sentences": [
+      { "zh": "爷爷 退休 以后 ， 一直 有 一 个 心愿 ： 把 王 家 的 家谱 整理 出来|chū~lai 。", "de": "Seit Opa in Rente ist, hat er einen Herzenswunsch: die Familienchronik der Wangs zu ordnen." },
+      { "zh": "老 家谱 是 一百 多 年 前 写 的 ， 很多 地方 已经 看不清楚 了 。", "de": "Die alte Chronik wurde vor über hundert Jahren geschrieben, vieles ist kaum noch lesbar." },
+      { "zh": "他 给 各地 的 亲戚 打 电话 ， 仔细 地 确认 每 个 人 的 名字 。", "de": "Er ruft Verwandte im ganzen Land an und prüft jeden Namen genau nach." },
+      { "zh": "小月 觉得 这 件 事 很 有 意义 ， 主动 提出 帮 爷爷 把 资料 输入 电脑 。", "de": "Xiaoyue findet das sinnvoll und bietet an, Opas Unterlagen in den Computer einzugeben." },
+      { "zh": "在 整理 的 过程 中 ， 他们 发现 祖先 曾经 是 一 位 有名 的 医生 。", "de": "Beim Ordnen entdecken sie, dass ein Vorfahre ein bekannter Arzt war." },
+      { "zh": "爷爷 激动 地 说 ： “ 难怪 你 爸爸 从小 就 对 中医 感兴趣 ！ ”", "de": "Opa sagt aufgeregt: „Kein Wunder, dass sich dein Papa schon als Kind für chinesische Medizin interessiert hat!“" },
+      { "zh": "半 年 以后 ， 新 家谱 终于 完成 了 ， 爷爷 把 它 印 了 二十 本 。", "de": "Nach einem halben Jahr ist die neue Chronik fertig, Opa lässt zwanzig Exemplare drucken." },
+      { "zh": "春节 的 时候 ， 每 个 家庭 都 收到 了 一 本 ， 大家 都 非常 珍惜 。", "de": "Zum Frühlingsfest bekommt jede Familie eines, und alle halten es in Ehren." }
+    ],
+    "questions": [
+      { "q": "Was entdecken Opa und Xiaoyue?", "options": ["Ein Vorfahre war ein bekannter Arzt", "Die Familie stammt aus Peking", "Opa hatte einen Bruder"], "answer": 0 },
+      { "q": "Wie hilft Xiaoyue?", "options": ["Sie tippt die Unterlagen in den Computer", "Sie ruft die Verwandten an", "Sie druckt die Bücher"], "answer": 0 }
+    ]
+  },
+  {
+    "id": "h6-chuang-ye",
+    "level": 6,
+    "theme": "arbeit",
+    "series": "wang",
+    "title": { "zh": "王明 创业", "de": "Wang Ming gründet eine Firma" },
+    "names": ["王明", "马克"],
+    "sentences": [
+      { "zh": "王明 在 公司 工作 了 五 年 ， 一直 想 自己 创业 。", "de": "Wang Ming arbeitet seit fünf Jahren in einer Firma und will sich schon lange selbstständig machen." },
+      { "zh": "他 的 想法 是 开发 一 个 软件 ， 帮助 外国人 学习 汉语 。", "de": "Seine Idee ist eine Software, die Ausländern beim Chinesischlernen hilft." },
+      { "zh": "家里 人 的 意见 不 一致 ： 妈妈 担心 风险 太 大 ， 爸爸 却 很 支持 他 。", "de": "Die Familie ist sich uneinig: Mama fürchtet das Risiko, Papa unterstützt ihn." },
+      { "zh": "马克 听说 以后 ， 决定 跟 他 合作 ， 负责 内容 和 测试 。", "de": "Als Mark davon hört, will er mitmachen und kümmert sich um Inhalte und Tests." },
+      { "zh": "刚 开始 的 几 个 月 非常 辛苦 ， 他们 经常 工作 到 半夜 。", "de": "Die ersten Monate sind sehr hart, oft arbeiten sie bis Mitternacht." },
+      { "zh": "有 一 次 ， 投资 方 突然 改变 了 主意 ， 王明 差 一点 就 放弃 了 。", "de": "Einmal ändert der Geldgeber plötzlich seine Meinung, und Wang Ming gibt beinahe auf." },
+      { "zh": "爸爸 鼓励 他 说 ： “ 遇到 困难 很 正常 ， 关键 是 坚持 下去|xià~qu 。 ”", "de": "Papa ermutigt ihn: „Schwierigkeiten sind normal, entscheidend ist, dranzubleiben.“" },
+      { "zh": "一 年 以后 ， 软件 正式 上线 了 ， 第一 个 月 就 有 一万 多 个 用户 。", "de": "Ein Jahr später geht die Software online, im ersten Monat hat sie über zehntausend Nutzer." }
+    ],
+    "questions": [
+      { "q": "Was entwickelt Wang Ming?", "options": ["Eine Software zum Chinesischlernen", "Ein Restaurant", "Ein Spiel für Kinder"], "answer": 0 },
+      { "q": "Wer ist gegen die Firmengründung besorgt?", "options": ["Mama", "Papa", "Mark"], "answer": 0 }
+    ]
+  },
+  {
+    "id": "h6-dai-gou",
+    "level": 6,
+    "theme": "gefuehle",
+    "series": "wang",
+    "title": { "zh": "妈妈 和 小月 的 矛盾", "de": "Streit zwischen Mama und Xiaoyue" },
+    "names": ["小月"],
+    "sentences": [
+      { "zh": "小月 上 大学 以后 ， 和 妈妈 的 矛盾 越来越 多 。", "de": "Seit Xiaoyue studiert, gibt es immer mehr Streit mit Mama." },
+      { "zh": "妈妈 希望 她 将来 当 老师 ， 工作 稳定 ， 离 家 也 近 。", "de": "Mama möchte, dass sie Lehrerin wird, mit sicherem Job und nah bei der Familie." },
+      { "zh": "可是 小月 对 服装 设计 特别 感兴趣 ， 打算 毕业 后 去 上海|Shàng~hǎi 发展 。", "de": "Aber Xiaoyue liebt Modedesign und will nach dem Studium in Shanghai Fuß fassen." },
+      { "zh": "有 一 天 吃饭 时 ， 两 个 人 因为 这 件 事 吵 了 起来 。", "de": "Eines Tages beim Essen geraten die beiden deswegen in Streit." },
+      { "zh": "小月 哭 着 回 了 房间 ， 好 几 天 都 不 跟 妈妈 说话 。", "de": "Xiaoyue geht weinend in ihr Zimmer und redet tagelang nicht mit Mama." },
+      { "zh": "后来 ， 奶奶 分别 找 她们 聊天 ， 劝 她们 互相 理解 。", "de": "Später spricht Oma mit beiden einzeln und rät ihnen, einander zu verstehen." },
+      { "zh": "妈妈 慢慢 明白 ， 时代 不同 了 ， 女儿 有 自己 的 梦想 。", "de": "Mama begreift langsam, dass sich die Zeiten geändert haben und ihre Tochter eigene Träume hat." },
+      { "zh": "小月 也 体会 到 ， 妈妈 的 要求 其实 是 出于 关心 。", "de": "Auch Xiaoyue merkt, dass Mamas Wünsche eigentlich aus Sorge kommen." },
+      { "zh": "现在 ， 她们 学会 了 心平气和 地 沟通 ， 关系 比 以前 更 亲密 了 。", "de": "Jetzt reden sie ruhig miteinander, und ihr Verhältnis ist enger als früher." }
+    ],
+    "questions": [
+      { "q": "Welchen Beruf wünscht sich Mama für Xiaoyue?", "options": ["Lehrerin", "Ärztin", "Designerin"], "answer": 0 },
+      { "q": "Wer hilft den beiden, sich zu verstehen?", "options": ["Oma", "Papa", "Wang Ming"], "answer": 0 }
+    ]
+  },
+  {
+    "id": "h6-guo-nian-bian-hua",
+    "level": 6,
+    "theme": "zeit",
+    "series": "wang",
+    "title": { "zh": "过年 的 变化", "de": "Wie sich Neujahr verändert" },
+    "names": ["小月"],
+    "glossary": { "鞭炮": "Böller", "红包": "rotes Geldkuvert" },
+    "sentences": [
+      { "zh": "奶奶 常常 回忆 起 小时候 过年 的 情景 。", "de": "Oma erinnert sich oft daran, wie Neujahr in ihrer Kindheit war." },
+      { "zh": "那时候 生活 条件 差 ， 只有 过年 才能 穿 新 衣服 、 吃 上 肉 。", "de": "Damals lebte man einfach, nur zu Neujahr gab es neue Kleider und Fleisch." },
+      { "zh": "孩子 们 最 盼望 的 ， 就是 半夜 放 鞭炮 和 收 红包 。", "de": "Die Kinder freuten sich am meisten auf Böller um Mitternacht und rote Kuverts." },
+      { "zh": "如今 ， 很多 城市 禁止 放 鞭炮 ， 红包 也 变成 了 手机 上 的 转账 。", "de": "Heute sind Böller in vielen Städten verboten, und rote Kuverts sind Überweisungen auf dem Handy." },
+      { "zh": "有的 家庭 甚至 不 在 家 过年 ， 而是 全家 一起 出去 旅游 。", "de": "Manche Familien feiern gar nicht mehr zu Hause, sondern verreisen gemeinsam." },
+      { "zh": "奶奶 觉得 有些 可惜 ， 她 担心 传统 会 慢慢 消失 。", "de": "Oma findet das etwas schade, sie fürchtet, dass Traditionen langsam verschwinden." },
+      { "zh": "小月 却 认为 ， 形式 可以 改变 ， 最 重要 的 是 家人 团聚 。", "de": "Xiaoyue meint dagegen, die Form darf sich ändern, wichtig ist, dass die Familie zusammenkommt." },
+      { "zh": "今年 ， 她 特意 教|jiāo 奶奶 用 手机 发 红包 ， 奶奶 用 得 很 开心 。", "de": "Dieses Jahr bringt sie Oma extra bei, rote Kuverts per Handy zu verschicken, und Oma hat großen Spaß." }
+    ],
+    "questions": [
+      { "q": "Was gab es früher nur zu Neujahr?", "options": ["Neue Kleider und Fleisch", "Ein neues Handy", "Eine Reise"], "answer": 0 },
+      { "q": "Was ist für Xiaoyue am wichtigsten?", "options": ["Dass die Familie zusammenkommt", "Viele Böller", "Viel Geld"], "answer": 0 }
+    ]
+  },
+  {
+    "id": "h6-ma-ke-yin-xiang",
+    "level": 6,
+    "theme": "sprache",
+    "series": "wang",
+    "title": { "zh": "马克 的 中国 印象", "de": "Marks Eindrücke von China" },
+    "names": ["马克", "王明"],
+    "sentences": [
+      { "zh": "马克 来 中国 已经 三 年 了 ， 他 的 汉语 进步 得 很 快 。", "de": "Mark ist schon drei Jahre in China, sein Chinesisch wird schnell besser." },
+      { "zh": "刚 来 的 时候 ， 他 连 点菜 都 不 会 ， 只能 用 手 比划 。", "de": "Am Anfang konnte er nicht einmal bestellen und musste mit den Händen zeigen." },
+      { "zh": "最 让 他 头疼 的 是 声调 ， 他 常常 把 “ 买 ” 说成 “ 卖 ” 。", "de": "Am meisten Kopfzerbrechen machten ihm die Töne, oft sagte er „verkaufen“ statt „kaufen“." },
+      { "zh": "为了 提高 口语 ， 他 坚持 每天 跟 邻居 聊天 ， 还 参加 了 一 个 书法 班 。", "de": "Um besser zu sprechen, plaudert er täglich mit Nachbarn und besucht einen Kalligrafiekurs." },
+      { "zh": "他 觉得 中国 变化 特别 快 ， 几乎 每 个 月 都 有 新 的 东西|dōng~xi 出现 。", "de": "Er findet, China verändert sich sehr schnell, fast jeden Monat gibt es etwas Neues." },
+      { "zh": "不过 ， 他 最 欣赏 的 还是 中国人|Zhōng~guó~rén 的 热情 和 对 家庭 的 重视 。", "de": "Am meisten schätzt er aber die Herzlichkeit der Menschen und wie wichtig ihnen die Familie ist." },
+      { "zh": "最近 ， 一 家 杂志 邀请 他 写 一 篇 文章 ， 介绍 外国人 在 中国 的 生活 。", "de": "Neulich hat ihn eine Zeitschrift gebeten, einen Artikel über das Leben von Ausländern in China zu schreiben." },
+      { "zh": "王明 看 了 以后 开玩笑 说 ： “ 你 的 汉语 快 比 我 好 了 ！ ”", "de": "Wang Ming liest ihn und scherzt: „Dein Chinesisch ist bald besser als meins!“" }
+    ],
+    "questions": [
+      { "q": "Was fiel Mark am schwersten?", "options": ["Die Töne", "Die Schriftzeichen", "Das Essen"], "answer": 0 },
+      { "q": "Was schätzt Mark am meisten?", "options": ["Die Herzlichkeit und den Familiensinn", "Das Wetter", "Die U-Bahn"], "answer": 0 }
+    ]
+  }
+]
