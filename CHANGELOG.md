@@ -6,6 +6,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 ## Unveröffentlicht
 
 ### Neu
+- **Nachsprechen vor und zurück:** Neben „Nächster Satz“ gibt es jetzt „Zurück“ zum vorigen Satz.
+- **Ruhigere Wortliste:** HSK-Stufe in einer Zeile (1 bis 6), Themen in einem Auswahlfenster mit Symbolen und Anzahl der Wörter statt einer langen Zeile zum Wischen.
 - **Wörter nach dem Siegel:** Wer eine Geschichte abschließt, findet ihre neuen Wörter sofort in der Wiederholung, mit Knopf „Wörter jetzt wiederholen“.
 - **Wiederholen vor und zurück:** Pfeile oben springen zum vorigen oder nächsten Wort. Übersprungene Wörter kommen beim nächsten Mal wieder.
 - **Kurze Einführung:** Nach der Stufenwahl zeigen vier Seiten, wie Lesen, Hören, Nachsprechen und Wiederholen funktionieren. Überspringbar und unter „Stand“ → „Einführung ansehen“ jederzeit wieder aufrufbar.
@@ -28,6 +30,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Wortliste folgt der Stufe:** Ändert man die HSK-Stufe unter „Stand“, zeigt die Wortliste jetzt diese Stufe (vorher blieb sie bei der ersten, z. B. immer 953 Wörter von HSK 3).
 - **Stern zurücknehmen:** Ein Wort verschwindet jetzt wieder aus „Meine“ und aus der Wiederholung. Antippen beim Lesen merkt kein Wort mehr ungefragt.
 - **Screenreader:** Auswahlfelder (z. B. HSK-Stufe, Stimme) sagen jetzt, welche Option gewählt ist.
 - **Doppeltes Siegel bei HSK 3:** „Erkältung“ hatte dasselbe Siegel wie ein anderer Text, jetzt 冷.
