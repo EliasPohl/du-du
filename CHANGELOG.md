@@ -6,6 +6,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 ## Unveröffentlicht
 
 ### Neu
+- **Mitlesen:** Beim Vorlesen leuchtet das Wort auf, das gerade gesprochen wird, und die Lektion scrollt mit. Funktioniert mit beiden Stimmen, normal und langsam.
 - **Nachsprechen vor und zurück:** Neben „Nächster Satz“ gibt es jetzt „Zurück“ zum vorigen Satz.
 - **Ruhigere Wortliste:** HSK-Stufe in einer Zeile (1 bis 6), Themen in einem Auswahlfenster mit Symbolen und Anzahl der Wörter statt einer langen Zeile zum Wischen.
 - **Wörter nach dem Siegel:** Wer eine Geschichte abschließt, findet ihre neuen Wörter sofort in der Wiederholung, mit Knopf „Wörter jetzt wiederholen“.
@@ -30,6 +31,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Nachsprechen ehrlich:** Während der Aufnahme lässt sich der Satz nicht mehr vorlesen. So bewertet die App nicht ihre eigene Stimme.
 - **Wortliste folgt der Stufe:** Ändert man die HSK-Stufe unter „Stand“, zeigt die Wortliste jetzt diese Stufe (vorher blieb sie bei der ersten, z. B. immer 953 Wörter von HSK 3).
 - **Stern zurücknehmen:** Ein Wort verschwindet jetzt wieder aus „Meine“ und aus der Wiederholung. Antippen beim Lesen merkt kein Wort mehr ungefragt.
 - **Screenreader:** Auswahlfelder (z. B. HSK-Stufe, Stimme) sagen jetzt, welche Option gewählt ist.
