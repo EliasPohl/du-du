@@ -7,6 +7,7 @@ async function onboard(page: Page) {
   await page.goto('/');
   await page.getByText('HSK 1', { exact: true }).click();
   await page.getByText("Los geht's").click();
+  await page.getByRole('button', { name: 'Einführung überspringen' }).click();
   await expect(page.getByText('Lektion starten')).toBeVisible();
 }
 
@@ -23,7 +24,7 @@ async function smallTargets(page: Page) {
   });
 }
 
-const screens = ['/', '/lesson/h1-wang-jia', '/speak/h1-wang-jia', '/words', '/review', '/me'];
+const screens = ['/', '/lesson/h1-wang-jia', '/speak/h1-wang-jia', '/words', '/review', '/me', '/tour'];
 
 for (const path of screens) {
   test(`Touch-Ziele ≥ 48 dp: ${path}`, async ({ page }) => {

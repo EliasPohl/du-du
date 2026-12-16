@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import * as Updates from 'expo-updates';
 import { VOICES } from '@/lib/audio-index';
 import { speakSentence } from '@/lib/speech';
@@ -84,6 +85,11 @@ export default function Me() {
         <ListItem icon="translate" title="Deutsche Übersetzung immer zeigen" subtitle="Sonst erst nach Antippen"
           right={<Switch value={s.showTranslation} onValueChange={(v) => actions.updateSettings({ showTranslation: v })}
             trackColor={{ true: c.red, false: c.line }} thumbColor="#ffffff" accessibilityLabel="Übersetzung immer zeigen" />} />
+      </Section>
+
+      <Section title="Hilfe">
+        <ListItem icon="school-outline" iconBg={c.redBg} iconColor={c.red} title="Einführung ansehen"
+          subtitle="Lesen, Hören, Nachsprechen, Dranbleiben" onPress={() => router.push('/tour')} />
       </Section>
 
       <Section title="Über Dúdu">

@@ -12,6 +12,7 @@ async function onboard(page: Page, level = 'HSK 1') {
   await page.goto('/');
   await page.getByText(level, { exact: true }).click();
   await page.getByText("Los geht's").click();
+  await page.getByRole('button', { name: 'Einführung überspringen' }).click();
   await expect(page.getByText('Lektion starten')).toBeVisible();
 }
 
@@ -53,6 +54,28 @@ test('Wort-Fenster zeichnet die Strichfolge', async ({ page }) => {
   await page.waitForTimeout(400);
   await page.screenshot({ path: 'e2e/screens/strichfolge.png' });
   await page.getByRole('button', { name: 'Strichfolge nochmal zeigen' }).click();
+  expect(errors).toEqual([]);
+});
+
+test('Einführung nach der Stufenwahl, später unter Stand wieder aufrufbar', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/');
+  await page.getByText('HSK 2', { exact: true }).click();
+  await page.getByText("Los geht's").click();
+  await expect(page.getByText('Kurze Einführung')).toBeVisible();
+  for (const title of ['Lesen', 'Hören', 'Nachsprechen']) {
+    await expect(page.getByLabel(new RegExp(`Seite \\d von 4: ${title}`))).toBeVisible();
+    await page.getByRole('button', { name: 'Weiter' }).click();
+  }
+  await expect(page.getByText('Dranbleiben', { exact: true })).toBeInViewport();
+  await page.screenshot({ path: 'e2e/screens/einfuehrung.png' });
+  await page.getByRole('button', { name: "Los geht's" }).click();
+  await expect(page.getByText('Lektion starten')).toBeVisible();
+  await page.goto('/me');
+  await page.getByRole('button', { name: 'Einführung ansehen' }).click();
+  await expect(page.getByText('Kurze Einführung')).toBeVisible();
+  await page.getByRole('button', { name: 'Einführung überspringen' }).click();
+  await expect(page.getByText('Mein Stand')).toBeVisible();
   expect(errors).toEqual([]);
 });
 

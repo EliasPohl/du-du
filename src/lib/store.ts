@@ -13,6 +13,7 @@ export interface Settings {
   voice: 'f' | 'm'; // Vorlese-Stimme: Frau oder Mann (tools/audio/voice.json)
   showTranslation: boolean;
   dailyGoalMin: number;
+  tourSeen: boolean; // Einführung einmal gesehen (unter „Stand“ jederzeit wieder aufrufbar)
 }
 
 export interface Progress {
@@ -34,7 +35,7 @@ export interface AppState {
 const KEY = 'dudu.state.v1';
 
 const initial: AppState = {
-  settings: { level: null, pinyin: 'all', fontScale: 1, slowRate: 0.7, voice: 'f', showTranslation: false, dailyGoalMin: 10 },
+  settings: { level: null, pinyin: 'all', fontScale: 1, slowRate: 0.7, voice: 'f', showTranslation: false, dailyGoalMin: 10, tourSeen: false },
   progress: { readTexts: [], streak: 0, lastDay: null, minutesByDay: {}, spokenSentences: 0, bestScores: {} },
   cards: {},
   starred: [],

@@ -13,6 +13,7 @@ async function onboard(page: Page) {
   await page.goto('/');
   await page.getByText('HSK 1', { exact: true }).click();
   await page.getByText("Los geht's").click();
+  await page.getByRole('button', { name: 'Einführung überspringen' }).click();
   await expect(page.getByText('Lektion starten')).toBeVisible();
 }
 
