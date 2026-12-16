@@ -66,7 +66,7 @@ export default function Home() {
 
       {/* Heutige Lektion als Seite auf dem Papier */}
       {next && (
-        <View style={{ backgroundColor: c.card, borderRadius: radius.l, padding: 22, gap: 6, borderWidth: 1, borderColor: c.line }}>
+        <View style={{ backgroundColor: c.card, borderRadius: radius.l, padding: 22, gap: 6 }}>
           <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <T variant="label" color={c.red}>{read.has(next.id) ? 'Noch einmal lesen' : 'Heute lesen'}</T>
             <T variant="label" color={c.soft}>HSK {next.level}</T>

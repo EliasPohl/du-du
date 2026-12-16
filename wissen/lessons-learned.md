@@ -81,3 +81,13 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Jetzt bekannt:** `accessibilityRole="image"` heißt im Web `img`; nach Label suchen ist robuster. Die Startseite bleibt unsichtbar im DOM, daher Knöpfe über `testID` oder `filter({ visible: true })` wählen. `router.dismissAll()` tut nichts ohne Verlauf, darum vorher `canDismiss()` prüfen. (Belegt)
 - **Worauf achten:** Ablauf-Tests direkt per Adresse starten, dann fallen solche Fehler auf.
 
+### Ränder und 3D-Knöpfe wirken billig (16.12.2026)
+- **Unklar:** warum die App auch mit eigenem Charakter noch „nach KI“ aussah.
+- **Jetzt bekannt:** 1-px-Rahmen um jedes Element, Rand-in-Rand, Knöpfe mit dicker Unterkante, umbrechende Chip-Reihen und rote Filter neben roten Knöpfen erzeugen Unruhe. Tonale Flächen, flache Knöpfe, eine Werkzeugzeile und Rot nur für die Hauptaktion wirken ruhiger. (Vermutung, bis Elias es auf dem Handy bestätigt)
+- **Worauf achten:** Vor einem neuen Baustein fragen: Braucht er einen Rand? Meist nein.
+
+### Zwei Auswahlfelder für einen Wert (16.12.2026)
+- **Unklar:** ob die HSK-Stufe in zwei Zeilen à drei Optionen sauber funktioniert.
+- **Jetzt bekannt:** Mit der gleitenden Markierung zeigte die zweite Zeile fälschlich eine Auswahl. Ein Wert gehört in ein Auswahlfeld; die Markierung ist versteckt, wenn kein Wert passt. (Belegt)
+- **Worauf achten:** Ein Wert, ein Bedienelement.
+

@@ -39,7 +39,7 @@ export default function Words() {
           <T variant="display">Wörter</T>
           {due > 0 && <Button title={`${due} wiederholen`} icon="cards-outline" onPress={() => router.push('/review')} style={{ minHeight: 52 }} />}
         </Row>
-        <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: c.card, borderColor: c.line, borderWidth: 1, borderRadius: 16, paddingLeft: 14 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: c.card, borderRadius: 16, paddingLeft: 14 }}>
           <Icon name="magnify" color={c.soft} />
           <TextInput value={query} onChangeText={setQuery} placeholder="Suchen: 猫, mao oder Katze" accessibilityLabel="Wörter suchen"
             placeholderTextColor={c.soft} returnKeyType="search"
