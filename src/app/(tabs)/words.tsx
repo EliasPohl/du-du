@@ -9,6 +9,8 @@ import { actions, useApp } from '@/lib/store';
 import { Button, Chip, EmptyState, Icon, IconButton, PressableScale, Row, T } from '@/ui/kit';
 import { font, useTheme, zh } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
+import { WordSheet } from '@/ui/word-sheet';
+import type { TextToken } from '@/lib/types';
 
 export default function Words() {
   const { c, hz } = useTheme();
@@ -18,6 +20,7 @@ export default function Words() {
   const [level, setLevel] = useState<number | 'mine'>(myLevel);
   const [theme, setTheme] = useState<string | null>(null);
   const [query, setQuery] = useState('');
+  const [sheet, setSheet] = useState<TextToken | null>(null);
   const due = dueCards(Object.values(cards)).length;
 
   const list = useMemo(() => {
@@ -68,7 +71,7 @@ export default function Words() {
           const st = wordStatus(cards[w.hanzi]);
           const star = starred.includes(w.hanzi);
           return (
-            <PressableScale onPress={() => speakWord(w.hanzi)} label={`${w.hanzi}, ${w.pinyin}, ${meaningOf(w)}`}
+            <PressableScale onPress={() => { speakWord(w.hanzi); setSheet({ w: w.hanzi, p: w.pinyin, l: w.level }); }} label={`${w.hanzi}, ${w.pinyin}, ${meaningOf(w)}`}
               style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, minHeight: 72, borderBottomWidth: 1, borderBottomColor: c.line }}>
               <Text style={{ fontSize: hz(26), lineHeight: hz(36), color: c.ink, minWidth: 64, fontFamily: zh[500] }}>{w.hanzi}</Text>
               <View style={{ flex: 1 }}>
@@ -86,6 +89,7 @@ export default function Words() {
           );
         }}
       />
+      <WordSheet token={sheet} onClose={() => setSheet(null)} />
     </SafeAreaView>
   );
 }

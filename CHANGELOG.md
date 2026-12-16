@@ -6,6 +6,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 ## Unveröffentlicht
 
 ### Neu
+- **Strichfolge:** Tippst du auf ein Wort, zeichnet sich jedes Schriftzeichen Strich für Strich in der richtigen Reihenfolge, mit Anzahl der Striche und Knopf zum Wiederholen. Auch in der Wortliste öffnet ein Tippen jetzt das Wort-Fenster. Funktioniert ohne Internet. (ADR 0006)
 - **Stimme wählen:** In den Einstellungen gibt es jetzt eine Frauen- und eine Männerstimme. Beim Wechseln hörst du gleich eine Probe. (ADR 0005)
 - **Lesen nach Stufe:** HSK-Stufe wählen, passender Text der Serie „Familie Wang“, Pinyin in drei Stufen, Vorlesen langsam oder normal, Wort antippen für Bedeutung. (ADR 0002)
 - **Nachsprechen:** Satz sprechen, Bewertung pro Silbe mit freundlicher Rückmeldung, eigene Aufnahme anhören, kleines Quiz am Ende. (ADR 0003)

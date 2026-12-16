@@ -41,6 +41,21 @@ test('Lesen: Pinyin, Übersetzung, Wort-Popup mit deutscher Bedeutung', async ({
   expect(errors).toEqual([]);
 });
 
+test('Wort-Fenster zeichnet die Strichfolge', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page);
+  await page.getByText('Lektion starten').click();
+  await page.getByText('猫', { exact: true }).first().click();
+  const so = page.getByTestId('strichfolge');
+  await expect(so).toBeVisible();
+  await expect(page.getByText('Strichfolge, 11 Striche')).toBeVisible();
+  await expect(so.locator('svg')).toHaveCount(1);
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: 'e2e/screens/strichfolge.png' });
+  await page.getByRole('button', { name: 'Strichfolge nochmal zeigen' }).click();
+  expect(errors).toEqual([]);
+});
+
 test('Pinyin lässt sich in drei Stufen umschalten', async ({ page }) => {
   await onboard(page);
   await page.getByText('Lektion starten').click();
