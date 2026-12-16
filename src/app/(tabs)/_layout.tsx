@@ -1,38 +1,62 @@
-import { Tabs } from 'expo-router/js-tabs';
-import { Text, View, type ColorValue } from 'react-native';
+import { TopTabs, type MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
+import { Animated, Platform, Pressable, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { tap } from '@/ui/kit';
 import { font, useTheme, zh } from '@/ui/theme';
 
+// Drei Tabs, zwischen denen man auch wischen kann (Elias-Wunsch, wie bei WhatsApp oder Google Fotos).
+// Technik: Expo Routers TopTabs (react-native-tab-view mit nativem pager-view), Leiste unten.
+// Im Browser kein Wischen: Safari nutzt waagerechtes Wischen schon für Zurück und Vor.
 // Tab-Symbole sind Schriftzeichen: 读 lesen, 字 Wörter, 我 ich/Stand.
-// Der gewählte Tab bekommt eine weiche Markierung hinter dem Zeichen (wie Material 3).
-function icon(char: string) {
-  function TabIcon({ color, focused }: { color: ColorValue; focused: boolean }) {
-    const { c } = useTheme();
-    return (
-      <View style={{ width: 64, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center',
-        backgroundColor: focused ? c.redBg : 'transparent' }}>
-        <Text style={{ fontSize: 24, lineHeight: 32, color, fontFamily: zh[700] }}>{char}</Text>
-      </View>
-    );
-  }
-  return TabIcon;
+const CHAR: Record<string, string> = { index: '读', words: '字', me: '我' };
+
+/**
+ * Untere Leiste im Stil von Material 3: weiche Markierung hinter dem Zeichen.
+ * Die Markierung blendet beim Wischen mit der Seitenposition über, so sieht man, wohin es geht.
+ */
+function TabBar({ state, descriptors, emitter, navigateToTab, position }: MaterialTopTabBarProps) {
+  const { c } = useTheme();
+  const insets = useSafeAreaInsets();
+  return (
+    <View accessibilityRole="tablist" style={{ flexDirection: 'row', backgroundColor: c.paper, paddingTop: 10,
+      paddingBottom: Math.max(insets.bottom, 10), paddingLeft: insets.left, paddingRight: insets.right,
+      shadowColor: c.shadow, shadowOpacity: 0.06, shadowRadius: 12, shadowOffset: { width: 0, height: -4 } }}>
+      {state.routes.map((route, i) => {
+        const focused = state.index === i;
+        const { options } = descriptors[route.key];
+        const title = options.title ?? route.name;
+        const color = focused ? c.red : c.soft;
+        const pill = position.interpolate({ inputRange: [i - 1, i, i + 1], outputRange: [0, 1, 0], extrapolate: 'clamp' });
+        return (
+          <Pressable key={route.key} accessibilityRole="tab" accessibilityLabel={title} aria-selected={focused}
+            accessibilityState={{ selected: focused }}
+            onPress={() => {
+              const e = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
+              if (!focused && !e.defaultPrevented) { tap(); navigateToTab(route.key); }
+            }}
+            style={{ flex: 1, alignItems: 'center', minHeight: 56, gap: 4 }}>
+            <View style={{ width: 64, height: 34, alignItems: 'center', justifyContent: 'center' }}>
+              <Animated.View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderRadius: 17, backgroundColor: c.redBg, opacity: pill }} />
+              <Text style={{ fontSize: 24, lineHeight: 32, color, fontFamily: zh[700] }}>{CHAR[route.name] ?? '•'}</Text>
+            </View>
+            <Text style={{ fontSize: 13, fontFamily: font[700], color }}>{title}</Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
 }
 
 export default function TabsLayout() {
   const { c } = useTheme();
   return (
-    <Tabs screenOptions={{
-      headerShown: false,
-      tabBarActiveTintColor: c.red,
-      tabBarInactiveTintColor: c.soft,
-      tabBarStyle: { backgroundColor: c.paper, borderTopWidth: 0, height: 84, paddingTop: 10, elevation: 0,
-        shadowColor: c.shadow, shadowOpacity: 0.06, shadowRadius: 12, shadowOffset: { width: 0, height: -4 } },
-      tabBarLabelStyle: { fontSize: 13, fontFamily: font[700], paddingBottom: 10, marginTop: 4 },
-      tabBarItemStyle: { minHeight: 56 },
-      animation: 'fade',
-    }}>
-      <Tabs.Screen name="index" options={{ title: 'Lesen', tabBarIcon: icon('读'), tabBarAccessibilityLabel: 'Lesen' }} />
-      <Tabs.Screen name="words" options={{ title: 'Wörter', tabBarIcon: icon('字'), tabBarAccessibilityLabel: 'Wörter' }} />
-      <Tabs.Screen name="me" options={{ title: 'Stand', tabBarIcon: icon('我'), tabBarAccessibilityLabel: 'Stand' }} />
-    </Tabs>
+    <TopTabs
+      tabBarPosition="bottom"
+      tabBar={(props) => <TabBar {...props} />}
+      screenOptions={{ swipeEnabled: Platform.OS !== 'web', lazy: true, lazyPreloadDistance: 1, sceneStyle: { backgroundColor: c.paper } }}>
+      <TopTabs.Screen name="index" options={{ title: 'Lesen' }} />
+      <TopTabs.Screen name="words" options={{ title: 'Wörter' }} />
+      <TopTabs.Screen name="me" options={{ title: 'Stand' }} />
+    </TopTabs>
   );
 }
