@@ -39,6 +39,13 @@ for (const v of conf.voices) {
     else if (!index.includes(`assets/audio/${v.id}/${it.file}'`)) problems.push(`${v.id} nicht in audio-index.ts: ${it.file}`);
   }
   for (const key of Object.keys(manifest.items)) if (!want.has(key)) problems.push(`${v.id} übrig: ${key}`);
+  // Mitlesen: Zeitmarken müssen zur aktuellen Aufnahme passen (tools/audio/make-timing.py).
+  const tpath = `assets/audio/${v.id}/timing.json`;
+  const timing = existsSync(tpath) ? JSON.parse(readFileSync(tpath, 'utf8')) : {};
+  for (const [key, it] of Object.entries(manifest.items)) {
+    if (!/\/\d+\/[ns]$/.test(key)) continue;
+    if (timing[key]?.hash !== it.hash) problems.push(`${v.id} Zeitmarken fehlen oder veraltet: ${key} (python3 tools/audio/make-timing.py)`);
+  }
   count += want.size;
 }
 

@@ -25,3 +25,13 @@ Bisher las die Stimme des Handys (expo-speech). Sie klingt je nach Gerät sehr u
 ## Lessons Learned
 - Kokoros Wörterbuch kennt Sandhi schon (你好 = ni2 hao3), unsere Prüfung muss das tolerieren.
 - Einzelne Zeichen mit mehreren Lesarten sind die Fehlerquelle, nicht die Stimme selbst.
+
+## Nachtrag 16.12.2026: Mitlesen
+- Wunsch von Elias: beim Vorlesen sehen, welches Wort gerade gesprochen wird.
+- `tools/audio/make-timing.py` lässt jede Satzaufnahme von einer Spracherkennung mit Zeitstempeln hören
+  (Paraformer zh 2023-09-14, sherpa-onnx, nur Werkzeug, nicht in der App). Ihre Zeichen werden mit dem
+  bekannten Text abgeglichen, Lücken gleichmäßig aufgefüllt. Ergebnis: Startzeit je Wort, normal und langsam,
+  je Stimme, in `src/lib/audio-timing.ts` (rund 80 KB).
+- Die App fragt die Abspielposition alle 80 ms ab und hebt das Wort weich hervor (`SpokenMark`).
+- `tools/check-audio.mjs` prüft, dass die Zeitmarken zu den aktuellen Aufnahmen passen.
+- Alternative verworfen: Zeit nur nach Silbenzahl verteilen. Pausen an Satzzeichen machen das ungenau.

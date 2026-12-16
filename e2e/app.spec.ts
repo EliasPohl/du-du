@@ -211,6 +211,17 @@ test('Vorlesen nutzt die mitgelieferte Aufnahme', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('Mitlesen: beim Vorlesen wird das gesprochene Wort markiert', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page);
+  await page.goto('/lesson/h1-wang-jia');
+  await page.getByRole('button', { name: 'Vorlesen' }).click();
+  await expect(page.getByTestId('spoken-word')).toHaveCount(1, { timeout: 5000 });
+  await page.getByRole('button', { name: 'Pause' }).click();
+  await expect(page.getByTestId('spoken-word')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
 test('Stimme lässt sich wechseln und spielt eine Probe', async ({ page }) => {
   const errors = watchErrors(page);
   await onboard(page);

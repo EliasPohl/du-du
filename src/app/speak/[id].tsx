@@ -159,8 +159,9 @@ export default function Speak() {
         <T color={c.soft} center>{sentence.de}</T>
         </Card>
         <Row>
-          <Button title="Anhören" icon="volume-high" kind="secondary" style={{ flex: 1 }} onPress={() => speakSentence(text.id, i, plain)} />
-          <Button title="Langsam" icon="tortoise" kind="secondary" style={{ flex: 1 }} onPress={() => speakSentence(text.id, i, plain, { slow: true, slowRate })} />
+          {/* Während der Aufnahme kein Vorlesen: sonst würde die App ihre eigene Stimme bewerten. */}
+          <Button title="Anhören" icon="volume-high" kind="secondary" style={{ flex: 1 }} disabled={phase === 'listening'} onPress={() => speakSentence(text.id, i, plain)} />
+          <Button title="Langsam" icon="tortoise" kind="secondary" style={{ flex: 1 }} disabled={phase === 'listening'} onPress={() => speakSentence(text.id, i, plain, { slow: true, slowRate })} />
         </Row>
 
         <View style={{ alignItems: 'center', justifyContent: 'center', height: 170 }}>
