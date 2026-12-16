@@ -1,4 +1,6 @@
 import * as Updates from 'expo-updates';
+import { VOICES } from '@/lib/audio-index';
+import { speakSentence } from '@/lib/speech';
 import { Switch, View } from 'react-native';
 import { LEVELS, levelsWithTexts } from '@/lib/data';
 import { currentStreak } from '@/lib/days';
@@ -71,6 +73,10 @@ export default function Me() {
         </Setting>
         <Setting title="Schriftgröße">
           <Segmented options={SIZES} value={s.fontScale < 1 ? 1 : s.fontScale} onChange={(v) => actions.updateSettings({ fontScale: v })} />
+        </Setting>
+        <Setting title="Stimme" hint="Beide sprechen Hochchinesisch. Beim Wechseln hörst du eine Probe.">
+          <Segmented options={VOICES.map((v) => ({ value: v.id, label: v.label }))} value={s.voice}
+            onChange={(v) => { actions.updateSettings({ voice: v }); speakSentence('h1-wang-jia', 0, '我叫王明。'); }} />
         </Setting>
         <Setting title="Wie langsam beim langsamen Vorlesen?">
           <Segmented options={SPEEDS} value={s.slowRate} onChange={(v) => actions.updateSettings({ slowRate: v })} />

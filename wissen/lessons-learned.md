@@ -101,3 +101,18 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Unklar:** ob eine offene Stimme (Kokoro) für Lernende gut genug ist.
 - **Jetzt bekannt:** Alle getesteten Stimmen wurden von einer Spracherkennung zu über 95 % richtig verstanden. Fehler entstehen bei Zeichen mit mehreren Lesarten, weil die Stimme ihr eigenes Wörterbuch nutzt. Unser Pinyin ins Wörterbuch der Stimme zu übertragen löst das; nur 20 von 272 Sätzen brauchten das. (Belegt)
 - **Worauf achten:** Nach jeder Textänderung `tools/audio/make-audio.py` laufen lassen; CI meldet es sonst. Gegenprüfung mit `--verify`.
+
+### APK ohne Play Store ist doppelt so groß wie nötig (16.12.2026)
+- **Unklar:** wie groß die App ist und warum.
+- **Jetzt bekannt:** Eine APK enthält die nativen Bibliotheken für alle vier Prozessortypen, zwei davon nur für Emulatoren. Das waren 53 von 112 MB. Der Play Store teilt das je Gerät auf, eine APK nicht. `expo-build-properties` mit `buildArchs` und `useLegacyPackaging` löst das. Nachmessen geht mit dem Workflow „APK-Größe messen“. (Belegt)
+- **Worauf achten:** Nach Änderungen an Paketen oder Assets die Größe nachmessen, nicht schätzen.
+
+### Auswahl-Zustand im Web: aria-checked statt accessibilityState (16.12.2026)
+- **Unklar:** warum Screenreader und Tests die gewählte Option nicht erkannten.
+- **Jetzt bekannt:** `accessibilityState` kommt im Web (react-native-web) nicht an, `aria-checked` schon, und RN versteht es auf dem Handy auch. (Belegt durch Playwright `toBeChecked`)
+- **Worauf achten:** Für neue Bedienelemente die `aria-*`-Props nutzen.
+
+### Männerstimme etwas weniger deutlich (16.12.2026)
+- **Unklar:** ob Stimme 60 so klar ist wie 57.
+- **Jetzt bekannt:** Die Spracherkennung stolpert bei Stimme 60 häufiger, vor allem bei 小月 am Satzanfang (13 statt 10 auffällige Sätze). Frau bleibt Standard. (Belegt, aber Spracherkennung ist nur ein Hinweis)
+- **Worauf achten:** Wenn Elias die Männerstimme mag, einzelne Sätze anhören; sonst eine andere Männerstimme vergleichen.

@@ -10,6 +10,7 @@ export interface Settings {
   pinyin: PinyinMode;
   fontScale: number; // 0.85 … 1.4
   slowRate: number; // Vorlese-Tempo „langsam“
+  voice: 'f' | 'm'; // Vorlese-Stimme: Frau oder Mann (tools/audio/voice.json)
   showTranslation: boolean;
   dailyGoalMin: number;
 }
@@ -33,7 +34,7 @@ export interface AppState {
 const KEY = 'dudu.state.v1';
 
 const initial: AppState = {
-  settings: { level: null, pinyin: 'all', fontScale: 1, slowRate: 0.7, showTranslation: false, dailyGoalMin: 10 },
+  settings: { level: null, pinyin: 'all', fontScale: 1, slowRate: 0.7, voice: 'f', showTranslation: false, dailyGoalMin: 10 },
   progress: { readTexts: [], streak: 0, lastDay: null, minutesByDay: {}, spokenSentences: 0, bestScores: {} },
   cards: {},
   starred: [],

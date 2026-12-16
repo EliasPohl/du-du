@@ -34,8 +34,9 @@ jobs:
             eas build:list --platform android --status finished --limit 1 --json --non-interactive > list.json
             node -e "const l=require('./list.json');require('fs').writeFileSync('build.json',JSON.stringify(l[0]))"
           fi
-          URL=$(node -e "const b=require('./build.json');console.log(b.artifacts.buildUrl)")
-          node -e "const b=require('./build.json');console.log('Build', b.id, b.buildProfile, b.createdAt)"
+          node -e "const b=require('./build.json');console.log('Build', b.id, b.buildProfile, b.createdAt, 'Status:', b.status, b.error ? JSON.stringify(b.error) : '')"
+          URL=$(node -e "const b=require('./build.json');console.log(b.artifacts?.buildUrl ?? '')")
+          if [ -z "$URL" ]; then echo "::error::Diese Build hat keine APK (Status oben)."; exit 1; fi
           curl -fsSL "$URL" -o app.apk
       - name: Aufteilung
         run: |

@@ -13,7 +13,8 @@ sicherheit: belegt
   Stand und Einstellungen.
 - 5.363 HSK-Wörter (HSK 3.0, Stufe 1–6), 5.163 davon mit deutscher Bedeutung, 14 Themenfelder.
 - 40 Lesetexte „Familie Wang“: HSK 1, 2, 3 und 4 je 10. Mehrdeutige Zeichen mit fester Lesart (`种|zhòng`). Pinyin je Wort aus dem Wörterbuch, Sandhi für 一 und 不, Partikeln neutral.
-- Vorlese-Stimme: alle Sätze (normal und langsam) und 659 Wörter als Aufnahme (Kokoro, Stimme 57, `tools/audio/`), Handy-Stimme nur als Rückfall. (ADR 0005)
+- Vorlese-Stimme: alle Sätze (normal und langsam) und 659 Wörter als Aufnahme, Frau (57) oder Mann (60) wählbar, Opus (Kokoro, `tools/audio/`), Handy-Stimme nur als Rückfall. (ADR 0005)
+- Größe: APK vorher 112 MB; nur ARM-Bibliotheken, gepackt (ADR 0001). Messen: Workflow „APK-Größe messen“.
 - Icon „rotes Siegel 读“, Startbildschirm.
 - Neue Oberfläche nach `wissen/gestaltung.md`: Symbole, Figtree, 48-dp-Knöpfe, Zurück-Knopf, Leerzustände, Dunkelmodus.
 - Eigener Charakter: Schriftzeichen in Noto Serif SC, Siegelbuch auf der Startseite, Stempel beim Abschluss.

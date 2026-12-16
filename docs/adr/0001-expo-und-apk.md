@@ -20,3 +20,7 @@ Expo SDK 58 mit Expo Router und TypeScript. Verteilung als signierte APK über E
 
 ## Lessons Learned
 Siehe [wissen/lessons-learned.md](../../wissen/lessons-learned.md) (Expo-Server in der Cloud gesperrt).
+
+## Nachtrag 16.12.2026: Größe der APK
+Gemessen mit dem Workflow „APK-Größe messen“: 112 MB, davon 96 MB native Bibliotheken für vier Prozessortypen (x86 und x86_64 nur für Emulatoren). Der Play Store würde je Gerät aufteilen, eine APK nicht. Darum über `expo-build-properties`: `buildArchs` nur armeabi-v7a und arm64-v8a (32-Bit bleibt drin, falls das Handy des Vaters älter ist), `useLegacyPackaging` packt die Bibliotheken. Minify (R8) bewusst noch nicht: spart nur wenige MB und lässt sich ohne Testgerät schwer absichern.
+
