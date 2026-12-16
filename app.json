@@ -77,7 +77,7 @@
     },
     "description": "Chinesisch lesen, hören und nachsprechen – jeden Tag ein Text auf deinem HSK-Niveau.",
     "runtimeVersion": {
-      "policy": "appVersion"
+      "policy": "fingerprint"
     },
     "owner": "eliaspohlcodes",
     "extra": {

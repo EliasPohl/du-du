@@ -6,6 +6,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 ## Unveröffentlicht
 
 ### Neu
+- **Zwischen den Tabs wischen:** Lesen, Wörter und Stand wechselst du jetzt auch mit einem Wisch zur Seite. Die Markierung in der Leiste wandert mit. Im Browser bleibt es beim Antippen. Braucht die neue APK. (ADR 0007)
 - **Feedback geben:** Unter „Stand“ → „Feedback geben“ schreibst oder diktierst du, was dir auffällt, und schickst es per Nachricht oder direkt als Eintrag ins Projekt. Nichts wird ohne Antippen gesendet.
 - **Web-Version fürs iPhone:** Dúdu läuft auch im Browser unter eliaspohl.github.io/du-du und lässt sich in Safari zum Home-Bildschirm hinzufügen. Dort gibt es oben rechts einen Feedback-Knopf.
 - **Mitlesen:** Beim Vorlesen leuchtet das Wort auf, das gerade gesprochen wird, und die Lektion scrollt mit. Funktioniert mit beiden Stimmen, normal und langsam.
@@ -50,6 +51,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- **Updates nur für passende APKs:** `runtimeVersion` richtet sich jetzt nach den nativen Paketen (`fingerprint`), damit ein Update nie eine ältere APK ohne diese Pakete erreicht. (ADR 0007)
 - **Wort-Aufnahmen als eine Datei je Stimme** (Audio-Sprite mit Zeitbereichen statt 2.100 Einzeldateien): Hermes-Bundle 6,3 statt 6,8 MB. (ADR 0005)
 - Workflow „APK-Größe messen“: lädt die neueste APK von EAS und zeigt die Aufteilung.
 - `tools/audio/`: Aufnahmen erzeugen (Kokoro über sherpa-onnx), Lesart aus unserem Pinyin erzwingen, Gegenprüfung per Spracherkennung. `tools/check-audio.mjs` in content:check.

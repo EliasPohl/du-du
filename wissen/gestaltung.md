@@ -29,7 +29,7 @@ Gilt für jede sichtbare Änderung. Quellen: [Material Design 3](https://m3.mate
 ## Grundsätze
 
 1. **Ein Bildschirm, eine Hauptsache.** Die wichtigste Aktion ist rot und groß, alles andere ruhiger.
-2. **Nichts Wichtiges nur durch Gesten.** Langes Drücken oder Wischen nur als Abkürzung, nie als einziger Weg.
+2. **Nichts Wichtiges nur durch Gesten.** Langes Drücken oder Wischen nur als Abkürzung, nie als einziger Weg. Beispiel: Zwischen den Tabs kann man wischen (ADR 0007), die Leiste zum Antippen bleibt.
 3. **Rückmeldung sofort:** Drücken federt sichtbar (Skalierung 0,96) und gibt leichte Haptik. Laden > 300 ms zeigt einen Zustand.
 4. **Bewegung leise:** Einblenden 200–300 ms, Feder statt Ruck. Nichts blinkt, nichts lenkt vom Lesen ab.
 5. **Ermutigen, nicht werten:** Keine roten Fehler, kein „0 Tage“. Zahlen nur, wenn sie freuen.
