@@ -70,7 +70,7 @@ def main():
         cache = json.load(open(cpath, encoding='utf8')) if os.path.exists(cpath) else {}
         fresh, done = {}, 0
         for key, it in sorted(manifest.items()):
-            m = re.match(r'^(.+)/(\d+)/([ns])$', key)
+            m = re.match(r'^(.+)/(\d+)/(n)$', key)
             if not m:
                 continue
             tid, si, kind = m.group(1), int(m.group(2)), m.group(3)
@@ -100,19 +100,18 @@ def main():
             f.write('\n')
         print(f'Stimme {vid}: {len(fresh)} Zeitmarken, {done} neu')
         for key, x in fresh.items():
-            base, kind = key.rsplit('/', 1)
-            index.setdefault(vid, {}).setdefault(base, {})[kind] = x['t']
+            base = key.rsplit('/', 1)[0]
+            index.setdefault(vid, {})[base] = x['t']
     lines = ['// Automatisch erzeugt von tools/audio/make-timing.py. Nicht von Hand ändern.',
-             '// Startzeit jedes Wortes in Hundertstelsekunden, leer bei Satzzeichen; n = normal, s = langsam.',
+             '// Startzeit jedes Wortes in Hundertstelsekunden (Position in der normalen Aufnahme), leer bei Satzzeichen.',
              '',
              "import type { VoiceId } from './audio-index';",
              '',
-             'export const SENTENCE_TIMING: Record<VoiceId, Record<string, { n: string; s: string }>> = {']
+             'export const SENTENCE_TIMING: Record<VoiceId, Record<string, string>> = {']
     for vid in sorted(index):
         lines.append(f'  {vid}: {{')
         for base in sorted(index[vid]):
-            e = index[vid][base]
-            lines.append(f"    '{base}': {{ n: '{e.get('n', '')}', s: '{e.get('s', '')}' }},")
+            lines.append(f"    '{base}': '{index[vid][base]}',")
         lines.append('  },')
     lines.append('};')
     with open(os.path.join(ROOT, 'src/lib/audio-timing.ts'), 'w', encoding='utf8') as f:

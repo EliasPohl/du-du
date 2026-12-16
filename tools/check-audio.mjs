@@ -22,7 +22,6 @@ for (const v of conf.voices) {
     t.sentences.forEach((s, i) => {
       const words = s.words.map((w) => [w.w, w.p ?? '']);
       want.set(`${t.id}/${i}/n`, hash(words, conf.speed));
-      want.set(`${t.id}/${i}/s`, hash(words, conf.slowSpeed));
       for (const w of s.words) {
         if (w.p && !seen.has(w.w)) {
           seen.add(w.w);
@@ -43,7 +42,7 @@ for (const v of conf.voices) {
   const tpath = `assets/audio/${v.id}/timing.json`;
   const timing = existsSync(tpath) ? JSON.parse(readFileSync(tpath, 'utf8')) : {};
   for (const [key, it] of Object.entries(manifest.items)) {
-    if (!/\/\d+\/[ns]$/.test(key)) continue;
+    if (!/\/\d+\/n$/.test(key)) continue;
     if (timing[key]?.hash !== it.hash) problems.push(`${v.id} Zeitmarken fehlen oder veraltet: ${key} (python3 tools/audio/make-timing.py)`);
   }
   count += want.size;

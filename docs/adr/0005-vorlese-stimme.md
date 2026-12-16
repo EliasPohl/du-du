@@ -35,3 +35,10 @@ Bisher las die Stimme des Handys (expo-speech). Sie klingt je nach Gerät sehr u
 - Die App fragt die Abspielposition alle 80 ms ab und hebt das Wort weich hervor (`SpokenMark`).
 - `tools/check-audio.mjs` prüft, dass die Zeitmarken zu den aktuellen Aufnahmen passen.
 - Alternative verworfen: Zeit nur nach Silbenzahl verteilen. Pausen an Satzzeichen machen das ungenau.
+
+## Nachtrag 16.12.2026: „Langsam“ per Abspieltempo
+- **Anlass:** Die langsamen Aufnahmen (Kokoro, Tempo 0,7) waren 55 % des Satz-Audios. Mit 20 Texten je Stufe wäre die APK über 60 MB gewachsen.
+- **Messung:** 60 zufällige Sätze je Stimme, Spracherkennung paraformer-zh, Fehler je Zeichen. Normal 1,6 / 1,7 %, eigene langsame Aufnahme 7,6 / 9,6 %, normale Aufnahme mit Tonhöhenkorrektur auf 0,65 gedehnt 1,6 / 1,4 %, auf 0,75 gedehnt 1,8 / 1,3 % (Frau / Mann). Kokoro wird bei langsamem Tempo undeutlicher; Dehnen beim Abspielen nicht.
+- **Entscheidung:** Nur noch eine Aufnahme je Satz. „Langsam“ spielt sie mit `playbackRate` = Einstellung (0,5 / 0,7 / 0,85) und `shouldCorrectPitch` ab (Android: Media3 mit Sonic, Web: `preservesPitch`). Wie Du Chinese und Pleco, die Tempo ebenfalls über das Abspielen regeln.
+- **Folgen:** rund 11 MB weniger bei 70 Texten, jeder neue Text kostet nur noch etwa 0,15 MB. Mitlesen nutzt die Zeitmarken der normalen Aufnahme: Sie sind Positionen in der Datei und gelten bei jedem Tempo. `audio-timing.ts` halb so groß.
+- **Offen:** Klang der Dehnung auf einem echten Android-Gerät anhören.

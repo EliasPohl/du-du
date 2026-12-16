@@ -4,7 +4,6 @@
   "codec": "opus",
   "bitrate": "20k",
   "speed": "1.0",
-  "slowSpeed": "0.7",
   "wordSpeed": "0.85",
   "voices": [
     { "id": "f", "label": "Frau", "sid": 57 },
