@@ -694,5 +694,710 @@
       "葱": "Lauchzwiebel",
       "片": "Scheibe"
     }
+  },
+  {
+    "id": "h5-ka-fei-guan",
+    "level": 5,
+    "theme": "arbeit",
+    "series": "wang",
+    "title": {
+      "zh": "咖啡馆 开业 了",
+      "de": "Das Café eröffnet"
+    },
+    "names": [
+      "王明",
+      "小月"
+    ],
+    "sentences": [
+      {
+        "zh": "辞职 半 年 以后 ， 王明 的 咖啡馆 终于 开业 了 。",
+        "de": "Ein halbes Jahr nach der Kündigung eröffnet Wang Mings Café endlich."
+      },
+      {
+        "zh": "为了 节省 成本 ， 装修 和 装饰 都 是 他 自己 设计 的 。",
+        "de": "Um Kosten zu sparen, hat er Umbau und Einrichtung selbst entworfen."
+      },
+      {
+        "zh": "开业 那天 ， 他 邀请 了 很 多 朋友 ， 还 推出 了 优惠 活动 。",
+        "de": "Zur Eröffnung lädt er viele Freunde ein und bietet Rabatte an."
+      },
+      {
+        "zh": "可是 第一 个 月 ， 客人 比 他 想象 的 少 得 多 ， 几乎 没有 利润 。",
+        "de": "Doch im ersten Monat kommen viel weniger Gäste als gedacht, Gewinn gibt es kaum."
+      },
+      {
+        "zh": "王明 有些 着急 ， 开始 怀疑 自己 的 选择 是否 正确 。",
+        "de": "Wang Ming wird unruhig und zweifelt, ob seine Entscheidung richtig war."
+      },
+      {
+        "zh": "小月 建议 他 在 网上 分享 咖啡 的 制作 过程 ， 吸引 年轻 顾客 。",
+        "de": "Xiaoyue schlägt vor, online zu zeigen, wie der Kaffee zubereitet wird, um junge Gäste anzulocken."
+      },
+      {
+        "zh": "没想到 ， 视频 发布 以后 ， 一下子|yí~xià~zi 就 火 了 ， 店 里 每天 都 坐 满 了 人 。",
+        "de": "Das Video wird sofort ein Hit, und das Café ist jeden Tag voll."
+      },
+      {
+        "zh": "王明 笑 着 说 ： “ 只要 不 放弃 ， 机会 总 会 来 的 。 ”",
+        "de": "Wang Ming lacht: „Wer nicht aufgibt, bekommt seine Chance.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was ist im ersten Monat das Problem?",
+        "options": [
+          "Es kommen zu wenige Gäste.",
+          "Die Miete ist zu hoch.",
+          "Die Kaffeemaschine ist kaputt."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was schlägt Xiaoyue vor?",
+        "options": [
+          "Videos online teilen",
+          "die Preise senken",
+          "Werbung in der Zeitung"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h5-ye-ye-zhu-yuan",
+    "level": 5,
+    "theme": "koerper",
+    "series": "wang",
+    "title": {
+      "zh": "爷爷 住院",
+      "de": "Opa im Krankenhaus"
+    },
+    "names": [
+      "小月"
+    ],
+    "glossary": {
+      "骨折": "Knochenbruch",
+      "轮流": "abwechselnd"
+    },
+    "sentences": [
+      {
+        "zh": "上 个 星期 ， 爷爷 在 公园 散步 时 突然 摔倒 了 。",
+        "de": "Letzte Woche ist Opa beim Spaziergang im Park plötzlich gestürzt."
+      },
+      {
+        "zh": "家人 立刻 把 他 送 到 医院 ， 医生 诊断 是 腿 骨折 。",
+        "de": "Die Familie bringt ihn sofort ins Krankenhaus, die Diagnose: Beinbruch."
+      },
+      {
+        "zh": "医生 说 ， 爷爷 年龄 大 了 ， 恢复 需要 很 长 时间 。",
+        "de": "Der Arzt sagt, in Opas Alter braucht die Heilung lange."
+      },
+      {
+        "zh": "全家 人 商量 以后 ， 决定 轮流 去 医院 陪 他 。",
+        "de": "Die Familie bespricht sich und beschließt, ihn abwechselnd zu besuchen."
+      },
+      {
+        "zh": "小月 每天 放学 后 都 去 给 爷爷 读 报纸 ， 讲 学校 里 有意思 的 事 。",
+        "de": "Xiaoyue liest Opa jeden Tag nach der Schule die Zeitung vor und erzählt Lustiges aus der Schule."
+      },
+      {
+        "zh": "爷爷 虽然 腿 疼 ， 但是 心情 一直 很 好 。",
+        "de": "Obwohl ihm das Bein wehtut, ist Opa immer guter Laune."
+      },
+      {
+        "zh": "一 个 月 以后 ， 爷爷 终于 可以 出院 了 。",
+        "de": "Einen Monat später darf Opa endlich nach Hause."
+      },
+      {
+        "zh": "他 拉 着 家人 的 手 说 ： “ 有 你们 陪 着 ， 我 一点 也 不 觉得 辛苦 。 ”",
+        "de": "Er hält die Hände seiner Familie: „Mit euch an meiner Seite war es gar nicht schwer.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was ist Opa passiert?",
+        "options": [
+          "Er ist im Park gestürzt.",
+          "Er hat sich erkältet.",
+          "Er hatte einen Autounfall."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was macht Xiaoyue für Opa?",
+        "options": [
+          "Sie liest ihm die Zeitung vor.",
+          "Sie kocht für ihn.",
+          "Sie singt ihm vor."
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h5-pian-zi",
+    "level": 5,
+    "theme": "gefuehle",
+    "series": "wang",
+    "title": {
+      "zh": "奶奶 遇到 骗子",
+      "de": "Oma und der Betrüger"
+    },
+    "names": [
+      "王明"
+    ],
+    "glossary": {
+      "陌生": "fremd, unbekannt",
+      "账户": "Konto"
+    },
+    "sentences": [
+      {
+        "zh": "有 一 天 ， 奶奶 接到 一 个 陌生 的 电话 。",
+        "de": "Eines Tages bekommt Oma einen Anruf von einer unbekannten Nummer."
+      },
+      {
+        "zh": "对方 说 自己 是 银行 的 工作 人员 ， 奶奶 的 银行卡 出 了 问题 。",
+        "de": "Der Anrufer gibt sich als Bankmitarbeiter aus und sagt, mit Omas Karte stimme etwas nicht."
+      },
+      {
+        "zh": "他 让 奶奶 马上 把 存款 转 到 一 个 “ 安全 账户 ” 里 。",
+        "de": "Er fordert Oma auf, ihr Erspartes sofort auf ein „sicheres Konto“ zu überweisen."
+      },
+      {
+        "zh": "奶奶 很 慌 ， 拿 起 包 就 准备 去 银行 。",
+        "de": "Oma gerät in Panik, nimmt ihre Tasche und will zur Bank."
+      },
+      {
+        "zh": "这时 ， 王明 正好 来 看 她 ， 听 了 以后 立刻 说 ： “ 这 是 骗子 ！ ”",
+        "de": "Da kommt Wang Ming gerade zu Besuch, hört zu und sagt sofort: „Das ist ein Betrüger!“"
+      },
+      {
+        "zh": "王明 解释 说 ， 真正 的 银行 绝对 不会 在 电话 里 让 人 转 钱 。",
+        "de": "Er erklärt, dass eine echte Bank niemals am Telefon eine Überweisung verlangt."
+      },
+      {
+        "zh": "后来 他们 报警 了 ， 警察 说 最近 这 种 事 特别 多 。",
+        "de": "Später rufen sie die Polizei, die sagt, solche Fälle gebe es derzeit sehr oft."
+      },
+      {
+        "zh": "奶奶 松 了 一 口 气 ， 说 ： “ 以后 再 有 陌生 电话 ， 我 一定 先 问 你们 。 ”",
+        "de": "Oma atmet auf: „Bei unbekannten Anrufen frage ich ab jetzt immer zuerst euch.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Als wer gibt sich der Anrufer aus?",
+        "options": [
+          "als Bankmitarbeiter",
+          "als Polizist",
+          "als Arzt"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was verlangt er?",
+        "options": [
+          "Geld auf ein „sicheres Konto“ überweisen",
+          "ihr Passwort",
+          "ihre Adresse"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h5-ban-dao-jiao-qu",
+    "level": 5,
+    "theme": "wohnen",
+    "series": "wang",
+    "title": {
+      "zh": "搬 到 郊区",
+      "de": "Umzug an den Stadtrand"
+    },
+    "names": [
+      "王明"
+    ],
+    "sentences": [
+      {
+        "zh": "城里 的 房租 越来越 贵 ， 王明 一 家 决定 搬 到 郊区 去 住 。",
+        "de": "Die Mieten in der Stadt steigen, also zieht Familie Wang an den Stadtrand."
+      },
+      {
+        "zh": "新 房子 比 以前 大 了 一 倍 ， 还 有 一 个 小 院子 。",
+        "de": "Das neue Haus ist doppelt so groß und hat einen kleinen Garten."
+      },
+      {
+        "zh": "刚 搬 过去 的 时候 ， 大家 都 不 太 习惯 。",
+        "de": "Anfangs müssen sich alle erst daran gewöhnen."
+      },
+      {
+        "zh": "爸爸 每天 上班 要 坐 一 个 多 小时 的 车 ， 常常 抱怨 太 远 。",
+        "de": "Papa braucht über eine Stunde zur Arbeit und beschwert sich oft, es sei zu weit."
+      },
+      {
+        "zh": "可是 慢慢 地 ， 他们 发现 了 郊区 生活 的 好处 。",
+        "de": "Doch nach und nach entdecken sie die Vorteile des Lebens am Stadtrand."
+      },
+      {
+        "zh": "这里 空气 新鲜 ， 晚上 很 安静 ， 周末 还 可以 在 院子 里 种|zhòng 蔬菜 。",
+        "de": "Die Luft ist frisch, nachts ist es ruhig, und am Wochenende können sie im Garten Gemüse anbauen."
+      },
+      {
+        "zh": "妈妈 种|zhòng 的 西红柿 长|zhǎng 得 特别 好 ， 邻居 们 都 来 参观 。",
+        "de": "Mamas Tomaten wachsen besonders gut, die Nachbarn kommen sie bestaunen."
+      },
+      {
+        "zh": "现在 ， 连 爸爸 也 说 ： “ 搬 到 这里 ， 真 是 一 个 正确 的 决定 。 ”",
+        "de": "Inzwischen sagt sogar Papa: „Hierher zu ziehen war wirklich die richtige Entscheidung.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum ziehen sie um?",
+        "options": [
+          "Die Miete in der Stadt ist zu teuer.",
+          "Papa hat eine neue Arbeit.",
+          "Xiaoyue wechselt die Schule."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was baut Mama an?",
+        "options": [
+          "Tomaten",
+          "Kartoffeln",
+          "Blumen"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h5-xue-she-ying",
+    "level": 5,
+    "theme": "freizeit",
+    "series": "wang",
+    "title": {
+      "zh": "学 摄影",
+      "de": "Fotografieren lernen"
+    },
+    "names": [
+      "小月"
+    ],
+    "sentences": [
+      {
+        "zh": "小月 生日 的 时候 ， 爸爸 送 了 她 一 台 相机 。",
+        "de": "Zum Geburtstag hat Papa Xiaoyue eine Kamera geschenkt."
+      },
+      {
+        "zh": "从此 ， 她 迷 上 了 摄影 ， 周末 常常 背|bēi 着 相机 出门 。",
+        "de": "Seitdem ist sie begeisterte Fotografin und zieht am Wochenende oft mit der Kamera los."
+      },
+      {
+        "zh": "一 开始 ， 她 拍 的 照片 不是 太 暗 ， 就是 很 模糊 。",
+        "de": "Anfangs sind ihre Fotos entweder zu dunkel oder unscharf."
+      },
+      {
+        "zh": "她 就 在 网上 看 视频 ， 学习 怎么 利用 光线 。",
+        "de": "Also schaut sie Videos und lernt, wie man das Licht nutzt."
+      },
+      {
+        "zh": "她 还 加入 了 一 个 摄影 俱乐部 ， 跟 大家 一起 去 郊区 拍 风景 。",
+        "de": "Sie tritt einem Fotoclub bei und fotografiert mit den anderen Landschaften am Stadtrand."
+      },
+      {
+        "zh": "一 位 老 摄影师 告诉|gào~su 她 ： “ 好 照片 不 在于 相机 ， 而 在于 发现 美 的 眼光 。 ”",
+        "de": "Ein alter Fotograf sagt ihr: „Ein gutes Foto hängt nicht von der Kamera ab, sondern vom Blick für das Schöne.“"
+      },
+      {
+        "zh": "半 年 以后 ， 她 拍 的 一 张 日出 照片 在 比赛 中 获 了 奖 。",
+        "de": "Ein halbes Jahr später gewinnt ihr Foto eines Sonnenaufgangs einen Preis."
+      },
+      {
+        "zh": "小月 说 ， 摄影 让 她 学会 了 用 心 看 世界 。",
+        "de": "Xiaoyue sagt, das Fotografieren habe sie gelehrt, die Welt aufmerksam zu betrachten."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was ist anfangs das Problem ihrer Fotos?",
+        "options": [
+          "zu dunkel oder unscharf",
+          "zu hell",
+          "zu klein"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Womit gewinnt sie einen Preis?",
+        "options": [
+          "mit einem Sonnenaufgang",
+          "mit einem Porträt",
+          "mit einem Tierfoto"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h5-xin-nian-ji-hua",
+    "level": 5,
+    "theme": "zeit",
+    "series": "wang",
+    "title": {
+      "zh": "新年 计划",
+      "de": "Vorsätze fürs neue Jahr"
+    },
+    "names": [
+      "王明",
+      "小月"
+    ],
+    "glossary": {
+      "监督": "überwachen, aufpassen"
+    },
+    "sentences": [
+      {
+        "zh": "元旦 那天 晚上 ， 全家 人 坐 在 客厅 里 ， 每 个 人 都 说 了 自己 的 新年 计划 。",
+        "de": "Am Neujahrsabend sitzt die Familie im Wohnzimmer, und jeder erzählt seine Vorsätze."
+      },
+      {
+        "zh": "爸爸 说 ， 他 要 戒 烟 ， 每天 坚持 锻炼 。",
+        "de": "Papa will mit dem Rauchen aufhören und jeden Tag Sport machen."
+      },
+      {
+        "zh": "妈妈 打算 报 一 个 跳舞 班 ， 让 生活 更 有 活力 。",
+        "de": "Mama will einen Tanzkurs belegen, um mehr Schwung ins Leben zu bringen."
+      },
+      {
+        "zh": "小月 希望 能 考 上 理想 的 大学 。",
+        "de": "Xiaoyue hofft, an ihrer Wunschuniversität angenommen zu werden."
+      },
+      {
+        "zh": "王明 想 了 想 说 ： “ 我 想 多 陪 陪 家人 ， 少 看 手机 。 ”",
+        "de": "Wang Ming überlegt: „Ich will mehr Zeit mit der Familie verbringen und weniger aufs Handy schauen.“"
+      },
+      {
+        "zh": "大家 都 笑 了 ， 觉得 王明 的 计划 最 难 做到 。",
+        "de": "Alle lachen, sein Vorsatz sei am schwersten einzuhalten."
+      },
+      {
+        "zh": "为了 互相 监督 ， 他们 把 计划 写 在 纸 上 ， 贴 在 冰箱 上 。",
+        "de": "Damit sie sich gegenseitig kontrollieren, schreiben sie die Pläne auf und kleben sie an den Kühlschrank."
+      },
+      {
+        "zh": "爸爸 说 ： “ 年底 的 时候 ， 我们 再 一起 检查 ， 看看|kàn~kan 谁 完成 得 最 好 。 ”",
+        "de": "Papa sagt: „Am Jahresende schauen wir zusammen nach, wer es am besten geschafft hat.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was nimmt sich Papa vor?",
+        "options": [
+          "nicht mehr rauchen und Sport",
+          "kochen lernen",
+          "mehr reisen"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wo hängen die Pläne?",
+        "options": [
+          "am Kühlschrank",
+          "an der Tür",
+          "im Büro"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h5-sheng-dan-jie",
+    "level": 5,
+    "theme": "orte",
+    "series": "wang",
+    "title": {
+      "zh": "在 德国|Dé~guó 过|guò 圣诞节",
+      "de": "Weihnachten in Deutschland"
+    },
+    "names": [
+      "马克",
+      "王明"
+    ],
+    "glossary": {
+      "德国": "Deutschland",
+      "圣诞节": "Weihnachten"
+    },
+    "sentences": [
+      {
+        "zh": "王明 收到 了 马克 的 邀请 ， 去 德国|Dé~guó 过|guò 圣诞节 。",
+        "de": "Wang Ming bekommt eine Einladung von Mark, Weihnachten in Deutschland zu feiern."
+      },
+      {
+        "zh": "王明 第一 次 出国 ， 办 签证 花 了 不少 时间 。",
+        "de": "Wang Ming reist zum ersten Mal ins Ausland, das Visum hat einige Zeit gedauert."
+      },
+      {
+        "zh": "飞机 飞 了 十一 个 小时 ， 终于 降落 在 马克 家乡 的 机场 。",
+        "de": "Nach elf Stunden Flug landet er endlich am Flughafen von Marks Heimatstadt."
+      },
+      {
+        "zh": "马克 的 父母 热情 地 欢迎 他 ， 家里 到处 都 是 灯 和 小 礼物 。",
+        "de": "Marks Eltern empfangen ihn herzlich, überall im Haus sind Lichter und kleine Geschenke."
+      },
+      {
+        "zh": "圣诞节 晚上 ， 全家 人 一起 吃 烤肉 、 唱歌 、 互相 赠送 礼物 。",
+        "de": "Am Heiligabend isst die Familie Braten, singt und beschenkt sich gegenseitig."
+      },
+      {
+        "zh": "王明 也 准备 了 中国 的 礼物 ： 自己 写 的 书法 和 绿茶 。",
+        "de": "Wang Ming hat auch Geschenke aus China vorbereitet: selbst geschriebene Kalligrafie und grünen Tee."
+      },
+      {
+        "zh": "马克 的 爸爸 看 着 书法 ， 好奇 地 问 上面 写 的 是 什么 。",
+        "de": "Marks Vater betrachtet die Kalligrafie und fragt neugierig, was darauf steht."
+      },
+      {
+        "zh": "王明 说 ： “ 这 是 ‘ 福 ’ 字 ， 意思 是 祝 你们 幸福 。 ”",
+        "de": "Wang Ming sagt: „Das ist das Zeichen ‚Fu‘, es wünscht euch Glück.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wozu lädt Mark Wang Ming ein?",
+        "options": [
+          "Weihnachten in Deutschland",
+          "Ostern",
+          "Urlaub am Meer"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Welches Zeichen steht auf der Kalligrafie?",
+        "options": [
+          "福 – Glück",
+          "爱 – Liebe",
+          "家 – Familie"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h5-yu-mao-qiu",
+    "level": 5,
+    "theme": "freizeit",
+    "series": "wang",
+    "title": {
+      "zh": "羽毛球 比赛",
+      "de": "Das Badmintonturnier"
+    },
+    "names": [
+      "王明",
+      "马克"
+    ],
+    "sentences": [
+      {
+        "zh": "社区 举办 了 一 场 羽毛球 比赛 ， 王明 和 马克 组成 了 一 队 。",
+        "de": "Im Viertel gibt es ein Badmintonturnier, Wang Ming und Mark bilden ein Team."
+      },
+      {
+        "zh": "为了 拿 冠军 ， 他们 每天 下班 后 都 去 体育馆 训练 。",
+        "de": "Um zu gewinnen, trainieren sie jeden Tag nach der Arbeit in der Halle."
+      },
+      {
+        "zh": "决赛 的 对手 是 一 对 退休 的 老 夫妻 ， 看上去 很 普通 。",
+        "de": "Im Finale treffen sie auf ein älteres Rentnerpaar, das ganz gewöhnlich aussieht."
+      },
+      {
+        "zh": "没想到 ， 两 位 老人 配合 得 非常 好 ， 动作 又 稳 又 准 。",
+        "de": "Doch die beiden spielen hervorragend zusammen, ruhig und präzise."
+      },
+      {
+        "zh": "第一 局 ， 王明 他们 就 输 了 。",
+        "de": "Den ersten Satz verlieren Wang Ming und Mark."
+      },
+      {
+        "zh": "马克 有些 着急 ， 王明 安慰 他 ： “ 别 慌 ， 我们 一 分 一 分 地 打 。 ”",
+        "de": "Mark wird nervös, Wang Ming beruhigt ihn: „Keine Panik, Punkt für Punkt.“"
+      },
+      {
+        "zh": "最后 ， 他们 只|zhǐ 差 一 分 ， 输 了 比赛 ， 得|dé 了 亚军 。",
+        "de": "Am Ende fehlt ihnen nur ein Punkt, sie verlieren und werden Zweite."
+      },
+      {
+        "zh": "虽然 没 拿 到 冠军 ， 但是 他们 和 老 夫妻 成 了 好 朋友 。",
+        "de": "Den Titel holen sie nicht, aber mit dem Ehepaar werden sie gute Freunde."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wer ist der Gegner im Finale?",
+        "options": [
+          "ein älteres Ehepaar",
+          "zwei Studenten",
+          "Kollegen"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Welchen Platz erreichen sie?",
+        "options": [
+          "den zweiten",
+          "den ersten",
+          "den dritten"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h5-qiu-hun",
+    "level": 5,
+    "theme": "familie",
+    "series": "wang",
+    "title": {
+      "zh": "马克 求婚",
+      "de": "Marks Heiratsantrag"
+    },
+    "names": [
+      "马克",
+      "王明",
+      "安娜"
+    ],
+    "glossary": {
+      "求婚": "Heiratsantrag machen",
+      "惊喜": "Überraschung",
+      "蜡烛": "Kerze",
+      "戒指": "Ring",
+      "嫁": "heiraten (als Frau)"
+    },
+    "sentences": [
+      {
+        "zh": "马克 和 女朋友 安娜 已经 恋爱 三 年 了 。",
+        "de": "Mark und seine Freundin Anna sind seit drei Jahren ein Paar."
+      },
+      {
+        "zh": "他 打算 在 安娜 生日 那天 向 她 求婚 。",
+        "de": "Er will ihr an ihrem Geburtstag einen Antrag machen."
+      },
+      {
+        "zh": "为了 给 她 一 个 惊喜 ， 他 偷偷 地 准备 了 很 久 。",
+        "de": "Um sie zu überraschen, hat er heimlich lange vorbereitet."
+      },
+      {
+        "zh": "他 请 王明 帮忙 ， 在 餐厅 里 布置 了 鲜花 和 蜡烛 。",
+        "de": "Mit Wang Mings Hilfe schmückt er das Restaurant mit Blumen und Kerzen."
+      },
+      {
+        "zh": "那天 晚上 ， 音乐 响 起来 的 时候 ， 马克 拿出 了 戒指 。",
+        "de": "Am Abend, als die Musik einsetzt, holt Mark den Ring hervor."
+      },
+      {
+        "zh": "他 紧张 地 说 ： “ 安娜 ， 你 愿意 嫁 给 我 吗 ？ ”",
+        "de": "Nervös sagt er: „Anna, willst du mich heiraten?“"
+      },
+      {
+        "zh": "安娜 感动 得 流 下 了 眼泪 ， 笑 着 点头 说 ： “ 我 愿意 ！ ”",
+        "de": "Anna kommen vor Rührung die Tränen, sie nickt lächelnd: „Ja, ich will!“"
+      },
+      {
+        "zh": "周围 的 客人 都 为 他们 鼓掌 ， 王明 也 在 旁边 偷偷 地 擦 眼泪 。",
+        "de": "Die Gäste ringsum klatschen, und Wang Ming wischt sich heimlich eine Träne weg."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wo macht Mark den Antrag?",
+        "options": [
+          "im Restaurant",
+          "im Park",
+          "zu Hause"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wer hilft ihm bei der Vorbereitung?",
+        "options": [
+          "Wang Ming",
+          "Xiaoyue",
+          "Annas Mutter"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h5-nian-ye-fan",
+    "level": 5,
+    "theme": "essen",
+    "series": "wang",
+    "title": {
+      "zh": "爸爸 做 年夜饭",
+      "de": "Papa kocht das Festessen"
+    },
+    "names": [
+      "王明"
+    ],
+    "glossary": {
+      "年夜饭": "Festessen am Silvesterabend",
+      "菜谱": "Rezept",
+      "红烧鱼": "geschmorter Fisch",
+      "厨师": "Koch",
+      "往年": "in früheren Jahren"
+    },
+    "sentences": [
+      {
+        "zh": "往年 的 年夜饭 都 是 妈妈 做 的 ， 今年 爸爸 主动 说 要 自己 来 。",
+        "de": "Früher hat immer Mama das Festessen gekocht, dieses Jahr will Papa es selbst machen."
+      },
+      {
+        "zh": "除夕 一 大 早 ， 他 就 去 市场 买 了 鱼 、 肉 和 各种 蔬菜 。",
+        "de": "Am Silvestermorgen kauft er früh auf dem Markt Fisch, Fleisch und allerlei Gemüse."
+      },
+      {
+        "zh": "爸爸 很 少 下 厨房 ， 所以 一边 看 手机 上 的 菜谱 ， 一边 做 。",
+        "de": "Papa kocht selten, also kocht er mit dem Rezept auf dem Handy."
+      },
+      {
+        "zh": "厨房 里 不时 传来 锅 掉 在 地上 的 声音 。",
+        "de": "Aus der Küche hört man immer wieder Töpfe auf den Boden fallen."
+      },
+      {
+        "zh": "妈妈 几 次 想 进去 帮忙 ， 都 被 爸爸 推 了 出来 。",
+        "de": "Mama will mehrmals helfen, aber Papa schiebt sie jedes Mal hinaus."
+      },
+      {
+        "zh": "晚上 七 点 ， 一 桌子 菜 终于 做 好 了 ， 虽然 样子 不 太 好看 ， 味道 却 不错 。",
+        "de": "Um sieben steht endlich ein ganzer Tisch voller Gerichte bereit, nicht schön, aber lecker."
+      },
+      {
+        "zh": "特别 是 那 条 红烧鱼 ， 大家 都 说 比 饭店 的 还 好吃 。",
+        "de": "Besonders der geschmorte Fisch, alle sagen, er sei besser als im Restaurant."
+      },
+      {
+        "zh": "爸爸 得意 地 说 ： “ 看来 我 以后 可以 当 厨师 了 ！ ”",
+        "de": "Papa sagt stolz: „Ich kann wohl bald als Koch arbeiten!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wer kocht dieses Jahr das Festessen?",
+        "options": [
+          "Papa",
+          "Mama",
+          "Oma"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was schmeckt allen am besten?",
+        "options": [
+          "der geschmorte Fisch",
+          "die Jiaozi",
+          "die Suppe"
+        ],
+        "answer": 0
+      }
+    ]
   }
 ]

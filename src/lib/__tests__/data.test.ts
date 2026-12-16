@@ -62,6 +62,16 @@ describe('Siegel', () => {
   it('gibt jedem Text ein chinesisches Zeichen', () => {
     for (const t of TEXTS) expect(sealChar(t)).toMatch(/^[㐀-鿿]$/);
   });
+  it('jedes Siegel kommt nur einmal vor', () => {
+    const seen = new Map<string, string>();
+    const dupes: string[] = [];
+    for (const t of TEXTS) {
+      const ch = sealChar(t);
+      if (seen.has(ch)) dupes.push(`${ch}: ${seen.get(ch)}, ${t.id}`);
+      seen.set(ch, t.id);
+    }
+    expect(dupes).toEqual([]);
+  });
   it('schreibt Stufen als chinesische Zahl', () => {
     expect(levelChar(1)).toBe('一');
     expect(levelChar(6)).toBe('六');
