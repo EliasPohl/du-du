@@ -44,10 +44,10 @@ test('Lesen: Pinyin, Übersetzung, Wort-Popup mit deutscher Bedeutung', async ({
 test('Pinyin lässt sich in drei Stufen umschalten', async ({ page }) => {
   await onboard(page);
   await page.getByText('Lektion starten').click();
-  await page.getByText('Pinyin: alle').click();
-  await expect(page.getByText('Pinyin: neue')).toBeVisible();
-  await page.getByText('Pinyin: neue').click();
-  await expect(page.getByText('Pinyin: aus')).toBeVisible();
+  await page.getByText('Pinyin', { exact: true }).click();
+  await expect(page.getByText('Pinyin: neu')).toBeVisible();
+  await page.getByText('Pinyin: neu').click();
+  await expect(page.getByText('Ohne Pinyin')).toBeVisible();
   await expect(page.getByText('jiào')).toHaveCount(0);
 });
 
@@ -84,7 +84,7 @@ test('Einstellungen bleiben nach dem Neuladen erhalten', async ({ page }) => {
   await onboard(page);
   await page.goto('/me');
   await page.getByText('Sehr groß').click();
-  await page.getByText('HSK 3', { exact: true }).click();
+  await page.getByRole('radio', { name: 'HSK 3' }).click();
   await page.reload();
   await page.goto('/');
   await expect(page.getByText('HSK 3: 0 von 10')).toBeVisible();

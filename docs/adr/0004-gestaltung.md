@@ -19,6 +19,9 @@ OFL), auf die Zeichen der App verkleinert. Das Siegel ist das Erkennungszeichen:
 Siegel je Text), Abschluss als Stempel-Moment. Keine Etiketten in Großbuchstaben, keine „·“-Aufzählungen. Verworfen:
 eigene Pinselschrift (zu schwer lesbar für Lernende), Kaiti-Stil (wirkt verspielt, kleine Größen unscharf).
 
+Ergänzung 16.12.2026, Mittag (Elias: wirkt noch „nach KI“): Flächen statt Ränder, flache Knöpfe, gleitende Auswahl,
+Tab-Markierung nach Material 3, gewählte Filter in Tusche. Rot nur für die Hauptaktion.
+
 ## Alternativen
 Icons B (Sprechblase) und C (Pinselkreis) verworfen (Wahl von Elias).
 

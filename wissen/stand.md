@@ -5,7 +5,7 @@ sicherheit: belegt
 
 # Stand
 
-**Stand 16.12.2026, 11 Uhr** (Belegt, geprüft mit `npm run check` und `npm run e2e`)
+**Stand 16.12.2026, 12 Uhr** (Belegt, geprüft mit `npm run check` und `npm run e2e`)
 
 ## Fertig
 - Alle Bildschirme: Einstieg mit HSK-Stufe, Lesen (Pinyin in drei Stufen, Vorlesen langsam und normal, Wortkarte),
@@ -16,7 +16,8 @@ sicherheit: belegt
 - Icon „rotes Siegel 读“, Startbildschirm.
 - Neue Oberfläche nach `wissen/gestaltung.md`: Symbole, Figtree, 48-dp-Knöpfe, Zurück-Knopf, Leerzustände, Dunkelmodus.
 - Eigener Charakter: Schriftzeichen in Noto Serif SC, Siegelbuch auf der Startseite, Stempel beim Abschluss.
-- Prüfungen: Lint, Typen, 51 Unit-Tests mit Mindestabdeckung, Inhaltsprüfung, Wissensprüfung, Android-Bundle,
+- Ruhige Oberfläche nach Material 3: Flächen statt Ränder, flache Knöpfe, gleitende Auswahl, Werkzeugzeile in der Lektion.
+- Prüfungen: Lint, Typen, 57 Unit-Tests mit Mindestabdeckung, Inhaltsprüfung, Wissensprüfung, Android-Bundle,
   17 Playwright-Tests (davon 10 für Knopfgrößen und Zurück-Knopf). GitHub Actions, Pre-Push-Hook.
 
 ## Nächste Schritte

@@ -1,6 +1,6 @@
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import * as Haptics from 'expo-haptics';
-import { useEffect, type ComponentProps, type ReactNode } from 'react';
+import { useEffect, useState, type ComponentProps, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -25,12 +25,12 @@ export function PressableScale({ children, onPress, onLongPress, style, disabled
   disabled?: boolean; label?: string; role?: 'button' | 'link' | 'tab' | 'radio' | 'checkbox'; testID?: string;
 }) {
   const s = useSharedValue(1);
-  const anim = useAnimatedStyle(() => ({ transform: [{ scale: s.value }] }));
+  const anim = useAnimatedStyle(() => ({ transform: [{ scale: s.get() }], opacity: 0.82 + 0.18 * Math.min(1, (s.get() - 0.96) / 0.04) }));
   return (
     <APressable
       accessibilityRole={role} accessibilityLabel={label} testID={testID}
       disabled={disabled}
-      onPressIn={() => { s.set(withSpring(0.97, { damping: 20, stiffness: 400 })); }}
+      onPressIn={() => { s.set(withSpring(0.96, { damping: 20, stiffness: 420 })); }}
       onPressOut={() => { s.set(withSpring(1, { damping: 14, stiffness: 300 })); }}
       onPress={onPress ? () => { tap(); onPress(); } : undefined}
       onLongPress={onLongPress ? () => { tap(); onLongPress(); } : undefined}
@@ -44,7 +44,7 @@ export function Screen({ children, scroll = true, pad = true, edges = ['top', 'l
   children: ReactNode; scroll?: boolean; pad?: boolean; edges?: ('top' | 'bottom' | 'left' | 'right')[];
 }) {
   const { c } = useTheme();
-  const inner = <View style={[pad && { padding: 20, paddingBottom: 40 }, { gap: 16 }]}>{children}</View>;
+  const inner = <View style={[pad && { padding: 20, paddingBottom: 48 }, { gap: 24 }]}>{children}</View>;
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={edges}>
       {scroll ? <ScrollView contentContainerStyle={{ flexGrow: 1 }}>{inner}</ScrollView> : <View style={{ flex: 1 }}>{inner}</View>}
@@ -62,8 +62,8 @@ export function T({ children, size, weight, variant = 'body', color, center, sty
   const fs = size ?? v.size;
   const w = (weight ? Number(weight) : v.weight) as Weight;
   return (
-    <Text numberOfLines={lines} style={[{ fontSize: fs, fontFamily: font[w], color: color ?? c.ink, lineHeight: Math.round(fs * 1.4) },
-      center && { textAlign: 'center' }, style]}>
+    <Text numberOfLines={lines} style={[{ fontSize: fs, fontFamily: font[w], color: color ?? c.ink, lineHeight: Math.round(fs * (fs >= 24 ? 1.25 : 1.4)),
+      letterSpacing: fs >= 24 ? -0.4 : fs >= 20 ? -0.2 : 0 }, center && { textAlign: 'center' }, style]}>
       {children}
     </Text>
   );
@@ -82,20 +82,19 @@ export function Hz({ children, size = 28, bold, color, center, style, lines }: {
   );
 }
 
+/** Knopf: flach, ohne Rand. primary = rot (eine Hauptaktion je Bildschirm), secondary = ruhige Fläche. */
 export function Button({ title, onPress, kind = 'primary', icon, disabled, style, testID }: {
   title: string; onPress: () => void; kind?: 'primary' | 'secondary' | 'light'; icon?: IconName;
   disabled?: boolean; style?: StyleProp<ViewStyle>; testID?: string;
 }) {
   const { c } = useTheme();
-  const bg = kind === 'primary' ? c.red : kind === 'light' ? '#ffffff' : c.card;
+  const bg = kind === 'primary' ? c.red : kind === 'light' ? c.raised : c.card;
   const fg = kind === 'primary' ? c.onRed : kind === 'light' ? c.red : c.ink;
-  const edge = kind === 'primary' ? c.red2 : kind === 'light' ? 'rgba(0,0,0,0.16)' : c.line;
   return (
     <PressableScale onPress={onPress} disabled={disabled} label={title} testID={testID}
-      style={[styles.btn, { backgroundColor: bg, opacity: disabled ? 0.45 : 1, borderBottomColor: edge,
-        borderWidth: kind === 'secondary' ? 1 : 0, borderColor: c.line }, style]}>
+      style={[styles.btn, { backgroundColor: bg, opacity: disabled ? 0.4 : 1 }, style]}>
       {icon && <Icon name={icon} size={22} color={fg} />}
-      <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={{ color: fg, fontSize: 18, fontFamily: font[700], flexShrink: 1 }}>{title}</Text>
+      <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={{ color: fg, fontSize: 18, fontFamily: font[700], flexShrink: 1, letterSpacing: -0.1 }}>{title}</Text>
     </PressableScale>
   );
 }
@@ -116,39 +115,69 @@ export function Card({ children, style, onPress, label, testID }: {
   children: ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void; label?: string; testID?: string;
 }) {
   const { c } = useTheme();
-  const s = [{ backgroundColor: c.card, borderColor: c.line, borderWidth: 1, borderRadius: radius.m, padding: 18 }, style];
+  const s = [{ backgroundColor: c.card, borderRadius: radius.l, padding: 18 }, style];
   if (!onPress) return <View style={s}>{children}</View>;
   return <PressableScale onPress={onPress} label={label} testID={testID} style={s}>{children}</PressableScale>;
 }
 
+/** Filter oder Umschalter. Gewählt = Tusche (dunkel), nicht Rot: Rot bleibt der Hauptaktion vorbehalten. */
 export function Chip({ label, active, onPress, icon }: { label: string; active?: boolean; onPress?: () => void; icon?: IconName }) {
   const { c } = useTheme();
-  const fg = active ? c.onRed : c.ink;
+  const fg = active ? c.paper : c.ink;
   return (
     <PressableScale onPress={onPress} label={label} role={onPress ? 'button' : undefined}
-      style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, minHeight: touch.min, borderRadius: 99,
-        backgroundColor: active ? c.red : c.card, borderWidth: 1, borderColor: active ? c.red : c.line }}>
-      {icon && <Icon name={icon} size={20} color={active ? c.onRed : c.soft} />}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, minHeight: touch.min, borderRadius: radius.s + 4,
+        backgroundColor: active ? c.ink : c.card }}>
+      {icon && <Icon name={icon} size={20} color={active ? c.paper : c.soft} />}
       <Text style={{ color: fg, fontFamily: font[600], fontSize: 16 }}>{label}</Text>
     </PressableScale>
   );
 }
 
-/** Auswahl aus wenigen Möglichkeiten, wie Material „Segmented Button“. */
-export function Segmented<V extends string | number>({ options, value, onChange }: {
-  options: { value: V; label: string }[]; value: V; onChange: (v: V) => void;
-}) {
+/** Leiste mit Umschaltern in einer Zeile (z. B. Pinyin, Deutsch, Langsam). Eingeschaltet = hervorgehoben. */
+export function ToggleBar({ items }: { items: { label: string; on: boolean; onPress: () => void }[] }) {
   const { c } = useTheme();
   return (
-    <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', borderRadius: radius.s, borderWidth: 1, borderColor: c.line,
-      backgroundColor: c.paper, padding: 4, gap: 4 }}>
+    <View style={{ flexDirection: 'row', borderRadius: radius.s + 4, backgroundColor: c.card, padding: 4, gap: 4 }}>
+      {items.map((it) => (
+        <PressableScale key={it.label} role="checkbox" label={it.label} onPress={it.onPress}
+          style={{ flex: 1, minHeight: touch.min, borderRadius: radius.s, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4,
+            backgroundColor: it.on ? c.raised : 'transparent', shadowColor: c.shadow, shadowOpacity: it.on ? 0.1 : 0, shadowRadius: 6,
+            shadowOffset: { width: 0, height: 2 }, elevation: it.on ? 2 : 0 }}>
+          <Text numberOfLines={1} style={{ fontFamily: font[it.on ? 700 : 600], fontSize: 16, color: it.on ? c.ink : c.soft }}>{it.label}</Text>
+        </PressableScale>
+      ))}
+    </View>
+  );
+}
+
+/** Auswahl aus wenigen Möglichkeiten. Die Markierung gleitet mit einer Feder zur gewählten Option. */
+export function Segmented<V extends string | number>({ options, value, onChange }: {
+  options: { value: V; label: string; a11y?: string }[]; value: V; onChange: (v: V) => void;
+}) {
+  const { c } = useTheme();
+  const [w, setW] = useState(0);
+  const pad = 4;
+  const seg = w ? (w - pad * 2) / options.length : 0;
+  const found = options.findIndex((o) => o.value === value);
+  const idx = Math.max(0, found);
+  const x = useSharedValue(0);
+  useEffect(() => { x.set(withSpring(idx * seg, { damping: 22, stiffness: 260 })); }, [idx, seg, x]);
+  const thumb = useAnimatedStyle(() => ({ transform: [{ translateX: x.get() }] }));
+  return (
+    <View accessibilityRole="radiogroup" onLayout={(e) => setW(e.nativeEvent.layout.width)}
+      style={{ flexDirection: 'row', borderRadius: radius.s + 4, backgroundColor: c.card, padding: pad }}>
+      {seg > 0 && found >= 0 && (
+        <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: pad, top: pad, bottom: pad, width: seg,
+          borderRadius: radius.s, backgroundColor: c.raised, shadowColor: c.shadow, shadowOpacity: 0.12, shadowRadius: 6,
+          shadowOffset: { width: 0, height: 2 }, elevation: 2 }, thumb]} />
+      )}
       {options.map((o) => {
         const on = o.value === value;
         return (
-          <PressableScale key={String(o.value)} role="radio" label={o.label} onPress={() => onChange(o.value)}
-            style={{ flex: 1, minHeight: touch.min, borderRadius: radius.s - 4, alignItems: 'center', justifyContent: 'center',
-              backgroundColor: on ? c.card : 'transparent', borderWidth: on ? 1 : 0, borderColor: c.line }}>
-            <Text style={{ fontFamily: font[on ? 700 : 600], fontSize: 16, color: on ? c.red : c.soft }}>{o.label}</Text>
+          <PressableScale key={String(o.value)} role="radio" label={o.a11y ?? o.label} onPress={() => onChange(o.value)}
+            style={{ flex: 1, minHeight: touch.min, alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ fontFamily: font[on ? 700 : 600], fontSize: 16, color: on ? c.ink : c.soft }}>{o.label}</Text>
           </PressableScale>
         );
       })}
@@ -163,7 +192,7 @@ export function ListItem({ icon, iconColor, iconBg, title, subtitle, right, onPr
   const body = (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 64, paddingVertical: 10 }}>
       {icon && (
-        <View style={{ width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: iconBg ?? c.goldBg }}>
+        <View style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: iconBg ?? c.goldBg }}>
           <Icon name={icon} size={24} color={iconColor ?? c.gold} />
         </View>
       )}
@@ -182,8 +211,8 @@ export function Section({ title, children, hint }: { title: string; children: Re
   const { c } = useTheme();
   return (
     <View style={{ gap: 8 }}>
-      <T variant="heading" style={{ marginLeft: 4, marginTop: 8 }}>{title}</T>
-      <Card style={{ paddingVertical: 6, gap: 4 }}>{children}</Card>
+      <T variant="heading" style={{ marginLeft: 4, marginTop: 12 }}>{title}</T>
+      <Card style={{ paddingVertical: 8, gap: 4 }}>{children}</Card>
       {hint && <T variant="small" color={c.soft} style={{ marginLeft: 4 }}>{hint}</T>}
     </View>
   );
@@ -264,6 +293,6 @@ export function Row({ children, gap = 12, style }: { children: ReactNode; gap?: 
 }
 
 const styles = StyleSheet.create({
-  btn: { minHeight: 60, borderRadius: radius.m, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
-    paddingHorizontal: 14, borderBottomWidth: 4 },
+  btn: { minHeight: 56, borderRadius: radius.m, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,
+    paddingHorizontal: 18 },
 });

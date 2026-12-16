@@ -7,14 +7,13 @@ import { speak, stopSpeaking } from '@/lib/speech';
 import { actions, useApp, type PinyinMode } from '@/lib/store';
 import { wordStatus } from '@/lib/srs';
 import { isWord, type Sentence, type TextToken } from '@/lib/types';
-import { Button, Chip, Hz, Icon, IconButton, Row, T, tap } from '@/ui/kit';
+import { Button, Hz, Icon, IconButton, Row, T, tap, ToggleBar } from '@/ui/kit';
 import { font, radius, useTheme, zh } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
 import { WordSheet } from '@/ui/word-sheet';
 
 const sentenceText = (s: Sentence) => s.words.map((w) => w.w).join('');
-const PINYIN_LABEL: Record<PinyinMode, string> = { all: 'Pinyin: alle', new: 'Pinyin: neue', off: 'Pinyin: aus' };
-const PINYIN_ICON = { all: 'alphabetical-variant', new: 'alphabetical', off: 'alphabetical-off' } as const;
+const PINYIN_LABEL: Record<PinyinMode, string> = { all: 'Pinyin', new: 'Pinyin: neu', off: 'Ohne Pinyin' };
 const NEXT_MODE: Record<PinyinMode, PinyinMode> = { all: 'new', new: 'off', off: 'all' };
 
 /** Satzzeichen hängen am Wort davor, damit sie nie allein eine Zeile beginnen. */
@@ -76,10 +75,14 @@ export default function Lesson() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['bottom', 'left', 'right']}>
       <Stack.Screen options={{ title: text.title.de }} />
-      <Row gap={8} style={{ paddingHorizontal: 16, paddingVertical: 8, flexWrap: 'wrap' }}>
-        <Chip icon={PINYIN_ICON[settings.pinyin]} label={PINYIN_LABEL[settings.pinyin]} onPress={() => actions.updateSettings({ pinyin: NEXT_MODE[settings.pinyin] })} />
-        <Chip icon={slow ? 'tortoise' : 'run'} label={slow ? 'Langsam' : 'Normal'} active={slow} onPress={() => setSlow(!slow)} />
-        <Chip icon="translate" label="Deutsch" active={settings.showTranslation} onPress={() => actions.updateSettings({ showTranslation: !settings.showTranslation })} />
+      <Row gap={8} style={{ paddingHorizontal: 16, paddingTop: 4, paddingBottom: 8 }}>
+        <View style={{ flex: 1 }}>
+          <ToggleBar items={[
+            { label: PINYIN_LABEL[settings.pinyin], on: settings.pinyin !== 'off', onPress: () => actions.updateSettings({ pinyin: NEXT_MODE[settings.pinyin] }) },
+            { label: 'Deutsch', on: settings.showTranslation, onPress: () => actions.updateSettings({ showTranslation: !settings.showTranslation }) },
+            { label: 'Langsam', on: slow, onPress: () => setSlow(!slow) },
+          ]} />
+        </View>
       </Row>
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 150, gap: 4 }}>
         <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12, paddingHorizontal: 4 }}>
@@ -90,11 +93,9 @@ export default function Lesson() {
               <T variant="small" color={c.soft}>{themeById(text.theme)?.label}</T>
             </Row>
           </View>
-          <View style={{ paddingHorizontal: 12, minHeight: 36, borderRadius: 18, borderWidth: 1, borderColor: c.line, justifyContent: 'center' }}>
-            <T variant="label" color={c.soft}>HSK {text.level}</T>
-          </View>
+          <T variant="label" color={c.soft} style={{ marginTop: 10 }}>HSK {text.level}</T>
         </Row>
-        <View style={{ backgroundColor: c.card, borderRadius: radius.l, borderWidth: 1, borderColor: c.line, overflow: 'hidden' }}>
+        <View style={{ backgroundColor: c.card, borderRadius: radius.l, overflow: 'hidden' }}>
         {text.sentences.map((s, i) => {
           const active = current === i;
           const playOne = () => { setCurrent(i); playRef.current = false; setPlaying(false); speak(sentenceText(s), { rate: slow ? settings.slowRate : 0.95 }); };
@@ -136,7 +137,7 @@ export default function Lesson() {
         </View>
       </ScrollView>
       <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 12, paddingTop: 12, paddingBottom: 24, flexDirection: 'row', gap: 8,
-        backgroundColor: c.paper, borderTopWidth: 1, borderTopColor: c.line }}>
+        backgroundColor: c.paper, shadowColor: c.shadow, shadowOpacity: 0.08, shadowRadius: 12, shadowOffset: { width: 0, height: -4 }, elevation: 8 }}>
         <Button title={playing ? 'Pause' : 'Vorlesen'} icon={playing ? 'pause' : 'play'} kind="secondary" onPress={togglePlay} />
         <Button title="Nachsprechen" icon="microphone" style={{ flex: 1 }} onPress={() => { stopSpeaking(); playRef.current = false; router.push(`/speak/${text.id}`); }} />
       </View>

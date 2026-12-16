@@ -56,10 +56,8 @@ export default function Me() {
       </Card>
 
       <Section title="Lernen">
-        <Setting title="Mein Niveau" hint={levelHint}>
-          <Segmented options={LEVELS.slice(0, 3).map((l) => ({ value: l, label: `HSK ${l}` }))} value={s.level ?? 1}
-            onChange={(l) => actions.updateSettings({ level: l })} />
-          <Segmented options={LEVELS.slice(3).map((l) => ({ value: l, label: `HSK ${l}` }))} value={s.level ?? 1}
+        <Setting title="Meine HSK-Stufe" hint={levelHint}>
+          <Segmented options={LEVELS.map((l) => ({ value: l, label: String(l), a11y: `HSK ${l}` }))} value={s.level ?? 1}
             onChange={(l) => actions.updateSettings({ level: l })} />
         </Setting>
         <Setting title="Tagesziel">

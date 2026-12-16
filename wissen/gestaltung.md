@@ -30,11 +30,11 @@ Gilt für jede sichtbare Änderung. Quellen: [Material Design 3](https://m3.mate
 
 1. **Ein Bildschirm, eine Hauptsache.** Die wichtigste Aktion ist rot und groß, alles andere ruhiger.
 2. **Nichts Wichtiges nur durch Gesten.** Langes Drücken oder Wischen nur als Abkürzung, nie als einziger Weg.
-3. **Rückmeldung sofort:** Drücken federt sichtbar (Skalierung 0,97) und gibt leichte Haptik. Laden > 300 ms zeigt einen Zustand.
+3. **Rückmeldung sofort:** Drücken federt sichtbar (Skalierung 0,96) und gibt leichte Haptik. Laden > 300 ms zeigt einen Zustand.
 4. **Bewegung leise:** Einblenden 200–300 ms, Feder statt Ruck. Nichts blinkt, nichts lenkt vom Lesen ab.
 5. **Ermutigen, nicht werten:** Keine roten Fehler, kein „0 Tage“. Zahlen nur, wenn sie freuen.
 6. **Deutsch, kurz, du-Form.** Knöpfe sagen, was passiert („Vorlesen“, nicht „Play“).
-7. **Abstände im 4-dp-Raster**, Ränder 20 dp, Karten-Radius 20 dp, Abstand zwischen Gruppen 24 dp.
+7. **Abstände im 4-dp-Raster** mit Rhythmus: innerhalb einer Gruppe 6–12 dp, zwischen Gruppen 24 dp, Seitenrand 20 dp. Radien: Fläche 24, Knopf 18, Chip 16.
 8. **Dunkelmodus** mit denselben Regeln; Farben nur aus `useTheme().c`.
 9. **Charakter aus der Sache: Lesepult und Siegel.** Papier, Tusche, Zinnoberrot. Schriftzeichen in Song-Schrift
    tragen die Optik. Das Siegel (印章) ist das Erkennungszeichen: jeder fertige Text bekommt eins (`Seal`), der
@@ -42,11 +42,26 @@ Gilt für jede sichtbare Änderung. Quellen: [Material Design 3](https://m3.mate
    Rest bleibt ruhig.
 10. **Nicht alles in Karten.** Eine Karte nur für eine echte Einheit (eine Lektion, eine Lese-Seite). Gleiche Kästen
     nebeneinander vermeiden, Kennzahlen lieber in einer Zeile mit Trennlinien.
+11. **Flächen statt Ränder** (Material 3: tonale Flächen). Keine 1-px-Rahmen um Karten, Chips, Felder oder
+    Auswahl. Trennlinien nur innerhalb einer Liste. Schatten nur für Dinge, die schweben: gewählte Option,
+    Mikrofon, untere Leiste.
+12. **Knöpfe flach**, 56 dp hoch, ohne Unterkante. Rot nur für die Hauptaktion; gewählte Filter in Tusche (dunkel).
+13. **Bewegung zeigt, was sich ändert:** Auswahl gleitet mit Feder (`Segmented`), Drücken federt und dunkelt leicht ab.
+14. **Werkzeuge in einer Zeile** (`ToggleBar`), nie umbrechende Chip-Reihen.
+
+## Woran wir uns orientieren
+
+| Quelle | Was wir übernehmen |
+|---|---|
+| [Material 3](https://m3.material.io/) | 48 dp Tippfläche, tonale Flächen, Navigationsleiste mit Markierung hinter dem Symbol, Segmented Buttons |
+| [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/) | Klarheit, eine Hauptaktion, große Schrift muss funktionieren, gleitende Auswahl |
+| [WCAG 2.2](https://www.w3.org/TR/WCAG22/) | Kontrast 4,5 : 1, Zielgröße |
+| Du Chinese, Things 3, Duolingo, Headspace | Lesen mit Wort-Antippen, Ruhe und Typografie, Feiern kleiner Erfolge, Wohlfühlfaktor |
 
 ## Bausteine (`src/ui/kit.tsx`)
 
 `Screen`, `T` (Typo-Skala), `Hz` (Schriftzeichen), `Button` (primary, secondary, light; mit Icon), `Card`, `Chip`,
-`ListItem`, `Segmented`, `EmptyState`, `Icon`, `Seal`, `Stamp`, `ProgressBar`, Feder über `PressableScale`. Neue Bildschirme nur aus diesen Bausteinen.
+`ListItem`, `Segmented` (gleitend), `ToggleBar`, `EmptyState`, `Icon`, `Seal`, `Stamp`, `ProgressBar`, Feder über `PressableScale`. Neue Bildschirme nur aus diesen Bausteinen.
 
 ## Ablauf bei sichtbaren Änderungen
 

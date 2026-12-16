@@ -109,7 +109,7 @@ export default function Speak() {
                 const wrong = picked === k && k !== question.answer;
                 return (
                   <Card key={k} label={o} testID="quiz-option" onPress={() => { if (picked === null) { setPicked(k); if (k === question.answer) success(); } }}
-                    style={{ borderWidth: 2, borderColor: right ? c.jade : wrong ? c.gold : c.line, minHeight: 64, justifyContent: 'center',
+                    style={{ borderWidth: right || wrong ? 2 : 0, borderColor: right ? c.jade : c.gold, minHeight: 64, justifyContent: 'center',
                       backgroundColor: right ? c.jadeBg : wrong ? c.goldBg : c.card }}>
                     <Row>
                       <Icon name={right ? 'check-circle' : wrong ? 'close-circle-outline' : 'circle-outline'} size={26} color={right ? c.jade : wrong ? c.gold : c.soft} />
@@ -158,15 +158,16 @@ export default function Speak() {
           <Animated.View pointerEvents="none" style={[{ position: 'absolute', width: 132, height: 132, borderRadius: 66, backgroundColor: c.red }, ring]} />
           <PressableScale onPress={toggleMic} label={phase === 'listening' ? 'Aufnahme beenden' : 'Antippen und sprechen'} testID="mic"
             style={{ width: 132, height: 132, borderRadius: 66, alignItems: 'center', justifyContent: 'center',
-              backgroundColor: phase === 'listening' ? c.red : c.redBg, borderWidth: 3, borderColor: c.red }}>
-            <Icon name={phase === 'listening' ? 'stop' : 'microphone'} size={56} color={phase === 'listening' ? c.onRed : c.red} />
+              backgroundColor: phase === 'listening' ? c.red2 : c.red, shadowColor: c.red, shadowOpacity: 0.35, shadowRadius: 18,
+              shadowOffset: { width: 0, height: 8 }, elevation: 6 }}>
+            <Icon name={phase === 'listening' ? 'stop' : 'microphone'} size={56} color={c.onRed} />
           </PressableScale>
         </View>
         <T variant="label" color={c.soft} center>
           {phase === 'listening' ? (heard || 'Ich höre zu … Tippe zum Beenden.') : 'Antippen und den Satz sprechen'}
         </T>
         {error && (
-          <Card style={{ backgroundColor: c.goldBg, borderColor: c.gold }}>
+          <Card style={{ backgroundColor: c.goldBg }}>
             <Row style={{ alignItems: 'flex-start' }}><Icon name="information-outline" color={c.gold} /><T style={{ flex: 1 }}>{error}</T></Row>
           </Card>
         )}

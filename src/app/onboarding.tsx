@@ -32,7 +32,7 @@ export default function Onboarding() {
         {LEVELS.map((l, i) => (
           <Animated.View key={l} entering={FadeInDown.duration(280).delay(40 * i)}>
           <Card label={`HSK ${l}`} onPress={() => setLevel(l)}
-            style={{ borderWidth: 2, borderColor: level === l ? c.red : c.line, backgroundColor: level === l ? c.redBg : c.card, padding: 14 }}>
+            style={{ backgroundColor: level === l ? c.redBg : c.card, padding: 14 }}>
             <Row gap={14}>
               <Seal char={levelChar(l)} size={48} filled={level === l} color={level === l ? c.red : c.soft} />
               <View style={{ flex: 1 }}>
