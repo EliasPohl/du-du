@@ -18,6 +18,7 @@ sicherheit: belegt
 - Strichfolge für alle 1.812 Zeichen der App im Wort-Fenster (Lektion und Wortliste), offline. (ADR 0006)
 - Web-Vorschau für iPhone-Tester auf GitHub Pages (https://eliaspohl.github.io/du-du/, Workflow „Web-Vorschau“) mit Feedback-Bildschirm (Text, Diktat, Teilen oder GitHub-Issue), auch unter „Stand“.
 - Kurze Einführung (4 Seiten) nach der Stufenwahl, unter „Stand“ wieder aufrufbar.
+- Mitlesen beim Vorlesen: Zeitmarken je Wort aus den Aufnahmen (ADR 0005, Nachtrag).
 - Icon „rotes Siegel 读“, Startbildschirm.
 - Neue Oberfläche nach `wissen/gestaltung.md`: Symbole, Figtree, 48-dp-Knöpfe, Zurück-Knopf, Leerzustände, Dunkelmodus.
 - Eigener Charakter: Schriftzeichen in Noto Serif SC, Siegelbuch auf der Startseite, Stempel beim Abschluss.

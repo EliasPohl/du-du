@@ -132,3 +132,13 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Unklar:** warum 舍不得 als „shè bù dé“ im Text stand.
 - **Jetzt bekannt:** `build-texts.mjs` nahm für alle Wörter mit 一 oder 不 die automatische Lesart (wegen Tonwechsel). Steht 一/不 im Wörterbuch tonlos (舍不得 shě bu de), gilt jetzt das Wörterbuch. In den 50 Texten änderte das nur dieses eine Wort. (Belegt per Vergleich vorher/nachher)
 - **Worauf achten:** Nach neuen Texten Text-Pinyin gegen Wörterbuch vergleichen; Gegenprüfung neuer Aufnahmen mit `make-audio.py --verify --only h5-`.
+
+### Tabs bleiben geladen: Startwerte aus Einstellungen veralten (16.12.2026)
+- **Unklar:** warum die Wortliste immer 953 Wörter zeigte.
+- **Jetzt bekannt:** `useState(einstellung)` liest den Wert nur beim ersten Anzeigen. Tabs bleiben geladen, darum blieb die Liste auf der alten Stufe, nachdem sie unter „Stand“ geändert wurde. Lösung: Änderung der Einstellung beim Rendern erkennen und den lokalen Filter nachziehen. (Belegt per e2e-Test)
+- **Worauf achten:** Lokaler Zustand, der aus Einstellungen startet, muss Änderungen folgen.
+
+### Zeitmarken je Wort ohne Zeitangaben der Sprachausgabe (16.12.2026)
+- **Unklar:** wie man Wort-Zeiten für Kokoro-Aufnahmen bekommt; Kokoro in sherpa-onnx liefert keine.
+- **Jetzt bekannt:** Das Paraformer-Modell `sherpa-onnx-paraformer-zh-2023-09-14` liefert Zeitstempel je Zeichen, das int8-Modell von 2025 nicht. Abgleich mit dem bekannten Text per difflib, Lücken interpolieren, 60 ms früher hervorheben. (Belegt im Web: Markierung läuft mit)
+- **Worauf achten:** Nach neuen Aufnahmen `make-timing.py` laufen lassen; `content:check` meldet es sonst.

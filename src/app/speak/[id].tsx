@@ -85,6 +85,13 @@ export default function Speak() {
     player.current.play();
   };
 
+  const prev = () => {
+    tap();
+    if (phase === 'listening') ExpoSpeechRecognitionModule.abort();
+    stopSpeaking();
+    setScore(null); setHeard(''); setRecording(null); setError(null);
+    setI(Math.max(0, i - 1)); setPhase('idle');
+  };
   const next = () => {
     tap();
     setScore(null); setHeard(''); setRecording(null); setError(null);
@@ -152,8 +159,9 @@ export default function Speak() {
         <T color={c.soft} center>{sentence.de}</T>
         </Card>
         <Row>
-          <Button title="Anhören" icon="volume-high" kind="secondary" style={{ flex: 1 }} onPress={() => speakSentence(text.id, i, plain)} />
-          <Button title="Langsam" icon="tortoise" kind="secondary" style={{ flex: 1 }} onPress={() => speakSentence(text.id, i, plain, { slow: true, slowRate })} />
+          {/* Während der Aufnahme kein Vorlesen: sonst würde die App ihre eigene Stimme bewerten. */}
+          <Button title="Anhören" icon="volume-high" kind="secondary" style={{ flex: 1 }} disabled={phase === 'listening'} onPress={() => speakSentence(text.id, i, plain)} />
+          <Button title="Langsam" icon="tortoise" kind="secondary" style={{ flex: 1 }} disabled={phase === 'listening'} onPress={() => speakSentence(text.id, i, plain, { slow: true, slowRate })} />
         </Row>
 
         <View style={{ alignItems: 'center', justifyContent: 'center', height: 170 }}>
@@ -200,8 +208,11 @@ export default function Speak() {
             </Row>
           </Card></Animated.View>
         )}
-        <Button title={i + 1 < text.sentences.length ? (score ? 'Nächster Satz' : 'Satz überspringen') : 'Weiter zum Quiz'} icon="arrow-right"
-          kind={score ? 'primary' : 'secondary'} onPress={next} />
+        <Row>
+          {i > 0 && <Button title="Zurück" icon="arrow-left" kind="secondary" onPress={prev} />}
+          <Button title={i + 1 < text.sentences.length ? (score ? 'Nächster Satz' : 'Satz überspringen') : 'Weiter zum Quiz'} icon="arrow-right"
+            kind={score ? 'primary' : 'secondary'} style={{ flex: 1 }} onPress={next} />
+        </Row>
       </ScrollView>
     </SafeAreaView>
   );

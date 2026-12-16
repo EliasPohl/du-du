@@ -98,6 +98,8 @@ test('Nachsprechen zeigt Satz, Übersetzung und Mikrofon', async ({ page }) => {
   await expect(page.getByTestId('mic')).toBeVisible();
   await page.getByText('Satz überspringen').click();
   await expect(page.getByText('In meiner Familie sind wir vier Personen.')).toBeVisible();
+  await page.getByRole('button', { name: 'Zurück', exact: true }).last().click();
+  await expect(page.getByText('Ich heiße Wang Ming.')).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -106,7 +108,7 @@ test('Wörter: Suche auf Deutsch, Themenfilter, Merken und Wiederholen', async (
   await onboard(page);
   await page.goto('/words');
   await page.getByPlaceholder(/Suchen/).fill('Katze');
-  await page.getByText('HSK 2', { exact: true }).click();
+  await page.getByRole('radio', { name: 'HSK 2' }).click();
   await expect(page.getByText('猫', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Merken', exact: true }).first().click();
   await expect(page.getByRole('button', { name: 'Nicht mehr merken' }).first()).toBeVisible();
@@ -122,6 +124,26 @@ test('Wörter: Suche auf Deutsch, Themenfilter, Merken und Wiederholen', async (
   await page.getByRole('button', { name: 'Nicht mehr merken' }).first().click();
   await expect(page.getByText('Meine (0)')).toBeVisible();
   await expect(page.getByText('Noch keine eigenen Wörter')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('Wortliste: Stufe folgt der Einstellung, Thema im Auswahlfenster', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page);
+  await page.goto('/words');
+  await expect(page.getByText(/^506 Wörter/)).toBeVisible();
+  await page.goto('/me');
+  await page.getByRole('radio', { name: 'HSK 3' }).click();
+  await page.getByRole('tab', { name: /Wörter/ }).click();
+  await expect(page.getByText(/^953 Wörter/)).toBeVisible();
+  await page.getByRole('button', { name: /Thema: alle/ }).click();
+  await expect(page.getByText('Thema wählen')).toBeVisible();
+  await page.screenshot({ path: 'e2e/screens/themen.png' });
+  await page.getByRole('radio', { name: /^Essen/ }).click();
+  await expect(page.getByText('Thema wählen')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Thema: Essen/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Thema zurücksetzen' }).click();
+  await expect(page.getByText(/^953 Wörter/)).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -186,6 +208,17 @@ test('Vorlesen nutzt die mitgelieferte Aufnahme', async ({ page }) => {
   const audio = page.waitForRequest((r) => /\.ogg(\?|$)/.test(r.url()));
   await page.getByRole('button', { name: 'Satz 1 anhören' }).click();
   expect((await audio).url()).toMatch(/audio\/f\/.*h1-wang-jia-0/);
+  expect(errors).toEqual([]);
+});
+
+test('Mitlesen: beim Vorlesen wird das gesprochene Wort markiert', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page);
+  await page.goto('/lesson/h1-wang-jia');
+  await page.getByRole('button', { name: 'Vorlesen' }).click();
+  await expect(page.getByTestId('spoken-word')).toHaveCount(1, { timeout: 5000 });
+  await page.getByRole('button', { name: 'Pause' }).click();
+  await expect(page.getByTestId('spoken-word')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 

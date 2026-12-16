@@ -1,6 +1,7 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View, type ScrollViewInstance } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { textById, themeById } from '@/lib/data';
 import { speakSentence, speakWord, stopSpeaking } from '@/lib/speech';
@@ -27,6 +28,15 @@ function groupTokens<W extends { p?: string }>(words: W[]): W[][] {
   return groups;
 }
 
+/** Mitlesen: weiche Markierung hinter dem Wort, das gerade vorgelesen wird. */
+function SpokenMark({ on }: { on: boolean }) {
+  const { c } = useTheme();
+  const v = useSharedValue(0);
+  useEffect(() => { v.set(withTiming(on ? 1 : 0, { duration: on ? 120 : 260 })); }, [on, v]);
+  const style = useAnimatedStyle(() => ({ opacity: v.get() * 0.2, transform: [{ scale: 0.92 + v.get() * 0.08 }] }));
+  return <Animated.View pointerEvents="none" testID={on ? 'spoken-word' : undefined} style={[{ position: 'absolute', left: 0, right: 0, top: 2, bottom: 2, borderRadius: 10, backgroundColor: c.red }, style]} />;
+}
+
 export default function Lesson() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const text = textById(id);
@@ -35,6 +45,11 @@ export default function Lesson() {
   const cards = useApp((s) => s.cards);
   const [current, setCurrent] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
+  /** Mitlesen: gerade gesprochenes Wort (Satz, Index in s.words). */
+  const [spoken, setSpoken] = useState<{ s: number; w: number } | null>(null);
+  const scroll = useRef<ScrollViewInstance>(null);
+  const rowY = useRef<number[]>([]);
+  const cardY = useRef(0);
   const [slow, setSlow] = useState(true);
   const [open, setOpen] = useState<Set<number>>(new Set());
   const [sheet, setSheet] = useState<TextToken | null>(null);
@@ -55,8 +70,9 @@ export default function Lesson() {
   const playFrom = (i: number) => {
     if (i >= text.sentences.length) { setPlaying(false); playRef.current = false; setCurrent(null); return; }
     setCurrent(i);
+    scroll.current?.scrollTo({ y: Math.max(0, cardY.current + (rowY.current[i] ?? 0) - 16), animated: true });
     speakSentence(text.id, i, sentenceText(text.sentences[i]), {
-      slow, slowRate: settings.slowRate,
+      slow, slowRate: settings.slowRate, onWord: (w) => setSpoken(w == null ? null : { s: i, w }),
       onDone: () => { if (playRef.current) setTimeout(() => playFrom(i + 1), 450); },
     });
   };
@@ -84,7 +100,7 @@ export default function Lesson() {
           ]} />
         </View>
       </Row>
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 150, gap: 4 }}>
+      <ScrollView ref={scroll} contentContainerStyle={{ padding: 16, paddingBottom: 150, gap: 4 }}>
         <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12, paddingHorizontal: 4 }}>
           <View style={{ flex: 1, gap: 2 }}>
             <Hz size={hz(34)} bold>{text.title.zh.replace(/ /g, '')}</Hz>
@@ -95,22 +111,23 @@ export default function Lesson() {
           </View>
           <T variant="label" color={c.soft} style={{ marginTop: 10 }}>HSK {text.level}</T>
         </Row>
-        <View style={{ backgroundColor: c.card, borderRadius: radius.l, overflow: 'hidden' }}>
+        <View onLayout={(e) => { cardY.current = e.nativeEvent.layout.y; }} style={{ backgroundColor: c.card, borderRadius: radius.l, overflow: 'hidden' }}>
         {text.sentences.map((s, i) => {
           const active = current === i;
-          const playOne = () => { setCurrent(i); playRef.current = false; setPlaying(false); speakSentence(text.id, i, sentenceText(s), { slow, slowRate: settings.slowRate }); };
+          const playOne = () => { setCurrent(i); playRef.current = false; setPlaying(false); speakSentence(text.id, i, sentenceText(s), { slow, slowRate: settings.slowRate, onWord: (w) => setSpoken(w == null ? null : { s: i, w }) }); };
           return (
-            <View key={i} accessibilityLabel={`Satz ${i + 1}`}
+            <View key={i} accessibilityLabel={`Satz ${i + 1}`} onLayout={(e) => { rowY.current[i] = e.nativeEvent.layout.y; }}
               style={{ paddingVertical: 12, paddingLeft: 14, paddingRight: 6, backgroundColor: active ? c.goldBg : 'transparent',
                 borderLeftWidth: 4, borderLeftColor: active ? c.red : 'transparent', borderTopWidth: i ? 1 : 0, borderTopColor: c.line }}>
               <Row gap={8} style={{ alignItems: 'flex-start' }}>
                 <View style={{ flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end' }}>
-                  {groupTokens(s.words).map((g, j) => (
+                  {groupTokens(s.words.map((t, idx) => ({ ...t, idx }))).map((g, j) => (
                     <View key={j} style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
                       {g.map((t, k) => isWord(t) ? (
                         <Pressable key={k} accessibilityRole="button" accessibilityLabel={`${t.w}, ${t.p}`} testID="inline-word"
                           onPress={() => { tap(); setSheet(t); speakWord(t.w); }}
                           style={({ pressed }) => ({ alignItems: 'center', paddingHorizontal: 2, minHeight: 48, justifyContent: 'flex-end', borderRadius: 10, backgroundColor: pressed ? c.redBg : 'transparent' })}>
+                          <SpokenMark on={spoken?.s === i && spoken.w === t.idx} />
                           <Text style={{ fontSize: 15, color: c.soft, minHeight: 20, fontFamily: font[400] }}>{showPinyin(t) ? t.p.replace(/ /g, '') : ' '}</Text>
                           <Text style={{ fontSize: hz(30), color: c.ink, lineHeight: hz(42), fontFamily: zh[500],
                             textDecorationLine: isNew(t) ? 'underline' : 'none', textDecorationStyle: 'dotted', textDecorationColor: c.red }}>{t.w}</Text>

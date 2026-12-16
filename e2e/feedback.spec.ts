@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-// Feedback-Reiter (nur Web) führt zum Feedback-Bildschirm; Senden erst mit Text möglich.
+// Feedback-Knopf (nur Web) führt zum Feedback-Bildschirm; Senden erst mit Text möglich.
 test('Feedback: Reiter, Text, Link zu GitHub', async ({ page, context }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

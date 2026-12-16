@@ -2,6 +2,7 @@
 # Neue Produktdateien hier bewusst eintragen. Tests, Werkzeuge und Wissen bleiben auf develop.
 src/app/
 src/lib/audio-index.ts
+src/lib/audio-timing.ts
 src/lib/can-play.ts
 src/lib/can-play.web.ts
 src/lib/data.ts
@@ -17,6 +18,7 @@ src/lib/strokes-math.ts
 src/lib/strokes.ts
 src/lib/store.ts
 src/lib/textbank.ts
+src/lib/timing.ts
 src/lib/types.ts
 src/ui/
 assets/
