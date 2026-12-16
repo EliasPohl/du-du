@@ -8,6 +8,9 @@ Aufruf (aus dem Repo-Ordner):
   python3 tools/audio/make-audio.py --verify --only h5-   # nur neue Texte gegenprüfen
 
 Ergebnis: assets/audio/<stimme>/**.ogg (Opus), assets/audio/<stimme>/manifest.json und src/lib/audio-index.ts.
+Wort-Aufnahmen werden zusätzlich zu einer Sammeldatei words.ogg je Stimme zusammengefügt (sprite.json:
+Start und Ende je Wort in ms). Nur die Sammeldatei kommt in die App; jede Einzeldatei wäre ein eigenes Modul
+im JS-Bundle (~285 Byte, ADR 0005 Nachtrag).
 Eine Stimme allein: --voice f (zwei Prozesse parallel sind etwas schneller).
 Ob alles aktuell ist, prüft tools/check-audio.mjs (läuft in content:check, ohne Modelle).
 """
@@ -35,6 +38,7 @@ ASR = os.path.join(MODELS, 'sherpa-onnx-paraformer-zh-int8-2025-10-07') + '/'
 CONF = json.load(open(os.path.join(os.path.dirname(__file__), 'voice.json'), encoding='utf8'))
 OUT = os.path.join(ROOT, 'assets', 'audio')
 INDEX = os.path.join(ROOT, 'src', 'lib', 'audio-index.ts')
+SPRITE_GAP_MS = 250  # Stille vor und nach jedem Wort: Platz für die Abfrage der Abspielposition (80 ms)
 
 
 def item_hash(sid, words, speed):
@@ -134,6 +138,42 @@ def verify(vid, entries, only=None):
     print(f'Spracherkennung: {len(bad)} auffällige Sätze')
 
 
+def sprite_key(words):
+    s = json.dumps([CONF['bitrate'], SPRITE_GAP_MS, [[it['key'][2:], it['hash']] for it in words]],
+                   ensure_ascii=False, separators=(',', ':'))
+    return hashlib.sha1(s.encode('utf8')).hexdigest()
+
+
+def build_sprite(v, entries):
+    """Fügt alle Wort-Aufnahmen einer Stimme zu words.ogg zusammen (nur wenn sich etwas geändert hat)."""
+    vdir = os.path.join(OUT, v['id'])
+    words = [it for it in entries if it['key'].startswith('w/')]
+    key = sprite_key(words)
+    spath = os.path.join(vdir, 'sprite.json')
+    if os.path.exists(spath) and os.path.exists(os.path.join(vdir, 'words.ogg')):
+        if json.load(open(spath, encoding='utf8')).get('key') == key:
+            return
+    sr = 24000
+    gap = np.zeros(int(SPRITE_GAP_MS * sr / 1000), dtype=np.float32)
+    parts, at, pos = [gap], {}, len(gap)
+    for it in words:
+        pcm = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', os.path.join(vdir, it['file']), '-f', 'f32le',
+                              '-ac', '1', '-ar', str(sr), '-'], check=True, capture_output=True).stdout
+        x = np.frombuffer(pcm, dtype=np.float32)
+        at[it['key'][2:]] = [round(pos * 1000 / sr), round((pos + len(x)) * 1000 / sr)]
+        parts += [x, gap]
+        pos += len(x) + len(gap)
+    with tempfile.NamedTemporaryFile(suffix='.wav') as w:
+        sf.write(w.name, np.concatenate(parts), sr)
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', w.name, '-ac', '1', '-c:a', 'libopus',
+                        '-b:a', CONF['bitrate'], '-application', 'voip', '-map_metadata', '-1',
+                        '-fflags', '+bitexact', '-flags:a', '+bitexact', os.path.join(vdir, 'words.ogg')], check=True)
+    with open(spath, 'w', encoding='utf8') as f:
+        json.dump({'key': key, 'file': 'words.ogg', 'at': at}, f, ensure_ascii=False, separators=(',', ':'))
+        f.write('\n')
+    print(f"Stimme {v['id']}: Sammeldatei mit {len(at)} Wörtern, {pos / sr / 60:.1f} Min.")
+
+
 def write_index():
     lines = ['// Automatisch erzeugt von tools/audio/make-audio.py. Nicht von Hand ändern.',
              '/* eslint-disable @typescript-eslint/no-require-imports */', '',
@@ -155,11 +195,16 @@ def write_index():
             lines.append(f"    '{k}': require('../../assets/audio/{v['id']}/{f}'),")
         lines.append('  },')
         words.append((v['id'], [it for it in entries if it['key'].startswith('w/')]))
-    lines += ['};', '', 'export const WORD_AUDIO: Record<VoiceId, Record<string, number>> = {']
-    for vid, ws in words:
+    lines += ['};', '', '/** Alle Wort-Aufnahmen einer Stimme in einer Datei (tools/audio/make-audio.py, build_sprite). */',
+              'export const WORD_SPRITE: Record<VoiceId, number> = {']
+    for vid, _ in words:
+        lines.append(f"  {vid}: require('../../assets/audio/{vid}/words.ogg'),")
+    lines += ['};', '', '/** Start und Ende jedes Worts in der Sammeldatei, in ms. */',
+              'export const WORD_AT: Record<VoiceId, Record<string, [number, number]>> = {']
+    for vid, _ in words:
+        at = json.load(open(os.path.join(OUT, vid, 'sprite.json'), encoding='utf8'))['at']
         lines.append(f'  {vid}: {{')
-        for it in ws:
-            lines.append(f"    '{it['key'][2:]}': require('../../assets/audio/{vid}/{it['file']}'),")
+        lines += [f"    '{w}': [{s}, {e}]," for w, (s, e) in at.items()]
         lines.append('  },')
     lines += ['};', '']
     open(INDEX, 'w', encoding='utf8').write('\n'.join(lines))
@@ -192,6 +237,7 @@ def run_voice(v, args):
         json.dump({'sid': v['sid'], 'items': {it['key']: {'hash': it['hash'], 'file': it['file']} for it in entries}},
                   f, ensure_ascii=False, indent=1)
         f.write('\n')
+    build_sprite(v, entries)
     for k, ov in forced.items():
         print('Lesart erzwungen', v['id'], k, {w: ' '.join(p) for w, p in ov.items()})
     if args.verify:

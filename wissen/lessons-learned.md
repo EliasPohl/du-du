@@ -157,3 +157,8 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Unklar:** ob die Partikel-Regel in `build-texts.mjs` (过 → guo) immer stimmt.
 - **Jetzt bekannt:** Als Verb heißt es guò: „过了三天“, „没过多久“, „过圣诞节“. Ebenso 得 dé in „得了亚军“, 只 zhǐ statt zhī, 了 liǎo in „去不了“. Ein Durchlauf über alle Texte fand zwei alte Fehler.
 - **Worauf achten:** Bei 过, 得, 了, 着 und 只 die Pinyin-Liste neuer Sätze lesen und im Zweifel `|`-Lesart setzen.
+
+### Viele kleine Assets kosten Bundle-Platz (16.12.2026)
+- **Unklar:** warum das Hermes-Bundle mit jedem Text wuchs, obwohl Audio nicht im Bundle liegt.
+- **Jetzt bekannt:** Jedes `require()` eines Assets wird ein eigenes Modul mit Metadaten (rund 285 Byte). 2.000 Wort-Dateien waren 0,5 MB Bundle. Eine Sammeldatei mit Zeitbereichen spart das fast ganz.
+- **Worauf achten:** Bei vielen gleichartigen Assets (Audio, Strichdaten) an Sammeldateien denken. Bundle-Größe nur im Haupt-Checkout messen, nicht in einem Worktree mit verlinktem `node_modules` (falsche 2,7 MB).
