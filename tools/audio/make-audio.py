@@ -49,9 +49,8 @@ def items(voice):
     for t in texts:
         for i, s in enumerate(t['sentences']):
             words = [[w['w'], w.get('p', '')] for w in s['words']]
-            for kind, speed in (('n', CONF['speed']), ('s', CONF['slowSpeed'])):
-                out.append({'key': f"{t['id']}/{i}/{kind}", 'file': f"s/{t['id']}-{i}{'-slow' if kind == 's' else ''}.ogg",
-                            'words': words, 'speed': speed})
+            # Nur normales Tempo: „langsam“ spielt dieselbe Aufnahme langsamer ab (ADR 0005, Nachtrag 16.12.).
+            out.append({'key': f"{t['id']}/{i}/n", 'file': f"s/{t['id']}-{i}.ogg", 'words': words, 'speed': CONF['speed']})
             for w in s['words']:
                 if w.get('p') and w['w'] not in seen:
                     seen.add(w['w'])
@@ -141,7 +140,7 @@ def write_index():
              'export type VoiceId = ' + ' | '.join(f"'{v['id']}'" for v in CONF['voices']) + ';',
              'export const VOICES: { id: VoiceId; label: string }[] = [',
              *[f"  {{ id: '{v['id']}', label: '{v['label']}' }}," for v in CONF['voices']], '];', '',
-             'export const SENTENCE_AUDIO: Record<VoiceId, Record<string, { n: number; s: number }>> = {']
+             'export const SENTENCE_AUDIO: Record<VoiceId, Record<string, number>> = {']
     words = []
     for v in CONF['voices']:
         entries = items(v)
@@ -150,11 +149,10 @@ def write_index():
         for it in entries:
             if it['key'].startswith('w/'):
                 continue
-            tid, i, kind = it['key'].split('/')
-            sent.setdefault(f'{tid}/{i}', {})[kind] = it['file']
+            tid, i, _ = it['key'].split('/')
+            sent[f'{tid}/{i}'] = it['file']
         for k, f in sent.items():
-            base = f"../../assets/audio/{v['id']}/"
-            lines.append(f"    '{k}': {{ n: require('{base}{f['n']}'), s: require('{base}{f['s']}') }},")
+            lines.append(f"    '{k}': require('../../assets/audio/{v['id']}/{f}'),")
         lines.append('  },')
         words.append((v['id'], [it for it in entries if it['key'].startswith('w/')]))
     lines += ['};', '', 'export const WORD_AUDIO: Record<VoiceId, Record<string, number>> = {']

@@ -4,12 +4,10 @@ import * as Speech from 'expo-speech';
 import { SENTENCE_AUDIO, WORD_AUDIO } from './audio-index';
 import { canPlayRecordings } from './can-play';
 import { SENTENCE_TIMING } from './audio-timing';
-import { parseTiming, wordAt } from './timing';
+import { parseTiming, slowPlaybackRate, wordAt } from './timing';
 import { getState } from './store';
 
 const LANG = 'zh-CN';
-/** Tempo, mit dem die langsame Aufnahme erzeugt wurde (tools/audio/voice.json, slowSpeed). */
-const SLOW_RECORDED = 0.7;
 let voiceId: string | undefined;
 let checked = false;
 let player: AudioPlayer | null = null;
@@ -61,6 +59,7 @@ function playAsset(src: number, rate: number, onDone?: () => void, onTime?: (sec
       sub = null;
       cb?.();
     });
+    p.shouldCorrectPitch = true;
     p.setPlaybackRate(rate, 'high');
     p.seekTo(0);
     p.play();
@@ -69,9 +68,6 @@ function playAsset(src: number, rate: number, onDone?: () => void, onTime?: (sec
     return false;
   }
 }
-
-/** Tempo für die langsame Aufnahme, damit die Einstellung „Sehr / Mittel / Etwas“ weiter wirkt. */
-export const slowPlaybackRate = (slowRate: number) => Math.min(1.3, Math.max(0.6, slowRate / SLOW_RECORDED));
 
 /** Liest einen Satz eines Lesetexts: zuerst die mitgelieferte Aufnahme, sonst die Gerätestimme. */
 export function speakSentence(
@@ -85,14 +81,15 @@ export function speakSentence(
   const key = `${textId}/${index}`;
   const a = SENTENCE_AUDIO[voice]?.[key];
   const timing = SENTENCE_TIMING[voice]?.[key];
-  const starts = timing ? parseTiming(opts.slow ? timing.s : timing.n) : [];
+  // Zeitmarken sind Positionen in der Datei, sie gelten bei jedem Abspieltempo.
+  const starts = timing ? parseTiming(timing) : [];
   let last: number | null = null;
   const onTime = opts.onWord && starts.length ? (sec: number) => {
     const w = wordAt(starts, sec * 1000);
     if (w !== last) { last = w; wordCb?.(w); }
   } : undefined;
   const done = () => { wordCb?.(null); wordCb = undefined; opts.onDone?.(); };
-  if (a && playAsset(opts.slow ? a.s : a.n, opts.slow ? slowPlaybackRate(slowRate) : 1, done, onTime)) {
+  if (a && playAsset(a, opts.slow ? slowPlaybackRate(slowRate) : 1, done, onTime)) {
     wordCb = opts.onWord;
     return;
   }

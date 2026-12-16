@@ -147,3 +147,8 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Unklar:** ob neue Texte ohne Nacharbeit durchlaufen.
 - **Jetzt bekannt:** Ein Titel mit Fragezeichen ergab das Siegel „？“, ein zweiter Titel mit 家 ein doppeltes Siegel. Der Test „Siegel je Stufe“ hat beides gefunden; `sealChar` nimmt jetzt nur Han-Zeichen. Wörterbuch-Pinyin hat Eigenheiten: 星期天 groß geschrieben, 看看 und 东西 ohne neutralen Ton, darum `|`-Lesart im Quelltext. Klingt ein Satz für die Spracherkennung in beiden Modellen falsch („王明和“ → „王敏额“), hilft Umformulieren.
 - **Worauf achten:** Nach neuen Texten die Pinyin-Liste der neuen Sätze einmal lesen und Siegel-Test laufen lassen.
+
+### Langsame Sprachausgabe: messen statt annehmen (16.12.2026)
+- **Unklar:** ob eigens langsam erzeugte Aufnahmen besser klingen als gedehnte normale.
+- **Jetzt bekannt:** Kokoro wird bei Tempo 0,7 undeutlicher (Spracherkennung 8–10 % Fehler statt 1,5 %). Normale Aufnahme beim Abspielen mit Tonhöhenkorrektur dehnen bleibt bei 1,5 % und halbiert die Größe. (Belegt, ADR 0005)
+- **Worauf achten:** Qualität von Audio-Varianten mit Spracherkennung über viele Sätze vergleichen. Nie den Branch wechseln oder stashen, während ein Hintergrundjob in den Arbeitsbaum schreibt (make-timing brach dabei ab); für Parallelarbeit `git worktree` nutzen.

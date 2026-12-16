@@ -17,3 +17,9 @@ export function wordAt(starts: (number | null)[], ms: number): number | null {
   }
   return hit;
 }
+
+/**
+ * Abspieltempo für „langsam“: dieselbe Aufnahme wie normal, langsamer mit gleicher Tonhöhe abgespielt
+ * (Einstellung „Sehr / Mittel / Etwas“). Gemessen deutlicher als eine eigens langsam erzeugte Aufnahme (ADR 0005).
+ */
+export const slowPlaybackRate = (slowRate: number) => Math.min(1, Math.max(0.5, slowRate));
