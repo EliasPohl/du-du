@@ -674,5 +674,703 @@
       "虾": "Garnele",
       "厨房": "Küche"
     }
+  },
+  {
+    "id": "h4-du-che",
+    "level": 4,
+    "theme": "verkehr",
+    "series": "wang",
+    "title": {
+      "zh": "堵车",
+      "de": "Im Stau"
+    },
+    "names": [
+      "王明"
+    ],
+    "sentences": [
+      {
+        "zh": "王明 上班 的 公司 离 家 很 远 ， 每天 开车 要 一 个 小时 。",
+        "de": "Wang Mings Firma ist weit weg, er fährt jeden Tag eine Stunde mit dem Auto."
+      },
+      {
+        "zh": "星期一 早上 ， 他 有 一 个 重要 的 会议 ， 九 点 准时 开始 。",
+        "de": "Am Montagmorgen hat er eine wichtige Besprechung, die pünktlich um neun beginnt."
+      },
+      {
+        "zh": "为了 不 迟到 ， 他 七 点 就 出门 了 。",
+        "de": "Um nicht zu spät zu kommen, fährt er schon um sieben los."
+      },
+      {
+        "zh": "没想到 ， 路上 发生 了 一 起 交通 事故 ， 车 堵 得 一点 也 不 能 动 。",
+        "de": "Doch unterwegs passiert ein Unfall, und der Verkehr steht völlig still."
+      },
+      {
+        "zh": "他 越 等 越 着急 ， 只好 给 经理 打电话 说明 情况 。",
+        "de": "Je länger er wartet, desto nervöser wird er, also ruft er den Manager an und erklärt die Lage."
+      },
+      {
+        "zh": "经理 说 ： “ 安全 第一 ， 别 着急 ， 会议 可以 推迟 半 个 小时 。 ”",
+        "de": "Der Manager sagt: „Sicherheit geht vor, keine Eile, wir verschieben um eine halbe Stunde.“"
+      },
+      {
+        "zh": "王明 九 点 二十 才 到 公司 ， 心里 很 不好意思 。",
+        "de": "Wang Ming kommt erst um 9:20 an und ist ziemlich verlegen."
+      },
+      {
+        "zh": "从此 以后 ， 他 决定 每天 坐 地铁 上班 ， 又 快 又 准时 。",
+        "de": "Seitdem fährt er jeden Tag mit der U-Bahn zur Arbeit, schnell und pünktlich."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum kommt Wang Ming zu spät?",
+        "options": [
+          "Ein Unfall verursacht Stau.",
+          "Er hat verschlafen.",
+          "Sein Auto ist kaputt."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was beschließt er danach?",
+        "options": [
+          "mit der U-Bahn zu fahren",
+          "früher aufzustehen",
+          "Fahrrad zu fahren"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-kuai-di",
+    "level": 4,
+    "theme": "einkaufen",
+    "series": "wang",
+    "title": {
+      "zh": "快递 送 错 了",
+      "de": "Das falsche Paket"
+    },
+    "names": [
+      "小月",
+      "李"
+    ],
+    "sentences": [
+      {
+        "zh": "小月 在 网上 买 了 一 件 毛衣 ， 准备 送 给 妈妈 。",
+        "de": "Xiaoyue hat online einen Pullover für Mama gekauft."
+      },
+      {
+        "zh": "三 天 以后 ， 快递 到 了 。",
+        "de": "Drei Tage später kommt das Paket."
+      },
+      {
+        "zh": "她 打开 箱子 一 看 ， 竟然 是 一 双 男士 的 鞋 ！",
+        "de": "Sie öffnet den Karton, und darin sind tatsächlich Herrenschuhe!"
+      },
+      {
+        "zh": "小月 看 了 看 包裹 上 的 地址 ， 发现 是 送 错 了 。",
+        "de": "Xiaoyue schaut auf die Adresse und merkt, dass es falsch zugestellt wurde."
+      },
+      {
+        "zh": "这 是 楼 上 李 叔叔 的 包裹 。",
+        "de": "Das Paket gehört Onkel Li von oben."
+      },
+      {
+        "zh": "她 马上 把 箱子 送 到 了 楼 上 。",
+        "de": "Sie bringt den Karton sofort nach oben."
+      },
+      {
+        "zh": "李 叔叔 非常 感谢 ， 说 ： “ 你 的 包裹 也 在 我 这里 ！ ”",
+        "de": "Onkel Li bedankt sich und sagt: „Dein Paket ist auch bei mir!“"
+      },
+      {
+        "zh": "原来 快递员 把 两 个 包裹 放 反 了 。",
+        "de": "Der Bote hatte die beiden Pakete vertauscht."
+      },
+      {
+        "zh": "两 家 人 都 笑 了 ， 小月 也 拿 到 了 给 妈妈 的 毛衣 。",
+        "de": "Beide Familien lachen, und Xiaoyue bekommt den Pullover für Mama."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was ist in dem falschen Paket?",
+        "options": [
+          "Herrenschuhe",
+          "ein Pullover",
+          "ein Buch"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wer hat Xiaoyues Paket?",
+        "options": [
+          "Onkel Li",
+          "der Paketbote",
+          "Mama"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-shu-jia-da-gong",
+    "level": 4,
+    "theme": "arbeit",
+    "series": "wang",
+    "title": {
+      "zh": "暑假 打工",
+      "de": "Ferienjob"
+    },
+    "names": [
+      "小月"
+    ],
+    "sentences": [
+      {
+        "zh": "放 暑假 了 ， 小月 想 找 一 份 工作 ， 积累 一些 经验 。",
+        "de": "Die Sommerferien beginnen, Xiaoyue will einen Job finden und Erfahrung sammeln."
+      },
+      {
+        "zh": "她 在 网上 投 了 好几 份 简历 。",
+        "de": "Sie schickt online mehrere Bewerbungen ab."
+      },
+      {
+        "zh": "最后 ， 一 家 咖啡 店 录取 了 她 。",
+        "de": "Schließlich nimmt ein Café sie."
+      },
+      {
+        "zh": "刚 开始 的 时候 ， 她 常常 记 错 顾客 点 的 东西|dōng~xi ， 被 经理 批评 了 好几 次 。",
+        "de": "Anfangs merkt sie sich oft die Bestellungen falsch und wird mehrmals vom Chef getadelt."
+      },
+      {
+        "zh": "她 没有 失望 ， 每天 下班 后 都 把 菜单 背 一 遍 。",
+        "de": "Sie lässt sich nicht entmutigen und lernt nach jeder Schicht die Karte auswendig."
+      },
+      {
+        "zh": "慢慢 地 ， 她 做 得 越来越 熟练 ， 顾客 也 都 很 喜欢 她 。",
+        "de": "Nach und nach wird sie immer geübter, und die Gäste mögen sie."
+      },
+      {
+        "zh": "暑假 结束 的 时候 ， 经理 表扬 她 说 ： “ 你 是 我们 店 最 认真 的 员工 。 ”",
+        "de": "Am Ende der Ferien lobt der Chef sie: „Du bist unsere gewissenhafteste Mitarbeiterin.“"
+      },
+      {
+        "zh": "小月 觉得 ， 这 个 暑假 让 她 成长 了 很 多 。",
+        "de": "Xiaoyue findet, dass sie in diesem Sommer viel gewachsen ist."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wo arbeitet Xiaoyue?",
+        "options": [
+          "in einem Café",
+          "im Supermarkt",
+          "in der Bibliothek"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was macht sie anfangs falsch?",
+        "options": [
+          "Sie verwechselt Bestellungen.",
+          "Sie kommt zu spät.",
+          "Sie zerbricht Tassen."
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-ya-teng",
+    "level": 4,
+    "theme": "koerper",
+    "series": "wang",
+    "title": {
+      "zh": "牙 疼",
+      "de": "Zahnschmerzen"
+    },
+    "names": [
+      "王明"
+    ],
+    "sentences": [
+      {
+        "zh": "最近 王明 特别 喜欢 吃 巧克力 和 零食 。",
+        "de": "In letzter Zeit isst Wang Ming besonders gern Schokolade und Süßigkeiten."
+      },
+      {
+        "zh": "有 一 天 晚上 ， 他 的 牙 突然 疼 起来 ， 一 晚上 都 没 睡着 。",
+        "de": "Eines Abends bekommt er plötzlich Zahnschmerzen und kann die ganze Nacht nicht schlafen."
+      },
+      {
+        "zh": "第二 天 ， 他 只好 去 医院 看 牙 。",
+        "de": "Am nächsten Tag muss er zum Zahnarzt ins Krankenhaus."
+      },
+      {
+        "zh": "医生 检查 以后 说 ： “ 你 有 一 个 牙 坏 了 ， 需要 马上 治疗 。 ”",
+        "de": "Nach der Untersuchung sagt die Ärztin: „Ein Zahn ist kaputt, er muss sofort behandelt werden.“"
+      },
+      {
+        "zh": "治疗 的 时候 很 疼 ， 王明 紧张 得 一直 抓 着 椅子 。",
+        "de": "Die Behandlung tut weh, Wang Ming klammert sich nervös an den Stuhl."
+      },
+      {
+        "zh": "医生 提醒 他 ： “ 少 吃 糖 ， 每天 早 晚 都 要 刷牙 。 ”",
+        "de": "Die Ärztin mahnt: „Weniger Zucker und jeden Morgen und Abend Zähne putzen.“"
+      },
+      {
+        "zh": "王明 点头 说 ： “ 我 一定 养成 好 习惯 。 ”",
+        "de": "Wang Ming nickt: „Ich gewöhne mir das bestimmt an.“"
+      },
+      {
+        "zh": "从此 以后 ， 他 再 也 不 在 睡觉 前 吃 零食 了 。",
+        "de": "Seitdem isst er vor dem Schlafen keine Süßigkeiten mehr."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum hat Wang Ming Zahnschmerzen?",
+        "options": [
+          "zu viele Süßigkeiten",
+          "zu viel Sport",
+          "zu kaltes Wasser"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was rät die Ärztin?",
+        "options": [
+          "weniger Zucker, morgens und abends putzen",
+          "mehr Obst essen",
+          "nur Wasser trinken"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-ye-ye-ba-shi",
+    "level": 4,
+    "theme": "familie",
+    "series": "wang",
+    "title": {
+      "zh": "爷爷 八十 岁",
+      "de": "Opas achtzigster Geburtstag"
+    },
+    "names": [
+      "王明",
+      "小月"
+    ],
+    "glossary": {
+      "长寿面": "Nudeln für ein langes Leben",
+      "长寿": "langes Leben"
+    },
+    "sentences": [
+      {
+        "zh": "下个月 是 爷爷 八十 岁 的 生日 ， 全家 都 很 重视 。",
+        "de": "Nächsten Monat wird Opa achtzig, die ganze Familie nimmt das sehr ernst."
+      },
+      {
+        "zh": "爸爸 提前 在 饭店 预订 了 一 个 大 房间 。",
+        "de": "Papa reserviert rechtzeitig einen großen Raum im Restaurant."
+      },
+      {
+        "zh": "生日 那天 ， 家人 和 朋友 来 了 三十 多 个 人 。",
+        "de": "Am Geburtstag kommen über dreißig Verwandte und Freunde."
+      },
+      {
+        "zh": "小月 自己 给 爷爷 画 了 一 张 画 ， 上面 写 着 “ 生日 快乐 ” 。",
+        "de": "Xiaoyue hat Opa selbst ein Bild gemalt, darauf steht „Alles Gute zum Geburtstag“."
+      },
+      {
+        "zh": "按照 传统 ， 爷爷 要 吃 一 碗 长寿面 ， 表示 健康 长寿 。",
+        "de": "Nach der Tradition isst Opa eine Schale Langlebigkeitsnudeln für Gesundheit und ein langes Leben."
+      },
+      {
+        "zh": "王明 举 起 酒杯 说 ： “ 祝 爷爷 身体 健康 ， 越来越 年轻 ！ ”",
+        "de": "Wang Ming hebt das Glas: „Opa, bleib gesund und werde immer jünger!“"
+      },
+      {
+        "zh": "爷爷 激动 得 眼睛 都 红 了 。",
+        "de": "Opa ist so gerührt, dass seine Augen feucht werden."
+      },
+      {
+        "zh": "他 说 ： “ 看到 你们 都 这么 好 ， 就是 我 最 大 的 幸福 。 ”",
+        "de": "Er sagt: „Euch alle so glücklich zu sehen, ist mein größtes Glück.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wo feiern sie?",
+        "options": [
+          "im Restaurant",
+          "zu Hause",
+          "im Park"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was isst Opa nach der Tradition?",
+        "options": [
+          "Langlebigkeitsnudeln",
+          "Kuchen",
+          "Jiaozi"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-mai-che-piao",
+    "level": 4,
+    "theme": "zeit",
+    "series": "wang",
+    "title": {
+      "zh": "春节 的 火车票",
+      "de": "Zugtickets zum Frühlingsfest"
+    },
+    "names": [
+      "王明",
+      "马克"
+    ],
+    "glossary": {
+      "春运": "Reisewelle zum Frühlingsfest"
+    },
+    "sentences": [
+      {
+        "zh": "春节 快 到 了 ， 马克 想 跟 王明 一起 去 王明 的 老家 过年 。",
+        "de": "Das Frühlingsfest naht, Mark möchte mit Wang Ming in dessen Heimatort feiern."
+      },
+      {
+        "zh": "王明 提醒 他 ： “ 春运 的 时候 ， 火车票 非常 难 买 ， 一定 要 提前 。 ”",
+        "de": "Wang Ming warnt ihn: „Zur Reisewelle sind Zugtickets sehr schwer zu bekommen, man muss früh dran sein.“"
+      },
+      {
+        "zh": "开始 卖 票 那天 早上 八 点 ， 两 个 人 都 拿 着 手机 等 着 。",
+        "de": "Am Morgen des Verkaufsstarts um acht warten beide mit dem Handy in der Hand."
+      },
+      {
+        "zh": "八 点 一 到 ， 票 几乎 马上 就 卖 完 了 。",
+        "de": "Punkt acht sind die Tickets fast sofort ausverkauft."
+      },
+      {
+        "zh": "马克 很 失望 ， 以为 这次 去 不 了|liǎo 了 。",
+        "de": "Mark ist enttäuscht und glaubt, dass es diesmal nicht klappt."
+      },
+      {
+        "zh": "没想到 ， 半 个 小时 以后 ， 王明 突然 大声 说 ： “ 有人 退 票 了 ！ ”",
+        "de": "Doch eine halbe Stunde später ruft Wang Ming plötzlich: „Jemand hat Tickets zurückgegeben!“"
+      },
+      {
+        "zh": "他 赶紧 买 了 两 张 ， 虽然 是 晚上 的 车 ， 但是 有 座位 。",
+        "de": "Er kauft schnell zwei, ein Nachtzug zwar, aber mit Sitzplätzen."
+      },
+      {
+        "zh": "马克 高兴 地 说 ： “ 这 是 我 今年 最 大 的 运气 ！ ”",
+        "de": "Mark sagt fröhlich: „Das ist mein größtes Glück in diesem Jahr!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum sind die Tickets schwer zu bekommen?",
+        "options": [
+          "Zum Fest reisen sehr viele Menschen.",
+          "Sie sind zu teuer.",
+          "Die Züge fahren nicht."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wie bekommen sie doch noch Tickets?",
+        "options": [
+          "Jemand gibt Tickets zurück.",
+          "Am Bahnhof",
+          "Von einem Freund"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-qian-bao",
+    "level": 4,
+    "theme": "gefuehle",
+    "series": "wang",
+    "title": {
+      "zh": "钱包 不见 了",
+      "de": "Die verlorene Geldbörse"
+    },
+    "names": [
+      "王明"
+    ],
+    "sentences": [
+      {
+        "zh": "星期六 ， 王明 在 商场 逛 了 一 下午 。",
+        "de": "Am Samstag bummelt Wang Ming den ganzen Nachmittag durchs Einkaufszentrum."
+      },
+      {
+        "zh": "回到 家 ， 他 才 发现 钱包 不见 了 。",
+        "de": "Erst zu Hause merkt er, dass seine Geldbörse weg ist."
+      },
+      {
+        "zh": "钱包 里 有 身份证 、 银行卡 和 五百 块 钱 。",
+        "de": "Darin sind sein Ausweis, seine Bankkarte und 500 Yuan."
+      },
+      {
+        "zh": "他 急忙 回到 商场 ， 到处 找 ， 可是 怎么 也 找 不 到 。",
+        "de": "Er eilt zurück und sucht überall, findet sie aber nicht."
+      },
+      {
+        "zh": "他 正 准备 去 找 警察 ， 手机 响 了 。",
+        "de": "Gerade als er zur Polizei gehen will, klingelt sein Handy."
+      },
+      {
+        "zh": "打电话 的 是 一 位 阿姨 ， 她 在 商场 的 椅子 上 发现 了 他 的 钱包 。",
+        "de": "Eine ältere Frau ruft an, sie hat seine Geldbörse auf einem Stuhl im Einkaufszentrum gefunden."
+      },
+      {
+        "zh": "阿姨 是 从 名片 上 找到 他 的 电话 号码 的 。",
+        "de": "Seine Nummer hat sie auf seiner Visitenkarte gefunden."
+      },
+      {
+        "zh": "王明 想 送 她 一些 钱 表示 感谢 ， 阿姨 却 笑 着 说 ： “ 这 是 应该 的 。 ”",
+        "de": "Wang Ming will ihr als Dank etwas Geld geben, doch sie lächelt: „Das ist doch selbstverständlich.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wo wurde die Geldbörse gefunden?",
+        "options": [
+          "auf einem Stuhl im Einkaufszentrum",
+          "im Taxi",
+          "im Bus"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Woher hatte die Frau seine Nummer?",
+        "options": [
+          "von der Visitenkarte",
+          "vom Ausweis",
+          "von der Bankkarte"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-la-ji-fen-lei",
+    "level": 4,
+    "theme": "natur",
+    "series": "wang",
+    "title": {
+      "zh": "垃圾 分类",
+      "de": "Müll trennen"
+    },
+    "names": [
+      "小月"
+    ],
+    "glossary": {
+      "分类": "sortieren, trennen",
+      "小区": "Wohnanlage",
+      "邻居": "Nachbar"
+    },
+    "sentences": [
+      {
+        "zh": "从 这个 月 开始 ， 小区 要求 居民 把 垃圾 分类 。",
+        "de": "Ab diesem Monat sollen die Bewohner der Wohnanlage ihren Müll trennen."
+      },
+      {
+        "zh": "一 开始 ， 大家 都 觉得 很 麻烦 ， 常常 放 错 。",
+        "de": "Anfangs finden alle das umständlich und werfen oft etwas falsch ein."
+      },
+      {
+        "zh": "小月 学 过 不少 环保 知识 ， 就 主动 帮助 邻居 们 。",
+        "de": "Xiaoyue hat schon einiges über Umweltschutz gelernt und hilft von sich aus den Nachbarn."
+      },
+      {
+        "zh": "她 做 了 一 张 表格 ， 用 不同 的 颜色 写 清楚 每 种 垃圾 应该 放 在 哪里 。",
+        "de": "Sie macht eine Tabelle und schreibt in verschiedenen Farben auf, wohin jede Müllart gehört."
+      },
+      {
+        "zh": "比如 ， 塑料 瓶子 和 旧 报纸 放 在 蓝色 的 箱子 里 。",
+        "de": "Zum Beispiel kommen Plastikflaschen und alte Zeitungen in die blaue Tonne."
+      },
+      {
+        "zh": "小区 里 的 人 都 称赞 她 是 个 热心 的 好 孩子 。",
+        "de": "Alle in der Anlage loben sie als hilfsbereites Kind."
+      },
+      {
+        "zh": "一 个 月 以后 ， 小区 的 垃圾 减少 了 很 多 ， 环境 也 更 干净 了 。",
+        "de": "Einen Monat später gibt es viel weniger Müll, und die Umgebung ist sauberer."
+      },
+      {
+        "zh": "小月 说 ： “ 保护 环境 ， 要 从 身边 的 小事 做 起 。 ”",
+        "de": "Xiaoyue sagt: „Umweltschutz fängt bei den kleinen Dingen im Alltag an.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wie hilft Xiaoyue?",
+        "options": [
+          "Sie macht eine bunte Tabelle.",
+          "Sie ruft die Polizei.",
+          "Sie schreibt einen Brief."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wohin kommen Plastikflaschen?",
+        "options": [
+          "in die blaue Tonne",
+          "in die grüne Tonne",
+          "in die rote Tonne"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-jiao-nai-nai",
+    "level": 4,
+    "theme": "sprache",
+    "series": "wang",
+    "title": {
+      "zh": "教 奶奶 用 微信",
+      "de": "Oma lernt WeChat"
+    },
+    "names": [
+      "小月"
+    ],
+    "glossary": {
+      "视频": "Video, Videoanruf",
+      "姑姑": "Tante (Schwester des Vaters)"
+    },
+    "sentences": [
+      {
+        "zh": "奶奶 买 了 一 部 智能 手机 ， 可是 不 太 会 用 。",
+        "de": "Oma hat ein Smartphone gekauft, kann es aber kaum bedienen."
+      },
+      {
+        "zh": "她 最 想 学 的 是 用 微信 和 家人 视频 。",
+        "de": "Am liebsten will sie lernen, per WeChat mit der Familie zu videotelefonieren."
+      },
+      {
+        "zh": "小月 很 认真 地 教|jiāo 奶奶 ， 一 步 一 步 地 说明 。",
+        "de": "Xiaoyue bringt es ihr gewissenhaft bei und erklärt Schritt für Schritt."
+      },
+      {
+        "zh": "可是 奶奶 总是 忘 ， 每 次 都 要 重新 问 。",
+        "de": "Doch Oma vergisst es immer wieder und muss jedes Mal neu fragen."
+      },
+      {
+        "zh": "小月 想 了 一个 办法 ： 把 每 一 步 都 写 在 纸 上 ， 还 画 了 图 。",
+        "de": "Xiaoyue hat eine Idee: Sie schreibt jeden Schritt auf Papier und malt Bilder dazu."
+      },
+      {
+        "zh": "奶奶 按照 纸 上 写 的 ， 终于 学 会 了 。",
+        "de": "Mit dem Zettel schafft Oma es endlich."
+      },
+      {
+        "zh": "第二 天 ， 奶奶 第一 次 给 在 外地 工作 的 姑姑 打 了 视频 电话 。",
+        "de": "Am nächsten Tag ruft Oma zum ersten Mal per Video die Tante an, die in einer anderen Stadt arbeitet."
+      },
+      {
+        "zh": "看到 女儿 的 脸 ， 奶奶 开心 得 像 个 孩子 。",
+        "de": "Als sie das Gesicht ihrer Tochter sieht, freut sich Oma wie ein Kind."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was möchte Oma lernen?",
+        "options": [
+          "Videoanrufe mit WeChat",
+          "Fotos bearbeiten",
+          "Spiele spielen"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was ist Xiaoyues Idee?",
+        "options": [
+          "jeden Schritt aufschreiben",
+          "ein Video aufnehmen",
+          "jeden Tag anrufen"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-dang-dao-you",
+    "level": 4,
+    "theme": "orte",
+    "series": "wang",
+    "title": {
+      "zh": "当 导游",
+      "de": "Stadtführer für einen Tag"
+    },
+    "names": [
+      "王明",
+      "马克"
+    ],
+    "glossary": {
+      "故宫": "Kaiserpalast",
+      "胡同": "Hutong (alte Gasse)"
+    },
+    "sentences": [
+      {
+        "zh": "马克 的 父母 第一 次 来 中国 ， 打算 在 北京 旅游 一 个 星期 。",
+        "de": "Marks Eltern sind zum ersten Mal in China und wollen eine Woche durch Peking reisen."
+      },
+      {
+        "zh": "马克 工作 很 忙 ， 就 请 王明 给 他们 当 导游 。",
+        "de": "Mark hat viel Arbeit und bittet Wang Ming, ihr Stadtführer zu sein."
+      },
+      {
+        "zh": "王明 认真 地 做 了 计划 ： 第一 天 去 故宫 ， 第二 天 去 长城 。",
+        "de": "Wang Ming plant sorgfältig: Am ersten Tag der Kaiserpalast, am zweiten die Große Mauer."
+      },
+      {
+        "zh": "马克 的 父母 不 会 说 汉语 ， 王明 只好 用 英语 给 他们 介绍 历史 。",
+        "de": "Marks Eltern sprechen kein Chinesisch, also erklärt Wang Ming die Geschichte auf Englisch."
+      },
+      {
+        "zh": "他们 对 中国 的 一切 都 很 感兴趣 ， 一路 上 不停 地 拍照 。",
+        "de": "Sie interessieren sich für alles und fotografieren unterwegs ununterbrochen."
+      },
+      {
+        "zh": "在 胡同 里 ， 他们 还 吃 了 很 多 北京 小吃 。",
+        "de": "In den Hutongs probieren sie viele Pekinger Snacks."
+      },
+      {
+        "zh": "离开 的 时候 ， 马克 的 妈妈 拉 着 王明 的 手 说 ： “ 谢谢 你 ， 你 是 最 好 的 导游 ！ ”",
+        "de": "Beim Abschied nimmt Marks Mutter Wang Mings Hand: „Danke, du bist der beste Stadtführer!“"
+      },
+      {
+        "zh": "王明 觉得 ， 这 次 当 导游 ， 自己 也 重新 认识 了 北京 。",
+        "de": "Wang Ming findet, dass er Peking dabei selbst neu kennengelernt hat."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wohin gehen sie am ersten Tag?",
+        "options": [
+          "zum Kaiserpalast",
+          "zur Großen Mauer",
+          "in die Hutongs"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "In welcher Sprache erklärt Wang Ming?",
+        "options": [
+          "Englisch",
+          "Deutsch",
+          "Chinesisch"
+        ],
+        "answer": 0
+      }
+    ]
   }
 ]

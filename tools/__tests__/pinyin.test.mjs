@@ -5,11 +5,12 @@ const { texts } = JSON.parse(readFileSync(new URL('../../assets/data/texts.json'
 const words = texts.flatMap((t) => t.sentences.flatMap((s) => s.words)).filter((w) => w.p);
 
 describe('Pinyin der Lesetexte', () => {
-  it('Partikeln stehen im neutralen Ton (地 als Nomen „Feld“ ausgenommen)', () => {
+  it('Partikeln stehen im neutralen Ton (地 als Nomen „Feld“ und 不了 liǎo ausgenommen)', () => {
     const NOUN_DI = new Set(['玉米']);
     const bad = texts.flatMap((t) => t.sentences.flatMap((s) => s.words.filter((w, i) =>
       w.p && ['了', '的', '得', '地', '着', '吗', '呢', '吧'].includes(w.w) && /[āáǎàēéěèīíǐìōóǒòūúǔù]/.test(w.p)
-      && !(w.w === '地' && NOUN_DI.has(s.words[i - 1]?.w)))));
+      && !(w.w === '地' && NOUN_DI.has(s.words[i - 1]?.w))
+      && !(w.w === '了' && w.p === 'liǎo' && s.words[i - 1]?.w === '不'))));
     expect(bad.map((w) => `${w.w}/${w.p}`)).toEqual([]);
   });
 
