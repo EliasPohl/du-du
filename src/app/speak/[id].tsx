@@ -128,7 +128,7 @@ export default function Speak() {
                 );
               })}
               {picked !== null && (
-                <Button title={q + 1 < text.questions.length ? 'Nächste Frage' : 'Fertig'} icon="arrow-right" onPress={() => {
+                <Button title={q + 1 < text.questions.length ? 'Nächste Frage' : 'Fertig'} onPress={() => {
                   setPicked(null);
                   if (q + 1 < text.questions.length) setQ(q + 1);
                   else { setAdded(actions.finishText(text.id, wordsToReview(text))); success(); setPhase('done'); }
@@ -209,8 +209,8 @@ export default function Speak() {
           </Card></Animated.View>
         )}
         <Row>
-          {i > 0 && <Button title="Zurück" icon="arrow-left" kind="secondary" onPress={prev} />}
-          <Button title={i + 1 < text.sentences.length ? (score ? 'Nächster Satz' : 'Satz überspringen') : 'Weiter zum Quiz'} icon="arrow-right"
+          {i > 0 && <Button title="Zurück" kind="secondary" onPress={prev} />}
+          <Button title={i + 1 < text.sentences.length ? (score ? 'Nächster Satz' : 'Satz überspringen') : 'Weiter zum Quiz'}
             kind={score ? 'primary' : 'secondary'} style={{ flex: 1 }} onPress={next} />
         </Row>
       </ScrollView>

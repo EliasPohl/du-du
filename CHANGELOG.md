@@ -23,6 +23,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Icon und Startbildschirm:** rotes Siegel mit 读. (ADR 0004)
 
 ### Geändert
+- **Ruhigere Knöpfe:** Text-Knöpfe wie „Weiter“, „Nächster Satz“ oder „Los geht's“ kommen ohne Pfeil aus. Knöpfe nur mit Symbol bleiben.
 - **Deutlicheres „Langsam“ und kleinere App:** Langsam spielt jetzt die normale Aufnahme langsamer ab, mit gleicher Tonhöhe. Das klingt deutlicher als die bisherige eigene langsame Aufnahme und spart rund 11 MB. Die Einstellung „Sehr / Mittel / Etwas“ wirkt wie bisher. (ADR 0005)
 - **HSK 2:** 10 neue Texte der Familie Wang (Fahrradfahren lernen, Supermarkt, Kopfschmerzen, Zoo, Schnee, nach dem Weg fragen, Schulfest, Englischprüfung, Opa bleibt fit, Nachricht von Mark), jetzt 20 Texte, mit Quiz und Aufnahmen in beiden Stimmen.
 - **HSK 1:** 10 neue Texte der Familie Wang (Bibliothek, Kino, Oma und Opa, Ballspielen, ein Sonntag, das neue Handy, Restaurant, die verschwundene Katze, Flughafen, Neujahr), jetzt 20 Texte, jeweils mit Quiz und Aufnahmen in beiden Stimmen.
