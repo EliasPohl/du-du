@@ -90,6 +90,8 @@ export default function Me() {
       <Section title="Hilfe">
         <ListItem icon="school-outline" iconBg={c.redBg} iconColor={c.red} title="Einführung ansehen"
           subtitle="Lesen, Hören, Nachsprechen, Dranbleiben" onPress={() => router.push('/tour')} />
+        <ListItem icon="message-processing-outline" iconBg={c.goldBg} iconColor={c.gold} title="Feedback geben"
+          subtitle="Schreiben oder sprechen, was dir auffällt" onPress={() => router.push({ pathname: '/feedback', params: { from: '/me' } })} />
       </Section>
 
       <Section title="Über Dúdu">

@@ -48,3 +48,6 @@ playwright-report/
 test-results/
 e2e/screens/
 __pycache__/
+
+# Web-Vorschau (GitHub Pages)
+dist-pages/

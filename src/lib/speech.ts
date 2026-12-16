@@ -2,6 +2,7 @@ import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
 import * as Speech from 'expo-speech';
 
 import { SENTENCE_AUDIO, WORD_AUDIO } from './audio-index';
+import { canPlayRecordings } from './can-play';
 import { getState } from './store';
 
 const LANG = 'zh-CN';
@@ -41,6 +42,7 @@ export function speak(text: string, opts: { rate?: number; onDone?: () => void }
 }
 
 function playAsset(src: number, rate: number, onDone?: () => void): boolean {
+  if (!canPlayRecordings()) return false;
   try {
     stopSpeaking();
     if (player) player.replace(src);

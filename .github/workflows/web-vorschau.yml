@@ -1,0 +1,52 @@
+name: Web-Vorschau (GitHub Pages)
+
+# Baut die App als Web-Seite und veröffentlicht sie unter https://eliaspohl.github.io/du-du/
+# (z. B. für iPhones: in Safari öffnen, Teilen → „Zum Home-Bildschirm“).
+# Einmalig nötig: Settings → Pages → Source: „GitHub Actions“.
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  EXPO_OFFLINE: '1'
+  CI: '1'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Web-Export mit Pfad /du-du bauen
+        run: node tools/web-pages.mjs dist-pages /du-du
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-pages
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

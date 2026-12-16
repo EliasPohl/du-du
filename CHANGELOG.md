@@ -6,6 +6,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 ## Unveröffentlicht
 
 ### Neu
+- **Feedback geben:** Unter „Stand“ → „Feedback geben“ schreibst oder diktierst du, was dir auffällt, und schickst es per Nachricht oder direkt als Eintrag ins Projekt. Nichts wird ohne Antippen gesendet.
+- **Web-Version fürs iPhone:** Dúdu läuft auch im Browser unter eliaspohl.github.io/du-du und lässt sich in Safari zum Home-Bildschirm hinzufügen. Dort gibt es am rechten Rand einen Feedback-Knopf.
 - **Wörter nach dem Siegel:** Wer eine Geschichte abschließt, findet ihre neuen Wörter sofort in der Wiederholung, mit Knopf „Wörter jetzt wiederholen“.
 - **Wiederholen vor und zurück:** Pfeile oben springen zum vorigen oder nächsten Wort. Übersprungene Wörter kommen beim nächsten Mal wieder.
 - **Kurze Einführung:** Nach der Stufenwahl zeigen vier Seiten, wie Lesen, Hören, Nachsprechen und Wiederholen funktionieren. Überspringbar und unter „Stand“ → „Einführung ansehen“ jederzeit wieder aufrufbar.

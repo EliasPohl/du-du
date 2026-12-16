@@ -2,8 +2,11 @@
 # Neue Produktdateien hier bewusst eintragen. Tests, Werkzeuge und Wissen bleiben auf develop.
 src/app/
 src/lib/audio-index.ts
+src/lib/can-play.ts
+src/lib/can-play.web.ts
 src/lib/data.ts
 src/lib/days.ts
+src/lib/feedback.ts
 src/lib/kv.ts
 src/lib/kv.web.ts
 src/lib/scoring.ts
