@@ -16,10 +16,11 @@ export const dark: typeof light = {
 
 export type Colors = typeof light;
 
-/** Schriften: Figtree für Latein (eingebettet), System-Schrift für Hanzi. */
+/** Schriften: Figtree für Latein, Noto Serif SC (Song-Stil, auf die App-Zeichen verkleinert) für Hanzi. */
 export const font = {
   400: 'Figtree-400', 500: 'Figtree-600', 600: 'Figtree-600', 700: 'Figtree-700', 800: 'Figtree-800',
 } as const;
+export const zh = { 500: 'NotoSerifSC-500', 700: 'NotoSerifSC-700' } as const;
 export type Weight = keyof typeof font;
 
 /** Typo-Skala (sp). Fließtext nie unter 17. */
@@ -30,7 +31,7 @@ export const type = {
   body: { size: 18, weight: 400 as Weight },
   label: { size: 17, weight: 600 as Weight },
   small: { size: 15, weight: 400 as Weight },
-  overline: { size: 13, weight: 700 as Weight },
+  caption: { size: 15, weight: 700 as Weight },
 };
 export type TypeName = keyof typeof type;
 

@@ -7,8 +7,8 @@ import { speak, stopSpeaking } from '@/lib/speech';
 import { actions, useApp, type PinyinMode } from '@/lib/store';
 import { wordStatus } from '@/lib/srs';
 import { isWord, type Sentence, type TextToken } from '@/lib/types';
-import { Button, Chip, Icon, IconButton, PressableScale, Row, T, tap } from '@/ui/kit';
-import { font, useTheme } from '@/ui/theme';
+import { Button, Chip, Hz, Icon, IconButton, Row, T, tap } from '@/ui/kit';
+import { font, radius, useTheme, zh } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
 import { WordSheet } from '@/ui/word-sheet';
 
@@ -81,18 +81,27 @@ export default function Lesson() {
         <Chip icon={slow ? 'tortoise' : 'run'} label={slow ? 'Langsam' : 'Normal'} active={slow} onPress={() => setSlow(!slow)} />
         <Chip icon="translate" label="Deutsch" active={settings.showTranslation} onPress={() => actions.updateSettings({ showTranslation: !settings.showTranslation })} />
       </Row>
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 150, gap: 8 }}>
-        <Row gap={8} style={{ marginBottom: 4 }}>
-          <Icon name={themeIcon(text.theme)} size={18} color={c.soft} />
-          <T variant="small" color={c.soft}>{themeById(text.theme)?.label} · HSK {text.level}</T>
+      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 150, gap: 4 }}>
+        <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12, paddingHorizontal: 4 }}>
+          <View style={{ flex: 1, gap: 2 }}>
+            <Hz size={hz(34)} bold>{text.title.zh.replace(/ /g, '')}</Hz>
+            <Row gap={6}>
+              <Icon name={themeIcon(text.theme)} size={18} color={c.soft} />
+              <T variant="small" color={c.soft}>{themeById(text.theme)?.label}</T>
+            </Row>
+          </View>
+          <View style={{ paddingHorizontal: 12, minHeight: 36, borderRadius: 18, borderWidth: 1, borderColor: c.line, justifyContent: 'center' }}>
+            <T variant="label" color={c.soft}>HSK {text.level}</T>
+          </View>
         </Row>
-        <T size={hz(28)} weight="800" style={{ marginBottom: 8, fontFamily: undefined, fontWeight: '700' }}>{text.title.zh.replace(/ /g, '')}</T>
+        <View style={{ backgroundColor: c.card, borderRadius: radius.l, borderWidth: 1, borderColor: c.line, overflow: 'hidden' }}>
         {text.sentences.map((s, i) => {
           const active = current === i;
           const playOne = () => { setCurrent(i); playRef.current = false; setPlaying(false); speak(sentenceText(s), { rate: slow ? settings.slowRate : 0.95 }); };
           return (
-            <PressableScale key={i} onLongPress={playOne} role="button" label={`Satz ${i + 1}`}
-              style={{ padding: 14, borderRadius: 20, backgroundColor: active ? c.goldBg : c.card, borderWidth: 1, borderColor: active ? c.gold : c.line }}>
+            <View key={i} accessibilityLabel={`Satz ${i + 1}`}
+              style={{ paddingVertical: 12, paddingLeft: 14, paddingRight: 6, backgroundColor: active ? c.goldBg : 'transparent',
+                borderLeftWidth: 4, borderLeftColor: active ? c.red : 'transparent', borderTopWidth: i ? 1 : 0, borderTopColor: c.line }}>
               <Row gap={8} style={{ alignItems: 'flex-start' }}>
                 <View style={{ flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end' }}>
                   {groupTokens(s.words).map((g, j) => (
@@ -102,11 +111,11 @@ export default function Lesson() {
                           onPress={() => { tap(); setSheet(t); if (!t.name) actions.learnWord(t.w, text.id); speak(t.w, { rate: 0.7 }); }}
                           style={({ pressed }) => ({ alignItems: 'center', paddingHorizontal: 2, minHeight: 48, justifyContent: 'flex-end', borderRadius: 10, backgroundColor: pressed ? c.redBg : 'transparent' })}>
                           <Text style={{ fontSize: 15, color: c.soft, minHeight: 20, fontFamily: font[400] }}>{showPinyin(t) ? t.p.replace(/ /g, '') : ' '}</Text>
-                          <Text style={{ fontSize: hz(30), color: c.ink, lineHeight: hz(42),
+                          <Text style={{ fontSize: hz(30), color: c.ink, lineHeight: hz(42), fontFamily: zh[500],
                             textDecorationLine: isNew(t) ? 'underline' : 'none', textDecorationStyle: 'dotted', textDecorationColor: c.red }}>{t.w}</Text>
                         </Pressable>
                       ) : (
-                        <Text key={k} style={{ fontSize: hz(30), color: c.ink, lineHeight: hz(42) }}>{t.w}</Text>
+                        <Text key={k} style={{ fontSize: hz(30), color: c.ink, lineHeight: hz(42), fontFamily: zh[500] }}>{t.w}</Text>
                       ))}
                     </View>
                   ))}
@@ -121,9 +130,10 @@ export default function Lesson() {
                   <Row gap={4}><Icon name="translate" size={18} color={c.soft} /><T variant="small" color={c.soft}>Übersetzung zeigen</T></Row>
                 </Pressable>
               )}
-            </PressableScale>
+            </View>
           );
         })}
+        </View>
       </ScrollView>
       <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 12, paddingTop: 12, paddingBottom: 24, flexDirection: 'row', gap: 8,
         backgroundColor: c.paper, borderTopWidth: 1, borderTopColor: c.line }}>

@@ -4,7 +4,7 @@ import { useEffect, type ComponentProps, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { font, radius, touch, type, useTheme, type TypeName, type Weight } from './theme';
+import { font, radius, touch, type, useTheme, zh, type TypeName, type Weight } from './theme';
 
 // Bausteine der Oberfläche. Regeln dazu: wissen/gestaltung.md
 
@@ -63,7 +63,20 @@ export function T({ children, size, weight, variant = 'body', color, center, sty
   const w = (weight ? Number(weight) : v.weight) as Weight;
   return (
     <Text numberOfLines={lines} style={[{ fontSize: fs, fontFamily: font[w], color: color ?? c.ink, lineHeight: Math.round(fs * 1.4) },
-      variant === 'overline' && { letterSpacing: 1, textTransform: 'uppercase' }, center && { textAlign: 'center' }, style]}>
+      center && { textAlign: 'center' }, style]}>
+      {children}
+    </Text>
+  );
+}
+
+/** Chinesischer Text in der Song-Schrift. size in sp, wird nicht mit der Zeichengröße skaliert (dafür hz() nutzen). */
+export function Hz({ children, size = 28, bold, color, center, style, lines }: {
+  children: ReactNode; size?: number; bold?: boolean; color?: string; center?: boolean; style?: StyleProp<TextStyle>; lines?: number;
+}) {
+  const { c } = useTheme();
+  return (
+    <Text numberOfLines={lines} style={[{ fontSize: size, fontFamily: zh[bold ? 700 : 500], color: color ?? c.ink, lineHeight: Math.round(size * 1.45) },
+      center && { textAlign: 'center' }, style]}>
       {children}
     </Text>
   );
@@ -99,13 +112,13 @@ export function IconButton({ icon, onPress, label, color, bg, size = touch.min }
   );
 }
 
-export function Card({ children, style, onPress, label }: {
-  children: ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void; label?: string;
+export function Card({ children, style, onPress, label, testID }: {
+  children: ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void; label?: string; testID?: string;
 }) {
   const { c } = useTheme();
   const s = [{ backgroundColor: c.card, borderColor: c.line, borderWidth: 1, borderRadius: radius.m, padding: 18 }, style];
   if (!onPress) return <View style={s}>{children}</View>;
-  return <PressableScale onPress={onPress} label={label} style={s}>{children}</PressableScale>;
+  return <PressableScale onPress={onPress} label={label} testID={testID} style={s}>{children}</PressableScale>;
 }
 
 export function Chip({ label, active, onPress, icon }: { label: string; active?: boolean; onPress?: () => void; icon?: IconName }) {
@@ -169,7 +182,7 @@ export function Section({ title, children, hint }: { title: string; children: Re
   const { c } = useTheme();
   return (
     <View style={{ gap: 8 }}>
-      <T variant="overline" color={c.soft} style={{ marginLeft: 4 }}>{title}</T>
+      <T variant="heading" style={{ marginLeft: 4, marginTop: 8 }}>{title}</T>
       <Card style={{ paddingVertical: 6, gap: 4 }}>{children}</Card>
       {hint && <T variant="small" color={c.soft} style={{ marginLeft: 4 }}>{hint}</T>}
     </View>
@@ -205,15 +218,44 @@ export function ProgressBar({ value, color, height = 10 }: { value: number; colo
   );
 }
 
-export function Seal({ size = 56 }: { size?: number }) {
+/**
+ * Siegel (印章): das Erkennungszeichen der App. Gefüllt = geschafft, Umriss = noch offen.
+ * Leicht unregelmäßige Ecken und ein innerer Rand wie bei einem echten Stempel.
+ */
+export function Seal({ char = '读', size = 56, filled = true, dashed = false, color }: { char?: string; size?: number; filled?: boolean; dashed?: boolean; color?: string }) {
   const { c } = useTheme();
+  const red = color ?? c.red;
+  const fg = filled ? c.onRed : red;
   return (
-    <View style={{ width: size, height: size, borderRadius: size * 0.22, backgroundColor: c.red, alignItems: 'center', justifyContent: 'center' }}>
-      <View style={{ width: size * 0.74, height: size * 0.74, borderRadius: size * 0.14, borderWidth: Math.max(2, size * 0.04),
-        borderColor: '#fffaf4', alignItems: 'center', justifyContent: 'center' }}>
-        <Text style={{ color: '#fffaf4', fontSize: size * 0.46, fontWeight: '900' }}>读</Text>
+    <View style={{ width: size, height: size, borderTopLeftRadius: size * 0.2, borderTopRightRadius: size * 0.26,
+      borderBottomRightRadius: size * 0.18, borderBottomLeftRadius: size * 0.24, backgroundColor: filled ? red : 'transparent',
+      borderWidth: filled ? 0 : Math.max(1.5, size * 0.035), borderColor: red, borderStyle: dashed ? 'dashed' : 'solid',
+      alignItems: 'center', justifyContent: 'center', transform: [{ rotate: filled ? '-3deg' : '0deg' }] }}>
+      <View style={{ width: size * 0.78, height: size * 0.78, borderRadius: size * 0.12, borderWidth: filled ? Math.max(1.5, size * 0.035) : 0,
+        borderColor: fg, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ color: fg, fontSize: size * 0.48, lineHeight: size * 0.62, fontFamily: zh[700] }}>{char}</Text>
       </View>
     </View>
+  );
+}
+
+/** Stempel-Moment: das Siegel fällt aus der Höhe auf das Papier und federt nach (Signatur-Animation). */
+export function Stamp({ char, size = 120, delay = 250 }: { char: string; size?: number; delay?: number }) {
+  const scale = useSharedValue(2.4);
+  const opacity = useSharedValue(0);
+  useEffect(() => {
+    const t = setTimeout(() => {
+      opacity.set(withTiming(1, { duration: 120 }));
+      scale.set(withSpring(1, { damping: 11, stiffness: 260, mass: 0.8 }));
+      setTimeout(() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {}); }, 140);
+    }, delay);
+    return () => clearTimeout(t);
+  }, [delay, opacity, scale]);
+  const anim = useAnimatedStyle(() => ({ opacity: opacity.get(), transform: [{ scale: scale.get() }] }));
+  return (
+    <Animated.View style={anim} accessibilityRole="image" accessibilityLabel={`Siegel ${char}`}>
+      <Seal char={char} size={size} />
+    </Animated.View>
   );
 }
 

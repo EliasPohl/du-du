@@ -5,13 +5,13 @@ import { useEffect, useRef, useState } from 'react';
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withTiming, FadeIn } from 'react-native-reanimated';
 import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { textById } from '@/lib/data';
+import { sealChar, textById, TEXTS } from '@/lib/data';
 import { feedback, scoreAttempt, type Score, type SyllableStatus } from '@/lib/scoring';
 import { speak, stopSpeaking } from '@/lib/speech';
 import { actions, useApp } from '@/lib/store';
 import { isWord } from '@/lib/types';
-import { Button, Card, EmptyState, Icon, PressableScale, ProgressBar, Row, success, T, tap } from '@/ui/kit';
-import { font, useTheme } from '@/ui/theme';
+import { Button, Card, Icon, PressableScale, ProgressBar, Row, Stamp, success, T, tap } from '@/ui/kit';
+import { font, useTheme, zh } from '@/ui/theme';
 
 type Phase = 'idle' | 'listening' | 'result' | 'quiz' | 'done';
 
@@ -98,11 +98,7 @@ export default function Speak() {
         <Stack.Screen options={{ title: phase === 'done' ? 'Geschafft' : 'Verstehen' }} />
         <ScrollView contentContainerStyle={{ padding: 20, gap: 14 }}>
           {phase === 'done' ? (
-            <Animated.View entering={FadeIn.duration(300)}>
-              <EmptyState icon="party-popper" title="Lektion geschafft!"
-                text="Toll gemacht. Die neuen Wörter warten jetzt in der Wiederholung."
-                action={{ title: 'Zur Startseite', icon: 'home-outline', onPress: () => router.dismissAll() }} />
-            </Animated.View>
+            <DoneView char={sealChar(text)} title={text.title.de} level={text.level} />
           ) : (
             <>
               <T variant="small" color={c.soft}>Frage {q + 1} von {text.questions.length}</T>
@@ -112,7 +108,7 @@ export default function Speak() {
                 const right = picked !== null && k === question.answer;
                 const wrong = picked === k && k !== question.answer;
                 return (
-                  <Card key={k} label={o} onPress={() => { if (picked === null) { setPicked(k); if (k === question.answer) success(); } }}
+                  <Card key={k} label={o} testID="quiz-option" onPress={() => { if (picked === null) { setPicked(k); if (k === question.answer) success(); } }}
                     style={{ borderWidth: 2, borderColor: right ? c.jade : wrong ? c.gold : c.line, minHeight: 64, justifyContent: 'center',
                       backgroundColor: right ? c.jadeBg : wrong ? c.goldBg : c.card }}>
                     <Row>
@@ -147,9 +143,9 @@ export default function Speak() {
           {sentence.words.map((t, j) => isWord(t) ? (
             <View key={j} style={{ alignItems: 'center', paddingHorizontal: 2 }}>
               <Text style={{ fontSize: 15, color: c.soft, fontFamily: font[400] }}>{t.p.replace(/ /g, '')}</Text>
-              <Text style={{ fontSize: hz(32), color: c.ink }}>{t.w}</Text>
+              <Text style={{ fontSize: hz(32), lineHeight: hz(44), color: c.ink, fontFamily: zh[500] }}>{t.w}</Text>
             </View>
-          ) : <Text key={j} style={{ fontSize: hz(32), color: c.ink, alignSelf: 'flex-end' }}>{t.w}</Text>)}
+          ) : <Text key={j} style={{ fontSize: hz(32), lineHeight: hz(44), color: c.ink, alignSelf: 'flex-end', fontFamily: zh[500] }}>{t.w}</Text>)}
         </View>
         <T color={c.soft} center>{sentence.de}</T>
         </Card>
@@ -184,7 +180,7 @@ export default function Speak() {
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
               {score.syllables.map((s, k) => (
                 <View key={k} style={{ alignItems: 'center', minWidth: 40 }}>
-                  <Text style={{ fontSize: hz(28), color: colors[s.status], fontWeight: '700' }}>{s.char}</Text>
+                  <Text style={{ fontSize: hz(28), lineHeight: hz(38), color: colors[s.status], fontFamily: zh[700] }}>{s.char}</Text>
                   <Text style={{ fontSize: 13, color: colors[s.status] }}>{s.status === 'tone' ? `${s.heard}→${s.expected}` : s.expected}</Text>
                 </View>
               ))}
@@ -207,3 +203,23 @@ export default function Speak() {
     </SafeAreaView>
   );
 }
+
+/** Abschluss: das Siegel des Textes wird auf das Papier gestempelt. */
+function DoneView({ char, title, level }: { char: string; title: string; level: number }) {
+  const { c } = useTheme();
+  const read = useApp((st) => st.progress.readTexts);
+  const atLevel = TEXTS.filter((t) => t.level === level);
+  const got = atLevel.filter((t) => read.includes(t.id)).length;
+  return (
+    <View style={{ alignItems: 'center', gap: 14, paddingTop: 32 }}>
+      <Stamp char={char} size={132} />
+      <Animated.View entering={FadeIn.delay(650).duration(400)} style={{ alignItems: 'center', gap: 10, alignSelf: 'stretch' }}>
+        <T variant="title" center style={{ marginTop: 12 }}>Siegel verdient</T>
+        <T center color={c.soft}>Du hast „{title}“ gelesen und nachgesprochen. Die neuen Wörter warten jetzt in der Wiederholung.</T>
+        <T variant="label" color={c.red} center>HSK {level}: {got} von {atLevel.length} Siegeln</T>
+        <Button title="Zur Startseite" icon="home-outline" style={{ alignSelf: 'stretch', marginTop: 12 }} onPress={() => (router.canDismiss() ? router.dismissAll() : router.replace('/'))} />
+      </Animated.View>
+    </View>
+  );
+}
+

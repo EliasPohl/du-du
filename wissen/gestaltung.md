@@ -23,6 +23,8 @@ Gilt für jede sichtbare Änderung. Quellen: [Material Design 3](https://m3.mate
 | Keine Emoji als Bedienelement | Icons aus `@expo/vector-icons` (MaterialCommunityIcons) | Review |
 | Jede Unterseite | Kopfzeile mit Zurück-Knopf (≥ 48 dp) und Titel | `e2e/ux.spec.ts` |
 | Leerzustand | Erklärung in einem Satz und eine nächste Aktion | Review |
+| Schriftzeichen | immer Noto Serif SC (`Hz` oder `zh[500/700]`), nie die Systemschrift | `tools/check-font.mjs` prüft, dass jedes Zeichen in der Schrift ist |
+| Keine Etiketten in Großbuchstaben, keine Aufzählungen mit „·“ | Sätze in normaler Schreibung | Review |
 
 ## Grundsätze
 
@@ -34,11 +36,17 @@ Gilt für jede sichtbare Änderung. Quellen: [Material Design 3](https://m3.mate
 6. **Deutsch, kurz, du-Form.** Knöpfe sagen, was passiert („Vorlesen“, nicht „Play“).
 7. **Abstände im 4-dp-Raster**, Ränder 20 dp, Karten-Radius 20 dp, Abstand zwischen Gruppen 24 dp.
 8. **Dunkelmodus** mit denselben Regeln; Farben nur aus `useTheme().c`.
+9. **Charakter aus der Sache: Lesepult und Siegel.** Papier, Tusche, Zinnoberrot. Schriftzeichen in Song-Schrift
+   tragen die Optik. Das Siegel (印章) ist das Erkennungszeichen: jeder fertige Text bekommt eins (`Seal`), der
+   Abschluss ist ein Stempel-Moment (`Stamp`, Feder plus kräftige Haptik). Mutig ist nur dieser eine Moment, der
+   Rest bleibt ruhig.
+10. **Nicht alles in Karten.** Eine Karte nur für eine echte Einheit (eine Lektion, eine Lese-Seite). Gleiche Kästen
+    nebeneinander vermeiden, Kennzahlen lieber in einer Zeile mit Trennlinien.
 
 ## Bausteine (`src/ui/kit.tsx`)
 
-`Screen`, `Header`, `T` (Typo-Skala), `Button` (primary, secondary, light; mit Icon), `Card`, `Chip`, `ListItem`,
-`Segmented`, `EmptyState`, `Icon`, `Pressable`-Feder über `PressableScale`. Neue Bildschirme nur aus diesen Bausteinen.
+`Screen`, `T` (Typo-Skala), `Hz` (Schriftzeichen), `Button` (primary, secondary, light; mit Icon), `Card`, `Chip`,
+`ListItem`, `Segmented`, `EmptyState`, `Icon`, `Seal`, `Stamp`, `ProgressBar`, Feder über `PressableScale`. Neue Bildschirme nur aus diesen Bausteinen.
 
 ## Ablauf bei sichtbaren Änderungen
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  levelsWithTexts, lookupWord, meaningOf, textById, TEXTS, themeById, THEMES, WORDS,
+  levelChar, levelsWithTexts, lookupWord, meaningOf, sealChar, textById, TEXTS, themeById, THEMES, WORDS,
 } from '../data';
 import { currentStreak, dayKey, nextStreak } from '../days';
 import { feedback, scoreAttempt } from '../scoring';
@@ -50,5 +50,20 @@ describe('Rückmeldung', () => {
   });
   it('bittet um lauteres Sprechen, wenn wenig ankam', () => {
     expect(feedback(scoreAttempt(s, '')).title).toBe('Nochmal?');
+  });
+});
+
+describe('Siegel', () => {
+  it('nimmt das letzte Inhaltszeichen und überspringt Partikeln', () => {
+    expect(sealChar({ id: 'x', title: { zh: '王 明 的 家', de: '' } })).toBe('家');
+    expect(sealChar({ id: 'x', title: { zh: '下雨 了', de: '' } })).toBe('雨');
+    expect(sealChar({ id: 'h1-zao-shang', title: { zh: '早上', de: '' } })).toBe('早');
+  });
+  it('gibt jedem Text ein chinesisches Zeichen', () => {
+    for (const t of TEXTS) expect(sealChar(t)).toMatch(/^[㐀-鿿]$/);
+  });
+  it('schreibt Stufen als chinesische Zahl', () => {
+    expect(levelChar(1)).toBe('一');
+    expect(levelChar(6)).toBe('六');
   });
 });

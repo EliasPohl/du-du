@@ -33,3 +33,17 @@ export function shortMeaning(meaning: string, n = 2): string {
   const plain = parts.filter((p) => !/^\((dialect|coll\.|old|archaic|literary|Tw|abbr\.)/i.test(p));
   return (plain.length ? plain : parts).slice(0, n).join('; ');
 }
+
+const SEAL_OVERRIDE: Record<string, string> = { 'h1-zao-shang': '早', 'h2-xue-zuo-cai': '饺', 'h2-ba-ba-de-gong-zuo': '工', 'h3-zhao-gong-zuo': '找' };
+const SEAL_SKIP = new Set(['了', '的', '吗', '呢', '吧']);
+
+/** Zeichen auf dem Siegel eines Textes: letztes Zeichen des letzten Inhaltsworts im Titel. */
+export function sealChar(t: Pick<ReadingText, 'id' | 'title'>): string {
+  if (SEAL_OVERRIDE[t.id]) return SEAL_OVERRIDE[t.id];
+  const words = t.title.zh.split(' ').filter((w) => w && !SEAL_SKIP.has(w));
+  const last = words[words.length - 1] ?? t.title.zh;
+  return [...last].reverse().find((ch) => !SEAL_SKIP.has(ch)) ?? '读';
+}
+
+/** Stufe als chinesische Zahl für das Stufen-Siegel (HSK 1 → 一). */
+export const levelChar = (level: number): string => '一二三四五六七八九'[level - 1] ?? String(level);

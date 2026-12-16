@@ -1,11 +1,11 @@
 import { Tabs } from 'expo-router/js-tabs';
 import { Text, type ColorValue } from 'react-native';
-import { font, useTheme } from '@/ui/theme';
+import { font, useTheme, zh } from '@/ui/theme';
 
 // Tab-Symbole sind Schriftzeichen: 读 lesen, 字 Wörter, 我 ich/Stand.
 function icon(char: string) {
   function TabIcon({ color }: { color: ColorValue }) {
-    return <Text style={{ fontSize: 26, color, fontWeight: '700' }}>{char}</Text>;
+    return <Text style={{ fontSize: 26, lineHeight: 34, color, fontFamily: zh[700] }}>{char}</Text>;
   }
   return TabIcon;
 }
