@@ -1,0 +1,4813 @@
+{
+ "sid": 57,
+ "items": {
+  "h1-wang-jia/0/n": {
+   "hash": "c50988073fdc8d035d2d90b3bda2c4665d009ee5",
+   "file": "s/h1-wang-jia-0.ogg"
+  },
+  "h1-wang-jia/0/s": {
+   "hash": "171862d896908b001eef7172ad4aafb228d5be72",
+   "file": "s/h1-wang-jia-0-slow.ogg"
+  },
+  "w/我": {
+   "hash": "a7c82d1dd3519287d270f2d698a4ea97bbbb060f",
+   "file": "w/34f201bc50.ogg"
+  },
+  "w/叫": {
+   "hash": "32596ef1bf463ed97bbe59b4815f704acdb6c384",
+   "file": "w/793f8679d7.ogg"
+  },
+  "w/王明": {
+   "hash": "b9caec45efd2a4614389b8502c9bb6b57f39411a",
+   "file": "w/9e9a750e22.ogg"
+  },
+  "h1-wang-jia/1/n": {
+   "hash": "8317d23caf62f6c646d40bdfe61488020a57bb9c",
+   "file": "s/h1-wang-jia-1.ogg"
+  },
+  "h1-wang-jia/1/s": {
+   "hash": "7b8cb88ceb32e51e4417bd3562f165c28bccbebe",
+   "file": "s/h1-wang-jia-1-slow.ogg"
+  },
+  "w/家": {
+   "hash": "9db5a032fd068d18d71246580135f12ec0bdbfcd",
+   "file": "w/7de8177ce7.ogg"
+  },
+  "w/有": {
+   "hash": "0548d89247c608c90c351772d69d7a0c5ddcf987",
+   "file": "w/fbd5b75066.ogg"
+  },
+  "w/四": {
+   "hash": "b3c98fc7b3dbda5779b5abdcf06a502f498e03a7",
+   "file": "w/4f88740b34.ogg"
+  },
+  "w/个": {
+   "hash": "531de2d8e56b81fb73db969b0026e0cf11022498",
+   "file": "w/f7b2a6ee68.ogg"
+  },
+  "w/人": {
+   "hash": "b01772ef21b1c538e80d6659f320dabe386cb17e",
+   "file": "w/4912771a42.ogg"
+  },
+  "h1-wang-jia/2/n": {
+   "hash": "1a0726eb1e7ab18229d8347499d37258e3d6445f",
+   "file": "s/h1-wang-jia-2.ogg"
+  },
+  "h1-wang-jia/2/s": {
+   "hash": "eced01de04b62e7953609d64e39b3344dc791a7c",
+   "file": "s/h1-wang-jia-2-slow.ogg"
+  },
+  "w/爸爸": {
+   "hash": "7ed7b901fb74ecda82fd05fdbdc411d003d6335e",
+   "file": "w/c86d164500.ogg"
+  },
+  "w/是": {
+   "hash": "7f0be468a8a0f32c2e7a6c46ea27229ee74ddd59",
+   "file": "w/30160a21b9.ogg"
+  },
+  "w/医生": {
+   "hash": "074ed91d05b44069c8859c406164bbb229c94a66",
+   "file": "w/552caeb5bd.ogg"
+  },
+  "w/妈妈": {
+   "hash": "5afd731b8a6f52683c5eaafeded57d33b6a2737b",
+   "file": "w/7d3b2b0ebc.ogg"
+  },
+  "w/老师": {
+   "hash": "cebf90b06545909dbbf11c4c6c25201e43840916",
+   "file": "w/494f23d624.ogg"
+  },
+  "h1-wang-jia/3/n": {
+   "hash": "4150c4240fb3ca3748342883518df9be51fef877",
+   "file": "s/h1-wang-jia-3.ogg"
+  },
+  "h1-wang-jia/3/s": {
+   "hash": "76e0521bd5c4b04f48daf271b2d1015723040fbf",
+   "file": "s/h1-wang-jia-3-slow.ogg"
+  },
+  "w/一": {
+   "hash": "297a6d597ac25d550c48504a715c6bc73ef37483",
+   "file": "w/d274eee8a1.ogg"
+  },
+  "w/妹妹": {
+   "hash": "a81aed0049517ba320f79845c0887c39dd9b140e",
+   "file": "w/3d647cfdc3.ogg"
+  },
+  "w/她": {
+   "hash": "dc627b8418f54c9c9e7af9953cf4e5292f7be799",
+   "file": "w/7f2fa5ddbe.ogg"
+  },
+  "w/小月": {
+   "hash": "ac815d52275192b46bf69e687a0dd9a40e54a8a5",
+   "file": "w/29d5b069ba.ogg"
+  },
+  "h1-wang-jia/4/n": {
+   "hash": "fe8b17eb5ede7072cde7bde8f315f793399dcfb8",
+   "file": "s/h1-wang-jia-4.ogg"
+  },
+  "h1-wang-jia/4/s": {
+   "hash": "52bebe5fa8835fc941c26aea4da3e737bf33e656",
+   "file": "s/h1-wang-jia-4-slow.ogg"
+  },
+  "w/今年": {
+   "hash": "0ed46bd954a5331ddad6f815a20ffb1ff7e4a668",
+   "file": "w/fe9ea3f070.ogg"
+  },
+  "w/六": {
+   "hash": "0d2ac5ca04809621aac9cbbd24d478198b9a9cd7",
+   "file": "w/3d72c724e0.ogg"
+  },
+  "w/岁": {
+   "hash": "c4280d30c81289ed3c0f7d038d15a9d80689d3a3",
+   "file": "w/86f13375c1.ogg"
+  },
+  "h1-wang-jia/5/n": {
+   "hash": "56e924776d8c2526a2f3244019ebf4a87ffce12a",
+   "file": "s/h1-wang-jia-5.ogg"
+  },
+  "h1-wang-jia/5/s": {
+   "hash": "e8416ffd630313dc1830a6b800542b1fc96bb7e5",
+   "file": "s/h1-wang-jia-5-slow.ogg"
+  },
+  "w/我们": {
+   "hash": "44b5c84bcb954eb89d508a3c8605bc80120349d9",
+   "file": "w/0805949359.ogg"
+  },
+  "w/还": {
+   "hash": "44a9559d30727e18890140446a8a9d81906a181f",
+   "file": "w/08819c1294.ogg"
+  },
+  "w/只": {
+   "hash": "0f4949b1c6575d350987fefd0cac72627566df0b",
+   "file": "w/462f338ef8.ogg"
+  },
+  "w/猫": {
+   "hash": "a6b93e9b576703a0eed4c43d5fe35a1d1bc2b477",
+   "file": "w/e10bd9f09b.ogg"
+  },
+  "h1-wang-jia/6/n": {
+   "hash": "a86153b133bf624672ddf2a85fb7b6714a62995d",
+   "file": "s/h1-wang-jia-6.ogg"
+  },
+  "h1-wang-jia/6/s": {
+   "hash": "48c8fb76a093827697d06e2a3383b544aabca00d",
+   "file": "s/h1-wang-jia-6-slow.ogg"
+  },
+  "w/很": {
+   "hash": "e351d0a2803b58a4db0cf791e6823cfc85c1e9e3",
+   "file": "w/74a04cc4bf.ogg"
+  },
+  "w/喜欢": {
+   "hash": "f81e869c318a3d965d5c3b137e3a97ea65427ba7",
+   "file": "w/28aa475a79.ogg"
+  },
+  "w/的": {
+   "hash": "2482bc37b8a35ad047f6651243500109d4233fe6",
+   "file": "w/0746bd6249.ogg"
+  },
+  "h1-zao-shang/0/n": {
+   "hash": "63d26a5d0a0ebb1a9f491b396340863ff8f4036f",
+   "file": "s/h1-zao-shang-0.ogg"
+  },
+  "h1-zao-shang/0/s": {
+   "hash": "0370b1ea1745556ca8354d11f5380aae8f11fbad",
+   "file": "s/h1-zao-shang-0-slow.ogg"
+  },
+  "w/今天": {
+   "hash": "b22befd7885b8c148f9708df58922a4bbdb153e9",
+   "file": "w/17e83cc25e.ogg"
+  },
+  "w/星期一": {
+   "hash": "807c48b9eb265551f8779646f9adc52d4cbcc691",
+   "file": "w/dded7a4890.ogg"
+  },
+  "h1-zao-shang/1/n": {
+   "hash": "6ab1d90dae49f007be6dca6c00d83c68f88a7771",
+   "file": "s/h1-zao-shang-1.ogg"
+  },
+  "h1-zao-shang/1/s": {
+   "hash": "6ae285ef4cd7b68aa248b0db4d4d8fff1d20c706",
+   "file": "s/h1-zao-shang-1-slow.ogg"
+  },
+  "w/早上": {
+   "hash": "c4434c4a4f3071eeec2327d8df970886c0fce470",
+   "file": "w/172fb7196f.ogg"
+  },
+  "w/七": {
+   "hash": "849318ee5dac6fd0878ae11716c0c7ae198ace8a",
+   "file": "w/7db1eeb5c3.ogg"
+  },
+  "w/点": {
+   "hash": "936466ec315510738e2820a9708351859e0fd171",
+   "file": "w/1d59ea7cbb.ogg"
+  },
+  "w/起床": {
+   "hash": "6f169338e098fbfb4cce5d1d5a0ac07327df7d2b",
+   "file": "w/6e998cef38.ogg"
+  },
+  "h1-zao-shang/2/n": {
+   "hash": "f88d3b8b1dbc066eb285a0662838587fb2f0d253",
+   "file": "s/h1-zao-shang-2.ogg"
+  },
+  "h1-zao-shang/2/s": {
+   "hash": "70862a6771cf14e7ccfeb4e16017b679d9a4eb94",
+   "file": "s/h1-zao-shang-2-slow.ogg"
+  },
+  "w/做": {
+   "hash": "fb0219bf4644030030c817081f7ed3f29e4bdb5c",
+   "file": "w/715fb2c0ef.ogg"
+  },
+  "w/了": {
+   "hash": "0297969f222bc3902230aadd0d47638cbf1196a1",
+   "file": "w/a5933e2a9e.ogg"
+  },
+  "w/米饭": {
+   "hash": "c5e3433c96c747768bffc6fb28c0e82c15bb86dd",
+   "file": "w/0b0e3a35bf.ogg"
+  },
+  "w/他": {
+   "hash": "bc5015ecc3ec9a7adcd56d145f1059eb9b468f11",
+   "file": "w/e31b569a0f.ogg"
+  },
+  "w/喝": {
+   "hash": "b0d19901f1323f5e42042ba4226fc893746478b9",
+   "file": "w/9982c5ced1.ogg"
+  },
+  "w/杯": {
+   "hash": "66377708b1e3a6205e8ccd6ea76b03a421bfd448",
+   "file": "w/2535fb0654.ogg"
+  },
+  "w/茶": {
+   "hash": "06f44dd320fa242cc943c92747572dd8b7b8dc10",
+   "file": "w/97a08c17dc.ogg"
+  },
+  "h1-zao-shang/3/n": {
+   "hash": "d7a2defc870b33ed2f021c1c1107d814121fa1cd",
+   "file": "s/h1-zao-shang-3.ogg"
+  },
+  "h1-zao-shang/3/s": {
+   "hash": "460547c68f0b37bad72a63789e73750a019d6ea0",
+   "file": "s/h1-zao-shang-3-slow.ogg"
+  },
+  "w/不": {
+   "hash": "bd8da73822f38dcb4253da5845387188b69526d0",
+   "file": "w/8fa7401e90.ogg"
+  },
+  "w/想": {
+   "hash": "9ef2c2d7ef95b5558575e482983fb439b2ab3918",
+   "file": "w/a48f3ad06d.ogg"
+  },
+  "w/吃": {
+   "hash": "c18f4d79b433276564a1cac565acbdd2cc494009",
+   "file": "w/a10d4d5a63.ogg"
+  },
+  "w/饭": {
+   "hash": "49b4120716fc71b1ab031072836cff00f2456199",
+   "file": "w/cded745e11.ogg"
+  },
+  "w/睡觉": {
+   "hash": "1aca5ba8ef1b15d086d03d64e6d48f2f64d4c21b",
+   "file": "w/6380260a65.ogg"
+  },
+  "h1-zao-shang/4/n": {
+   "hash": "c0b378dbc7ed79afc12afbfca7a3e5371d32de5b",
+   "file": "s/h1-zao-shang-4.ogg"
+  },
+  "h1-zao-shang/4/s": {
+   "hash": "aef7a86f762a3de93d83675d784ab2a779864fc9",
+   "file": "s/h1-zao-shang-4-slow.ogg"
+  },
+  "w/八": {
+   "hash": "325aece818d5c9ffcd9e632f8a3de827a015a367",
+   "file": "w/2142fb62fd.ogg"
+  },
+  "w/开": {
+   "hash": "65a6bb3cb909fab0b0bd5799b5f0382d43d43d3a",
+   "file": "w/b4217093bc.ogg"
+  },
+  "w/车": {
+   "hash": "49c0612e997804d70494ef613eb7e2effd5950d0",
+   "file": "w/7c852e1d83.ogg"
+  },
+  "w/去": {
+   "hash": "3b01248098a2047140aa7d2e1d8b736ee7e2adb3",
+   "file": "w/033fd274f0.ogg"
+  },
+  "w/医院": {
+   "hash": "4e04d9979bc7512b6f652c13b95f0a0ab2542eb0",
+   "file": "w/41deb73412.ogg"
+  },
+  "h1-zao-shang/5/n": {
+   "hash": "78b0a00dbf86ad5c5d085e8f09ccff3d8c83fd89",
+   "file": "s/h1-zao-shang-5.ogg"
+  },
+  "h1-zao-shang/5/s": {
+   "hash": "923b211ceffb50a778c43864825c477688a4a196",
+   "file": "s/h1-zao-shang-5-slow.ogg"
+  },
+  "w/和": {
+   "hash": "8c724825e1dc7a0b6fb8a65d2e282553c3b4597a",
+   "file": "w/9a3eb34097.ogg"
+  },
+  "w/坐": {
+   "hash": "8a9e149df595f1cdef871e81874e310ec018d70d",
+   "file": "w/4a1e3b19fa.ogg"
+  },
+  "w/出租车": {
+   "hash": "c00f45fd4dd08271e07d5be09f9d9b49ca22efce",
+   "file": "w/14534d703d.ogg"
+  },
+  "w/学校": {
+   "hash": "8c27fc2c9adf11f20a5ac70b45f965e031c14439",
+   "file": "w/08610a85a1.ogg"
+  },
+  "h1-mai-shui-guo/0/n": {
+   "hash": "b02e94346bfabb7727c7eeda48a971f5d30447e6",
+   "file": "s/h1-mai-shui-guo-0.ogg"
+  },
+  "h1-mai-shui-guo/0/s": {
+   "hash": "c7901de02ee01400f64139e8d06667c72f6be0b0",
+   "file": "s/h1-mai-shui-guo-0-slow.ogg"
+  },
+  "w/下午": {
+   "hash": "3cb123fae0aa31ab64a46933d727f5bc704be41a",
+   "file": "w/1dfaab6548.ogg"
+  },
+  "w/商店": {
+   "hash": "72796a6a526c31f6bbe569d770b58aa5cff04005",
+   "file": "w/83eff41a2e.ogg"
+  },
+  "h1-mai-shui-guo/1/n": {
+   "hash": "99bddf6602cd479acc6e13eacf6de75da6827e46",
+   "file": "s/h1-mai-shui-guo-1.ogg"
+  },
+  "h1-mai-shui-guo/1/s": {
+   "hash": "16e875370428b263d935beabd3c6739e6e4b2882",
+   "file": "s/h1-mai-shui-guo-1-slow.ogg"
+  },
+  "w/买": {
+   "hash": "6a1e4d275dca932ff55b399e9f14704c4693a17e",
+   "file": "w/b6c5a7139f.ogg"
+  },
+  "w/一些": {
+   "hash": "eff175e58baa7fddd223dab57449b3fe373f604c",
+   "file": "w/b86b2e837c.ogg"
+  },
+  "w/水果": {
+   "hash": "72013c597a84ba1d4c4d10069b60d003b3580dee",
+   "file": "w/c4bed30f02.ogg"
+  },
+  "h1-mai-shui-guo/2/n": {
+   "hash": "2c0425af351be49eddaef430899344b99f5ed040",
+   "file": "s/h1-mai-shui-guo-2.ogg"
+  },
+  "h1-mai-shui-guo/2/s": {
+   "hash": "57aa964841dab0b4d1213d6031f7c7f798987214",
+   "file": "s/h1-mai-shui-guo-2-slow.ogg"
+  },
+  "w/苹果": {
+   "hash": "6b828643016b02fb326d3a2cbba8b5e453a84952",
+   "file": "w/b38d961e70.ogg"
+  },
+  "w/多少": {
+   "hash": "7f1900a564ca369a53c18684c073d16bda0a5fad",
+   "file": "w/6c999d484a.ogg"
+  },
+  "w/钱": {
+   "hash": "423a2ed2a5883b9393b5cdc8bd1e377dbc67023e",
+   "file": "w/db4be61875.ogg"
+  },
+  "h1-mai-shui-guo/3/n": {
+   "hash": "f3bde43b903e01e790cd16d2293d03434edd9756",
+   "file": "s/h1-mai-shui-guo-3.ogg"
+  },
+  "h1-mai-shui-guo/3/s": {
+   "hash": "2d038a38c203dac76785f580b58bcd3e9d11f3bc",
+   "file": "s/h1-mai-shui-guo-3-slow.ogg"
+  },
+  "w/十": {
+   "hash": "0b766d7cef88b9b28b91fe5ea275cb34bf00f681",
+   "file": "w/aa107f05b6.ogg"
+  },
+  "w/块": {
+   "hash": "fcdfe00ac9f374efb789efa5b8f48b8f7896b941",
+   "file": "w/e44b48e089.ogg"
+  },
+  "w/贵": {
+   "hash": "7689222149683a6586d5f341a59c3c12c4217f03",
+   "file": "w/c02ed4f460.ogg"
+  },
+  "h1-mai-shui-guo/4/n": {
+   "hash": "697e5fd13cc5fceb9bcf9d90aa29438f5eccc361",
+   "file": "s/h1-mai-shui-guo-4.ogg"
+  },
+  "h1-mai-shui-guo/4/s": {
+   "hash": "e648391018c59e622e0b9973d1af3d94394b6e19",
+   "file": "s/h1-mai-shui-guo-4-slow.ogg"
+  },
+  "w/多": {
+   "hash": "69a2f793cc346fa3e7a0f31b639f991033328f1f",
+   "file": "w/451b1366af.ogg"
+  },
+  "h1-mai-shui-guo/5/n": {
+   "hash": "ec6dbaced03b7e871a98a291754be6b7c38b6fe4",
+   "file": "s/h1-mai-shui-guo-5.ogg"
+  },
+  "h1-mai-shui-guo/5/s": {
+   "hash": "7ed83f3c0446c6e18a6588bcedc1c540171fa0c1",
+   "file": "s/h1-mai-shui-guo-5-slow.ogg"
+  },
+  "w/说": {
+   "hash": "a9e15dc8d15d8160db231cf8f235dbf1b0519947",
+   "file": "w/be3058692f.ogg"
+  },
+  "w/谢谢": {
+   "hash": "c41cc6fa37ae590ce7102026f5dad5d802a28e10",
+   "file": "w/3d43bc74a6.ogg"
+  },
+  "h1-zai-xue-xiao/0/n": {
+   "hash": "9b634a16bb31d53f0640c64e427dd4bc5d394055",
+   "file": "s/h1-zai-xue-xiao-0.ogg"
+  },
+  "h1-zai-xue-xiao/0/s": {
+   "hash": "1d78ee5a9ad770b8f0b226080c1d1c6f929cad26",
+   "file": "s/h1-zai-xue-xiao-0-slow.ogg"
+  },
+  "w/中学生": {
+   "hash": "cd49cc6f7413aa0c8aace7e33311f0ccfd3af2b8",
+   "file": "w/c292a963ca.ogg"
+  },
+  "h1-zai-xue-xiao/1/n": {
+   "hash": "57e04b3470e74ab8e102631045f509840f64d76d",
+   "file": "s/h1-zai-xue-xiao-1.ogg"
+  },
+  "h1-zai-xue-xiao/1/s": {
+   "hash": "47a9e86d903c11b5de83d6516411af0f6d425765",
+   "file": "s/h1-zai-xue-xiao-1-slow.ogg"
+  },
+  "w/远": {
+   "hash": "aeea994cf418f67ef06c56818a1f479be6ea41ff",
+   "file": "w/e7338d5c8e.ogg"
+  },
+  "w/在": {
+   "hash": "2a8ceced5ba94ef73f0b6d044f12b9bc3253f23e",
+   "file": "w/686b703f41.ogg"
+  },
+  "w/旁边": {
+   "hash": "758ba7f00ec944a9c77010d9b53531bccc1ada4a",
+   "file": "w/0ad4bf9a33.ogg"
+  },
+  "h1-zai-xue-xiao/2/n": {
+   "hash": "e775e1e9e2849216d0e0fc4524dc67c128037de2",
+   "file": "s/h1-zai-xue-xiao-2.ogg"
+  },
+  "h1-zai-xue-xiao/2/s": {
+   "hash": "3f8ad6ccbd63733b047228af89cb290eb9c02bcb",
+   "file": "s/h1-zai-xue-xiao-2-slow.ogg"
+  },
+  "w/上午": {
+   "hash": "db720474a8c24957a40ee026a79480f08065868b",
+   "file": "w/e214ee22dd.ogg"
+  },
+  "w/节": {
+   "hash": "0491ef87f6da17c3af1b7fcddeb2b0be1eaa2a1b",
+   "file": "w/9044735f6c.ogg"
+  },
+  "w/课": {
+   "hash": "3aa43fe16beeb4d74daf6cc671b969db3ff1ec85",
+   "file": "w/510db33099.ogg"
+  },
+  "h1-zai-xue-xiao/3/n": {
+   "hash": "0919fc4dbab39be8a5da453cf091bbb1c8987315",
+   "file": "s/h1-zai-xue-xiao-3.ogg"
+  },
+  "h1-zai-xue-xiao/3/s": {
+   "hash": "5245278f202a055f76183f07a2e2519c7aab1679",
+   "file": "s/h1-zai-xue-xiao-3-slow.ogg"
+  },
+  "w/最": {
+   "hash": "219d54ffeecadaa173e97f0ee956df3bba6143d7",
+   "file": "w/dfa685b385.ogg"
+  },
+  "w/上": {
+   "hash": "ed8679b31a2aa5f9bd1de6906c200d4217a697fd",
+   "file": "w/b967ce841a.ogg"
+  },
+  "w/汉语": {
+   "hash": "e19d280befce5981af3a6c0736bbdb823d561a13",
+   "file": "w/ae341b1780.ogg"
+  },
+  "h1-zai-xue-xiao/4/n": {
+   "hash": "9885db38cde601dd6826b4ee830095032510a45d",
+   "file": "s/h1-zai-xue-xiao-4.ogg"
+  },
+  "h1-zai-xue-xiao/4/s": {
+   "hash": "d96666b27806d6c9bbc201c1a0c1da5f9bc025f7",
+   "file": "s/h1-zai-xue-xiao-4-slow.ogg"
+  },
+  "w/学习": {
+   "hash": "4fe53eb66f9f2ea0ddc64a7071674c2595f7598e",
+   "file": "w/aa89dd63b3.ogg"
+  },
+  "w/新": {
+   "hash": "a49753aa658969dd94df3f10170333884fded555",
+   "file": "w/7b8a6bebd3.ogg"
+  },
+  "w/汉字": {
+   "hash": "769c34128a702a63ab48b8b3ba98dad54e8c681e",
+   "file": "w/c06ce2d7fd.ogg"
+  },
+  "h1-zai-xue-xiao/5/n": {
+   "hash": "3ba458da5d02e823163a0df7726427597c7bcd95",
+   "file": "s/h1-zai-xue-xiao-5.ogg"
+  },
+  "h1-zai-xue-xiao/5/s": {
+   "hash": "0279b600ecdb32a3ce58052ec382b7b312dca924",
+   "file": "s/h1-zai-xue-xiao-5-slow.ogg"
+  },
+  "w/认真": {
+   "hash": "816bef71f6ec39a2cff71533e9948c44a7da0836",
+   "file": "w/1c258d12c2.ogg"
+  },
+  "w/地": {
+   "hash": "d93ef15f8839aa688392985422479021997191ff",
+   "file": "w/ede5b1e640.ogg"
+  },
+  "w/写": {
+   "hash": "960ead92ea5b5295efa53248bb716a781ac3f380",
+   "file": "w/144d2cba11.ogg"
+  },
+  "w/字": {
+   "hash": "fdf6491b814933afdc06a7968f25435cb4f4a461",
+   "file": "w/582c50066c.ogg"
+  },
+  "h1-zai-xue-xiao/6/n": {
+   "hash": "bd788c30471060e0c9994cce783c7ccae709ee3f",
+   "file": "s/h1-zai-xue-xiao-6.ogg"
+  },
+  "h1-zai-xue-xiao/6/s": {
+   "hash": "e4546b1c8a05d07fed2300d2b9a706c989a81e40",
+   "file": "s/h1-zai-xue-xiao-6-slow.ogg"
+  },
+  "w/中午": {
+   "hash": "b3dd50e5638c9d78e7edba8bd84078935408cc28",
+   "file": "w/0c5382c1db.ogg"
+  },
+  "w/同学": {
+   "hash": "b2eb3c230de24eb990f3362aea445c0a365cc436",
+   "file": "w/c560c19c26.ogg"
+  },
+  "w/一起": {
+   "hash": "d61d57493309022209dd430fd67a66a64c155ee8",
+   "file": "w/3a85181e8e.ogg"
+  },
+  "w/午饭": {
+   "hash": "8406e02ce9114ca270244c0a0f494dbff8193e30",
+   "file": "w/b530790b35.ogg"
+  },
+  "h1-xia-yu/0/n": {
+   "hash": "aed0324f74801cac2121d24571c454d866a933a4",
+   "file": "s/h1-xia-yu-0.ogg"
+  },
+  "h1-xia-yu/0/s": {
+   "hash": "7cc2095fb401ae7249d73a61d98c0facd17ecb60",
+   "file": "s/h1-xia-yu-0-slow.ogg"
+  },
+  "w/天气": {
+   "hash": "85fa08c22e523530a3a6d68fd117ceb8b646f1e2",
+   "file": "w/6055fe4b90.ogg"
+  },
+  "w/好": {
+   "hash": "9cdeb3fbe53a2f08768806b86f3bb5a0639a76c5",
+   "file": "w/27e4fe4c3f.ogg"
+  },
+  "w/下雨": {
+   "hash": "1c1a36d1d8d6e000787fd8a05ec84915f145fdc2",
+   "file": "w/b94ed83e39.ogg"
+  },
+  "h1-xia-yu/1/n": {
+   "hash": "c6bc3eab7f5e926fe5c68ecdede8d0fd02a057c2",
+   "file": "s/h1-xia-yu-1.ogg"
+  },
+  "h1-xia-yu/1/s": {
+   "hash": "93920a571cf023a6236aeb12b2f498811381a806",
+   "file": "s/h1-xia-yu-1-slow.ogg"
+  },
+  "w/能": {
+   "hash": "757a94483422e8366065f880235b15ad0bfe7074",
+   "file": "w/7321380d3c.ogg"
+  },
+  "w/出去": {
+   "hash": "9a2e53f90b5d1a0d8777ebde133cac0a158f5f53",
+   "file": "w/1e858264e1.ogg"
+  },
+  "w/玩儿": {
+   "hash": "64d05266a582a02ea60c7a1edbc629b2d7debea7",
+   "file": "w/d5307a7967.ogg"
+  },
+  "h1-xia-yu/2/n": {
+   "hash": "abd8982c382171330c89a69231f3fb2b3b187c55",
+   "file": "s/h1-xia-yu-2.ogg"
+  },
+  "h1-xia-yu/2/s": {
+   "hash": "d1e481c2f893260960fe2ce08f760606f65e25a0",
+   "file": "s/h1-xia-yu-2-slow.ogg"
+  },
+  "w/高兴": {
+   "hash": "ca657ce8dd90a1b93a97b47d634b8ef0e7d58acf",
+   "file": "w/a9bd182d2e.ogg"
+  },
+  "h1-xia-yu/3/n": {
+   "hash": "f591eda887bf8ea8007e6795a82f6165a6280ceb",
+   "file": "s/h1-xia-yu-3.ogg"
+  },
+  "h1-xia-yu/3/s": {
+   "hash": "9fc3cda531c373a2962235d85abcfb8bda4760b5",
+   "file": "s/h1-xia-yu-3-slow.ogg"
+  },
+  "w/奶奶": {
+   "hash": "14a481b6eaf9260e3d3383c882bb903cda3d5673",
+   "file": "w/fe4c23d628.ogg"
+  },
+  "w/家里": {
+   "hash": "92287f0e29873c7a3c8beba359b5fee849ccf623",
+   "file": "w/d036b5304d.ogg"
+  },
+  "w/看": {
+   "hash": "f7a01dae2d7529a48a02d16d08f8b242fd4bd160",
+   "file": "w/5f386ebdbb.ogg"
+  },
+  "w/书": {
+   "hash": "b466d4c24a895a5e7bc7d88819469a0ad3f8f5e8",
+   "file": "w/fe04274cef.ogg"
+  },
+  "w/吧": {
+   "hash": "59f0c99030ba91b2817871bb01d4ebc3e6455014",
+   "file": "w/01afc04c9a.ogg"
+  },
+  "h1-xia-yu/4/n": {
+   "hash": "379af7569e7d8d5ba691cdddb3c0b0037dc82aa5",
+   "file": "s/h1-xia-yu-4.ogg"
+  },
+  "h1-xia-yu/4/s": {
+   "hash": "6b54d637515cdeff7c2cad0750c2ef84bf6d94c5",
+   "file": "s/h1-xia-yu-4-slow.ogg"
+  },
+  "w/给": {
+   "hash": "63ef090044c52e7c2ce5199de04faa1a0883db4a",
+   "file": "w/4047e3ddec.ogg"
+  },
+  "w/读": {
+   "hash": "0f4499293904f305d82d711d29f63de3be156411",
+   "file": "w/d001fffdd2.ogg"
+  },
+  "w/本": {
+   "hash": "a296c4f5b36deccb3e54eab6b4199c32e4f94973",
+   "file": "w/d3cc0cab9c.ogg"
+  },
+  "h1-xia-yu/5/n": {
+   "hash": "23da3d5776037f8646fd5c18b4d7a1b9f0f2312c",
+   "file": "s/h1-xia-yu-5.ogg"
+  },
+  "h1-xia-yu/5/s": {
+   "hash": "edff2528d4e8fd5e5e37ae2228c6649b8924d306",
+   "file": "s/h1-xia-yu-5-slow.ogg"
+  },
+  "w/笑": {
+   "hash": "35b1716d29366d413bbb742b2d3df93e9e8012e7",
+   "file": "w/740d1fff9c.ogg"
+  },
+  "w/这": {
+   "hash": "e647d5f2687729f853e0c3892dd4a8912585b543",
+   "file": "w/542523173c.ogg"
+  },
+  "w/真": {
+   "hash": "668b3750b4d101204061fe1971d2425c5a27f255",
+   "file": "w/e756c6ef2a.ogg"
+  },
+  "w/好看": {
+   "hash": "3a4fa593817dcf92621c411b60164f44ec982690",
+   "file": "w/5c20176649.ogg"
+  },
+  "h1-ma-ke-lai-le/0/n": {
+   "hash": "2073fee98898f5199f4af4c04c0bc0a9493af92c",
+   "file": "s/h1-ma-ke-lai-le-0.ogg"
+  },
+  "h1-ma-ke-lai-le/0/s": {
+   "hash": "42da5fa851e477eae7797647d13dbae5c33c8636",
+   "file": "s/h1-ma-ke-lai-le-0-slow.ogg"
+  },
+  "w/马克": {
+   "hash": "f2b77d845cd3aaf7c71231ccffab71d2f98e9780",
+   "file": "w/6b416c386b.ogg"
+  },
+  "w/朋友": {
+   "hash": "d0656693b80b0ecfe7ac3eec82d812d65453e6a6",
+   "file": "w/d490b5fd60.ogg"
+  },
+  "h1-ma-ke-lai-le/1/n": {
+   "hash": "5b95895d2d8f0e037c5fca72b6a1c68e26995a42",
+   "file": "s/h1-ma-ke-lai-le-1.ogg"
+  },
+  "h1-ma-ke-lai-le/1/s": {
+   "hash": "de9b3d3ef12644cf76697fb102fd648fcdaebc78",
+   "file": "s/h1-ma-ke-lai-le-1-slow.ogg"
+  },
+  "w/中国": {
+   "hash": "2a59852654580f8da215f2eb0db7a6f3cb547d43",
+   "file": "w/101806f57c.ogg"
+  },
+  "w/外国": {
+   "hash": "8793ee6613bd3c894417081079ba85487e46a9b8",
+   "file": "w/ce0a2e4fec.ogg"
+  },
+  "w/学生": {
+   "hash": "8f3ec07e73899c13c79f1a250535d105b8870880",
+   "file": "w/b76783d38c.ogg"
+  },
+  "h1-ma-ke-lai-le/2/n": {
+   "hash": "2c561d57f99aef702958e4412e4c08bad530a39e",
+   "file": "s/h1-ma-ke-lai-le-2.ogg"
+  },
+  "h1-ma-ke-lai-le/2/s": {
+   "hash": "8e50feba302762e38d8c1352c6697491f02cbf36",
+   "file": "s/h1-ma-ke-lai-le-2-slow.ogg"
+  },
+  "w/星期六": {
+   "hash": "efc9be2922b462ecf61a455e9d72ae13c5539eaf",
+   "file": "w/77bef63c55.ogg"
+  },
+  "w/来": {
+   "hash": "9c7e38c302f092a554227f2edf0ae1bbf9a3680e",
+   "file": "w/4b1d6193e4.ogg"
+  },
+  "h1-ma-ke-lai-le/3/n": {
+   "hash": "7121f13bff2ccf047b9c129ec2d7685258573d71",
+   "file": "s/h1-ma-ke-lai-le-3.ogg"
+  },
+  "h1-ma-ke-lai-le/3/s": {
+   "hash": "84b700ea1be40dbb37265f1c475a49cb78383b73",
+   "file": "s/h1-ma-ke-lai-le-3-slow.ogg"
+  },
+  "w/请": {
+   "hash": "acb2c2a43c3be3a9b74f0e763b1b6daf0c46aba5",
+   "file": "w/18f5d6e11c.ogg"
+  },
+  "w/进": {
+   "hash": "29cb64d4f2f50aade83addede7d58fc885c23568",
+   "file": "w/681ba11d21.ogg"
+  },
+  "h1-ma-ke-lai-le/4/n": {
+   "hash": "a2c06dc9652ecb87661675af987d2e15f8492ac5",
+   "file": "s/h1-ma-ke-lai-le-4.ogg"
+  },
+  "h1-ma-ke-lai-le/4/s": {
+   "hash": "b494646833cf7abae3ba655bcec146bbf79d0cdd",
+   "file": "s/h1-ma-ke-lai-le-4-slow.ogg"
+  },
+  "w/问": {
+   "hash": "b1326092210496493151fc518cae90b6c0ebbc46",
+   "file": "w/be9cb728a5.ogg"
+  },
+  "w/你": {
+   "hash": "094669c4d2aa3f494a9724d554475d83e7647d11",
+   "file": "w/5630b886f9.ogg"
+  },
+  "w/什么": {
+   "hash": "dd62a1c093ab501aed2386fd73d6bd3726d04f3b",
+   "file": "w/1d57c0fe68.ogg"
+  },
+  "h1-ma-ke-lai-le/5/n": {
+   "hash": "1c80fff0f25cfbb724811285519990cb5c51de50",
+   "file": "s/h1-ma-ke-lai-le-5.ogg"
+  },
+  "h1-ma-ke-lai-le/5/s": {
+   "hash": "fb63b4079f66feb0a13d4433f90e422ca0051baa",
+   "file": "s/h1-ma-ke-lai-le-5-slow.ogg"
+  },
+  "h1-ma-ke-lai-le/6/n": {
+   "hash": "4b1fe0e93b5a96a0b934550bf668355f023e573c",
+   "file": "s/h1-ma-ke-lai-le-6.ogg"
+  },
+  "h1-ma-ke-lai-le/6/s": {
+   "hash": "5311bf714cce58bc0b5f499eeb12c2cded6db3d6",
+   "file": "s/h1-ma-ke-lai-le-6-slow.ogg"
+  },
+  "h1-wan-fan/0/n": {
+   "hash": "29897b1fe753b286ca0814921b4f68f0add66191",
+   "file": "s/h1-wan-fan-0.ogg"
+  },
+  "h1-wan-fan/0/s": {
+   "hash": "5fe2edf9593a25599771c4a2146fc0c137e1acb6",
+   "file": "s/h1-wan-fan-0-slow.ogg"
+  },
+  "w/晚上": {
+   "hash": "7c81f31981cb8fa2dd29b49173abab406dd508ba",
+   "file": "w/76a4159492.ogg"
+  },
+  "w/晚饭": {
+   "hash": "0676abf69e9e039dab06c369af0042b136798873",
+   "file": "w/ffb032919b.ogg"
+  },
+  "h1-wan-fan/1/n": {
+   "hash": "f734ec12d3ca17313e6be65a5eb3d461de696a7b",
+   "file": "s/h1-wan-fan-1.ogg"
+  },
+  "h1-wan-fan/1/s": {
+   "hash": "4b60ecb444f78fb9c8675335b60075278a425ee8",
+   "file": "s/h1-wan-fan-1-slow.ogg"
+  },
+  "w/菜": {
+   "hash": "e2ea96e86a43eecda7cb2adfef4fdadd0ddf9905",
+   "file": "w/7b4bb888fb.ogg"
+  },
+  "h1-wan-fan/2/n": {
+   "hash": "a363eff724abe0ad5550154b01ddb39bb5eec689",
+   "file": "s/h1-wan-fan-2.ogg"
+  },
+  "h1-wan-fan/2/s": {
+   "hash": "4d4146cf1037f8d75cea716dc6298f3ed5665173",
+   "file": "s/h1-wan-fan-2-slow.ogg"
+  },
+  "w/鸡蛋": {
+   "hash": "47032bd149da5da5e9bf060682bba91cf7b8cb8b",
+   "file": "w/5216482077.ogg"
+  },
+  "w/肉": {
+   "hash": "0ed9d9524a282a3c3953b4c7a135f9cf149601fc",
+   "file": "w/6759709d60.ogg"
+  },
+  "w/还有": {
+   "hash": "382e28e70188788840b4348f58494162cd595da2",
+   "file": "w/1cb39e3827.ogg"
+  },
+  "h1-wan-fan/3/n": {
+   "hash": "1c8a290ed1e74021b3f6761af9e83b5bee02a80d",
+   "file": "s/h1-wan-fan-3.ogg"
+  },
+  "h1-wan-fan/3/s": {
+   "hash": "13520ec073a98dec2d38754f16dbd24c281f6ce8",
+   "file": "s/h1-wan-fan-3-slow.ogg"
+  },
+  "w/这个": {
+   "hash": "234d4ef3ae451a3731dfdff0794c3a62aab539ff",
+   "file": "w/24e2acc5f5.ogg"
+  },
+  "w/太": {
+   "hash": "c9cbe5d8190c85a00795264122892fe580f5e27c",
+   "file": "w/d2ff8f7020.ogg"
+  },
+  "w/好吃": {
+   "hash": "295e69e13098299360d00add3c914ee086ed4b49",
+   "file": "w/0b566d5eaa.ogg"
+  },
+  "h1-wan-fan/4/n": {
+   "hash": "247e1152bf46591155c7a77ea287715e28381de5",
+   "file": "s/h1-wan-fan-4.ogg"
+  },
+  "h1-wan-fan/4/s": {
+   "hash": "40d6c9dde2735c15e6a009fad44cd2f1fcf3fef6",
+   "file": "s/h1-wan-fan-4-slow.ogg"
+  },
+  "w/面包": {
+   "hash": "2375f144a98f68decd0c995cd3fe3d1d1165351d",
+   "file": "w/008ceac850.ogg"
+  },
+  "h1-wan-fan/5/n": {
+   "hash": "ab722521a5d8e70f815aea314a85718710a725fc",
+   "file": "s/h1-wan-fan-5.ogg"
+  },
+  "h1-wan-fan/5/s": {
+   "hash": "a19ee4a83f0de9b20e9a6d638a5aaa5ce409a693",
+   "file": "s/h1-wan-fan-5-slow.ogg"
+  },
+  "w/吃饭": {
+   "hash": "0cbf0b8564a6d2b980eb8c513275acccf062df45",
+   "file": "w/ebc6addab8.ogg"
+  },
+  "w/以后": {
+   "hash": "d96c8d6c992a9a19a1d64af1ef6306a6fd0b3db1",
+   "file": "w/ac5d03ece3.ogg"
+  },
+  "w/洗": {
+   "hash": "9ba21caeda80bd52753bdd864513618641885434",
+   "file": "w/cef2673e62.ogg"
+  },
+  "w/杯子": {
+   "hash": "cf304ee473732bc7b208012c81cc467b139d7c61",
+   "file": "w/a49c409448.ogg"
+  },
+  "h1-zuo-huo-che/0/n": {
+   "hash": "a57c434c1bc212153484952cad2625ec46903ab1",
+   "file": "s/h1-zuo-huo-che-0.ogg"
+  },
+  "h1-zuo-huo-che/0/s": {
+   "hash": "aead673f8e9f917458867419a86d0c581dba6d51",
+   "file": "s/h1-zuo-huo-che-0-slow.ogg"
+  },
+  "w/明天": {
+   "hash": "a57be39500ddfeda48812a9958a1b1a57fe0333a",
+   "file": "w/b76ce230d3.ogg"
+  },
+  "w/北京": {
+   "hash": "808983c4b68d6db2dff195fbcf185398a1757dc8",
+   "file": "w/685e151824.ogg"
+  },
+  "h1-zuo-huo-che/1/n": {
+   "hash": "c57a48b0d1c9c2132a1603ecdcee33352a4f1d9f",
+   "file": "s/h1-zuo-huo-che-1.ogg"
+  },
+  "h1-zuo-huo-che/1/s": {
+   "hash": "3ab1141ce79cce9e04f4407dd086cdbe35503e03",
+   "file": "s/h1-zuo-huo-che-1-slow.ogg"
+  },
+  "w/他们": {
+   "hash": "db79b1bc991d9cd61623e4a9f950600bbb9ad21a",
+   "file": "w/977b5d627b.ogg"
+  },
+  "w/飞机": {
+   "hash": "920c00dd5828e04239c7a3c34358d8096d811a1a",
+   "file": "w/0cb0206b42.ogg"
+  },
+  "w/火车": {
+   "hash": "8435ac04b438e57577997c687761da73fb4531e7",
+   "file": "w/e606d44ace.ogg"
+  },
+  "h1-zuo-huo-che/2/n": {
+   "hash": "2216f7b61be3ee405fd15f72023a038101222229",
+   "file": "s/h1-zuo-huo-che-2.ogg"
+  },
+  "h1-zuo-huo-che/2/s": {
+   "hash": "32cdc1a0486a90b8825a30839270c42a08b01493",
+   "file": "s/h1-zuo-huo-che-2-slow.ogg"
+  },
+  "w/票": {
+   "hash": "9a54d9cb16e7c42c130e637434824abc1466b2b9",
+   "file": "w/e7965fd28e.ogg"
+  },
+  "w/张": {
+   "hash": "3d79fbd013303091ca3ba4277db20c9035de62c1",
+   "file": "w/9273cc90ea.ogg"
+  },
+  "w/两百": {
+   "hash": "0545654367212a02f58ed612ff8971ad92d70fbe",
+   "file": "w/99450aa642.ogg"
+  },
+  "h1-zuo-huo-che/3/n": {
+   "hash": "52044ff95582935329e264960688eada2a217497",
+   "file": "s/h1-zuo-huo-che-3.ogg"
+  },
+  "h1-zuo-huo-che/3/s": {
+   "hash": "b0597a527c0c46957bd43c8f2f04c2634d42c793",
+   "file": "s/h1-zuo-huo-che-3-slow.ogg"
+  },
+  "w/到": {
+   "hash": "573f82c7955312dd7561fa401fe6556569b3328b",
+   "file": "w/792bbe6e08.ogg"
+  },
+  "w/火车站": {
+   "hash": "a87f1ea216b8bc1e5f236987a40143d39361317c",
+   "file": "w/305572c533.ogg"
+  },
+  "h1-zuo-huo-che/4/n": {
+   "hash": "8f42525a7a7b26619ca89754e501efc946649548",
+   "file": "s/h1-zuo-huo-che-4.ogg"
+  },
+  "h1-zuo-huo-che/4/s": {
+   "hash": "1597f82e229c48208a54b2cfd01a41169b1f348e",
+   "file": "s/h1-zuo-huo-che-4-slow.ogg"
+  },
+  "h1-zuo-huo-che/5/n": {
+   "hash": "ffc7c73e6fe5932d51fb3723e45ca77160667804",
+   "file": "s/h1-zuo-huo-che-5.ogg"
+  },
+  "h1-zuo-huo-che/5/s": {
+   "hash": "50fec21f985c277dbad4d286f27f0ecbd317134b",
+   "file": "s/h1-zuo-huo-che-5-slow.ogg"
+  },
+  "w/三": {
+   "hash": "d13084ac21617e3c10d6ca458f20f3d73982493e",
+   "file": "w/49ddb069d5.ogg"
+  },
+  "h1-sheng-bing/0/n": {
+   "hash": "5550908dc5e7a81a9f06dbf26fd05f136511f0b6",
+   "file": "s/h1-sheng-bing-0.ogg"
+  },
+  "h1-sheng-bing/0/s": {
+   "hash": "87c4f2e9f4cc2537d8ec25d2398b9b2f8a888277",
+   "file": "s/h1-sheng-bing-0-slow.ogg"
+  },
+  "w/生病": {
+   "hash": "ab272492e7cfe1f1055ec3df5685f70a1ed0bc60",
+   "file": "w/7b2a34ff80.ogg"
+  },
+  "h1-sheng-bing/1/n": {
+   "hash": "2bd7c158594961bceeb2a5e8031c877013671713",
+   "file": "s/h1-sheng-bing-1.ogg"
+  },
+  "h1-sheng-bing/1/s": {
+   "hash": "d60f076976868cbf0b170e6e02aca5cd99164a0f",
+   "file": "s/h1-sheng-bing-1-slow.ogg"
+  },
+  "w/累": {
+   "hash": "8f761ff570b9fafec697359935225d358a362401",
+   "file": "w/867939de0e.ogg"
+  },
+  "h1-sheng-bing/2/n": {
+   "hash": "9e3d58bf11abd637ed854f85dea3b65f3b6a1031",
+   "file": "s/h1-sheng-bing-2.ogg"
+  },
+  "h1-sheng-bing/2/s": {
+   "hash": "a4ab7eb5103ec67a2822d9ad60b8fb23b0ec3042",
+   "file": "s/h1-sheng-bing-2-slow.ogg"
+  },
+  "w/要": {
+   "hash": "a2e4c8d43efcc290c45780d2568a06301e81e83b",
+   "file": "w/93e27107a1.ogg"
+  },
+  "w/休息": {
+   "hash": "d1daa181b9f06329d2ea62ed4141b16fba502e5c",
+   "file": "w/da11d57634.ogg"
+  },
+  "h1-sheng-bing/3/n": {
+   "hash": "5fb401a7b0b8aa8751d154f8fbf5ee4a47819405",
+   "file": "s/h1-sheng-bing-3.ogg"
+  },
+  "h1-sheng-bing/3/s": {
+   "hash": "bcd0dcef49f3e8fbede628c92992772f20869188",
+   "file": "s/h1-sheng-bing-3-slow.ogg"
+  },
+  "w/拿": {
+   "hash": "0157d8a719f8dbf3fdaa3155045c339b84c74c56",
+   "file": "w/748adc7ea1.ogg"
+  },
+  "w/水": {
+   "hash": "74624ef5b78030d1dc9f4887861d8411ee20960b",
+   "file": "w/8ffbf19293.ogg"
+  },
+  "h1-sheng-bing/4/n": {
+   "hash": "d29a1b8030e61b18c6f70226f3e4eba55e9c8ed7",
+   "file": "s/h1-sheng-bing-4.ogg"
+  },
+  "h1-sheng-bing/4/s": {
+   "hash": "0b23b9127ea02f250fe55498dc90dcb00dd93d41",
+   "file": "s/h1-sheng-bing-4-slow.ogg"
+  },
+  "w/爱": {
+   "hash": "dbdbb8b2546ba8073894806a92d25933adaa1018",
+   "file": "w/7b8ef4b58a.ogg"
+  },
+  "h1-sheng-bing/5/n": {
+   "hash": "cd1a7026e5c8cc85250ea54dda117b1a7c24b8eb",
+   "file": "s/h1-sheng-bing-5.ogg"
+  },
+  "h1-sheng-bing/5/s": {
+   "hash": "b83dd2b6673dec0ad0c6c0b2bb218c3c1a31ea10",
+   "file": "s/h1-sheng-bing-5-slow.ogg"
+  },
+  "w/身体": {
+   "hash": "6a0f15edd0e020a923a5cd16dbfd069529ed1020",
+   "file": "w/720c230fe9.ogg"
+  },
+  "h1-sheng-ri-li-wu/0/n": {
+   "hash": "61383d7a47b30861fcacc8fc92858c0b6cc5ecdd",
+   "file": "s/h1-sheng-ri-li-wu-0.ogg"
+  },
+  "h1-sheng-ri-li-wu/0/s": {
+   "hash": "1e453b21cb42a3898462d9a601f5dd289748a23d",
+   "file": "s/h1-sheng-ri-li-wu-0-slow.ogg"
+  },
+  "w/下": {
+   "hash": "df04ff4facbd8764e1222d6a671235b1cd2629e8",
+   "file": "w/a6caf2effb.ogg"
+  },
+  "w/星期": {
+   "hash": "7f9f6ac2c1952955e8a199174641dcfe854e3466",
+   "file": "w/e35269378d.ogg"
+  },
+  "w/生日": {
+   "hash": "4d4b92300be39982dbf77369f7f3e24af1109011",
+   "file": "w/eb64038724.ogg"
+  },
+  "h1-sheng-ri-li-wu/1/n": {
+   "hash": "e4a8076be363af70a8d7da93023af6898a009a9b",
+   "file": "s/h1-sheng-ri-li-wu-1.ogg"
+  },
+  "h1-sheng-ri-li-wu/1/s": {
+   "hash": "3df231ced5afdf8b991f5c98bcf359c1a2636df9",
+   "file": "s/h1-sheng-ri-li-wu-1-slow.ogg"
+  },
+  "w/商场": {
+   "hash": "16d1956658d625c01bdeb7bfa6825cf950d6217a",
+   "file": "w/ef59bf58fa.ogg"
+  },
+  "w/东西": {
+   "hash": "45c127ffa5c6d2863b3cc9ca75ca41b5287264d5",
+   "file": "w/949fb2e914.ogg"
+  },
+  "h1-sheng-ri-li-wu/2/n": {
+   "hash": "fc51e43c941138157aa8c17c5f469f0cedd3ec87",
+   "file": "s/h1-sheng-ri-li-wu-2.ogg"
+  },
+  "h1-sheng-ri-li-wu/2/s": {
+   "hash": "ffa3ae3b083f8567a3c2e302ba7c4637b0b6cec9",
+   "file": "s/h1-sheng-ri-li-wu-2-slow.ogg"
+  },
+  "h1-sheng-ri-li-wu/3/n": {
+   "hash": "e08ac4c89ab34a718ec755857aca08210d469b8c",
+   "file": "s/h1-sheng-ri-li-wu-3.ogg"
+  },
+  "h1-sheng-ri-li-wu/3/s": {
+   "hash": "f5df7955b02ee2d56551fdd1131ca73dd7b7c552",
+   "file": "s/h1-sheng-ri-li-wu-3-slow.ogg"
+  },
+  "w/唱歌": {
+   "hash": "dfec056ab3b8ed65f1468d8f3604e9d4758d032c",
+   "file": "w/646478a9b0.ogg"
+  },
+  "w/也": {
+   "hash": "6375e422549a169149d19f7de27727a5318df2b8",
+   "file": "w/db73d8577b.ogg"
+  },
+  "h1-sheng-ri-li-wu/4/n": {
+   "hash": "93c85cb7f72e6c0394a7926f6872036fa5237e8f",
+   "file": "s/h1-sheng-ri-li-wu-4.ogg"
+  },
+  "h1-sheng-ri-li-wu/4/s": {
+   "hash": "8714fc7e6a1b72a022aee55fd108dcda3ec88d44",
+   "file": "s/h1-sheng-ri-li-wu-4-slow.ogg"
+  },
+  "w/书店": {
+   "hash": "7c9434caeb2f45e8c2fec1119484a526a55b225e",
+   "file": "w/0b084710a9.ogg"
+  },
+  "h1-sheng-ri-li-wu/5/n": {
+   "hash": "f3f432a6cf283570540b81cab3712a24dd7f48a2",
+   "file": "s/h1-sheng-ri-li-wu-5.ogg"
+  },
+  "h1-sheng-ri-li-wu/5/s": {
+   "hash": "587ebbdf76505aa8df2a26c9ded8d2499b569370",
+   "file": "s/h1-sheng-ri-li-wu-5-slow.ogg"
+  },
+  "h2-sheng-ri/0/n": {
+   "hash": "70ea2d70d5caffc76da15c256c5e19d5a0a32221",
+   "file": "s/h2-sheng-ri-0.ogg"
+  },
+  "h2-sheng-ri/0/s": {
+   "hash": "8ad01320799ea1d46ed04f067522ef29da52d710",
+   "file": "s/h2-sheng-ri-0-slow.ogg"
+  },
+  "h2-sheng-ri/1/n": {
+   "hash": "861ed221c0763663d346acc16378a4cd047f5a30",
+   "file": "s/h2-sheng-ri-1.ogg"
+  },
+  "h2-sheng-ri/1/s": {
+   "hash": "1d53b0a23d310dfce7dc463fde7e3be0792c5f2a",
+   "file": "s/h2-sheng-ri-1-slow.ogg"
+  },
+  "w/惊喜": {
+   "hash": "ea920f51b40f97a23208ab29e6dd0d30c06acbee",
+   "file": "w/767a3dad1b.ogg"
+  },
+  "h2-sheng-ri/2/n": {
+   "hash": "fd7f60fbaa57da8de3d2f851fc0f0e993e676122",
+   "file": "s/h2-sheng-ri-2.ogg"
+  },
+  "h2-sheng-ri/2/s": {
+   "hash": "719859b59a953ad1933857e4c9aa1a76ac8ce336",
+   "file": "s/h2-sheng-ri-2-slow.ogg"
+  },
+  "w/画": {
+   "hash": "e84c6518443e093d46661534c3bfec6e09185213",
+   "file": "w/9e7879e620.ogg"
+  },
+  "w/上面": {
+   "hash": "d2171039b9ec8d736ac41b7a4215b4f3b4d32065",
+   "file": "w/ea8f9dc2e6.ogg"
+  },
+  "w/花": {
+   "hash": "0b86a81beffa2354abd54c0e3b10767a499ab9f0",
+   "file": "w/9be4611e16.ogg"
+  },
+  "h2-sheng-ri/3/n": {
+   "hash": "fab3a7c526fd416baa5324591c46a01daea6f6b6",
+   "file": "s/h2-sheng-ri-3.ogg"
+  },
+  "h2-sheng-ri/3/s": {
+   "hash": "ec8d193d704124a5fc346e456b31b1a8f177491c",
+   "file": "s/h2-sheng-ri-3-slow.ogg"
+  },
+  "w/蛋糕": {
+   "hash": "b8c2b53c3134ac44e463bea68ec7a364c8aa68dc",
+   "file": "w/9418e34854.ogg"
+  },
+  "h2-sheng-ri/4/n": {
+   "hash": "84bb3a8ae17ea24d1501c790497d0595aef75ed7",
+   "file": "s/h2-sheng-ri-4.ogg"
+  },
+  "h2-sheng-ri/4/s": {
+   "hash": "9dea414611f713bab7bb0a94718419a836cbba72",
+   "file": "s/h2-sheng-ri-4-slow.ogg"
+  },
+  "w/早": {
+   "hash": "0282f7de5e958fbf6dc01bb029348c1ee64d71be",
+   "file": "w/13a8589339.ogg"
+  },
+  "w/回": {
+   "hash": "9f6415fea0e5b07a92ea235d2bbfcc40e0098ced",
+   "file": "w/5b722ab415.ogg"
+  },
+  "h2-sheng-ri/5/n": {
+   "hash": "82924946c4b07d1061068ffba0798ca1e190e577",
+   "file": "s/h2-sheng-ri-5.ogg"
+  },
+  "h2-sheng-ri/5/s": {
+   "hash": "a44a3c09399a269c6134672bd18cfeb01995aec1",
+   "file": "s/h2-sheng-ri-5-slow.ogg"
+  },
+  "w/看到": {
+   "hash": "18c9b89d735284612f84c919a3af093c2f92c8cf",
+   "file": "w/d6c9222a83.ogg"
+  },
+  "w/非常": {
+   "hash": "ec38ac44af034793d0f000562f2acb64480cca1d",
+   "file": "w/53ebfac670.ogg"
+  },
+  "h2-sheng-ri/6/n": {
+   "hash": "23bec7ddde42f0212aa9c3ddb06a33b0a1680ce3",
+   "file": "s/h2-sheng-ri-6.ogg"
+  },
+  "h2-sheng-ri/6/s": {
+   "hash": "d28eb6fe2748dc05dab314e5bd041a651c256234",
+   "file": "s/h2-sheng-ri-6-slow.ogg"
+  },
+  "w/快乐": {
+   "hash": "4f79590fdd931c125d197daace38b6d1211c60f0",
+   "file": "w/f5b9d25415.ogg"
+  },
+  "h2-tian-qi/0/n": {
+   "hash": "2b9215ce86cfacbaf6764e5653b2f871317ee936",
+   "file": "s/h2-tian-qi-0.ogg"
+  },
+  "h2-tian-qi/0/s": {
+   "hash": "251720ca66db8aa7d1b00a2dbb531f3ebefc2fc6",
+   "file": "s/h2-tian-qi-0-slow.ogg"
+  },
+  "w/太阳": {
+   "hash": "0872721511b765844ebde750cb3c14a6ca4102d8",
+   "file": "w/89da31469c.ogg"
+  },
+  "w/大": {
+   "hash": "5327be5603c1114740955fb89b90ef73dcfb68d3",
+   "file": "w/0889c34972.ogg"
+  },
+  "h2-tian-qi/1/n": {
+   "hash": "ffaacc079decb5b836406b099bf19f07e91dea7b",
+   "file": "s/h2-tian-qi-1.ogg"
+  },
+  "h2-tian-qi/1/s": {
+   "hash": "30de574aa2f782d8514f6679f5c2eb8d1a63eb11",
+   "file": "s/h2-tian-qi-1-slow.ogg"
+  },
+  "w/没": {
+   "hash": "d98410edb7103c650111ac284f2feee89ab94000",
+   "file": "w/ca0bc5e27c.ogg"
+  },
+  "w/带": {
+   "hash": "65112265e1891aaad94a1193dd04fe331a093c5e",
+   "file": "w/35d40b6e6f.ogg"
+  },
+  "w/伞": {
+   "hash": "850f8409bf242fd65e79c514d877c4b53a1758e9",
+   "file": "w/8df31d2b02.ogg"
+  },
+  "w/就": {
+   "hash": "e4b6637aa95c09a0f05d7ef8e3829ebbfe39f134",
+   "file": "w/cc4858af41.ogg"
+  },
+  "w/出门": {
+   "hash": "160dc4af0c8e5bb73c518781d78f0cd539d3ad3b",
+   "file": "w/9b3e92e952.ogg"
+  },
+  "h2-tian-qi/2/n": {
+   "hash": "1dea60854a003cb99798dce16071db92e9f015fa",
+   "file": "s/h2-tian-qi-2.ogg"
+  },
+  "h2-tian-qi/2/s": {
+   "hash": "d8049353625d8af075a746b03b5f07db1dafa34b",
+   "file": "s/h2-tian-qi-2-slow.ogg"
+  },
+  "w/突然": {
+   "hash": "a0afc5773ae177f89a41da465feb43374c0c240e",
+   "file": "w/8d1b95590f.ogg"
+  },
+  "w/起": {
+   "hash": "b658f73f02b1651fe30d3f843a2ca6276130fbc7",
+   "file": "w/29195326fd.ogg"
+  },
+  "w/雨": {
+   "hash": "e485f7a2a4c11101dc203f88ccfcd0b254b02163",
+   "file": "w/8995b89799.ogg"
+  },
+  "h2-tian-qi/3/n": {
+   "hash": "d2b686a0839b486bd31ca4e92fdc4948a52e3432",
+   "file": "s/h2-tian-qi-3.ogg"
+  },
+  "h2-tian-qi/3/s": {
+   "hash": "f7dfed44ab298f50d6d28c835903127e264d47bd",
+   "file": "s/h2-tian-qi-3-slow.ogg"
+  },
+  "w/站": {
+   "hash": "8f57c1cda976e935f0a1cff7045096a8b8818a62",
+   "file": "w/bc07b7b167.ogg"
+  },
+  "w/门口": {
+   "hash": "0e304ecb9b8234a739c2f00addcf9c05c754f208",
+   "file": "w/13b46a597d.ogg"
+  },
+  "w/知道": {
+   "hash": "fd52a0d2f10bcb219abb990410a1cc1aa7998633",
+   "file": "w/5892219e9e.ogg"
+  },
+  "w/怎么": {
+   "hash": "78faf932f4929ccf51d6a02a9ddb0de5b1a05f9e",
+   "file": "w/6f409884bb.ogg"
+  },
+  "w/回家": {
+   "hash": "32e80b07a0aec6a8705be8e5e5d63aa3bc1e65f5",
+   "file": "w/a56342e7f2.ogg"
+  },
+  "h2-tian-qi/4/n": {
+   "hash": "64d9f01ef20d73f86322f6394be5092ec79c642b",
+   "file": "s/h2-tian-qi-4.ogg"
+  },
+  "h2-tian-qi/4/s": {
+   "hash": "3de6e6fd88aed99d092cc4398af21845e164d487",
+   "file": "s/h2-tian-qi-4-slow.ogg"
+  },
+  "w/这时候": {
+   "hash": "9beabc26f3b8b44e801f52f3ec6d6572773154de",
+   "file": "w/0fd394f59e.ogg"
+  },
+  "w/走": {
+   "hash": "bb3749a6bc17efeb71e7c3fe81531c85008e31dd",
+   "file": "w/0851681d68.ogg"
+  },
+  "w/过来": {
+   "hash": "2cd346a1ca7f192fb2c4174075ff38f3d0de7793",
+   "file": "w/14d9161167.ogg"
+  },
+  "h2-tian-qi/5/n": {
+   "hash": "99c3ae5f976cab56b6d2e67c88ee966af06244d1",
+   "file": "s/h2-tian-qi-5.ogg"
+  },
+  "h2-tian-qi/5/s": {
+   "hash": "e5ad98a4236ef7657631d2ce13fee44016b5d354",
+   "file": "s/h2-tian-qi-5-slow.ogg"
+  },
+  "w/两": {
+   "hash": "611615bded32082b7c31b6f8c8743026051f654c",
+   "file": "w/aaaf4cd738.ogg"
+  },
+  "w/打": {
+   "hash": "564c59cde5231c402410d9e8176e2b5fd95f2da9",
+   "file": "w/6919d5be90.ogg"
+  },
+  "w/着": {
+   "hash": "7e9e12c49cf6f23092df1b63583c35b3463ef564",
+   "file": "w/cceb350d8e.ogg"
+  },
+  "w/把": {
+   "hash": "c05dbb676d8480b20e9f9de5eb296a0835702cf3",
+   "file": "w/b3ba7814f4.ogg"
+  },
+  "w/一边": {
+   "hash": "243eaf9bd60a72d8d16310fedf65754d90643587",
+   "file": "w/fad43f7ae4.ogg"
+  },
+  "h2-lv-you/0/n": {
+   "hash": "0a46edecbe540f109a0734e9cec539d11dcd8707",
+   "file": "s/h2-lv-you-0.ogg"
+  },
+  "h2-lv-you/0/s": {
+   "hash": "15e112415b70c8e48505a5bedf30d8c3a2b2ce73",
+   "file": "s/h2-lv-you-0-slow.ogg"
+  },
+  "w/放假": {
+   "hash": "1bd7b10df8e675e716d9c77ae69ba1b91cc42113",
+   "file": "w/5f191c3d94.ogg"
+  },
+  "w/一家": {
+   "hash": "4ca3d9185f96f6633bcc51791d1d9078aa9e40f9",
+   "file": "w/a6784ed5c1.ogg"
+  },
+  "h2-lv-you/1/n": {
+   "hash": "85b1c5d9c551c280e0c39bdd770d78be167f61de",
+   "file": "s/h2-lv-you-1.ogg"
+  },
+  "h2-lv-you/1/s": {
+   "hash": "2bc737dd8afe7ec326d7506889f151dd07928fd9",
+   "file": "s/h2-lv-you-1-slow.ogg"
+  },
+  "w/快": {
+   "hash": "833178da1f36ce0de1cee3ccc6a115aaefef1fd1",
+   "file": "w/e6e99d0e57.ogg"
+  },
+  "w/五": {
+   "hash": "967737c1df2d71980c864f5cafeb0bf9cbaa6173",
+   "file": "w/8f07f53d63.ogg"
+  },
+  "w/小时": {
+   "hash": "13fe3da672d984e39fc4e2631c9e52177b64dab3",
+   "file": "w/99f6904ff3.ogg"
+  },
+  "h2-lv-you/2/n": {
+   "hash": "0abc493df01b4ea1bc66134e41ef003549de59f3",
+   "file": "s/h2-lv-you-2.ogg"
+  },
+  "h2-lv-you/2/s": {
+   "hash": "9b654b7db595eafe14e5b6678bb3f86987974e8f",
+   "file": "s/h2-lv-you-2-slow.ogg"
+  },
+  "w/第一": {
+   "hash": "3e3115d255ece21d71ebf5785d81f39017bbd161",
+   "file": "w/649c8d4fca.ogg"
+  },
+  "w/天": {
+   "hash": "1cd78de1f60f5cd72e3a38a140a6a006a8a24acc",
+   "file": "w/c3304d1e49.ogg"
+  },
+  "w/天安门": {
+   "hash": "65845bb06ae4e6cc4f4b4fded4c2f31042ce4ed0",
+   "file": "w/aadc3b3519.ogg"
+  },
+  "h2-lv-you/3/n": {
+   "hash": "5623c77995970cde240e215b615bcc7ac646e57c",
+   "file": "s/h2-lv-you-3.ogg"
+  },
+  "h2-lv-you/3/s": {
+   "hash": "40954721185aa854c892eb715e8fbddcd1ca9176",
+   "file": "s/h2-lv-you-3-slow.ogg"
+  },
+  "w/那里": {
+   "hash": "333c83a3601ed4889f6b46bf9e911e86f3991ef8",
+   "file": "w/fa0d2f12a5.ogg"
+  },
+  "h2-lv-you/4/n": {
+   "hash": "4f49f650c2ad1a90bf28d6daa0af26612ec07095",
+   "file": "s/h2-lv-you-4.ogg"
+  },
+  "h2-lv-you/4/s": {
+   "hash": "81959644d4b7e53478e479e6c8de7d801ce08bc4",
+   "file": "s/h2-lv-you-4-slow.ogg"
+  },
+  "w/第二": {
+   "hash": "9684e45a06816260283eb885fa87f4f4f1af738f",
+   "file": "w/ad1f56e453.ogg"
+  },
+  "w/烤鸭": {
+   "hash": "d53a333bfe157ccdb779c5c3e07d15694d7cc636",
+   "file": "w/e1d61ab424.ogg"
+  },
+  "h2-lv-you/5/n": {
+   "hash": "359dc9a958d6fe820127c32d5191a7736976f7f8",
+   "file": "s/h2-lv-you-5.ogg"
+  },
+  "h2-lv-you/5/s": {
+   "hash": "42710d586db43eeedb0ba755795b8e42a746f63a",
+   "file": "s/h2-lv-you-5-slow.ogg"
+  },
+  "w/明年": {
+   "hash": "e4b8a084fec33b81c40969a8d9a4eb1006f5b1a2",
+   "file": "w/c78156bbcf.ogg"
+  },
+  "h2-zuo-di-tie/0/n": {
+   "hash": "dd102e193da17fe64bf192cef92eca4ae83b17b2",
+   "file": "s/h2-zuo-di-tie-0.ogg"
+  },
+  "h2-zuo-di-tie/0/s": {
+   "hash": "03535cd671dcd7817d061f59b9a648bb00073ebb",
+   "file": "s/h2-zuo-di-tie-0-slow.ogg"
+  },
+  "w/刚": {
+   "hash": "fa236f90275ae0535f7a4050e107a5581114a36d",
+   "file": "w/9fa1acaa07.ogg"
+  },
+  "w/时候": {
+   "hash": "a18e5841078e52e32028be21a19b83a92aec05dc",
+   "file": "w/dd26b2b687.ogg"
+  },
+  "w/认识": {
+   "hash": "ddbac74d9cb5d434337643d6209222bdc96a2b5a",
+   "file": "w/b79cb26e1c.ogg"
+  },
+  "w/路": {
+   "hash": "d48d4204c1b2e02c59e33fb4110aa0ba1ae4674c",
+   "file": "w/de80bdbd70.ogg"
+  },
+  "h2-zuo-di-tie/1/n": {
+   "hash": "5dfa7c9e576b7449a80c8081b19df30476897f7c",
+   "file": "s/h2-zuo-di-tie-1.ogg"
+  },
+  "h2-zuo-di-tie/1/s": {
+   "hash": "37ccd68eda785bd7cd6f87ee06395f06477c33c7",
+   "file": "s/h2-zuo-di-tie-1-slow.ogg"
+  },
+  "w/地铁": {
+   "hash": "78755a00ef5afc80ed58975d06bcca354692a790",
+   "file": "w/3dad7790f9.ogg"
+  },
+  "w/方便": {
+   "hash": "88d5865f3462263939ab270031cc71a02199a8fc",
+   "file": "w/6a2503ab16.ogg"
+  },
+  "w/又": {
+   "hash": "1dff03b3c9cedf470135ef83dab67071f93fddac",
+   "file": "w/4c2b677cfd.ogg"
+  },
+  "w/便宜": {
+   "hash": "4d86c665f5f82732328db61505df7ece243b3f9a",
+   "file": "w/0177d9ff3d.ogg"
+  },
+  "h2-zuo-di-tie/2/n": {
+   "hash": "fd61f513172612f97ee8d5ccce49a6ec4ac18b89",
+   "file": "s/h2-zuo-di-tie-2.ogg"
+  },
+  "h2-zuo-di-tie/2/s": {
+   "hash": "4d69cf940e60ce8f1cda376157b519d621180beb",
+   "file": "s/h2-zuo-di-tie-2-slow.ogg"
+  },
+  "w/地铁站": {
+   "hash": "5e95a9792bb5fddbfd8007a23160c0fe3a0dd3be",
+   "file": "w/352432b9f7.ogg"
+  },
+  "h2-zuo-di-tie/3/n": {
+   "hash": "c8fe522b98c5a9a39b3e0057aaa74dc01a9392d7",
+   "file": "s/h2-zuo-di-tie-3.ogg"
+  },
+  "h2-zuo-di-tie/3/s": {
+   "hash": "3c5ed0105ed1865e6021b9770fb939cf63e7b923",
+   "file": "s/h2-zuo-di-tie-3-slow.ogg"
+  },
+  "w/没有": {
+   "hash": "2976b6c0ff8d59f4f5cf5a5aa03f025d014bf4d2",
+   "file": "w/8dcff1ebe3.ogg"
+  },
+  "w/座位": {
+   "hash": "5b4ce24592d484aadd02f4b7409a14409b4ce553",
+   "file": "w/d3b8067d92.ogg"
+  },
+  "h2-zuo-di-tie/4/n": {
+   "hash": "72005aef4ae3f6abd98062251cd3cbd235700af0",
+   "file": "s/h2-zuo-di-tie-4.ogg"
+  },
+  "h2-zuo-di-tie/4/s": {
+   "hash": "bef797d6c034c4b72dc4e70571d5a3c33357e8be",
+   "file": "s/h2-zuo-di-tie-4-slow.ogg"
+  },
+  "w/几": {
+   "hash": "4fbeaa1f647604b6f313167c852a935c7f811280",
+   "file": "w/68bf29eb00.ogg"
+  },
+  "h2-zuo-di-tie/5/n": {
+   "hash": "93c7667c72828d960a1b7b8f347a61aaa1166aa3",
+   "file": "s/h2-zuo-di-tie-5.ogg"
+  },
+  "h2-zuo-di-tie/5/s": {
+   "hash": "ec75a4b7df78c434df8f34d2bace6580aef2a301",
+   "file": "s/h2-zuo-di-tie-5-slow.ogg"
+  },
+  "w/大概": {
+   "hash": "eeef76f326e91d41ce4ff81af6d3fe63795a5135",
+   "file": "w/0b81fd89eb.ogg"
+  },
+  "w/十五": {
+   "hash": "50dc208eb439256d03db8feebaa2c2752edf8d48",
+   "file": "w/40a35c2e8d.ogg"
+  },
+  "w/分钟": {
+   "hash": "91e42ae2e1b11cc60389e7dbd6bf8bd033e5de21",
+   "file": "w/28bf227b9b.ogg"
+  },
+  "h2-zuo-di-tie/6/n": {
+   "hash": "e5c36e3c9e5d6dd3ee09073c631573f3f936bd68",
+   "file": "s/h2-zuo-di-tie-6.ogg"
+  },
+  "h2-zuo-di-tie/6/s": {
+   "hash": "d6510c40d2609d2f93ebbaf637cbedfec36c2d68",
+   "file": "s/h2-zuo-di-tie-6-slow.ogg"
+  },
+  "w/现在": {
+   "hash": "590c0ead2a3c3dfd1764c9043027d057642dcc4d",
+   "file": "w/a511e8442f.ogg"
+  },
+  "w/会": {
+   "hash": "dd538e7a0835804411e55e02059e897f923c0279",
+   "file": "w/577cfff298.ogg"
+  },
+  "w/自己": {
+   "hash": "17e2598260e5399eb4b1fb28be597cb9b8203e82",
+   "file": "w/4b8c923ecd.ogg"
+  },
+  "h2-zhou-mo-pa-shan/0/n": {
+   "hash": "e3c805ed1b7d4451b128b28aa4178d6d049a9d58",
+   "file": "s/h2-zhou-mo-pa-shan-0.ogg"
+  },
+  "h2-zhou-mo-pa-shan/0/s": {
+   "hash": "79d30388f3e871e5ee2f7898e54c8385de7d5329",
+   "file": "s/h2-zhou-mo-pa-shan-0-slow.ogg"
+  },
+  "w/周末": {
+   "hash": "3140c4508fa202a95be4756413334d72f912a3aa",
+   "file": "w/760a62a080.ogg"
+  },
+  "w/晴天": {
+   "hash": "f3b602c2a7cc3bf1bc3d025d0a3925f0d5e8fcc3",
+   "file": "w/5656dc6e75.ogg"
+  },
+  "h2-zhou-mo-pa-shan/1/n": {
+   "hash": "5e60a3ed33939e86919c1a5284404afff98c50dc",
+   "file": "s/h2-zhou-mo-pa-shan-1.ogg"
+  },
+  "h2-zhou-mo-pa-shan/1/s": {
+   "hash": "81d523df1bb09811dcd7884feadaac0fc8aacbee",
+   "file": "s/h2-zhou-mo-pa-shan-1-slow.ogg"
+  },
+  "w/爬山": {
+   "hash": "025a3ad31c79692a852c487605fd44d47a6b13dd",
+   "file": "w/68a5e86c2f.ogg"
+  },
+  "h2-zhou-mo-pa-shan/2/n": {
+   "hash": "947861ac4364a639126c57c59da8d8ed9185682b",
+   "file": "s/h2-zhou-mo-pa-shan-2.ogg"
+  },
+  "h2-zhou-mo-pa-shan/2/s": {
+   "hash": "19b198d4ee44f64f18b89d64930a09506b2bc69c",
+   "file": "s/h2-zhou-mo-pa-shan-2-slow.ogg"
+  },
+  "w/全家": {
+   "hash": "2ec17f3bcf48eb3c87b5951cd50d0a9dd3c95a03",
+   "file": "w/fcda246509.ogg"
+  },
+  "w/出发": {
+   "hash": "b32ea7ceccce388268857228b58ef16d077a9333",
+   "file": "w/986b2ca2df.ogg"
+  },
+  "h2-zhou-mo-pa-shan/3/n": {
+   "hash": "301c4e9aaa887f33ebfa5a5a22e23f13ab62fdc0",
+   "file": "s/h2-zhou-mo-pa-shan-3.ogg"
+  },
+  "h2-zhou-mo-pa-shan/3/s": {
+   "hash": "02ad9460b861cd2773ee89ce5f02506f460b01e7",
+   "file": "s/h2-zhou-mo-pa-shan-3-slow.ogg"
+  },
+  "w/山": {
+   "hash": "06c14f494785016b8006ac0e050230ecf7cb6160",
+   "file": "w/0e248e5603.ogg"
+  },
+  "w/高": {
+   "hash": "3937a95645b2210533941b389a10c095f1729219",
+   "file": "w/b096b3f5ac.ogg"
+  },
+  "w/得": {
+   "hash": "b232b9259436737f1c520fd624fb212f2b8d346d",
+   "file": "w/9c52fb11c8.ogg"
+  },
+  "h2-zhou-mo-pa-shan/4/n": {
+   "hash": "2454b758c485c1e724383d333d43f4d60e509f95",
+   "file": "s/h2-zhou-mo-pa-shan-4.ogg"
+  },
+  "h2-zhou-mo-pa-shan/4/s": {
+   "hash": "2a6ad31107a72a5bfda72e713b5c2fdfb37ccc35",
+   "file": "s/h2-zhou-mo-pa-shan-4-slow.ogg"
+  },
+  "w/加油": {
+   "hash": "fabc4de0a1f9ff11810630664f6e2f09c2d41d0b",
+   "file": "w/1a736f5321.ogg"
+  },
+  "h2-zhou-mo-pa-shan/5/n": {
+   "hash": "3ca9e74888b2ce89a011451d7869f2b7c220f09a",
+   "file": "s/h2-zhou-mo-pa-shan-5.ogg"
+  },
+  "h2-zhou-mo-pa-shan/5/s": {
+   "hash": "47e704fa81c24ff4e8af58ce020611a72d54d1c9",
+   "file": "s/h2-zhou-mo-pa-shan-5-slow.ogg"
+  },
+  "w/空气": {
+   "hash": "a7a41df34115039f95f882bd62f85b4c6e5ed30f",
+   "file": "w/1ee47403a4.ogg"
+  },
+  "w/大家": {
+   "hash": "e75a9cefaf88d2b7c5367bf0ef92a15bdfa7608b",
+   "file": "w/4cad53b6ae.ogg"
+  },
+  "w/都": {
+   "hash": "dd789aebe09bac2228141142c899ae49caba0040",
+   "file": "w/d51dd8d130.ogg"
+  },
+  "w/开心": {
+   "hash": "c4d67351fe4a0c641779a456d44acff3d86eb1c7",
+   "file": "w/d946dacd50.ogg"
+  },
+  "h2-zhou-mo-pa-shan/6/n": {
+   "hash": "c5cfb20aeb0262271e20c507d51d3c1bdae14acc",
+   "file": "s/h2-zhou-mo-pa-shan-6.ogg"
+  },
+  "h2-zhou-mo-pa-shan/6/s": {
+   "hash": "5e7cb4787558a0c1b5df6d021fab242e016ceffc",
+   "file": "s/h2-zhou-mo-pa-shan-6-slow.ogg"
+  },
+  "w/照": {
+   "hash": "951d9ec78438922d4f6ba63c23272b13bbf8bc3e",
+   "file": "w/ad26c7835a.ogg"
+  },
+  "w/照片": {
+   "hash": "b2d01a92f62136fc8a4c5045035dd28b1a84dc13",
+   "file": "w/48e9e53252.ogg"
+  },
+  "h2-ba-ba-de-gong-zuo/0/n": {
+   "hash": "3a9016656fc2da3fc500b241bb3cb1e33b1bc494",
+   "file": "s/h2-ba-ba-de-gong-zuo-0.ogg"
+  },
+  "h2-ba-ba-de-gong-zuo/0/s": {
+   "hash": "8c099f8a1238bdaa3685b19698b7347f899ea767",
+   "file": "s/h2-ba-ba-de-gong-zuo-0-slow.ogg"
+  },
+  "w/工作": {
+   "hash": "f8ea9543fd4d30b2677320ece2551cf18cf43ec3",
+   "file": "w/dd9fc2c0a1.ogg"
+  },
+  "h2-ba-ba-de-gong-zuo/1/n": {
+   "hash": "fd0a8d58daf738e47031155638119eef73b51910",
+   "file": "s/h2-ba-ba-de-gong-zuo-1.ogg"
+  },
+  "h2-ba-ba-de-gong-zuo/1/s": {
+   "hash": "528158d7f414761f462da794546c3820e8f234fa",
+   "file": "s/h2-ba-ba-de-gong-zuo-1-slow.ogg"
+  },
+  "w/忙": {
+   "hash": "e4cd8e7b05e3d4bd8a4753c2969132d6e01ef83c",
+   "file": "w/cc5c537e83.ogg"
+  },
+  "w/每天": {
+   "hash": "bf00bffcc98384c59db7b9dae1bd79f19bc2ef46",
+   "file": "w/5e4715ffc0.ogg"
+  },
+  "w/病人": {
+   "hash": "991fb6782c8030beefb9a1a0667b13097a25c69b",
+   "file": "w/d31231129e.ogg"
+  },
+  "h2-ba-ba-de-gong-zuo/2/n": {
+   "hash": "ae75714f2adc5ea17be9e151fd4901680e96577a",
+   "file": "s/h2-ba-ba-de-gong-zuo-2.ogg"
+  },
+  "h2-ba-ba-de-gong-zuo/2/s": {
+   "hash": "e63764c75ff375ecdae504c5fe313dd0a8bc24e5",
+   "file": "s/h2-ba-ba-de-gong-zuo-2-slow.ogg"
+  },
+  "w/有时候": {
+   "hash": "0e1702f2585adc80fee42969b8c0a6ab0313eb1c",
+   "file": "w/e6a82f7f38.ogg"
+  },
+  "h2-ba-ba-de-gong-zuo/3/n": {
+   "hash": "553cf162d6ca7df173b01832e498482ef69110df",
+   "file": "s/h2-ba-ba-de-gong-zuo-3.ogg"
+  },
+  "h2-ba-ba-de-gong-zuo/3/s": {
+   "hash": "806f00a7a16bb21a0bce8f821b0a451107ed6425",
+   "file": "s/h2-ba-ba-de-gong-zuo-3-slow.ogg"
+  },
+  "h2-ba-ba-de-gong-zuo/4/n": {
+   "hash": "e3e678b471920f12adaf48295663a16da65882ea",
+   "file": "s/h2-ba-ba-de-gong-zuo-4.ogg"
+  },
+  "h2-ba-ba-de-gong-zuo/4/s": {
+   "hash": "88f1184a67a42a2ba1d5100017a8ece99bc5492a",
+   "file": "s/h2-ba-ba-de-gong-zuo-4-slow.ogg"
+  },
+  "w/但是": {
+   "hash": "12862867ded7f1856bf2c56896373017b3e5ab5c",
+   "file": "w/1c2da40d6d.ogg"
+  },
+  "w/帮助": {
+   "hash": "2a2527470f2a45a348e02875e1268f449062dd10",
+   "file": "w/adf465ebf0.ogg"
+  },
+  "w/别人": {
+   "hash": "51b2ebbc9169ab07b3d991f6fa69df1859a7567e",
+   "file": "w/93f7d8b082.ogg"
+  },
+  "h2-ba-ba-de-gong-zuo/5/n": {
+   "hash": "53743d153dcc1cc15698b5293a6c561f9afeb1bd",
+   "file": "s/h2-ba-ba-de-gong-zuo-5.ogg"
+  },
+  "h2-ba-ba-de-gong-zuo/5/s": {
+   "hash": "a0a8d4752a1a97f52df9ae1f48386ced48c974d7",
+   "file": "s/h2-ba-ba-de-gong-zuo-5-slow.ogg"
+  },
+  "w/觉得": {
+   "hash": "ea2a0b41b19d288df0b14b756df10dfaa6e1140d",
+   "file": "w/dad0d29a5e.ogg"
+  },
+  "w/重要": {
+   "hash": "6f396655a90d67ce8e46bf09e7af40214cfd72ab",
+   "file": "w/b7f4670752.ogg"
+  },
+  "h2-ba-ba-de-gong-zuo/6/n": {
+   "hash": "b42375c91d7b450120de7bea5125eb72c6cb318c",
+   "file": "s/h2-ba-ba-de-gong-zuo-6.ogg"
+  },
+  "h2-ba-ba-de-gong-zuo/6/s": {
+   "hash": "fee98ed3b6d68032b7adb16d4dbeaf030fefb0bb",
+   "file": "s/h2-ba-ba-de-gong-zuo-6-slow.ogg"
+  },
+  "w/当": {
+   "hash": "7a99f43a655dc100b0ca80fa174f808e4ebfbb61",
+   "file": "w/ab440c8ee4.ogg"
+  },
+  "h2-yang-gou/0/n": {
+   "hash": "c10648f5d959f79fa692af5e1266df8d534f9b02",
+   "file": "s/h2-yang-gou-0.ogg"
+  },
+  "h2-yang-gou/0/s": {
+   "hash": "e8c9a8e37088f88048b4a8a4d6b28164e5b76bd3",
+   "file": "s/h2-yang-gou-0-slow.ogg"
+  },
+  "w/一直": {
+   "hash": "f440498c948ee385912ee96d12a09c51fcae0030",
+   "file": "w/0e4d5f3a92.ogg"
+  },
+  "w/养": {
+   "hash": "faea3f032895ef522a6c53a9089d2abea66e0bcb",
+   "file": "w/51e5e5100f.ogg"
+  },
+  "w/狗": {
+   "hash": "b2e2e804359785bb51bf6144be0ee905ad39b553",
+   "file": "w/2fcbe72fbf.ogg"
+  },
+  "h2-yang-gou/1/n": {
+   "hash": "41365e7bdd75807c5236a8adf8ae1a9055147dda",
+   "file": "s/h2-yang-gou-1.ogg"
+  },
+  "h2-yang-gou/1/s": {
+   "hash": "0b16df17e20416d8cf22a1987c4c4185bfaec70a",
+   "file": "s/h2-yang-gou-1-slow.ogg"
+  },
+  "w/可是": {
+   "hash": "b1c3e6ba21b1dd9cd4e3d5fff1ea8e6a7980a835",
+   "file": "w/0e01567957.ogg"
+  },
+  "w/已经": {
+   "hash": "e3b131958ef11f1e3159306a9340cfc0bfdadc19",
+   "file": "w/0328a7a6bc.ogg"
+  },
+  "h2-yang-gou/2/n": {
+   "hash": "436919021e250138e2b26b2dd05f73df03d8eff2",
+   "file": "s/h2-yang-gou-2.ogg"
+  },
+  "h2-yang-gou/2/s": {
+   "hash": "d4dee481487914bbafed9a066a8ece1b2ef1a77b",
+   "file": "s/h2-yang-gou-2-slow.ogg"
+  },
+  "w/可爱": {
+   "hash": "cd5731086fac68b5dfdf4b038e257a59de9efacc",
+   "file": "w/e6c58a2c0e.ogg"
+  },
+  "w/照顾": {
+   "hash": "1a61d76a459be1da3c57c97d6a7ad4cce44ae309",
+   "file": "w/b631a889f9.ogg"
+  },
+  "w/它": {
+   "hash": "b5a4ce333c9f582effeec045add75a775b11260f",
+   "file": "w/1969106a8f.ogg"
+  },
+  "h2-yang-gou/3/n": {
+   "hash": "dc3bbe1fd60b93b810b96157b1879f86f04ef31a",
+   "file": "s/h2-yang-gou-3.ogg"
+  },
+  "h2-yang-gou/3/s": {
+   "hash": "af14b8e941ee7a631679351d105223271ec6ca57",
+   "file": "s/h2-yang-gou-3-slow.ogg"
+  },
+  "w/走路": {
+   "hash": "7bbf16ace02f18457bb6751af49452d01301c14a",
+   "file": "w/f07f798e42.ogg"
+  },
+  "h2-yang-gou/4/n": {
+   "hash": "d66db9cc502b46a178aa3ec0e2ffdcd932342e68",
+   "file": "s/h2-yang-gou-4.ogg"
+  },
+  "h2-yang-gou/4/s": {
+   "hash": "34442a39085e4aed91b4d430ef6014139919ab2f",
+   "file": "s/h2-yang-gou-4-slow.ogg"
+  },
+  "w/问题": {
+   "hash": "78c363836996d1ef221ff0917e8b428918d495f2",
+   "file": "w/2fb49eec39.ogg"
+  },
+  "h2-yang-gou/5/n": {
+   "hash": "90fd626882f931ccee2297044f82ba4c8c9fd540",
+   "file": "s/h2-yang-gou-5.ogg"
+  },
+  "h2-yang-gou/5/s": {
+   "hash": "1c026e212eff5b39804fc2fdf40d349b57486084",
+   "file": "s/h2-yang-gou-5-slow.ogg"
+  },
+  "w/最后": {
+   "hash": "4b891989066f52df8034fa9f9e89ec8e1813d5ee",
+   "file": "w/321e225c63.ogg"
+  },
+  "w/同意": {
+   "hash": "8ccef25e83c9372315897db551c082a0e6670a5e",
+   "file": "w/d5f0847ff2.ogg"
+  },
+  "h2-yang-gou/6/n": {
+   "hash": "c9e318116edaf79fb9b40a5de74d497a921ddc50",
+   "file": "s/h2-yang-gou-6.ogg"
+  },
+  "h2-yang-gou/6/s": {
+   "hash": "665fe6d962bd53ac6314b5162404a917dad95ae8",
+   "file": "s/h2-yang-gou-6-slow.ogg"
+  },
+  "w/跳": {
+   "hash": "d858a557b292070406292d26f6b5118b973fd8e3",
+   "file": "w/8449cf0cf4.ogg"
+  },
+  "w/起来": {
+   "hash": "058d5c5cdb75a898422af5cf86e9e57561558e26",
+   "file": "w/514d3f649b.ogg"
+  },
+  "h2-qu-yin-hang/0/n": {
+   "hash": "1d7144f7342ad12655092dbda80c64f9ff51c67c",
+   "file": "s/h2-qu-yin-hang-0.ogg"
+  },
+  "h2-qu-yin-hang/0/s": {
+   "hash": "0a0d7aacdfb16af5c3d56dfa10112c5d7a877738",
+   "file": "s/h2-qu-yin-hang-0-slow.ogg"
+  },
+  "w/换": {
+   "hash": "3d0cf139793c659e0e7153f533ebbeca4508e659",
+   "file": "w/19c7002c78.ogg"
+  },
+  "w/银行": {
+   "hash": "aca9bec77643e2be8e41fa9a6e6fd2b28b384aab",
+   "file": "w/cb8a39d9d1.ogg"
+  },
+  "h2-qu-yin-hang/1/n": {
+   "hash": "af3a51fc0e8b421d66a527a9dc62ecd9606651de",
+   "file": "s/h2-qu-yin-hang-1.ogg"
+  },
+  "h2-qu-yin-hang/1/s": {
+   "hash": "f10b863c02b1637e6db89e82bf35c3cd3fb48d33",
+   "file": "s/h2-qu-yin-hang-1-slow.ogg"
+  },
+  "w/里": {
+   "hash": "b162faf1cdf8c205090f51853bae37847f55d337",
+   "file": "w/c5a8f40bc0.ogg"
+  },
+  "w/排队": {
+   "hash": "a076b7ab7c8689bcd062d6ae0d00a1e5eeced3ed",
+   "file": "w/cfb281f66b.ogg"
+  },
+  "w/等": {
+   "hash": "efdc4e839ebbe126a0dab6d7bb9e28432ff888ec",
+   "file": "w/3d3e17a162.ogg"
+  },
+  "w/二十": {
+   "hash": "e87627f53f431db7e19c6e55a05c4c12cc628921",
+   "file": "w/64545f0c2f.ogg"
+  },
+  "h2-qu-yin-hang/2/n": {
+   "hash": "b2ebca89851eb6ff08e365b7ed18e8d6f987bef4",
+   "file": "s/h2-qu-yin-hang-2.ogg"
+  },
+  "h2-qu-yin-hang/2/s": {
+   "hash": "e74b2e9aae88ba9553cbe7874de97b5d2946a59d",
+   "file": "s/h2-qu-yin-hang-2-slow.ogg"
+  },
+  "w/人员": {
+   "hash": "93d697c6fc0dc37e20dbde9423c52f381886a7db",
+   "file": "w/6c621daa0a.ogg"
+  },
+  "w/请问": {
+   "hash": "8bb2f9166a0eec1e3e1a73874b231ce23c9d1d3a",
+   "file": "w/c0aaf7235e.ogg"
+  },
+  "w/您": {
+   "hash": "fa351ba13dafe2112b7812f6c0b639f805694f1e",
+   "file": "w/7a424449a3.ogg"
+  },
+  "w/办": {
+   "hash": "189d7008f3127893c02b39e8efeadb6d39f2caba",
+   "file": "w/719055b500.ogg"
+  },
+  "h2-qu-yin-hang/3/n": {
+   "hash": "27a5c6a66d0af9b8b55223131e62274d9f92ae81",
+   "file": "s/h2-qu-yin-hang-3.ogg"
+  },
+  "h2-qu-yin-hang/3/s": {
+   "hash": "9bdd443660d65ea5d2242277964d4db0d223e0f0",
+   "file": "s/h2-qu-yin-hang-3-slow.ogg"
+  },
+  "w/人民币": {
+   "hash": "e62b75c04477289dd4ccadc835449f93e1a49601",
+   "file": "w/52879c171a.ogg"
+  },
+  "w/银行卡": {
+   "hash": "e480ab39bd0bfa76a09637a512d798edf37d4bab",
+   "file": "w/0be83ef13b.ogg"
+  },
+  "h2-qu-yin-hang/4/n": {
+   "hash": "a07f94fe641ef3b418607357ab0891389f7c2331",
+   "file": "s/h2-qu-yin-hang-4.ogg"
+  },
+  "h2-qu-yin-hang/4/s": {
+   "hash": "ca26f077d2f31eec8653737d89c94c9518a8faed",
+   "file": "s/h2-qu-yin-hang-4-slow.ogg"
+  },
+  "w/护照": {
+   "hash": "ede5f4a4d1da88ed3a65df156768cae96ee43d85",
+   "file": "w/20c9f8a410.ogg"
+  },
+  "h2-qu-yin-hang/5/n": {
+   "hash": "14cd24add2d1f63e4fadc57248a957eea6db00ac",
+   "file": "s/h2-qu-yin-hang-5.ogg"
+  },
+  "h2-qu-yin-hang/5/s": {
+   "hash": "fb37bed4c9c82c88b91992a9f424e618fccf9439",
+   "file": "s/h2-qu-yin-hang-5-slow.ogg"
+  },
+  "w/半": {
+   "hash": "58c9b47ee381783a5928f3de9d5a1a694418a1a0",
+   "file": "w/2bff6583b6.ogg"
+  },
+  "w/拿到": {
+   "hash": "8193735aac14a57b14ffe1ccdd886110f178fa69",
+   "file": "w/6811d9c13d.ogg"
+  },
+  "h2-xue-zuo-cai/0/n": {
+   "hash": "017c6301d36fcdb370843554fca43be2bcebd0a3",
+   "file": "s/h2-xue-zuo-cai-0.ogg"
+  },
+  "h2-xue-zuo-cai/0/s": {
+   "hash": "8886835b8b8d26bebbc568bc7a1ce86fa3b8e552",
+   "file": "s/h2-xue-zuo-cai-0-slow.ogg"
+  },
+  "w/饺子": {
+   "hash": "dd731956af7468fe786e0ffef7ab1de0f8b391ac",
+   "file": "w/a313eb6397.ogg"
+  },
+  "w/学": {
+   "hash": "c7357ccadd927af9c609523a19df1d29dfd3238d",
+   "file": "w/7c7a06f0ea.ogg"
+  },
+  "h2-xue-zuo-cai/1/n": {
+   "hash": "c0f793ef0c281505d79fb1c8c4252ee35b7d864a",
+   "file": "s/h2-xue-zuo-cai-1.ogg"
+  },
+  "h2-xue-zuo-cai/1/s": {
+   "hash": "c5465df557d432d5517d5cede2b3171d064aba8c",
+   "file": "s/h2-xue-zuo-cai-1-slow.ogg"
+  },
+  "w/星期天": {
+   "hash": "36dd256ebf47a997f33742c5fb1995692749af4d",
+   "file": "w/c25143d15d.ogg"
+  },
+  "h2-xue-zuo-cai/2/n": {
+   "hash": "5b3227e8914a6203186afd20c50605eceb085755",
+   "file": "s/h2-xue-zuo-cai-2.ogg"
+  },
+  "h2-xue-zuo-cai/2/s": {
+   "hash": "3b4c574daf6b46b45054998f7d533f803c65a0e2",
+   "file": "s/h2-xue-zuo-cai-2-slow.ogg"
+  },
+  "w/包": {
+   "hash": "401506f65c2acc861ae58fdb0e819d3368f2d4d0",
+   "file": "w/7e396634c6.ogg"
+  },
+  "h2-xue-zuo-cai/3/n": {
+   "hash": "d317a6804b1c2ba1c22f4623fbe285f888853224",
+   "file": "s/h2-xue-zuo-cai-3.ogg"
+  },
+  "h2-xue-zuo-cai/3/s": {
+   "hash": "5b82139e68d1d655c112d45d7145b0f3a7f51e71",
+   "file": "s/h2-xue-zuo-cai-3-slow.ogg"
+  },
+  "w/开始": {
+   "hash": "f66a6d8c68a3e6fbb1c8ddde8af5ad1fbd8406fc",
+   "file": "w/79cc871ca9.ogg"
+  },
+  "h2-xue-zuo-cai/4/n": {
+   "hash": "4600f72915327b1bd5c741da754593ce21ca9345",
+   "file": "s/h2-xue-zuo-cai-4.ogg"
+  },
+  "h2-xue-zuo-cai/4/s": {
+   "hash": "e76c13c7745f3cb56194685aa855b353160d4c52",
+   "file": "s/h2-xue-zuo-cai-4-slow.ogg"
+  },
+  "w/没关系": {
+   "hash": "507a8f232d453026d7f8c95d1ee8cdcaed01b36e",
+   "file": "w/df96e37ca4.ogg"
+  },
+  "w/练习": {
+   "hash": "83ceebeb8f6e9d2111d54ca3bb38912f7eaedde8",
+   "file": "w/5b7f21bbfe.ogg"
+  },
+  "h2-xue-zuo-cai/5/n": {
+   "hash": "f20d28a42e8641567e2a6cf63f7d333639f41b90",
+   "file": "s/h2-xue-zuo-cai-5.ogg"
+  },
+  "h2-xue-zuo-cai/5/s": {
+   "hash": "6f01f6e252b8d240221972d3b06a07457e8154db",
+   "file": "s/h2-xue-zuo-cai-5-slow.ogg"
+  },
+  "w/一百": {
+   "hash": "1c700d6ec43559b2f75f5c0fee9944037865ae24",
+   "file": "w/2a7cbc17dc.ogg"
+  },
+  "h2-xue-zuo-cai/6/n": {
+   "hash": "f39b6b5623077690365ac9e32282ca9dadb290ff",
+   "file": "s/h2-xue-zuo-cai-6.ogg"
+  },
+  "h2-xue-zuo-cai/6/s": {
+   "hash": "cbac7b1c0fd46ea83d2225ad303a5e5e0b25954f",
+   "file": "s/h2-xue-zuo-cai-6-slow.ogg"
+  },
+  "w/过": {
+   "hash": "8fa6bd4ef279f9aad1e64a70bff422bb891564ae",
+   "file": "w/e19e218cd9.ogg"
+  },
+  "h2-ban-jia/0/n": {
+   "hash": "462b64fee29e4fea0342f8ad05ac6eb355ee7769",
+   "file": "s/h2-ban-jia-0.ogg"
+  },
+  "h2-ban-jia/0/s": {
+   "hash": "9e5e400946984876874954f504ecb286fcf15e00",
+   "file": "s/h2-ban-jia-0-slow.ogg"
+  },
+  "w/以前": {
+   "hash": "9743773418385159bd2a9e9b2a76af754a7c38f1",
+   "file": "w/2642a9da00.ogg"
+  },
+  "w/住": {
+   "hash": "7cfdc4e35a4dd9416f4cc9d20336f56f020ff56f",
+   "file": "w/80b84acecf.ogg"
+  },
+  "w/房间": {
+   "hash": "9501f53339b34f8662912e34a25cd91e43a1832d",
+   "file": "w/dab2ced927.ogg"
+  },
+  "w/小": {
+   "hash": "e1e92b034eedab36b62c6d6aa6a6e9025ca90fa5",
+   "file": "w/922517cc73.ogg"
+  },
+  "h2-ban-jia/1/n": {
+   "hash": "a3d411150329193de8c643bdd43861a86dde88cf",
+   "file": "s/h2-ban-jia-1.ogg"
+  },
+  "h2-ban-jia/1/s": {
+   "hash": "edf5464bbee57e8ce263e858cd24c8118e281d68",
+   "file": "s/h2-ban-jia-1-slow.ogg"
+  },
+  "w/最近": {
+   "hash": "e78cba7bb725e5cacb2bdb5b6f46b9e489975920",
+   "file": "w/8c73d90eca.ogg"
+  },
+  "w/租": {
+   "hash": "8a283aec7a137f03f280107963a706c586646a04",
+   "file": "w/5d00753a30.ogg"
+  },
+  "w/套": {
+   "hash": "682aca0ee7586f8eaa60d533a0ae4377574c14f6",
+   "file": "w/032231d845.ogg"
+  },
+  "w/房子": {
+   "hash": "e00f5cc63c183fd50c661499036f5c746d610700",
+   "file": "w/fdc419e58e.ogg"
+  },
+  "h2-ban-jia/2/n": {
+   "hash": "452a9877212ca54c19c96c111e4564a635f36304",
+   "file": "s/h2-ban-jia-2.ogg"
+  },
+  "h2-ban-jia/2/s": {
+   "hash": "d5103b3b53674c6ee77a939d6bf6bcedecd32c63",
+   "file": "s/h2-ban-jia-2-slow.ogg"
+  },
+  "w/干净": {
+   "hash": "7cedf50ec30a9441a509e1f6619415fb67dc7efb",
+   "file": "w/f598d362c5.ogg"
+  },
+  "w/安静": {
+   "hash": "db68807319feab6c61b8d036bcb2247650a5abc2",
+   "file": "w/67ce172746.ogg"
+  },
+  "h2-ban-jia/3/n": {
+   "hash": "b8496f88d97bd24ca17677b6d6f2d2d700e2d152",
+   "file": "s/h2-ban-jia-3.ogg"
+  },
+  "h2-ban-jia/3/s": {
+   "hash": "2a78a8867ccceef349860f44f7c06ed8b60fa131",
+   "file": "s/h2-ban-jia-3-slow.ogg"
+  },
+  "w/帮": {
+   "hash": "41a7f4750f2eaf099f9a004646ad9848072a6faf",
+   "file": "w/703a81e2e2.ogg"
+  },
+  "w/搬": {
+   "hash": "a03429e15414cb91d8855d82eda6e63a5951a2ef",
+   "file": "w/cca9c0754e.ogg"
+  },
+  "h2-ban-jia/4/n": {
+   "hash": "8951fbdc462da312b63317f1e6e41c89ba351f73",
+   "file": "s/h2-ban-jia-4.ogg"
+  },
+  "h2-ban-jia/4/s": {
+   "hash": "bd3a11286f45b41d5d293247ed620aeebf501a6d",
+   "file": "s/h2-ban-jia-4-slow.ogg"
+  },
+  "w/特别": {
+   "hash": "0d25ff18c34d43acf2936e424a0fd2d6d77ab4b1",
+   "file": "w/6748705dba.ogg"
+  },
+  "w/长": {
+   "hash": "00449aee222ff64dd7f1834655652fe7bc89690f",
+   "file": "w/d98a0a68af.ogg"
+  },
+  "w/时间": {
+   "hash": "41b17b111c4777bf6e91af9cc373114d4c327c2d",
+   "file": "w/89b4aa6364.ogg"
+  },
+  "h2-ban-jia/5/n": {
+   "hash": "4c52b99a9d0d69e40f85f2023f23e5478aa55edb",
+   "file": "s/h2-ban-jia-5.ogg"
+  },
+  "h2-ban-jia/5/s": {
+   "hash": "53452b54c9534a6091be116aebf195506f468650",
+   "file": "s/h2-ban-jia-5-slow.ogg"
+  },
+  "w/顿": {
+   "hash": "2496b70ac0456593b2b75a5d3b94a811187abc82",
+   "file": "w/d8b235eb14.ogg"
+  },
+  "h3-xue-zhong-wen/0/n": {
+   "hash": "fd63285115c53ff7fee69cefcb7f327d69bca51c",
+   "file": "s/h3-xue-zhong-wen-0.ogg"
+  },
+  "h3-xue-zhong-wen/0/s": {
+   "hash": "a53a92dde3a94bd38dda89ab444b16972a38513b",
+   "file": "s/h3-xue-zhong-wen-0-slow.ogg"
+  },
+  "w/班": {
+   "hash": "780962453a8da4cc9da8e4945c131d263be99596",
+   "file": "w/1f7fea733e.ogg"
+  },
+  "h3-xue-zhong-wen/1/n": {
+   "hash": "9c4621feb727557a7eaf873c1315297dcf7cf4c1",
+   "file": "s/h3-xue-zhong-wen-1.ogg"
+  },
+  "h3-xue-zhong-wen/1/s": {
+   "hash": "edefa47bf02eb09c6c3f1ade7d9e8b0760d61b7e",
+   "file": "s/h3-xue-zhong-wen-1-slow.ogg"
+  },
+  "w/德国": {
+   "hash": "5f97d895ead4893cc61ee209be9fea63a4d7b476",
+   "file": "w/503a462f0c.ogg"
+  },
+  "w/中文": {
+   "hash": "fd390c2aa471a5ad77260ca171d52be3047317b4",
+   "file": "w/7be2d2d20c.ogg"
+  },
+  "h3-xue-zhong-wen/2/n": {
+   "hash": "43e46a552f0b228b4760a27eb5e715d7b5af5cab",
+   "file": "s/h3-xue-zhong-wen-2.ogg"
+  },
+  "h3-xue-zhong-wen/2/s": {
+   "hash": "894e99a67b36e61de4fdcedafdecf8d05d5f5c38",
+   "file": "s/h3-xue-zhong-wen-2-slow.ogg"
+  },
+  "w/难": {
+   "hash": "c0bdaff0b8db225b596e2a28fe598bf7b765a1f9",
+   "file": "w/ed2da64971.ogg"
+  },
+  "h3-xue-zhong-wen/3/n": {
+   "hash": "ef912dd59e959aa83da99c40e174e03b2e6714bc",
+   "file": "s/h3-xue-zhong-wen-3.ogg"
+  },
+  "h3-xue-zhong-wen/3/s": {
+   "hash": "e77ec351504e193a6a323586062478124ef7ea1d",
+   "file": "s/h3-xue-zhong-wen-3-slow.ogg"
+  },
+  "w/下课": {
+   "hash": "d1aeaee10b670ae6950f81538c7557f4e484ac57",
+   "file": "w/30c20c563d.ogg"
+  },
+  "h3-xue-zhong-wen/4/n": {
+   "hash": "2ba2334be6a13c2835cb21d85490f58e0b505496",
+   "file": "s/h3-xue-zhong-wen-4.ogg"
+  },
+  "h3-xue-zhong-wen/4/s": {
+   "hash": "e91e74475bcd2607342e48f42e61e77e49b588bf",
+   "file": "s/h3-xue-zhong-wen-4-slow.ogg"
+  },
+  "w/教": {
+   "hash": "8f14a1a98a7979e6c3fbd01b7a9a0229a3333a87",
+   "file": "w/aa03e08180.ogg"
+  },
+  "w/德语": {
+   "hash": "821c85d971c34aadcf820dfc35aed71abafb2d30",
+   "file": "w/ba99e16acc.ogg"
+  },
+  "h3-xue-zhong-wen/5/n": {
+   "hash": "92346251157a7298192abde1ca27ed839ad08794",
+   "file": "s/h3-xue-zhong-wen-5.ogg"
+  },
+  "h3-xue-zhong-wen/5/s": {
+   "hash": "c5b7d01dc466277f7568c7a82c54946db23818e1",
+   "file": "s/h3-xue-zhong-wen-5-slow.ogg"
+  },
+  "w/学期": {
+   "hash": "8e187319d46f6d32be71f2cc83f5d8ea1d0e12b6",
+   "file": "w/48cb027f87.ogg"
+  },
+  "w/用": {
+   "hash": "c98f58f69874e8bfdebfc84fdb4b1d0f6332ac14",
+   "file": "w/61410653c6.ogg"
+  },
+  "w/讲": {
+   "hash": "0daa61762ab3e9d280938363eddcb76b30e1ec7f",
+   "file": "w/860fe2bcd4.ogg"
+  },
+  "w/故事": {
+   "hash": "5018e6270957e7d7dc1c810a35550b7d4774054c",
+   "file": "w/b8bfe646d4.ogg"
+  },
+  "h3-xue-zhong-wen/6/n": {
+   "hash": "d0c933309aa76aa5963d8295d45df735f0ecf701",
+   "file": "s/h3-xue-zhong-wen-6.ogg"
+  },
+  "h3-xue-zhong-wen/6/s": {
+   "hash": "81ba656d32e83d3ec222a4447638f78e1bf616d1",
+   "file": "s/h3-xue-zhong-wen-6-slow.ogg"
+  },
+  "w/只要": {
+   "hash": "b1da202ee9a2c1456c4fdf941474163da8bd02cf",
+   "file": "w/bd0b22564f.ogg"
+  },
+  "w/一定": {
+   "hash": "97cd3dcd6fdc941c3215016580579334580be2ec",
+   "file": "w/03219c11a1.ogg"
+  },
+  "w/进步": {
+   "hash": "4416408bd16b22d9d25394432ddb4e891ab82071",
+   "file": "w/f68707788d.ogg"
+  },
+  "h3-kan-yi-sheng/0/n": {
+   "hash": "3a9bc6b2963798ffa9dc0e9774b313ad7e869cab",
+   "file": "s/h3-kan-yi-sheng-0.ogg"
+  },
+  "h3-kan-yi-sheng/0/s": {
+   "hash": "6e080434bff6a120d1e24213b3c46b251aa222d9",
+   "file": "s/h3-kan-yi-sheng-0-slow.ogg"
+  },
+  "w/次": {
+   "hash": "ea48cf5cd105a883f0ea6682dbfedf51097bc2b6",
+   "file": "w/5e5b8169ee.ogg"
+  },
+  "w/感冒": {
+   "hash": "b22bfde7a638709d790f4bf460f64a49050db126",
+   "file": "w/226a6d45b0.ogg"
+  },
+  "h3-kan-yi-sheng/1/n": {
+   "hash": "a944ee332236977fbe35b20c48f897c19281b8dd",
+   "file": "s/h3-kan-yi-sheng-1.ogg"
+  },
+  "h3-kan-yi-sheng/1/s": {
+   "hash": "10fa397da80ce6113e99f68aaf49b65e95648c8b",
+   "file": "s/h3-kan-yi-sheng-1-slow.ogg"
+  },
+  "w/头": {
+   "hash": "70015cedbce3973f2213b059a1a21a3e6e364242",
+   "file": "w/f366635ad2.ogg"
+  },
+  "w/疼": {
+   "hash": "1326acc42b2feb751f2c7d8c76187c5ed4ed951a",
+   "file": "w/060d89797a.ogg"
+  },
+  "w/有点儿": {
+   "hash": "49cda303a5e27b514908b9ad21c23cbfbf41d48f",
+   "file": "w/326051ebb3.ogg"
+  },
+  "w/发烧": {
+   "hash": "24a3eb01ee19ed6c0781a372a94a4f63860033af",
+   "file": "w/0d4dc9cf30.ogg"
+  },
+  "h3-kan-yi-sheng/2/n": {
+   "hash": "d087afb29540c4030f2e14a319cde42a9ffa5dc8",
+   "file": "s/h3-kan-yi-sheng-2.ogg"
+  },
+  "h3-kan-yi-sheng/2/s": {
+   "hash": "e8a264e71d68c8c995f06e4413c7169cff01adc4",
+   "file": "s/h3-kan-yi-sheng-2-slow.ogg"
+  },
+  "w/让": {
+   "hash": "d3d811039cf8c7e007ff703e58e22fde143bb6b6",
+   "file": "w/c0fec6a717.ogg"
+  },
+  "w/好好": {
+   "hash": "432144da36707f3251f054ca3a5bedce716ac40b",
+   "file": "w/9564da1757.ogg"
+  },
+  "h3-kan-yi-sheng/3/n": {
+   "hash": "ccde9f7c9c3718346554f208e3cafabbf4c7e012",
+   "file": "s/h3-kan-yi-sheng-3.ogg"
+  },
+  "h3-kan-yi-sheng/3/s": {
+   "hash": "0e1eb8911177a737eef73d185a37141bac4a5764",
+   "file": "s/h3-kan-yi-sheng-3-slow.ogg"
+  },
+  "w/碗": {
+   "hash": "8bd0c5183cef60b7c5c86556e46f1507a1feb8df",
+   "file": "w/435622d3a4.ogg"
+  },
+  "w/热": {
+   "hash": "5ee301251c4fdbf519633a8a8c76e6037d6ec045",
+   "file": "w/1aff05b636.ogg"
+  },
+  "w/汤": {
+   "hash": "d63fe726747c1382020480f71b332d27a680eb9f",
+   "file": "w/fc4ef67147.ogg"
+  },
+  "h3-kan-yi-sheng/4/n": {
+   "hash": "c6305effed28daad1dddc4c832a95420e857ccdc",
+   "file": "s/h3-kan-yi-sheng-4.ogg"
+  },
+  "h3-kan-yi-sheng/4/s": {
+   "hash": "ea5cfa707e9cdb5336de0851fa9261de103e5ef1",
+   "file": "s/h3-kan-yi-sheng-4-slow.ogg"
+  },
+  "w/比": {
+   "hash": "936e1fe66ae1b9725f762b215e37276d27b371ae",
+   "file": "w/6810afd44d.ogg"
+  },
+  "h3-kan-yi-sheng/5/n": {
+   "hash": "aeefc400b8fed13aab39e22a66c668b215a2578e",
+   "file": "s/h3-kan-yi-sheng-5.ogg"
+  },
+  "h3-kan-yi-sheng/5/s": {
+   "hash": "2b6f96d28af87caa60a7cef71f2178e28df9b05e",
+   "file": "s/h3-kan-yi-sheng-5-slow.ogg"
+  },
+  "w/病": {
+   "hash": "37a9fa65f98255e307d1cc4c85733b998511136e",
+   "file": "w/42342f7af1.ogg"
+  },
+  "h3-chun-jie/0/n": {
+   "hash": "5d40bd9b0dd7a8898f58ab64236e773723c12d22",
+   "file": "s/h3-chun-jie-0.ogg"
+  },
+  "h3-chun-jie/0/s": {
+   "hash": "b0def6ad7c8336bea0f7b2982bf2d1cacfa3b57d",
+   "file": "s/h3-chun-jie-0-slow.ogg"
+  },
+  "w/春节": {
+   "hash": "28b9b07d37446173543068a9c13801cf04f13091",
+   "file": "w/33960ae6d5.ogg"
+  },
+  "w/节日": {
+   "hash": "f0b02ad8b616643210f099efe4e7e5d70378511c",
+   "file": "w/83cd4e950e.ogg"
+  },
+  "h3-chun-jie/1/n": {
+   "hash": "24d82aa28ddaa9c0157ea0f3a5839be3a7210099",
+   "file": "s/h3-chun-jie-1.ogg"
+  },
+  "h3-chun-jie/1/s": {
+   "hash": "fd2c230d0ba08713486299aa42584add6811c7e9",
+   "file": "s/h3-chun-jie-1-slow.ogg"
+  },
+  "w/前": {
+   "hash": "596c02d05f219dabd71341b772859024ed497541",
+   "file": "w/073d852840.ogg"
+  },
+  "w/打扫": {
+   "hash": "ea319269a5c6819b9495571dca4b9a7c420df2b2",
+   "file": "w/805f7e9f68.ogg"
+  },
+  "h3-chun-jie/2/n": {
+   "hash": "515eafa56f58fc82ff0664a406f0204b74c6a2ed",
+   "file": "s/h3-chun-jie-2.ogg"
+  },
+  "h3-chun-jie/2/s": {
+   "hash": "1b7ea1b7a263948b407e2aa3460e65769005ffde",
+   "file": "s/h3-chun-jie-2-slow.ogg"
+  },
+  "w/除夕": {
+   "hash": "581005914888e3563c4e1f386367748fc8ef0a0a",
+   "file": "w/df0ae009ef.ogg"
+  },
+  "w/爷爷": {
+   "hash": "14f5e2975c59d1870f8eb2b51ba0c3af69c88a0e",
+   "file": "w/bf795b2847.ogg"
+  },
+  "h3-chun-jie/3/n": {
+   "hash": "c78c7d49c92ab23bffd413d5af4f9901e4f00c28",
+   "file": "s/h3-chun-jie-3.ogg"
+  },
+  "h3-chun-jie/3/s": {
+   "hash": "67c45e3de4edf5e1cc812a17ab050b8218d6e64a",
+   "file": "s/h3-chun-jie-3-slow.ogg"
+  },
+  "w/说话": {
+   "hash": "4a92473e5d771c57403d734d69a6b3bad86ea26a",
+   "file": "w/7a25e26621.ogg"
+  },
+  "h3-chun-jie/4/n": {
+   "hash": "db3b898e90ebd4d2263f388bee7f2356f0fda9b0",
+   "file": "s/h3-chun-jie-4.ogg"
+  },
+  "h3-chun-jie/4/s": {
+   "hash": "b4b28211ba5e29a8587039b04c6c0d62064fec37",
+   "file": "s/h3-chun-jie-4-slow.ogg"
+  },
+  "w/红包": {
+   "hash": "540dba82498cf6b42fe641064475634ddbfd9bf0",
+   "file": "w/df9c775dca.ogg"
+  },
+  "h3-chun-jie/5/n": {
+   "hash": "fa8f1c7a21b8acc05e66997e1ddbaaedf26d192f",
+   "file": "s/h3-chun-jie-5.ogg"
+  },
+  "h3-chun-jie/5/s": {
+   "hash": "f200b9a178893815e067fefdfe50ffc06be07280",
+   "file": "s/h3-chun-jie-5-slow.ogg"
+  },
+  "w/十二": {
+   "hash": "3f1ea6df2f9b47688069d287ad20378d2278836a",
+   "file": "w/08fdd3fc42.ogg"
+  },
+  "w/外面": {
+   "hash": "49896fea81057532708abf58d98a5fb57fda91b9",
+   "file": "w/0f595cb102.ogg"
+  },
+  "w/放": {
+   "hash": "12fe92f493ef8f3f3e14a24a9c1eb935a9047f4d",
+   "file": "w/6967b59e3d.ogg"
+  },
+  "w/烟花": {
+   "hash": "918ac21190e28b2a1b23456828e3efafdbf19e3b",
+   "file": "w/992f7cf95d.ogg"
+  },
+  "w/漂亮": {
+   "hash": "2f494d6e2e29bc112019eaba3a7dcd26afbe3ee1",
+   "file": "w/9c7fd1442d.ogg"
+  },
+  "h3-zu-qiu-bi-sai/0/n": {
+   "hash": "6c1f04b165b6e0dafb8962be47da52d0224decf9",
+   "file": "s/h3-zu-qiu-bi-sai-0.ogg"
+  },
+  "h3-zu-qiu-bi-sai/0/s": {
+   "hash": "1ce095d92bf3ad84ffc25a5995ee5b60ecaaea6b",
+   "file": "s/h3-zu-qiu-bi-sai-0-slow.ogg"
+  },
+  "w/场": {
+   "hash": "75bdec5fbc797f8d0940ce675bea87a8a27e1da6",
+   "file": "w/79efb0f3bc.ogg"
+  },
+  "w/足球": {
+   "hash": "98bf24fff78b30f98341334a8703d823311464ec",
+   "file": "w/514ef76f62.ogg"
+  },
+  "w/比赛": {
+   "hash": "cd4346c5c58204241554819cbf5cae73818185b3",
+   "file": "w/95517a6370.ogg"
+  },
+  "h3-zu-qiu-bi-sai/1/n": {
+   "hash": "496946ec2f842935be542468b63b0f8132d7edba",
+   "file": "s/h3-zu-qiu-bi-sai-1.ogg"
+  },
+  "h3-zu-qiu-bi-sai/1/s": {
+   "hash": "7d48badc518a3d8be23aecf3d3ce87cb8fdd91e2",
+   "file": "s/h3-zu-qiu-bi-sai-1-slow.ogg"
+  },
+  "w/球队": {
+   "hash": "d77d637d24be8027110fbff7331cf8b8a9df8504",
+   "file": "w/19c0828eac.ogg"
+  },
+  "w/队员": {
+   "hash": "05f8f6786131fd69a7ee7a33c5a5d8702721b96f",
+   "file": "w/78d5b2ea69.ogg"
+  },
+  "h3-zu-qiu-bi-sai/2/n": {
+   "hash": "b6a65cb4b83feaa6edca318b3cb54a6a7073da4d",
+   "file": "s/h3-zu-qiu-bi-sai-2.ogg"
+  },
+  "h3-zu-qiu-bi-sai/2/s": {
+   "hash": "2a0b142913dac4237bca0375994cb9f155403a29",
+   "file": "s/h3-zu-qiu-bi-sai-2-slow.ogg"
+  },
+  "w/为了": {
+   "hash": "076dd0f0d5d0c47c0c72da9c95f84e5492a8104d",
+   "file": "w/823c6652e4.ogg"
+  },
+  "w/赢": {
+   "hash": "237eb5f533dea5ce2bea4af3568004b3763a7a85",
+   "file": "w/fab14a2c6d.ogg"
+  },
+  "w/坚持": {
+   "hash": "8e8cfb9e63f4c2f2987709e364d6bd975fb91396",
+   "file": "w/d152669fc1.ogg"
+  },
+  "w/训练": {
+   "hash": "5f60b81a1f1e93780da3dd678a5318dc49a8d269",
+   "file": "w/796e01d5af.ogg"
+  },
+  "h3-zu-qiu-bi-sai/3/n": {
+   "hash": "e67b461c7c6cd3164f5cd2df76b6461e6fb1e755",
+   "file": "s/h3-zu-qiu-bi-sai-3.ogg"
+  },
+  "h3-zu-qiu-bi-sai/3/s": {
+   "hash": "ec9f8189a5dbb9c6b2889f57a5e463361252e888",
+   "file": "s/h3-zu-qiu-bi-sai-3-slow.ogg"
+  },
+  "w/那天": {
+   "hash": "929857fe9ed40d402c6030be78644b7ec4c63650",
+   "file": "w/12a59b1ab3.ogg"
+  },
+  "w/观众": {
+   "hash": "1703bccbd7e721e47162aef8102a887f3ea17c34",
+   "file": "w/8c7652bfd0.ogg"
+  },
+  "w/紧张": {
+   "hash": "324e1f00ade92f7c051a2d0bc495c13cf8d3b1c9",
+   "file": "w/168469b0ba.ogg"
+  },
+  "h3-zu-qiu-bi-sai/4/n": {
+   "hash": "75ae189dc004ba5fe0be6e0166df103adcb68f61",
+   "file": "s/h3-zu-qiu-bi-sai-4.ogg"
+  },
+  "h3-zu-qiu-bi-sai/4/s": {
+   "hash": "aa158ef94b589aacd09e258a2702a2e68e0d2898",
+   "file": "s/h3-zu-qiu-bi-sai-4-slow.ogg"
+  },
+  "w/半场": {
+   "hash": "f1f2cc7a29781bc516acbf51760d1edb5057e347",
+   "file": "w/452feebc28.ogg"
+  },
+  "w/对方": {
+   "hash": "e269f3170410c14e4d991482a17c71c5eb298029",
+   "file": "w/51c29d677d.ogg"
+  },
+  "w/先": {
+   "hash": "6d880883cd0aa3fd1174f14a2887483d27eeb556",
+   "file": "w/82d45ef210.ogg"
+  },
+  "w/得分": {
+   "hash": "164076dbb79e122e0745ee314ea378395b56d37d",
+   "file": "w/d5ed5e6206.ogg"
+  },
+  "h3-zu-qiu-bi-sai/5/n": {
+   "hash": "6a056312e37b054fcf93dd82863b758ee756fb98",
+   "file": "s/h3-zu-qiu-bi-sai-5.ogg"
+  },
+  "h3-zu-qiu-bi-sai/5/s": {
+   "hash": "b3f6c668562aba00e7b8fb7c4d1f0461fa02664a",
+   "file": "s/h3-zu-qiu-bi-sai-5-slow.ogg"
+  },
+  "w/连续": {
+   "hash": "75d3e0949b7a032d847e18f2e957978474d969f9",
+   "file": "w/5a96e4505e.ogg"
+  },
+  "w/球": {
+   "hash": "af4ba7493f58696a2ae6693d9a917d167218b038",
+   "file": "w/f2af96b867.ogg"
+  },
+  "h3-zu-qiu-bi-sai/6/n": {
+   "hash": "569a68c9bd778e709e6a29c2e91afc81a201ad11",
+   "file": "s/h3-zu-qiu-bi-sai-6.ogg"
+  },
+  "h3-zu-qiu-bi-sai/6/s": {
+   "hash": "d24c65e2b76c668009b1d50c421eb821154cb852",
+   "file": "s/h3-zu-qiu-bi-sai-6-slow.ogg"
+  },
+  "w/二比一": {
+   "hash": "0e1bf8638d9a48e5660c844a721865b802e78e40",
+   "file": "w/d3b604b0cd.ogg"
+  },
+  "w/教练": {
+   "hash": "1162e87698757a62928fcb358fc3c9a16601451e",
+   "file": "w/ab56b347d4.ogg"
+  },
+  "w/极了": {
+   "hash": "5ce5193c65e290a581c02a35e00324a5ae0a5fc9",
+   "file": "w/c117d6f2a7.ogg"
+  },
+  "h3-ye-ye-de-gu-shi/0/n": {
+   "hash": "efe53751520cc4f2a269e33999034233462eb759",
+   "file": "s/h3-ye-ye-de-gu-shi-0.ogg"
+  },
+  "h3-ye-ye-de-gu-shi/0/s": {
+   "hash": "861586bc3857b0efd4d44f7d0e8fb737a742690a",
+   "file": "s/h3-ye-ye-de-gu-shi-0-slow.ogg"
+  },
+  "w/八十": {
+   "hash": "9d66649c9f18a453bd6d01503e8d52e7d90e7848",
+   "file": "w/e39909abae.ogg"
+  },
+  "h3-ye-ye-de-gu-shi/1/n": {
+   "hash": "5b6c876a5f6bca76b3eccccc1263dff38e00de4f",
+   "file": "s/h3-ye-ye-de-gu-shi-1.ogg"
+  },
+  "h3-ye-ye-de-gu-shi/1/s": {
+   "hash": "ab253232275a44cbe406d1e0b41691ac6b3ec65e",
+   "file": "s/h3-ye-ye-de-gu-shi-1-slow.ogg"
+  },
+  "w/年轻": {
+   "hash": "6f0ae39adcda86ccbfa4efbd3963bdce2e17c29a",
+   "file": "w/68edd24118.ogg"
+  },
+  "w/农村": {
+   "hash": "9ad96162f13b2701f3691a87b85df5363ac55407",
+   "file": "w/62bf13c013.ogg"
+  },
+  "w/生活": {
+   "hash": "6229c72d3a21d71f9cce319c6510d7a5f498b6de",
+   "file": "w/8e1145478a.ogg"
+  },
+  "w/农民": {
+   "hash": "92790cee0958aa289d276fc48c357bbf60702c8b",
+   "file": "w/231bf85a03.ogg"
+  },
+  "h3-ye-ye-de-gu-shi/2/n": {
+   "hash": "9dda74b097661187e133006351280018f263b9d6",
+   "file": "s/h3-ye-ye-de-gu-shi-2.ogg"
+  },
+  "h3-ye-ye-de-gu-shi/2/s": {
+   "hash": "aae452f94c0f719e594985cc80b1c96dbf05525b",
+   "file": "s/h3-ye-ye-de-gu-shi-2-slow.ogg"
+  },
+  "w/那": {
+   "hash": "6271d88f2bfc6a9da8b4877285b907731fe0eb19",
+   "file": "w/327049aa37.ogg"
+  },
+  "w/困难": {
+   "hash": "09ec8b2d89872f133bd41358d22827504492df5d",
+   "file": "w/8fac0beaaa.ogg"
+  },
+  "w/经常": {
+   "hash": "969a9eb7f5fe70a1abc8da11733501cec97d986f",
+   "file": "w/8947a57389.ogg"
+  },
+  "w/饱": {
+   "hash": "e92630f4c5ddd472da79d4f2be7f8cceeb492464",
+   "file": "w/6dab19c5c6.ogg"
+  },
+  "h3-ye-ye-de-gu-shi/3/n": {
+   "hash": "51e8b7c183019a467e19345dad215c044ce7da0e",
+   "file": "s/h3-ye-ye-de-gu-shi-3.ogg"
+  },
+  "h3-ye-ye-de-gu-shi/3/s": {
+   "hash": "6eef46575c65c8dc25262f0009ab428c05dce932",
+   "file": "s/h3-ye-ye-de-gu-shi-3-slow.ogg"
+  },
+  "w/后来": {
+   "hash": "452440517e3fac68e340ca300f0fbab16381360b",
+   "file": "w/4858d49e58.ogg"
+  },
+  "w/城市": {
+   "hash": "26638c93004aa08b5de84662a2fc722e828e40ff",
+   "file": "w/590157b8d4.ogg"
+  },
+  "w/工厂": {
+   "hash": "7f9e1074c5681e5c8af8e97497da30bff65cb120",
+   "file": "w/47e605c854.ogg"
+  },
+  "h3-ye-ye-de-gu-shi/4/n": {
+   "hash": "ce821b24713fbd9e20f0c893a2361d372f33af92",
+   "file": "s/h3-ye-ye-de-gu-shi-4.ogg"
+  },
+  "h3-ye-ye-de-gu-shi/4/s": {
+   "hash": "36ae5773c6e299685450b4e21cbc2fab3dc3509f",
+   "file": "s/h3-ye-ye-de-gu-shi-4-slow.ogg"
+  },
+  "w/常常": {
+   "hash": "aa3685fbb27fecf6a6be50a0ec39010495b33994",
+   "file": "w/4bfe06bbf4.ogg"
+  },
+  "w/幸福": {
+   "hash": "bf5ed5249f6e929277484ec219d96c51ba1ece2d",
+   "file": "w/41d5e0b8c4.ogg"
+  },
+  "h3-ye-ye-de-gu-shi/5/n": {
+   "hash": "52342af843a94c4b15200f588e31d21f59d98302",
+   "file": "s/h3-ye-ye-de-gu-shi-5.ogg"
+  },
+  "h3-ye-ye-de-gu-shi/5/s": {
+   "hash": "536b446e8ede00f7006dbe244752082d812815d8",
+   "file": "s/h3-ye-ye-de-gu-shi-5-slow.ogg"
+  },
+  "w/听": {
+   "hash": "1e3c26966c4765ad9de99729a07efabd6ee1f655",
+   "file": "w/1e358ba2b7.ogg"
+  },
+  "w/过去": {
+   "hash": "99f6f60904acbc0aadc1c0bba00115ede8821b10",
+   "file": "w/967bbd7069.ogg"
+  },
+  "w/事情": {
+   "hash": "7e686ea6391a2f8c5d9b9edd90b09ec14251769e",
+   "file": "w/133792ee41.ogg"
+  },
+  "h3-ye-ye-de-gu-shi/6/n": {
+   "hash": "aecd091aac3f5825134487a292aa844cbb8c76da",
+   "file": "s/h3-ye-ye-de-gu-shi-6.ogg"
+  },
+  "h3-ye-ye-de-gu-shi/6/s": {
+   "hash": "5acb94bb67030938ae293736b0753296b62663ef",
+   "file": "s/h3-ye-ye-de-gu-shi-6-slow.ogg"
+  },
+  "w/这些": {
+   "hash": "379c985d75ac55ee106fac7c3e6732cebc3a5587",
+   "file": "w/0b6a254af8.ogg"
+  },
+  "w/更": {
+   "hash": "c144a6cb2e43f3bfb065a3e9d8894604079d98d3",
+   "file": "w/16f2481170.ogg"
+  },
+  "w/理解": {
+   "hash": "83b2bd398ad4e036895b9223888aa9378c27d727",
+   "file": "w/14304745e4.ogg"
+  },
+  "w/家庭": {
+   "hash": "cde442e6cdbc9d17f4f697203f1376ef13fbfc6f",
+   "file": "w/7cc8d6a508.ogg"
+  },
+  "h3-zhao-gong-zuo/0/n": {
+   "hash": "238830742898928700c808c74776e0ad1c982cb7",
+   "file": "s/h3-zhao-gong-zuo-0.ogg"
+  },
+  "h3-zhao-gong-zuo/0/s": {
+   "hash": "eb04a542c6a4ba6dfd659c6c8199698e4274d3b7",
+   "file": "s/h3-zhao-gong-zuo-0-slow.ogg"
+  },
+  "w/快要": {
+   "hash": "c17afcc0bfb535bfcc4269a28321135b78f2694b",
+   "file": "w/be0bfcce46.ogg"
+  },
+  "w/毕业": {
+   "hash": "25d304e9bc7b52c94f943e7ba1ed8081a30b56cd",
+   "file": "w/36ea90d082.ogg"
+  },
+  "w/留在": {
+   "hash": "974c5fb19ebb281ac99865b329fb1a1572db7663",
+   "file": "w/31ab5f1966.ogg"
+  },
+  "h3-zhao-gong-zuo/1/n": {
+   "hash": "d46c800c2017a7ac9e6281f28b64011c77814f80",
+   "file": "s/h3-zhao-gong-zuo-1.ogg"
+  },
+  "h3-zhao-gong-zuo/1/s": {
+   "hash": "d9afc9f93a084e0a5be02f88112cf78e70e0f0ba",
+   "file": "s/h3-zhao-gong-zuo-1-slow.ogg"
+  },
+  "w/网上": {
+   "hash": "14825106dd9f199d133baf410ffe7d0f7e95cca4",
+   "file": "w/2b139c9a1b.ogg"
+  },
+  "w/公司": {
+   "hash": "6a38fbe7d59543c2edf4a5a2b2dd70f3fbabde22",
+   "file": "w/5d80806d7f.ogg"
+  },
+  "w/需要": {
+   "hash": "e056695a5e58356b941617907abb28a377c7bc84",
+   "file": "w/d6e5de1933.ogg"
+  },
+  "h3-zhao-gong-zuo/2/n": {
+   "hash": "5c33e084648ecc8086d8e9e9503d998b735f0275",
+   "file": "s/h3-zhao-gong-zuo-2.ogg"
+  },
+  "h3-zhao-gong-zuo/2/s": {
+   "hash": "5744bc9f2d07ec88e0a844520ae514b70c6fa5ed",
+   "file": "s/h3-zhao-gong-zuo-2-slow.ogg"
+  },
+  "w/马上": {
+   "hash": "06b704b258acb27c7c5e07bb0e0fa8bed4aabe56",
+   "file": "w/4a7a8bebcf.ogg"
+  },
+  "w/发": {
+   "hash": "ceb1f58167b45a9e8a32a1051be72619048dad10",
+   "file": "w/b089c8f155.ogg"
+  },
+  "w/封": {
+   "hash": "80cddab17d14b485e5e151381993a4ad05067628",
+   "file": "w/4bcc52c184.ogg"
+  },
+  "w/电子邮件": {
+   "hash": "637db81609fbac3496748d3f089623c1db66459c",
+   "file": "w/64b2c1c54c.ogg"
+  },
+  "h3-zhao-gong-zuo/3/n": {
+   "hash": "a4987932c20b7f4ecb6a031c487d87b8ce5b9f23",
+   "file": "s/h3-zhao-gong-zuo-3.ogg"
+  },
+  "h3-zhao-gong-zuo/3/s": {
+   "hash": "05e30e824e6861222ee35999a71d023eaac01cc6",
+   "file": "s/h3-zhao-gong-zuo-3-slow.ogg"
+  },
+  "w/面试": {
+   "hash": "d2c33df6a91e6b4bdfbc378868b55ad22e99d04d",
+   "file": "w/ba913dc3a4.ogg"
+  },
+  "h3-zhao-gong-zuo/4/n": {
+   "hash": "7e6fce1db90a0dcdb9fbb526c144348844ad052c",
+   "file": "s/h3-zhao-gong-zuo-4.ogg"
+  },
+  "h3-zhao-gong-zuo/4/s": {
+   "hash": "6349136afbdf09a456bb4db8f69221a56ec80a16",
+   "file": "s/h3-zhao-gong-zuo-4-slow.ogg"
+  },
+  "w/回答": {
+   "hash": "c0829ebc405a6882a2cdabc9e66b40cf49bc3abc",
+   "file": "w/065b457050.ogg"
+  },
+  "h3-zhao-gong-zuo/5/n": {
+   "hash": "a288b5532d3d115e7f3073bfc1bfae5dcaf5ab01",
+   "file": "s/h3-zhao-gong-zuo-5.ogg"
+  },
+  "h3-zhao-gong-zuo/5/s": {
+   "hash": "930413b9061fc22cdf5bb6a8f4bda4aa75144952",
+   "file": "s/h3-zhao-gong-zuo-5-slow.ogg"
+  },
+  "w/经理": {
+   "hash": "e86333aae416208165552d3a594af650ce951dc6",
+   "file": "w/5b35265d3b.ogg"
+  },
+  "w/水平": {
+   "hash": "6d8371b71794c12d1dfbb2eb0f7e9f47b85271e9",
+   "file": "w/4461a8e607.ogg"
+  },
+  "w/能力": {
+   "hash": "a60b3e75506fb1ba57e67bece52dd251f6a441a5",
+   "file": "w/eb9d53ce7f.ogg"
+  },
+  "h3-zhao-gong-zuo/6/n": {
+   "hash": "4021e75654dc511f12301fc4f64d73d763375bb9",
+   "file": "s/h3-zhao-gong-zuo-6.ogg"
+  },
+  "h3-zhao-gong-zuo/6/s": {
+   "hash": "e8a6b1b49d39df140ad93895d2d83ab2d317cf2e",
+   "file": "s/h3-zhao-gong-zuo-6-slow.ogg"
+  },
+  "w/第二天": {
+   "hash": "8173eff0922a63107d45dfa66583189364afbf8d",
+   "file": "w/508df2fe5f.ogg"
+  },
+  "w/收到": {
+   "hash": "4108940be381dba6b367a039dcdd10ad862bd379",
+   "file": "w/e37d13e3d7.ogg"
+  },
+  "w/消息": {
+   "hash": "8b1b9e449bde01132a6ecddec5d6ad0d754b0fe9",
+   "file": "w/dc6de3fa86.ogg"
+  },
+  "w/成功": {
+   "hash": "e083f56dee78ff3c4e7ae67df2616b5521a4f861",
+   "file": "w/51991a5d11.ogg"
+  },
+  "h3-huan-bao/0/n": {
+   "hash": "2b4acb4a1642cd9ddbd706fe396df736d766a27c",
+   "file": "s/h3-huan-bao-0.ogg"
+  },
+  "h3-huan-bao/0/s": {
+   "hash": "1e028c880cd6805ed6d47a15a9eaf889f53840c4",
+   "file": "s/h3-huan-bao-0-slow.ogg"
+  },
+  "w/举办": {
+   "hash": "7d315535794fadd07d56c9779a3817a5101471d9",
+   "file": "w/db3221b400.ogg"
+  },
+  "w/环保": {
+   "hash": "37ceef478f8bcb38794af12349afb8ea839e72f8",
+   "file": "w/b34acaddaa.ogg"
+  },
+  "w/活动": {
+   "hash": "e0da2fee0958524789141be6316726e4c7777488",
+   "file": "w/b2548636f0.ogg"
+  },
+  "h3-huan-bao/1/n": {
+   "hash": "048a2c7ed9bfd049cc0f5475f43e33e4dead51ec",
+   "file": "s/h3-huan-bao-1.ogg"
+  },
+  "h3-huan-bao/1/s": {
+   "hash": "c8ffa25c797b53a7d3edcd9b79f0fbafcdd5e571",
+   "file": "s/h3-huan-bao-1-slow.ogg"
+  },
+  "w/保护": {
+   "hash": "fba84a8b10d3e5cacda1a7d8b67f3a6e5f946583",
+   "file": "w/a9eafe7f6f.ogg"
+  },
+  "w/环境": {
+   "hash": "0d73e484838145f127f8e2c9ad2cf5b4449050eb",
+   "file": "w/aa3833ea2a.ogg"
+  },
+  "w/每": {
+   "hash": "a2b5699043795af919e33675b0ad339079df5ffb",
+   "file": "w/7757f7570e.ogg"
+  },
+  "w/责任": {
+   "hash": "c8c385c6aee5c278a6b668f49bef88a5f8f5475a",
+   "file": "w/c3b46a7526.ogg"
+  },
+  "h3-huan-bao/2/n": {
+   "hash": "1514ed939f9aab257a00c803993f923986500c9b",
+   "file": "s/h3-huan-bao-2.ogg"
+  },
+  "h3-huan-bao/2/s": {
+   "hash": "2a25130ab8d47a0b8adb3b8c0a5157de536454be",
+   "file": "s/h3-huan-bao-2-slow.ogg"
+  },
+  "w/同学们": {
+   "hash": "1626e0d54ec074ad85566bfc253259867a15601b",
+   "file": "w/15e72fd9af.ogg"
+  },
+  "w/公园": {
+   "hash": "4596335e2631a95de678f0dbcb2b5cc6708651a4",
+   "file": "w/cdbd2f1f82.ogg"
+  },
+  "w/卫生": {
+   "hash": "e312c8ea3d8142bc185a1f69d286d5e7bb8a2a62",
+   "file": "w/4c9b7a8f48.ogg"
+  },
+  "h3-huan-bao/3/n": {
+   "hash": "7c7b7e1af62cfeca5c4a79aaef0411165d5852ad",
+   "file": "s/h3-huan-bao-3.ogg"
+  },
+  "h3-huan-bao/3/s": {
+   "hash": "673f25e343fc8cb4c66354c6a4ce05540523f1ac",
+   "file": "s/h3-huan-bao-3-slow.ogg"
+  },
+  "w/发现": {
+   "hash": "e46b16ffd62916134cbc36bb376de10f3ea20215",
+   "file": "w/523e40a074.ogg"
+  },
+  "w/草地": {
+   "hash": "7bbe2390e0246475ce3eb2331a7faac53bddce69",
+   "file": "w/e9247fd0e9.ogg"
+  },
+  "w/瓶子": {
+   "hash": "9043dd47db9f643c7e18bbe4dd0107eef51fef24",
+   "file": "w/dcb34f90ac.ogg"
+  },
+  "w/纸": {
+   "hash": "f222afdba385615879856cf0e23051f6bad2b1ee",
+   "file": "w/905571e932.ogg"
+  },
+  "h3-huan-bao/4/n": {
+   "hash": "574b6608c851b56191f2aaf6e0c41e9486005c39",
+   "file": "s/h3-huan-bao-4.ogg"
+  },
+  "h3-huan-bao/4/s": {
+   "hash": "852a40ab46f0c038995b3716f76b511001f7504a",
+   "file": "s/h3-huan-bao-4-slow.ogg"
+  },
+  "w/对": {
+   "hash": "9d7653b8703d7dff026ef8dac93313c4b6675d6a",
+   "file": "w/02b83ec7cc.ogg"
+  },
+  "w/应该": {
+   "hash": "9a637b6e05f3086ae05b0d98ef7c05d59b13893f",
+   "file": "w/2478f6fe38.ogg"
+  },
+  "w/节约": {
+   "hash": "a00bfa5929015880995833c53b59ae4e4543171e",
+   "file": "w/daa404b34d.ogg"
+  },
+  "w/少": {
+   "hash": "d0f3c8ff3d2fb6905998722c1792c86f3ac2062e",
+   "file": "w/fa495b65bd.ogg"
+  },
+  "h3-huan-bao/5/n": {
+   "hash": "4c10a9146a231b4317b5d34cd8e0aeca87db456c",
+   "file": "s/h3-huan-bao-5.ogg"
+  },
+  "h3-huan-bao/5/s": {
+   "hash": "5f15c74636bdf09ad0809cb4d3aecd9fa22f0c30",
+   "file": "s/h3-huan-bao-5-slow.ogg"
+  },
+  "w/从": {
+   "hash": "dcb5e25d596248394e226866b6b50bf2534024bf",
+   "file": "w/8ab977960a.ogg"
+  },
+  "w/骑": {
+   "hash": "16ddb684b75c421ccf1805b9d7a172e03830ef72",
+   "file": "w/c058471d3b.ogg"
+  },
+  "w/自行车": {
+   "hash": "d12342918cceb29b8c468aa6b87f73736dde0050",
+   "file": "w/cae62c7265.ogg"
+  },
+  "w/上班": {
+   "hash": "d53e75112c4fe7e286f94ec4227cf3d3bb51637e",
+   "file": "w/2d85d609b9.ogg"
+  },
+  "h3-gan-mao/0/n": {
+   "hash": "4558c38b502d33a8f41c0c017846e26b2ae71530",
+   "file": "s/h3-gan-mao-0.ogg"
+  },
+  "h3-gan-mao/0/s": {
+   "hash": "30f91f50c5094fb24b0b0ad389dfc97a54d71278",
+   "file": "s/h3-gan-mao-0-slow.ogg"
+  },
+  "w/冬天": {
+   "hash": "84bdfb62f63e561e3e7077918bb7cba9635f3975",
+   "file": "w/7dc6ec1c5c.ogg"
+  },
+  "w/越来越": {
+   "hash": "6b7d1494b2939dc6c7a62157f245d7fb27fb4880",
+   "file": "w/7a353aa2ea.ogg"
+  },
+  "w/冷": {
+   "hash": "5ab7264b1249c7cf3060a4099fe67607da4f8125",
+   "file": "w/e2fc60d070.ogg"
+  },
+  "h3-gan-mao/1/n": {
+   "hash": "c0be1fc4026891612cac20e77d6d31aaadf17005",
+   "file": "s/h3-gan-mao-1.ogg"
+  },
+  "h3-gan-mao/1/s": {
+   "hash": "9a9eed26f9a9ac8e807318d614bab0635eabd142",
+   "file": "s/h3-gan-mao-1-slow.ogg"
+  },
+  "w/穿": {
+   "hash": "54090ac92d33e19015bccef9109804f3efbc62f3",
+   "file": "w/a4021ccf1a.ogg"
+  },
+  "w/衣服": {
+   "hash": "66bf680c7a438840ce5992736a9f8450c33056cd",
+   "file": "w/2e34963bf8.ogg"
+  },
+  "w/结果": {
+   "hash": "b24ce73a699d15708d2debbf6088d670d58b8165",
+   "file": "w/0a2c91cec6.ogg"
+  },
+  "h3-gan-mao/2/n": {
+   "hash": "a944ee332236977fbe35b20c48f897c19281b8dd",
+   "file": "s/h3-gan-mao-2.ogg"
+  },
+  "h3-gan-mao/2/s": {
+   "hash": "10fa397da80ce6113e99f68aaf49b65e95648c8b",
+   "file": "s/h3-gan-mao-2-slow.ogg"
+  },
+  "h3-gan-mao/3/n": {
+   "hash": "38426283136db118b4f43d463c48f120953d0103",
+   "file": "s/h3-gan-mao-3.ogg"
+  },
+  "h3-gan-mao/3/s": {
+   "hash": "a79cabc86a68792a73a235249b420e0b087e7d4c",
+   "file": "s/h3-gan-mao-3-slow.ogg"
+  },
+  "w/检查": {
+   "hash": "e934bbf6bed423a07b781e1168bccf57f0d153e3",
+   "file": "w/40ffb34860.ogg"
+  },
+  "w/一下": {
+   "hash": "d7f8b963340485ed233a820df9d44a765cddb9d9",
+   "file": "w/a682cf4c9c.ogg"
+  },
+  "w/热水": {
+   "hash": "ab40eedc3b512e2e7cdb841bb9f4aa4655c2d1b8",
+   "file": "w/a81cb8692b.ogg"
+  },
+  "h3-gan-mao/4/n": {
+   "hash": "93b5ef97b83ffda772dacb5e20e252846c3d5ce7",
+   "file": "s/h3-gan-mao-4.ogg"
+  },
+  "h3-gan-mao/4/s": {
+   "hash": "899fc1818181c62bae8a5ee63dd2eb7e9b179304",
+   "file": "s/h3-gan-mao-4-slow.ogg"
+  },
+  "h3-gan-mao/5/n": {
+   "hash": "eef4c2cfe4f2017ae147df8d7cd48d3d7f9dbdd6",
+   "file": "s/h3-gan-mao-5.ogg"
+  },
+  "h3-gan-mao/5/s": {
+   "hash": "dc242db4d0d206915221c1009d592f9fe6d3a18c",
+   "file": "s/h3-gan-mao-5-slow.ogg"
+  },
+  "h3-gan-mao/6/n": {
+   "hash": "8c1f766c35d2883aad3e5d6c458b33c8c7740b84",
+   "file": "s/h3-gan-mao-6.ogg"
+  },
+  "h3-gan-mao/6/s": {
+   "hash": "0428d6cfcaf68596b0e2a67cea03deab13e68a3e",
+   "file": "s/h3-gan-mao-6-slow.ogg"
+  },
+  "w/暖和": {
+   "hash": "d2e83c358ce9dde1b10f4263263ec25e76c205c0",
+   "file": "w/b8cb28d665.ogg"
+  },
+  "h3-chang-cheng/0/n": {
+   "hash": "e929b6bd6eaa57e63e49f91c061edb2afffd198b",
+   "file": "s/h3-chang-cheng-0.ogg"
+  },
+  "h3-chang-cheng/0/s": {
+   "hash": "10d4bc620ca3f62956ecf9ac2868100832a071c3",
+   "file": "s/h3-chang-cheng-0-slow.ogg"
+  },
+  "w/国庆": {
+   "hash": "d26fba1c5ec533214907e6be1e53f9d109a609f0",
+   "file": "w/ce6a5c1724.ogg"
+  },
+  "w/长城": {
+   "hash": "1dc717d654a99a0f888cc0787102ab9a0108baa4",
+   "file": "w/c2ea37363b.ogg"
+  },
+  "h3-chang-cheng/1/n": {
+   "hash": "4354306883fdf8c15917b988e9df6692a8c81bd3",
+   "file": "s/h3-chang-cheng-1.ogg"
+  },
+  "h3-chang-cheng/1/s": {
+   "hash": "a60494d08e26623150078e52ce93309b58218690",
+   "file": "s/h3-chang-cheng-1-slow.ogg"
+  },
+  "w/提前": {
+   "hash": "aa60f881ae6a4d3a3f1dbf4ebfc3d65e657e1c4a",
+   "file": "w/d79295572a.ogg"
+  },
+  "w/门票": {
+   "hash": "0b7cd99a1801d75236b68a7f2a2c960715a9e033",
+   "file": "w/b5813605e0.ogg"
+  },
+  "h3-chang-cheng/2/n": {
+   "hash": "c863138d4475ba1ec5e44dd9e19f132b7ba542b1",
+   "file": "s/h3-chang-cheng-2.ogg"
+  },
+  "h3-chang-cheng/2/s": {
+   "hash": "62eeaa5010c0c0961a848ec71c31efe72218c417",
+   "file": "s/h3-chang-cheng-2-slow.ogg"
+  },
+  "w/游客": {
+   "hash": "a5e4f95a9129d37685c35cc60a522a967150ca4e",
+   "file": "w/8d48ecc58f.ogg"
+  },
+  "w/到处": {
+   "hash": "13bd6101185eb75eaed4fa56ab3b89a403fd6e89",
+   "file": "w/fed21b5085.ogg"
+  },
+  "h3-chang-cheng/3/n": {
+   "hash": "cd74fc0c6fceaee0b0250283a26bc7f39780dac6",
+   "file": "s/h3-chang-cheng-3.ogg"
+  },
+  "h3-chang-cheng/3/s": {
+   "hash": "2f0a3f046b93236d0f31932ca27dca71e6c1557d",
+   "file": "s/h3-chang-cheng-3-slow.ogg"
+  },
+  "w/爬": {
+   "hash": "87e8c83016f3bd68552cd78cfc8cea63cb4b3fa2",
+   "file": "w/8f01df27c4.ogg"
+  },
+  "w/动": {
+   "hash": "38c4023a0fc20364fad72462f6afd6f755208136",
+   "file": "w/b30de51667.ogg"
+  },
+  "h3-chang-cheng/4/n": {
+   "hash": "67622a1aa350df3a25c296564b30afca8531970e",
+   "file": "s/h3-chang-cheng-4.ogg"
+  },
+  "h3-chang-cheng/4/s": {
+   "hash": "5f80dc063e8842e8961d3ba94ab96d26733627ed",
+   "file": "s/h3-chang-cheng-4-slow.ogg"
+  },
+  "w/景色": {
+   "hash": "cf270ba3b487b3ca9b10dfa71c9ae106baa11c53",
+   "file": "w/653a435221.ogg"
+  },
+  "w/美丽": {
+   "hash": "0cd7450927f632bcb8177d13c3cd6274020b5ed0",
+   "file": "w/e15915eae6.ogg"
+  },
+  "h3-chang-cheng/5/n": {
+   "hash": "fd537c2305ad3d5778c36299a8f84de8e3649b0f",
+   "file": "s/h3-chang-cheng-5.ogg"
+  },
+  "h3-chang-cheng/5/s": {
+   "hash": "6bb5c4b8993221594857b70d2737b170b8eba0a2",
+   "file": "s/h3-chang-cheng-5-slow.ogg"
+  },
+  "w/怪不得": {
+   "hash": "dc653335b950763c4cb2252333e235e64173e03c",
+   "file": "w/8ebc66de56.ogg"
+  },
+  "w/非": {
+   "hash": "16432f009ee421a18a23fc6229af0ea70d812f59",
+   "file": "w/748eed1c96.ogg"
+  },
+  "w/好汉": {
+   "hash": "a13edb735ac82719866f21e7a037fb166bce810d",
+   "file": "w/565364ee9b.ogg"
+  },
+  "h3-jie-hun/0/n": {
+   "hash": "5797697d08e717ef5baf2d4b87d240053f2ced4f",
+   "file": "s/h3-jie-hun-0.ogg"
+  },
+  "h3-jie-hun/0/s": {
+   "hash": "70fb5af568f9323acea2308d0a49cfd61e490752",
+   "file": "s/h3-jie-hun-0-slow.ogg"
+  },
+  "w/表哥": {
+   "hash": "8c8288430fa443965f26fae3714e54d8e8cf9682",
+   "file": "w/2088b622d4.ogg"
+  },
+  "w/结婚": {
+   "hash": "8bb0422dc547047dae5d58cd7df54d0fbe3b0998",
+   "file": "w/14dff4805b.ogg"
+  },
+  "h3-jie-hun/1/n": {
+   "hash": "f61579063fc069653eb7ac4aad8c2b3b3dc1b4e1",
+   "file": "s/h3-jie-hun-1.ogg"
+  },
+  "h3-jie-hun/1/s": {
+   "hash": "499d0245ad347774503fdeb177d59ff6a64d0684",
+   "file": "s/h3-jie-hun-1-slow.ogg"
+  },
+  "w/酒店": {
+   "hash": "894706fe94ba2051001a9bd15cd76334a002b4b1",
+   "file": "w/f01540c8a6.ogg"
+  },
+  "w/参加": {
+   "hash": "3dffdc86c686118d4d560b80da5ead81040ea4d3",
+   "file": "w/53f1cbf3fe.ogg"
+  },
+  "w/婚礼": {
+   "hash": "ac6ecd4b383a4ba9a52337ef19571aa1c932665c",
+   "file": "w/578aa3882b.ogg"
+  },
+  "h3-jie-hun/2/n": {
+   "hash": "b7306aefd7a4702598a152ba651464978b1edf7a",
+   "file": "s/h3-jie-hun-2.ogg"
+  },
+  "h3-jie-hun/2/s": {
+   "hash": "da754d69a03f20064bc9c6569cc2f747dafc04c0",
+   "file": "s/h3-jie-hun-2-slow.ogg"
+  },
+  "w/新娘": {
+   "hash": "4bddc2f5974945a7b45c6886f0a21c4f6981ee79",
+   "file": "w/1849e12a0c.ogg"
+  },
+  "w/红色": {
+   "hash": "4e1b6355f395128d48171c52d368a5703f9953ec",
+   "file": "w/4e68d49452.ogg"
+  },
+  "h3-jie-hun/3/n": {
+   "hash": "c98808dca05b4543e6e6a512ac1bb3aaf4757812",
+   "file": "s/h3-jie-hun-3.ogg"
+  },
+  "h3-jie-hun/3/s": {
+   "hash": "31f55b22bd8f163f32b5c449267b8f1bc2722ca1",
+   "file": "s/h3-jie-hun-3-slow.ogg"
+  },
+  "w/台": {
+   "hash": "709a72548af3e8827f182466c16ba75349a581ac",
+   "file": "w/dda4f85fa0.ogg"
+  },
+  "h3-jie-hun/4/n": {
+   "hash": "32982a907a41d53ed8b8690b9faa5fb002645301",
+   "file": "s/h3-jie-hun-4.ogg"
+  },
+  "h3-jie-hun/4/s": {
+   "hash": "7fbc8f80c42ea50d08680a3f5c459dffb2efea6f",
+   "file": "s/h3-jie-hun-4-slow.ogg"
+  },
+  "w/感动": {
+   "hash": "62340bb950a7a9196efcd2998467798d32ea9297",
+   "file": "w/0f77c81da3.ogg"
+  },
+  "w/甚至": {
+   "hash": "6d491df6643bd7fe9daeecd145e9e15f474961e4",
+   "file": "w/f67fac4767.ogg"
+  },
+  "w/哭": {
+   "hash": "940bf858af4542844bfb869c5e9524a730aa009d",
+   "file": "w/f0f1f867ec.ogg"
+  },
+  "h3-jie-hun/5/n": {
+   "hash": "075ce294fff54586a758d621d756be23bf690736",
+   "file": "s/h3-jie-hun-5.ogg"
+  },
+  "h3-jie-hun/5/s": {
+   "hash": "016f2112abdb160eb614aef4f63ab3ab82133340",
+   "file": "s/h3-jie-hun-5-slow.ogg"
+  },
+  "w/可以": {
+   "hash": "c91d18ed7d389cfac96c090c8405152e9a8fa160",
+   "file": "w/79176103e6.ogg"
+  },
+  "w/这么": {
+   "hash": "cf666ffee8dab0a73859cef7e899a46c7fa2e088",
+   "file": "w/369c11cbfa.ogg"
+  },
+  "w/吗": {
+   "hash": "e860c9fe69c01ee8748aabe3ccfb170d04efc8bc",
+   "file": "w/8c49e4b3ed.ogg"
+  },
+  "h3-jie-hun/6/n": {
+   "hash": "6a83c66116093ea02f9967cc009296e0a5d763d5",
+   "file": "s/h3-jie-hun-6.ogg"
+  },
+  "h3-jie-hun/6/s": {
+   "hash": "6cd87f1d5ddfa5b82bf397542c526bb97f628cf6",
+   "file": "s/h3-jie-hun-6-slow.ogg"
+  },
+  "h4-mian-shi/0/n": {
+   "hash": "822514348dea9836cb8bac6392e384aece58b9c7",
+   "file": "s/h4-mian-shi-0.ogg"
+  },
+  "h4-mian-shi/0/s": {
+   "hash": "d584293578ada50f21e83aa34877e094912d9d6a",
+   "file": "s/h4-mian-shi-0-slow.ogg"
+  },
+  "w/大学": {
+   "hash": "387db657f4fcfa23e0ac6b250d96f9641172c0d3",
+   "file": "w/858bb23650.ogg"
+  },
+  "w/寻找": {
+   "hash": "c165e6f6d4c1857d6bab5913cd51112d21374dc9",
+   "file": "w/a8e22ad82c.ogg"
+  },
+  "h4-mian-shi/1/n": {
+   "hash": "f8a13e55008126463ec76fc90b45499f9c29d378",
+   "file": "s/h4-mian-shi-1.ogg"
+  },
+  "h4-mian-shi/1/s": {
+   "hash": "797b14fcf5bca08feb4ff0cd085eb340d2a6927f",
+   "file": "s/h4-mian-shi-1-slow.ogg"
+  },
+  "w/份": {
+   "hash": "d9d52e7c2c02e7b0e35ffed8230bee647fba619f",
+   "file": "w/aa9f1ad4f9.ogg"
+  },
+  "w/简历": {
+   "hash": "d2f4826d08a0d80f4abbb296a40e78a7ff29fd03",
+   "file": "w/8f5d5d9afe.ogg"
+  },
+  "w/发给": {
+   "hash": "75772c3abe50232287f938bd2a7898ddd10e5d2e",
+   "file": "w/e0fc93179d.ogg"
+  },
+  "w/很多": {
+   "hash": "f68ff072b490395f9c8b7e43fb647ce66509b30f",
+   "file": "w/432d02cc21.ogg"
+  },
+  "h4-mian-shi/2/n": {
+   "hash": "c0eeec9a69a1f8e60e384c51b0167b65402cef90",
+   "file": "s/h4-mian-shi-2.ogg"
+  },
+  "h4-mian-shi/2/s": {
+   "hash": "e7f6634512459fabd9b4867582944ab700c4097e",
+   "file": "s/h4-mian-shi-2-slow.ogg"
+  },
+  "w/网络": {
+   "hash": "17aed959d4867740b8dc9c2172e08b6e2bc92f63",
+   "file": "w/0cbda6b524.ogg"
+  },
+  "h4-mian-shi/3/n": {
+   "hash": "0c8a679e4f071fe7e07a1dbb0a98029a5b21857f",
+   "file": "s/h4-mian-shi-3.ogg"
+  },
+  "h4-mian-shi/3/s": {
+   "hash": "202499374e2ebc6ed965bc164537b67522d1dc07",
+   "file": "s/h4-mian-shi-3-slow.ogg"
+  },
+  "w/因为": {
+   "hash": "19973928072a3880b16299df26182404f4a20783",
+   "file": "w/bcd5b598a3.ogg"
+  },
+  "w/怕": {
+   "hash": "cd74de9413d4075999fcce7d9ca15b2edbf3cb58",
+   "file": "w/bc1c58b84b.ogg"
+  },
+  "w/堵车": {
+   "hash": "856ef4aab2339425fd9b95192673863566415d02",
+   "file": "w/3b226ca7bc.ogg"
+  },
+  "h4-mian-shi/4/n": {
+   "hash": "afda405eb7d4f8c4df152a5cc6545100db0479e6",
+   "file": "s/h4-mian-shi-4.ogg"
+  },
+  "h4-mian-shi/4/s": {
+   "hash": "a08849fde0da83a78558253e592206fbbf44c1bb",
+   "file": "s/h4-mian-shi-4-slow.ogg"
+  },
+  "w/准时": {
+   "hash": "05629d437ff2eafcb0b5248bd78e13f50c0d79fe",
+   "file": "w/a3d5ef76f3.ogg"
+  },
+  "w/心里": {
+   "hash": "6b3d37f62c5b410ec64800de115091d9a93deea0",
+   "file": "w/c0c0242e1e.ogg"
+  },
+  "w/还是": {
+   "hash": "bc7a5df1f20af9b118ffe9175acd15e333a4dce6",
+   "file": "w/31fd0bc3de.ogg"
+  },
+  "h4-mian-shi/5/n": {
+   "hash": "830d23eaa5d6bde8917a89b0491c385e2d16b70f",
+   "file": "s/h4-mian-shi-5.ogg"
+  },
+  "h4-mian-shi/5/s": {
+   "hash": "801ca5d367e40837e39bd21afd88c594c2dd7010",
+   "file": "s/h4-mian-shi-5-slow.ogg"
+  },
+  "w/清楚": {
+   "hash": "69fb4d6c79b0f8ad471035108b66949081a9554e",
+   "file": "w/0269d9c98c.ogg"
+  },
+  "h4-mian-shi/6/n": {
+   "hash": "a09568c1be39e24ab25fb13df27decf8ca4f3e9e",
+   "file": "s/h4-mian-shi-6.ogg"
+  },
+  "h4-mian-shi/6/s": {
+   "hash": "ef57ccb3750fb56a53c2a72f28680574b11068af",
+   "file": "s/h4-mian-shi-6-slow.ogg"
+  },
+  "w/自信": {
+   "hash": "91d956d5d242a589849d8c7d8cde8897cc4212f4",
+   "file": "w/3225d1a315.ogg"
+  },
+  "w/这样": {
+   "hash": "4cee4dc51cbc12513135afca54fcc73e62e49c7d",
+   "file": "w/99f1392913.ogg"
+  },
+  "h4-mian-shi/7/n": {
+   "hash": "425be27ddb4ff22e2b45e653aba199cd4762db93",
+   "file": "s/h4-mian-shi-7.ogg"
+  },
+  "h4-mian-shi/7/s": {
+   "hash": "b87a83983d688caa447117b6308c4d3a2f481233",
+   "file": "s/h4-mian-shi-7-slow.ogg"
+  },
+  "w/路上": {
+   "hash": "f0198a9dfe44221cdca686efd5c4d6f3e8e6a2e3",
+   "file": "w/3a8dd0744c.ogg"
+  },
+  "w/电话": {
+   "hash": "8df134fa082b34a04c89e86800663996a08f04b8",
+   "file": "w/f39c6b629f.ogg"
+  },
+  "w/告诉": {
+   "hash": "ffaabf1d2716e9f1230b145b56b47401be445b4c",
+   "file": "w/0a627b6962.ogg"
+  },
+  "h4-zhuang-xiu/0/n": {
+   "hash": "355d70c640ec81b99cfb9e14f9687c6ca2068886",
+   "file": "s/h4-zhuang-xiu-0.ogg"
+  },
+  "h4-zhuang-xiu/0/s": {
+   "hash": "cbd877a1753aaae75773bc051aa7bfcba72a3925",
+   "file": "s/h4-zhuang-xiu-0-slow.ogg"
+  },
+  "w/楼": {
+   "hash": "9f1abb60b392e6281c39836ae53fe6293b12ad1e",
+   "file": "w/598e544138.ogg"
+  },
+  "w/电梯": {
+   "hash": "0ebee887b98500029121f98b3e3314fd84843b39",
+   "file": "w/582dc8b01d.ogg"
+  },
+  "h4-zhuang-xiu/1/n": {
+   "hash": "5ab095f6900559079a6db1be85d54a018d9817aa",
+   "file": "s/h4-zhuang-xiu-1.ogg"
+  },
+  "h4-zhuang-xiu/1/s": {
+   "hash": "ca5ad01d540690047f80a9ea0adcf2dbf932e46a",
+   "file": "s/h4-zhuang-xiu-1-slow.ogg"
+  },
+  "w/宽": {
+   "hash": "c668e59fa2bb0971693ed880946c6623d9d4a623",
+   "file": "w/6395f44b73.ogg"
+  },
+  "w/阳台": {
+   "hash": "61ece33abe25dd771a6792e26ad46fbd9be2d8d0",
+   "file": "w/82b97e370a.ogg"
+  },
+  "h4-zhuang-xiu/2/n": {
+   "hash": "75a9fd97a4ebe313695884b1740c348cd8a93310",
+   "file": "s/h4-zhuang-xiu-2.ogg"
+  },
+  "h4-zhuang-xiu/2/s": {
+   "hash": "783dd190411ce6996f1681850e16c14260416f7a",
+   "file": "s/h4-zhuang-xiu-2-slow.ogg"
+  },
+  "w/搬家": {
+   "hash": "466b1cda942d91e2b003de81d8eb8122b96e10db",
+   "file": "w/ef2c859acb.ogg"
+  },
+  "w/装修": {
+   "hash": "2c10eef195b36eb873d6c585a0b491374a3d3eaa",
+   "file": "w/43cf80507d.ogg"
+  },
+  "h4-zhuang-xiu/3/n": {
+   "hash": "42304b5607fb281790fe09a6ef5d5d669f8e0e7c",
+   "file": "s/h4-zhuang-xiu-3.ogg"
+  },
+  "h4-zhuang-xiu/3/s": {
+   "hash": "30df6650170f47375c21c9f6604cc91e70f7f411",
+   "file": "s/h4-zhuang-xiu-3-slow.ogg"
+  },
+  "w/简单": {
+   "hash": "623c445c673c37a4fba6f3457ad1b4c8165ed541",
+   "file": "w/64ef687a16.ogg"
+  },
+  "w/风格": {
+   "hash": "205cae837245e06786851c5780eade727c6286ba",
+   "file": "w/a4ce420c69.ogg"
+  },
+  "w/却": {
+   "hash": "31fa2bdf0dc8ac0054915d6c622ca105e8b158da",
+   "file": "w/8f6ba8ca79.ogg"
+  },
+  "w/传统": {
+   "hash": "6006fc9ffede248fdbb4d6265790fbfa76f5695e",
+   "file": "w/863dbaf31e.ogg"
+  },
+  "h4-zhuang-xiu/4/n": {
+   "hash": "3dd029010c647c387d250fbd6a9d432a8813b353",
+   "file": "s/h4-zhuang-xiu-4.ogg"
+  },
+  "h4-zhuang-xiu/4/s": {
+   "hash": "2fd9ab7ca56908678e983424a3c73fa15c7afefc",
+   "file": "s/h4-zhuang-xiu-4-slow.ogg"
+  },
+  "w/讨论": {
+   "hash": "2930870e11cc63ae984d7c579afe76d5722c7e8a",
+   "file": "w/27d6e00103.ogg"
+  },
+  "w/久": {
+   "hash": "6caaacaf660ce3be04e48c30c841726588ce0ba5",
+   "file": "w/2afe6ed6c3.ogg"
+  },
+  "w/选择": {
+   "hash": "7ef03dce557f346e90b33b71f1be32f4ab864a74",
+   "file": "w/70b208202c.ogg"
+  },
+  "w/满意": {
+   "hash": "a147ec18ddffd4daa5e7e8574bc870e2532554d8",
+   "file": "w/fda7539bde.ogg"
+  },
+  "w/方案": {
+   "hash": "5db1c8323dc36b2f1e68b35bd8fb9259d0c8867f",
+   "file": "w/0fee25f074.ogg"
+  },
+  "h4-zhuang-xiu/5/n": {
+   "hash": "7fc1a3cf0621155721dfddcafcf8703299ec4912",
+   "file": "s/h4-zhuang-xiu-5.ogg"
+  },
+  "h4-zhuang-xiu/5/s": {
+   "hash": "e95d67aba3ab45ba899abfce87051f2be98bb362",
+   "file": "s/h4-zhuang-xiu-5-slow.ogg"
+  },
+  "w/负责": {
+   "hash": "d91f1ad50527ba8f1d94e00c556b506948cd44ab",
+   "file": "w/76fdf5e82d.ogg"
+  },
+  "w/布置": {
+   "hash": "030e84a5f015cf908fa691f6681798b084f69c4b",
+   "file": "w/f25d0e23cf.ogg"
+  },
+  "w/选": {
+   "hash": "520f3e3bd396a0ad796725fc78f52c948a6fa797",
+   "file": "w/471c7b464c.ogg"
+  },
+  "w/浅": {
+   "hash": "5e7eba236a83c3b8fd049200089d739fe506a658",
+   "file": "w/d181dbc878.ogg"
+  },
+  "w/绿色": {
+   "hash": "e4b3d8f141f6cfde34b5aafe52b6c55a5451d4b9",
+   "file": "w/81dd83dcbe.ogg"
+  },
+  "w/窗户": {
+   "hash": "54c7da8dd098d2cab40de0f7599491dfcba9d65e",
+   "file": "w/08fcbc0dac.ogg"
+  },
+  "w/黄色": {
+   "hash": "1d64cdf2adf9a77b2eca94cae714c681d3e865dd",
+   "file": "w/c33860af15.ogg"
+  },
+  "w/灯光": {
+   "hash": "cebdbc695e4262afd09e5b1e1d44e3082103d7a3",
+   "file": "w/6865ac875d.ogg"
+  },
+  "h4-zhuang-xiu/6/n": {
+   "hash": "0dcbdeab0c25e00106f732bba479be46659f59ee",
+   "file": "s/h4-zhuang-xiu-6.ogg"
+  },
+  "h4-zhuang-xiu/6/s": {
+   "hash": "be4c5e066dccec7d974462c4f9ac62ee9f3d7b29",
+   "file": "s/h4-zhuang-xiu-6-slow.ogg"
+  },
+  "w/月": {
+   "hash": "a7068f8f72b96cff0e3017b98b072f8290b5d162",
+   "file": "w/d9b59879f3.ogg"
+  },
+  "w/想象": {
+   "hash": "f94ab8ef89b6da5c21abc5fb34d7b343711471d4",
+   "file": "w/aaf8d55399.ogg"
+  },
+  "h4-zhuang-xiu/7/n": {
+   "hash": "3e1cecb0fbfd54a2bb44e54afba452e27d030ea7",
+   "file": "s/h4-zhuang-xiu-7.ogg"
+  },
+  "h4-zhuang-xiu/7/s": {
+   "hash": "8fc3918da878c5831a3c7a940202f71a7f122e32",
+   "file": "s/h4-zhuang-xiu-7-slow.ogg"
+  },
+  "w/不过": {
+   "hash": "4821faf3371a0ce317d48e047ff68369f1d51435",
+   "file": "w/66093fb76b.ogg"
+  },
+  "w/新家": {
+   "hash": "4ff2a0e886f1096cca7c638452c732265dae75af",
+   "file": "w/a3577b8d2d.ogg"
+  },
+  "w/舒适": {
+   "hash": "613cb5af1cd029e30c0639b660b852a9ac836d92",
+   "file": "w/b97c3bc09e.ogg"
+  },
+  "w/付出": {
+   "hash": "957b51bfdcf0c42af602301bc6e4f13a65ee6724",
+   "file": "w/2f9f991b29.ogg"
+  },
+  "w/值得": {
+   "hash": "b1954719a6774a8d4b292c9c77a1b5786d37cecc",
+   "file": "w/c875605bfd.ogg"
+  },
+  "h4-jian-fei/0/n": {
+   "hash": "51fabc2c1749b04ce2069f56aa347ba72007f098",
+   "file": "s/h4-jian-fei-0.ogg"
+  },
+  "h4-jian-fei/0/s": {
+   "hash": "8361e329592e007cae0cbf9dbc958c26f954b9fb",
+   "file": "s/h4-jian-fei-0-slow.ogg"
+  },
+  "w/去年": {
+   "hash": "384fdd1485412e7f5825d860fb90b2f0da441f13",
+   "file": "w/1fd586b4aa.ogg"
+  },
+  "w/体重": {
+   "hash": "6f3c7b67cfad292ea96daf03dfc71ba1d8ca7078",
+   "file": "w/3193595c29.ogg"
+  },
+  "w/增加": {
+   "hash": "6a9b628c28bd229a05e401d2ef00bb69793b21cf",
+   "file": "w/605806b6fc.ogg"
+  },
+  "w/不少": {
+   "hash": "e93510e9cf90dc9d018c161f664d05f0d136d0aa",
+   "file": "w/44143271c9.ogg"
+  },
+  "h4-jian-fei/1/n": {
+   "hash": "599a840c47d3b492730c344020592c02d670bcd0",
+   "file": "s/h4-jian-fei-1.ogg"
+  },
+  "h4-jian-fei/1/s": {
+   "hash": "cd6715a150dccf8db2a853b766f83558ee8909a3",
+   "file": "s/h4-jian-fei-1-slow.ogg"
+  },
+  "w/提醒": {
+   "hash": "89f246eade61c82c3685805bf2046bc6254805b9",
+   "file": "w/81944e48a3.ogg"
+  },
+  "w/再": {
+   "hash": "1fd34cba6c86d03ac1d0262f41a9fa0a37786535",
+   "file": "w/95fd8be0d9.ogg"
+  },
+  "w/下去": {
+   "hash": "dd29999af774c3db03e14d581bd00af3eef632f8",
+   "file": "w/255d46cea8.ogg"
+  },
+  "h4-jian-fei/2/n": {
+   "hash": "f6a45940748bf8bfb05b0e987726709d4f3eb5b0",
+   "file": "s/h4-jian-fei-2.ogg"
+  },
+  "h4-jian-fei/2/s": {
+   "hash": "393631d785c424592b6ebacaac56ce7129ed261c",
+   "file": "s/h4-jian-fei-2-slow.ogg"
+  },
+  "w/于是": {
+   "hash": "841450e1d69d182bdac5b3e75f78e90f76f5cdb4",
+   "file": "w/74cfd16256.ogg"
+  },
+  "w/决定": {
+   "hash": "490f0398f41c8803231ebee8381b34c691f6da7a",
+   "file": "w/1375012f2d.ogg"
+  },
+  "w/减肥": {
+   "hash": "410b6dec67663fe077ef4c838e18c1e4742c5aff",
+   "file": "w/1c47a87a5c.ogg"
+  },
+  "h4-jian-fei/3/n": {
+   "hash": "b2f87ba69543cc2f4f679da61848be5aee392c5d",
+   "file": "s/h4-jian-fei-3.ogg"
+  },
+  "h4-jian-fei/3/s": {
+   "hash": "de1e8e0939097a9090a3b070ecbf49ed5da24fbb",
+   "file": "s/h4-jian-fei-3-slow.ogg"
+  },
+  "w/跑步": {
+   "hash": "d51b1a47ef8093a3d0193262e424ff189c2b6644",
+   "file": "w/8eb2fcd697.ogg"
+  },
+  "h4-jian-fei/4/n": {
+   "hash": "24eb0dfdce11c4930995c99b8203104ceb31cc51",
+   "file": "s/h4-jian-fei-4.ogg"
+  },
+  "h4-jian-fei/4/s": {
+   "hash": "50160f1aa83d78d16b4ccff55c22c1062914e423",
+   "file": "s/h4-jian-fei-4-slow.ogg"
+  },
+  "w/一点儿": {
+   "hash": "0ba8018e40f72151bdfefac00380cf6e4e8fe1ef",
+   "file": "w/b34e4ca734.ogg"
+  },
+  "w/啤酒": {
+   "hash": "9105910835a66d907c8c73b3dc87c871f8b18974",
+   "file": "w/c738607c0e.ogg"
+  },
+  "h4-jian-fei/5/n": {
+   "hash": "426030ee99347feb3c687698308732cef998bc97",
+   "file": "s/h4-jian-fei-5.ogg"
+  },
+  "h4-jian-fei/5/s": {
+   "hash": "b00f53ad628b8cb2230ed6e56e97ebaa54314f1b",
+   "file": "s/h4-jian-fei-5-slow.ogg"
+  },
+  "w/几乎": {
+   "hash": "2a4d88c3e4cabefec346b3db435f7a131aec9d2d",
+   "file": "w/f6cd076b95.ogg"
+  },
+  "w/继续": {
+   "hash": "f0b80cee6a6aa553747094e487f696cdccb386fd",
+   "file": "w/1fc1afc5c5.ogg"
+  },
+  "h4-jian-fei/6/n": {
+   "hash": "2eb8dabdf0c87d4c0a5586f37e5efeea39892316",
+   "file": "s/h4-jian-fei-6.ogg"
+  },
+  "h4-jian-fei/6/s": {
+   "hash": "1b108ffdec0e72e9243b6cab8c299aa267d3d2ac",
+   "file": "s/h4-jian-fei-6-slow.ogg"
+  },
+  "w/锻炼": {
+   "hash": "e1ac4c7501e37e6aaa5d6c26c639ba269af659ba",
+   "file": "w/a335081153.ogg"
+  },
+  "h4-jian-fei/7/n": {
+   "hash": "7d911c103b5325118d2cff8f9c6cd1774ea67619",
+   "file": "s/h4-jian-fei-7.ogg"
+  },
+  "h4-jian-fei/7/s": {
+   "hash": "6195bf631f717256551341578694b22de891039d",
+   "file": "s/h4-jian-fei-7-slow.ogg"
+  },
+  "w/减少": {
+   "hash": "e8f55c0744235caf7565c86133378cd6f3261de1",
+   "file": "w/fe43f15770.ogg"
+  },
+  "w/公斤": {
+   "hash": "05b3247fdd7f7e949b561036eabfe8b55a104485",
+   "file": "w/5eab133e33.ogg"
+  },
+  "w/精力": {
+   "hash": "93a75b70646dfd250f574aa6c46ffcb56226ca59",
+   "file": "w/3bc40569b4.ogg"
+  },
+  "h4-tong-xue-ju-hui/0/n": {
+   "hash": "bf690cc0b3d1809dcd14487d797a49ef944decaf",
+   "file": "s/h4-tong-xue-ju-hui-0.ogg"
+  },
+  "h4-tong-xue-ju-hui/0/s": {
+   "hash": "4c9eadcc8f4848c56b4af56cc8ee891eb2df997e",
+   "file": "s/h4-tong-xue-ju-hui-0-slow.ogg"
+  },
+  "w/年": {
+   "hash": "3063f0b291e28faa1e937000feedae7cf45d701f",
+   "file": "w/6f14c2641c.ogg"
+  },
+  "w/高中": {
+   "hash": "39b485203ebbfe48a05febdcfdc2adcdf15096f7",
+   "file": "w/53b2aa349a.ogg"
+  },
+  "w/聚会": {
+   "hash": "f98770857a3224d146215d882f913f6f066a3256",
+   "file": "w/c2412754a5.ogg"
+  },
+  "h4-tong-xue-ju-hui/1/n": {
+   "hash": "ce4682956a90641cf538640c85da0ededa0b8311",
+   "file": "s/h4-tong-xue-ju-hui-1.ogg"
+  },
+  "h4-tong-xue-ju-hui/1/s": {
+   "hash": "dd5b26a2d6761199bd338fa05c669498561b05ec",
+   "file": "s/h4-tong-xue-ju-hui-1-slow.ogg"
+  },
+  "w/兴奋": {
+   "hash": "599e1c174f9dca2e7d271d986f7e62b67efb0cc7",
+   "file": "w/09f81f62fd.ogg"
+  },
+  "w/睡着": {
+   "hash": "8f727d49b74029f6e7bce57198e1459a4c407889",
+   "file": "w/9debc18d4d.ogg"
+  },
+  "h4-tong-xue-ju-hui/2/n": {
+   "hash": "f34a45abe9ae6dcbbdb8aa3f992de2d150728f44",
+   "file": "s/h4-tong-xue-ju-hui-2.ogg"
+  },
+  "h4-tong-xue-ju-hui/2/s": {
+   "hash": "fc8f5b20830df3b598ead16bda2da51bd7af0787",
+   "file": "s/h4-tong-xue-ju-hui-2-slow.ogg"
+  },
+  "w/变": {
+   "hash": "2b868dd1098d7c552d3fbf36747e0aa86bcf0ba6",
+   "file": "w/d58a8d8124.ogg"
+  },
+  "w/认": {
+   "hash": "7ca47b15b16f98dda7e12e1d7dabc7e2c6a64313",
+   "file": "w/416342fbf3.ogg"
+  },
+  "w/出来": {
+   "hash": "80ce34c2a9214a5be17d3b5cf7896e63e71f2bf0",
+   "file": "w/b48f5ba684.ogg"
+  },
+  "h4-tong-xue-ju-hui/3/n": {
+   "hash": "776d22b8202935fe34d4e425a1d3f76e1683f45f",
+   "file": "s/h4-tong-xue-ju-hui-3.ogg"
+  },
+  "h4-tong-xue-ju-hui/3/s": {
+   "hash": "702adad93d7cc4f7b6ff9fad02774d182bf5418d",
+   "file": "s/h4-tong-xue-ju-hui-3-slow.ogg"
+  },
+  "w/谈": {
+   "hash": "552f53572baa3f56bc6ec56c285130d775131fd3",
+   "file": "w/dbdd23ffb2.ogg"
+  },
+  "h4-tong-xue-ju-hui/4/n": {
+   "hash": "23a93d05d288ddebb4b4e40a21d166c2849733cd",
+   "file": "s/h4-tong-xue-ju-hui-4.ogg"
+  },
+  "h4-tong-xue-ju-hui/4/s": {
+   "hash": "2b3b905dde28d7b2012db2ff5db3788608bf8638",
+   "file": "s/h4-tong-xue-ju-hui-4-slow.ogg"
+  },
+  "w/有人": {
+   "hash": "1eb3b655d6c954e5cbfebf9be2476e8759da2f9b",
+   "file": "w/95102e68e9.ogg"
+  },
+  "w/拿出": {
+   "hash": "9064333809b3fcc388025c859088c2e9172389b9",
+   "file": "w/ea5deba01e.ogg"
+  },
+  "w/旧": {
+   "hash": "9516b95dec26f3606634968521f5d913fdec7f49",
+   "file": "w/b64ef9bac1.ogg"
+  },
+  "w/哈哈": {
+   "hash": "fab1a87f9b2266a7f4d1afe586c939d23c900346",
+   "file": "w/955b7fbe8a.ogg"
+  },
+  "w/大笑": {
+   "hash": "bf9616b80996274c62f060db2c6dbecb927218fa",
+   "file": "w/6a50f99fc5.ogg"
+  },
+  "h4-tong-xue-ju-hui/5/n": {
+   "hash": "faeb832cbe28cd6239aef3fe28d46f3ccf2ba385",
+   "file": "s/h4-tong-xue-ju-hui-5.ogg"
+  },
+  "h4-tong-xue-ju-hui/5/s": {
+   "hash": "71a843b56871352871667e0d52a5f08cc8814bd7",
+   "file": "s/h4-tong-xue-ju-hui-5-slow.ogg"
+  },
+  "w/怀念": {
+   "hash": "7bb787e2d5bab0d1cbcb8cb553984ff60df8475e",
+   "file": "w/c15ccbec09.ogg"
+  },
+  "w/那时候": {
+   "hash": "3c4fdb9ee4cc1f02dcca58bc1c4272eb41d8de07",
+   "file": "w/e6297ab59f.ogg"
+  },
+  "w/单纯": {
+   "hash": "20caed5cbb938f683a1ce74130c69f17f9cd2cf4",
+   "file": "w/2f698c4483.ogg"
+  },
+  "h4-tong-xue-ju-hui/6/n": {
+   "hash": "9d8688c1387b3e6f19277c20453d9a007d7a6f06",
+   "file": "s/h4-tong-xue-ju-hui-6.ogg"
+  },
+  "h4-tong-xue-ju-hui/6/s": {
+   "hash": "3cd6ac0669cc1c8aef1379fd427a05d69823ebf1",
+   "file": "s/h4-tong-xue-ju-hui-6-slow.ogg"
+  },
+  "w/约好": {
+   "hash": "798f9e662f23e0ad63a8e8726bb4a6149e96f979",
+   "file": "w/c6bafd4f70.ogg"
+  },
+  "w/见": {
+   "hash": "d1e05e7f4ee28e9425edb9ebc532210d06b9c8f6",
+   "file": "w/d65fa821b0.ogg"
+  },
+  "w/面": {
+   "hash": "533087cd14e7750633903d6fd503d4e9cfab20ff",
+   "file": "w/4dfa006d75.ogg"
+  },
+  "h4-gao-tie/0/n": {
+   "hash": "204cfb01a159773d33f72b50a8831e24dad24b25",
+   "file": "s/h4-gao-tie-0.ogg"
+  },
+  "h4-gao-tie/0/s": {
+   "hash": "68e759b2291693fb8dabce94a9718914a44b9bc7",
+   "file": "s/h4-gao-tie-0-slow.ogg"
+  },
+  "w/上海": {
+   "hash": "1b5c62eea44dfae15d4c3df4b968ec5f80cf6f4b",
+   "file": "w/99f1e46974.ogg"
+  },
+  "h4-gao-tie/1/n": {
+   "hash": "c00b4a21b40dea2461b42d8e283f7237e2472fc0",
+   "file": "s/h4-gao-tie-1.ogg"
+  },
+  "h4-gao-tie/1/s": {
+   "hash": "2eeaf35b00ef68074ec658da1079df1442a0c59f",
+   "file": "s/h4-gao-tie-1-slow.ogg"
+  },
+  "w/本来": {
+   "hash": "ee9f07b38d23d0f32eb56f2b3b7087315e43871c",
+   "file": "w/2a2b239748.ogg"
+  },
+  "w/预订": {
+   "hash": "fdcd343d93aa765f8d40322b6ae24d5ec30ac906",
+   "file": "w/11975ab9bb.ogg"
+  },
+  "w/航班": {
+   "hash": "26b486e40fc52fc98947ebf5d32b6e43726c2893",
+   "file": "w/1ae5c3a61d.ogg"
+  },
+  "w/推迟": {
+   "hash": "32dfd97221c299d416afb1fb1df950c85a5e5197",
+   "file": "w/7004918a82.ogg"
+  },
+  "h4-gao-tie/2/n": {
+   "hash": "7bb6c79466e3d2204061aa996bdab126f3a0bc52",
+   "file": "s/h4-gao-tie-2.ogg"
+  },
+  "h4-gao-tie/2/s": {
+   "hash": "5d1b312f69ae3a3a01d7efe74e408b646ab74c6b",
+   "file": "s/h4-gao-tie-2-slow.ogg"
+  },
+  "w/关系": {
+   "hash": "0f16f1e33dd5404a7f56c90ecac55482f19d928a",
+   "file": "w/daf4f2dc0e.ogg"
+  },
+  "w/高铁": {
+   "hash": "a8807e9f573890aacbbdf6d2b5d4f503113a52ee",
+   "file": "w/9c0cd8bd60.ogg"
+  },
+  "h4-gao-tie/3/n": {
+   "hash": "215f6aeea6a3d151d0760c8d8051c53419bf47dc",
+   "file": "s/h4-gao-tie-3.ogg"
+  },
+  "h4-gao-tie/3/s": {
+   "hash": "cb351f014f9c8dcf819766ab25a4a5b161d9357f",
+   "file": "s/h4-gao-tie-3-slow.ogg"
+  },
+  "w/手机": {
+   "hash": "fecec08ba44f5b5ce66770bca6671a119ace0944",
+   "file": "w/9c01ad0911.ogg"
+  },
+  "h4-gao-tie/4/n": {
+   "hash": "a3340d73a1e47d920ef0406619e2815846301c0b",
+   "file": "s/h4-gao-tie-4.ogg"
+  },
+  "h4-gao-tie/4/s": {
+   "hash": "75208b00361616e438112a674ffe83ca503ead1f",
+   "file": "s/h4-gao-tie-4-slow.ogg"
+  },
+  "h4-gao-tie/5/n": {
+   "hash": "e09962d6d821f53b41b23d67b0ac5a13afc6afbc",
+   "file": "s/h4-gao-tie-5.ogg"
+  },
+  "h4-gao-tie/5/s": {
+   "hash": "83b9a1c0934868a858c75e981a9d5d0f533aa9f5",
+   "file": "s/h4-gao-tie-5-slow.ogg"
+  },
+  "w/看着": {
+   "hash": "7e6f4bd0ccd9aef00dd5357e12449bf8ff468a24",
+   "file": "w/cfb80879c6.ogg"
+  },
+  "w/风景": {
+   "hash": "46bb07997ac20dab6439bd9eabe5cf72be198b5e",
+   "file": "w/1f68f47fa2.ogg"
+  },
+  "w/变化": {
+   "hash": "a2e924ab6d9b4639a173f9905d58744327aea603",
+   "file": "w/0713c8939f.ogg"
+  },
+  "h4-gao-tie/6/n": {
+   "hash": "286cc68cb4c501386a2f1e4bdbff84f7c4a95595",
+   "file": "s/h4-gao-tie-6.ogg"
+  },
+  "h4-gao-tie/6/s": {
+   "hash": "e1fd23132c6a9f954a9fdee8c4db6e820ed742b0",
+   "file": "s/h4-gao-tie-6-slow.ogg"
+  },
+  "h4-gao-tie/7/n": {
+   "hash": "473df19877ff4380bafe58354c26607bb0fbcf0a",
+   "file": "s/h4-gao-tie-7.ogg"
+  },
+  "h4-gao-tie/7/s": {
+   "hash": "ce88264212d0904759ca410a2e07c21f334a1532",
+   "file": "s/h4-gao-tie-7-slow.ogg"
+  },
+  "w/下次": {
+   "hash": "fc49722cc511fa79ac43d1ca23ca1ff066250d92",
+   "file": "w/1a348d2155.ogg"
+  },
+  "h4-wang-shang-gou-wu/0/n": {
+   "hash": "217fd7145e8ac1bacd30db234cd29fc73076e21b",
+   "file": "s/h4-wang-shang-gou-wu-0.ogg"
+  },
+  "h4-wang-shang-gou-wu/0/s": {
+   "hash": "bc98a6006bf6a4b04fb47ee7aeb533333a9304eb",
+   "file": "s/h4-wang-shang-gou-wu-0-slow.ogg"
+  },
+  "w/购物": {
+   "hash": "b6601a9d0cfbff0b86342a07fc2c60e480ad48dc",
+   "file": "w/924152f2f2.ogg"
+  },
+  "h4-wang-shang-gou-wu/1/n": {
+   "hash": "7859a24615e5e7de2b435a31d59facb9481c3ae2",
+   "file": "s/h4-wang-shang-gou-wu-1.ogg"
+  },
+  "h4-wang-shang-gou-wu/1/s": {
+   "hash": "89e470b75da86a84c93bda7a58647c14bda3423e",
+   "file": "s/h4-wang-shang-gou-wu-1-slow.ogg"
+  },
+  "w/网站": {
+   "hash": "6bb72a497af0f48953d33f5f5fd4256480545c7b",
+   "file": "w/9155ff656c.ogg"
+  },
+  "w/打折": {
+   "hash": "f72e082a434262c4ac92cb932c418d05f0b12e32",
+   "file": "w/56387f188c.ogg"
+  },
+  "w/件": {
+   "hash": "1e8ed79089fe1d34829f2a649139278d0493ec17",
+   "file": "w/04d7e6fc2c.ogg"
+  },
+  "w/毛衣": {
+   "hash": "2a724acc738e47776c8b6e55616c14d0506a3585",
+   "file": "w/b00f13b755.ogg"
+  },
+  "h4-wang-shang-gou-wu/2/n": {
+   "hash": "f2b7a46e86d5727c4f3e78a4a3e75fb6bb746970",
+   "file": "s/h4-wang-shang-gou-wu-2.ogg"
+  },
+  "h4-wang-shang-gou-wu/2/s": {
+   "hash": "910835e9a9631ff777ddfb3d01762d0dcf74c34a",
+   "file": "s/h4-wang-shang-gou-wu-2-slow.ogg"
+  },
+  "w/快递": {
+   "hash": "50858723cecceda2dac91824582d599a810616b3",
+   "file": "w/e983216c68.ogg"
+  },
+  "w/速度": {
+   "hash": "01fbf20c046d55954a33122f44d8e51eb890634c",
+   "file": "w/f2fdffbb9e.ogg"
+  },
+  "h4-wang-shang-gou-wu/3/n": {
+   "hash": "2debc414e43e138e84f15c64a61a1525e7152c5b",
+   "file": "s/h4-wang-shang-gou-wu-3.ogg"
+  },
+  "h4-wang-shang-gou-wu/3/s": {
+   "hash": "acd023165c99b7929b8596aedd4624cc4bdb4262",
+   "file": "s/h4-wang-shang-gou-wu-3-slow.ogg"
+  },
+  "w/打开": {
+   "hash": "3b0ee07bb05f31eb1da49639e24b63fbb864b974",
+   "file": "w/65fc81e161.ogg"
+  },
+  "w/包裹": {
+   "hash": "c88289d76b01d0f8ab02b26196c40ba180669161",
+   "file": "w/b61651aa21.ogg"
+  },
+  "w/颜色": {
+   "hash": "54302db4449cb309036fa37b6324125ff2f24fb4",
+   "file": "w/8ef4886033.ogg"
+  },
+  "w/一样": {
+   "hash": "cd583f1df5e7e7a6893d5aef4cfca5533a2a6cb7",
+   "file": "w/60d4059cd2.ogg"
+  },
+  "h4-wang-shang-gou-wu/4/n": {
+   "hash": "9b46af700d601bd6081f9cdd610d1bf55fe26e8b",
+   "file": "s/h4-wang-shang-gou-wu-4.ogg"
+  },
+  "h4-wang-shang-gou-wu/4/s": {
+   "hash": "b63be06f6e66dc9527c992e57e75fcb4d12e92e6",
+   "file": "s/h4-wang-shang-gou-wu-4-slow.ogg"
+  },
+  "w/质量": {
+   "hash": "4d33278d53cbe7af9beedc790cfd411ec426b71b",
+   "file": "w/82f516820c.ogg"
+  },
+  "w/摸": {
+   "hash": "23704bbae334463f1e113095dfe6e5a370e76bed",
+   "file": "w/508dfa64c3.ogg"
+  },
+  "w/薄": {
+   "hash": "384a77c84cd5fcbe3278f9fa8f472a896125e1fb",
+   "file": "w/fc04b183b0.ogg"
+  },
+  "h4-wang-shang-gou-wu/5/n": {
+   "hash": "1caab05611586b8e290a907dbc0ebf9e72d4a0b8",
+   "file": "s/h4-wang-shang-gou-wu-5.ogg"
+  },
+  "h4-wang-shang-gou-wu/5/s": {
+   "hash": "26197b5cb4e3e28b1f82f9e8809656d88e4bbfe2",
+   "file": "s/h4-wang-shang-gou-wu-5-slow.ogg"
+  },
+  "w/失望": {
+   "hash": "5e4d429b1d06c425ff412769f28c6574f1b466f7",
+   "file": "w/833e892fa2.ogg"
+  },
+  "w/投诉": {
+   "hash": "7fa2972eea29e6a6aadf61d5fde47711b8061110",
+   "file": "w/de3e19bfac.ogg"
+  },
+  "h4-wang-shang-gou-wu/6/n": {
+   "hash": "d62790216e8db12d97aa17e2eb2cb8cf54f786fb",
+   "file": "s/h4-wang-shang-gou-wu-6.ogg"
+  },
+  "h4-wang-shang-gou-wu/6/s": {
+   "hash": "76cb739cd4ec468b7ad3dc873e52638c42b28c61",
+   "file": "s/h4-wang-shang-gou-wu-6-slow.ogg"
+  },
+  "w/回复": {
+   "hash": "df0286642151144c9a3db6130b5bad96fd554734",
+   "file": "w/ffc7850925.ogg"
+  },
+  "w/而且": {
+   "hash": "a91a95ccc29804ea8f6c12d6c34724ce9f7e3cf4",
+   "file": "w/ca7cc7aa22.ogg"
+  },
+  "w/免费": {
+   "hash": "b5470c9f68bbf7642af4cbff25083b13d9cb7d6d",
+   "file": "w/aa571eee00.ogg"
+  },
+  "w/寄": {
+   "hash": "a91dac15c68acbcca7dd59506a3ca64327eec2c0",
+   "file": "w/a3fd86e865.ogg"
+  },
+  "w/回来": {
+   "hash": "52ca6d2f9bb74bfcace88c74a1253d9ee696673e",
+   "file": "w/7e70076acf.ogg"
+  },
+  "h4-wang-shang-gou-wu/7/n": {
+   "hash": "8166ad467fc5aaeb3a53db5029f7a7fc37356e9a",
+   "file": "s/h4-wang-shang-gou-wu-7.ogg"
+  },
+  "h4-wang-shang-gou-wu/7/s": {
+   "hash": "899632fec92231d8e63cb2dbeb6bcff1944f9693",
+   "file": "s/h4-wang-shang-gou-wu-7-slow.ogg"
+  },
+  "w/正": {
+   "hash": "937217e7049821126ff539de0141cb5e52b65e05",
+   "file": "w/b67ca1194c.ogg"
+  },
+  "w/合适": {
+   "hash": "5b3499f6f55382094e2d86e2082ef28a3ef7309f",
+   "file": "w/e523b6ab39.ogg"
+  },
+  "h4-hui-lao-jia/0/n": {
+   "hash": "ec8f33b5e15c70176d98f39098cf7fb4d27c4b38",
+   "file": "s/h4-hui-lao-jia-0.ogg"
+  },
+  "h4-hui-lao-jia/0/s": {
+   "hash": "c3b844a931d8e1053a651c077dbdc168146ac196",
+   "file": "s/h4-hui-lao-jia-0-slow.ogg"
+  },
+  "w/国庆节": {
+   "hash": "31b955adc6d1ee616eabe6e6bca670753a1968e1",
+   "file": "w/c6d4f77ed9.ogg"
+  },
+  "w/老家": {
+   "hash": "ea2a59dcf8527ab1e5b232f57ea7a2c3264d533a",
+   "file": "w/e40d76bf04.ogg"
+  },
+  "h4-hui-lao-jia/1/n": {
+   "hash": "8bca879599a309515b501704bad0ddbcc5d62c33",
+   "file": "s/h4-hui-lao-jia-1.ogg"
+  },
+  "h4-hui-lao-jia/1/s": {
+   "hash": "525522ad4fbd5b5e4e846ceb0760bd6174228dfa",
+   "file": "s/h4-hui-lao-jia-1-slow.ogg"
+  },
+  "w/离": {
+   "hash": "6c63523c19b6a10679c2ba364982aa1583f8f4f2",
+   "file": "w/ff56e1b3b1.ogg"
+  },
+  "h4-hui-lao-jia/2/n": {
+   "hash": "bfee01b36dad79a28bb586d4f6f17f21c1e74cb0",
+   "file": "s/h4-hui-lao-jia-2.ogg"
+  },
+  "h4-hui-lao-jia/2/s": {
+   "hash": "2237fcdca6d94a6f96c10f51e15c66c03c6aa508",
+   "file": "s/h4-hui-lao-jia-2-slow.ogg"
+  },
+  "w/这里": {
+   "hash": "5d4228975af5d4c2a7d250a2122dc714fd19efd1",
+   "file": "w/668d8b1bb4.ogg"
+  },
+  "w/新鲜": {
+   "hash": "2ef4a0bcc34548144a495d853044ad13f51b0162",
+   "file": "w/467bc8d431.ogg"
+  },
+  "h4-hui-lao-jia/3/n": {
+   "hash": "6c959857f55cd84dff54a3676dad7187a04e7789",
+   "file": "s/h4-hui-lao-jia-3.ogg"
+  },
+  "h4-hui-lao-jia/3/s": {
+   "hash": "9b163127ead6da71ad2fc50087469c72479be4e7",
+   "file": "s/h4-hui-lao-jia-3-slow.ogg"
+  },
+  "w/村子": {
+   "hash": "9c9cbf4ad3b09cc7630c86d87fe1071139caabb1",
+   "file": "w/918c467dab.ogg"
+  },
+  "w/美": {
+   "hash": "881ece356d7f4e38a21f3f0365d12a16d5f5dbc7",
+   "file": "w/88583a5ba0.ogg"
+  },
+  "w/河": {
+   "hash": "5b69f471b71cb3397cf5d7ac2ac9574ff9f396b4",
+   "file": "w/2aa34a2124.ogg"
+  },
+  "w/片": {
+   "hash": "39f63162c3d0eabd36102495c087f6592c765e70",
+   "file": "w/8f603fb51d.ogg"
+  },
+  "w/玉米": {
+   "hash": "653ba11ff71936f2987bc72fb67722277b118573",
+   "file": "w/8531dc2f3f.ogg"
+  },
+  "h4-hui-lao-jia/4/n": {
+   "hash": "a4f6f0cc81f9e1d6267ec6228951d6e6a57dd6cc",
+   "file": "s/h4-hui-lao-jia-4.ogg"
+  },
+  "h4-hui-lao-jia/4/s": {
+   "hash": "bea0e7711a3c86fce441582f9a8a948835c9a435",
+   "file": "s/h4-hui-lao-jia-4-slow.ogg"
+  },
+  "w/棵": {
+   "hash": "ce68e19a9fb2056f26b26169eb7272dcca6673a2",
+   "file": "w/926b2df006.ogg"
+  },
+  "w/老": {
+   "hash": "66e9933fa5b3f1ca9cc7df5d9c46c6af7c104c8e",
+   "file": "w/4b6e3ccb72.ogg"
+  },
+  "w/树": {
+   "hash": "60981bb710e92b53e718344685ca78d16951e277",
+   "file": "w/78039feab9.ogg"
+  },
+  "w/小时候": {
+   "hash": "4ef805c975af0264cb2b864d56ea8613368460ac",
+   "file": "w/e112a37512.ogg"
+  },
+  "w/下面": {
+   "hash": "689bec5a7fec1e0be973a28005fe3b0035c8db8c",
+   "file": "w/430dcbd9fe.ogg"
+  },
+  "h4-hui-lao-jia/5/n": {
+   "hash": "e838a64fc2c48b3e8ab22172f4177ca7999123ba",
+   "file": "s/h4-hui-lao-jia-5.ogg"
+  },
+  "h4-hui-lao-jia/5/s": {
+   "hash": "f56e1eae9a677994ff6c4749781a293bc87b1c26",
+   "file": "s/h4-hui-lao-jia-5-slow.ogg"
+  },
+  "w/亲人": {
+   "hash": "5d48c762a2d83a7cb27aa29a561d6e10380abf9d",
+   "file": "w/cb3eca098f.ogg"
+  },
+  "w/们": {
+   "hash": "5086abe4b577b6c816f85178180de26657d9afb8",
+   "file": "w/91c76e0b5a.ogg"
+  },
+  "w/听说": {
+   "hash": "4b42cb34590f453a27871add4726bd845efd2a3b",
+   "file": "w/2c27a0b056.ogg"
+  },
+  "w/看望": {
+   "hash": "92c85cdb127a9c55e3d8f703be5aa6aaa8d627f5",
+   "file": "w/c6bd1f9fba.ogg"
+  },
+  "w/热闹": {
+   "hash": "42eceb7644d8fa6c8dbe7b6b7423ed210076924f",
+   "file": "w/20d6b43130.ogg"
+  },
+  "h4-hui-lao-jia/6/n": {
+   "hash": "45945d6a6011ce80937f643a41451da91f3961af",
+   "file": "s/h4-hui-lao-jia-6.ogg"
+  },
+  "h4-hui-lao-jia/6/s": {
+   "hash": "dd2f30aa4767d8cc6dbc0758f8d52bf4cc1c7966",
+   "file": "s/h4-hui-lao-jia-6-slow.ogg"
+  },
+  "w/想念": {
+   "hash": "411b0aba7288fd1cfbb7843c0c5d04ba21329d52",
+   "file": "w/d79cf3e29d.ogg"
+  },
+  "w/地方": {
+   "hash": "375159ee0fff1c6cb327a1b4e6799516df59b511",
+   "file": "w/afb1bef444.ogg"
+  },
+  "h4-zhong-zhi-wu/0/n": {
+   "hash": "396b37dbed5fdc99c0e7f6e74c14568ed1222a6b",
+   "file": "s/h4-zhong-zhi-wu-0.ogg"
+  },
+  "h4-zhong-zhi-wu/0/s": {
+   "hash": "379f303046005a5f060e890591e7ec6a7e9ad007",
+   "file": "s/h4-zhong-zhi-wu-0-slow.ogg"
+  },
+  "w/种": {
+   "hash": "5e0354578c00a371eeee1b29b28b8afdc9e17082",
+   "file": "w/f09a897c5c.ogg"
+  },
+  "w/植物": {
+   "hash": "addbc8f586f90805dd067e48b2093d90ad669a54",
+   "file": "w/b3aa8ab320.ogg"
+  },
+  "h4-zhong-zhi-wu/1/n": {
+   "hash": "7e16842613408a90f010866cde011e1df1e9473d",
+   "file": "s/h4-zhong-zhi-wu-1.ogg"
+  },
+  "h4-zhong-zhi-wu/1/s": {
+   "hash": "7175e43d1625e55aad042dfa1013520be0b23296",
+   "file": "s/h4-zhong-zhi-wu-1-slow.ogg"
+  },
+  "w/西红柿": {
+   "hash": "77e9b4d2ebae774a6b1de39537f8c4f6a715a381",
+   "file": "w/179a9cf5b8.ogg"
+  },
+  "w/黄瓜": {
+   "hash": "a4889e2930f5a4381bedfa26b92833a100fa62c0",
+   "file": "w/a4d8e39c59.ogg"
+  },
+  "h4-zhong-zhi-wu/2/n": {
+   "hash": "2d807e06de572247cde51149861e3ef6021a6655",
+   "file": "s/h4-zhong-zhi-wu-2.ogg"
+  },
+  "h4-zhong-zhi-wu/2/s": {
+   "hash": "202ca2980096bfd1728dc520054e6900c381f65c",
+   "file": "s/h4-zhong-zhi-wu-2-slow.ogg"
+  },
+  "w/浇": {
+   "hash": "9097f2eedc09c5c67bf018a1a84ad549aa3fb738",
+   "file": "w/339be8adcb.ogg"
+  },
+  "h4-zhong-zhi-wu/3/n": {
+   "hash": "a785c19e04bbfbb1f04f2335d3d7a2636a0b1ed2",
+   "file": "s/h4-zhong-zhi-wu-3.ogg"
+  },
+  "h4-zhong-zhi-wu/3/s": {
+   "hash": "4930f098a26fa510077d03480bf38b0d94861621",
+   "file": "s/h4-zhong-zhi-wu-3-slow.ogg"
+  },
+  "w/阳光": {
+   "hash": "df3b2355420db1b00c1a88c0bf51fa242c760a5f",
+   "file": "w/d4f18dd7d6.ogg"
+  },
+  "h4-zhong-zhi-wu/4/n": {
+   "hash": "8004a499390a2946c6c09d750a73a6072690ffa9",
+   "file": "s/h4-zhong-zhi-wu-4.ogg"
+  },
+  "h4-zhong-zhi-wu/4/s": {
+   "hash": "abcdf07b21fbcffe2e57ef11b8b355dbd8a989c4",
+   "file": "s/h4-zhong-zhi-wu-4-slow.ogg"
+  },
+  "w/叶子": {
+   "hash": "e4e7d98cee29a428170677f3eb145e0b8a174ea7",
+   "file": "w/9797f151c7.ogg"
+  },
+  "w/黄": {
+   "hash": "579fb4e6f8686f15c24ff09f13ae8b65eb5c7dcf",
+   "file": "w/7720f8ea0a.ogg"
+  },
+  "h4-zhong-zhi-wu/5/n": {
+   "hash": "9030ac1869c6f194133399a496474955f21fd628",
+   "file": "s/h4-zhong-zhi-wu-5.ogg"
+  },
+  "h4-zhong-zhi-wu/5/s": {
+   "hash": "4d91450eeb016ae86deafcfb8e32d24937ee7e77",
+   "file": "s/h4-zhong-zhi-wu-5-slow.ogg"
+  },
+  "w/上网": {
+   "hash": "3fb3dcbd146e8ab7bcdfb02cd856a30f442d3723",
+   "file": "w/359828d949.ogg"
+  },
+  "w/查": {
+   "hash": "dd8cbd54da6ddbd3d29483e64db2167d7e5bef1b",
+   "file": "w/a4f0863f4b.ogg"
+  },
+  "w/资料": {
+   "hash": "a23dcd90478192faaad7518d4742adeada014a39",
+   "file": "w/adfadb319f.ogg"
+  },
+  "w/原来": {
+   "hash": "2051c75a6b65133c46d43ec39642aa44f5635ceb",
+   "file": "w/d2aa1c7739.ogg"
+  },
+  "h4-zhong-zhi-wu/6/n": {
+   "hash": "5fe93cb383bfaf5a098cc0c40dd155510f75564d",
+   "file": "s/h4-zhong-zhi-wu-6.ogg"
+  },
+  "h4-zhong-zhi-wu/6/s": {
+   "hash": "962141b5bae7fef755fbbb095efbd468e59bdaf1",
+   "file": "s/h4-zhong-zhi-wu-6-slow.ogg"
+  },
+  "w/从此": {
+   "hash": "ba9e8e96219ee651de720c17f5c9210f312bb106",
+   "file": "w/c340826811.ogg"
+  },
+  "w/按时": {
+   "hash": "eae524fe0b833610f3c96b031fdc076e803a8a50",
+   "file": "w/2fcf78066d.ogg"
+  },
+  "h4-zhong-zhi-wu/7/n": {
+   "hash": "cd1423dda365c2a59b3c5061d7b1b16c40f93c54",
+   "file": "s/h4-zhong-zhi-wu-7.ogg"
+  },
+  "h4-zhong-zhi-wu/7/s": {
+   "hash": "96970c2fb47e7ab0d7e9c960a088a397c23446b0",
+   "file": "s/h4-zhong-zhi-wu-7-slow.ogg"
+  },
+  "w/夏季": {
+   "hash": "08064fb4c95867a1f9b70144a92a2399ae767b59",
+   "file": "w/76e4fbe256.ogg"
+  },
+  "h4-dang-fan-yi/0/n": {
+   "hash": "e5751c71041dbaf3b0f610878665415b8d487699",
+   "file": "s/h4-dang-fan-yi-0.ogg"
+  },
+  "h4-dang-fan-yi/0/s": {
+   "hash": "7404294a17bc932a5645bfdc7d11b381aa044bdf",
+   "file": "s/h4-dang-fan-yi-0-slow.ogg"
+  },
+  "w/位": {
+   "hash": "736e425147dfe90d050c9143a86852bb76c0ad4c",
+   "file": "w/74c77a8ab0.ogg"
+  },
+  "w/教授": {
+   "hash": "be126635adf2203948f0391bf9b3c21130ed86c4",
+   "file": "w/d4ea62c7f1.ogg"
+  },
+  "w/讲座": {
+   "hash": "dda7755897b47fb168df4524b4ad3c982af21e8b",
+   "file": "w/dfe8a29344.ogg"
+  },
+  "h4-dang-fan-yi/1/n": {
+   "hash": "156fc88d2ce3e19ee19078ca097533d42ab3269f",
+   "file": "s/h4-dang-fan-yi-1.ogg"
+  },
+  "h4-dang-fan-yi/1/s": {
+   "hash": "a86b4a0e4a10fb28fc26e8cf9a15ea71481aa498",
+   "file": "s/h4-dang-fan-yi-1-slow.ogg"
+  },
+  "w/翻译": {
+   "hash": "c9f5e67e78ea111bbe5a31ca2904f39b729062bb",
+   "file": "w/23141370a4.ogg"
+  },
+  "w/介绍": {
+   "hash": "4d9711725f0ce3dd75d62abcb57011a6c8095c9e",
+   "file": "w/45fa4e00db.ogg"
+  },
+  "h4-dang-fan-yi/2/n": {
+   "hash": "a016dd2fdbf70611d8463e0d33516f010f52f084",
+   "file": "s/h4-dang-fan-yi-2.ogg"
+  },
+  "h4-dang-fan-yi/2/s": {
+   "hash": "8f1ddc9fe55fcd7f286c4876b1cc0b1230dfa73c",
+   "file": "s/h4-dang-fan-yi-2-slow.ogg"
+  },
+  "w/从来": {
+   "hash": "3f465ba5206aa0b5579facc9ed7d2ac102d870f1",
+   "file": "w/3737498c0e.ogg"
+  },
+  "h4-dang-fan-yi/3/n": {
+   "hash": "34ea1149ded7f856ae5310d46b6bd247aca3147d",
+   "file": "s/h4-dang-fan-yi-3.ogg"
+  },
+  "h4-dang-fan-yi/3/s": {
+   "hash": "79b900bf77250fef7399d2de31ff9e728c0e6e0f",
+   "file": "s/h4-dang-fan-yi-3-slow.ogg"
+  },
+  "w/准备": {
+   "hash": "885398cdf430755823e48dcab9c1b1af6854a1ee",
+   "file": "w/cc3ce6dfcb.ogg"
+  },
+  "w/专业": {
+   "hash": "afff085a9bb1dbecc0797fb215335158174bd8bf",
+   "file": "w/443b26616a.ogg"
+  },
+  "w/词汇": {
+   "hash": "4eadb8553ac6033ef47d16827a229b96983fa913",
+   "file": "w/f36d707cee.ogg"
+  },
+  "h4-dang-fan-yi/4/n": {
+   "hash": "9558465380c08f2cc5205adafddabe2997d2d975",
+   "file": "s/h4-dang-fan-yi-4.ogg"
+  },
+  "h4-dang-fan-yi/4/s": {
+   "hash": "3b1f6856dfb966212a1e7fb7763047d2d8e78d41",
+   "file": "s/h4-dang-fan-yi-4-slow.ogg"
+  },
+  "w/手": {
+   "hash": "26377a58cbea47a4f6e8142026dcd76f752cce52",
+   "file": "w/c08a56997a.ogg"
+  },
+  "h4-dang-fan-yi/5/n": {
+   "hash": "d3fede6ef2f6bcee2312ae64a8d552cf940e0f25",
+   "file": "s/h4-dang-fan-yi-5.ogg"
+  },
+  "h4-dang-fan-yi/5/s": {
+   "hash": "1ae7a3c8ec1908ae62c7a1d273686c710f0b756d",
+   "file": "s/h4-dang-fan-yi-5-slow.ogg"
+  },
+  "w/开口": {
+   "hash": "ed7ad59786079154d495dada4e6a39e26ab0b627",
+   "file": "w/b4ceae4e49.ogg"
+  },
+  "w/忘": {
+   "hash": "497f68c61ccf50ea0c6381a1fa1ed20df22e203c",
+   "file": "w/178747962b.ogg"
+  },
+  "w/专心": {
+   "hash": "e726da5e96f68a5e29af6c4abeea01b80eb2b424",
+   "file": "w/9a5c3bd801.ogg"
+  },
+  "h4-dang-fan-yi/6/n": {
+   "hash": "32a893cda007b7a302e3af678aad417585bb4acc",
+   "file": "s/h4-dang-fan-yi-6.ogg"
+  },
+  "h4-dang-fan-yi/6/s": {
+   "hash": "e862a2dcb48dfc6ac1e34f109e484a38dcc19877",
+   "file": "s/h4-dang-fan-yi-6-slow.ogg"
+  },
+  "w/结束": {
+   "hash": "d4b8c391d8054cd347031beaf5261471a41b9c7a",
+   "file": "w/76b9880829.ogg"
+  },
+  "w/拉": {
+   "hash": "c8e72c00f698f7a860d9c8c7c802205bc0a36f1c",
+   "file": "w/d6cd1c8761.ogg"
+  },
+  "h4-dang-fan-yi/7/n": {
+   "hash": "4fa327da1f63d292406c4d494175c94555ac2414",
+   "file": "s/h4-dang-fan-yi-7.ogg"
+  },
+  "h4-dang-fan-yi/7/s": {
+   "hash": "4333b885eac2a0c108c4ded81b3333e974c26988",
+   "file": "s/h4-dang-fan-yi-7-slow.ogg"
+  },
+  "w/收获": {
+   "hash": "5e942811b7b3a107ddaa5967f8cefa9899458a14",
+   "file": "w/08b8a9d6d1.ogg"
+  },
+  "h4-chi-hai-xian/0/n": {
+   "hash": "03a96e69981ed42412a697d7b2b876dea8564460",
+   "file": "s/h4-chi-hai-xian-0.ogg"
+  },
+  "h4-chi-hai-xian/0/s": {
+   "hash": "a855767a47c0756236583cb4a3816d293f89b9b6",
+   "file": "s/h4-chi-hai-xian-0-slow.ogg"
+  },
+  "w/海边": {
+   "hash": "dd707fbb523b98656061daa76b60a337d224cdc9",
+   "file": "w/8014e087cd.ogg"
+  },
+  "w/海鲜": {
+   "hash": "a964ec0f3d8a3129f118399fea87b1d220461679",
+   "file": "w/90b321ad85.ogg"
+  },
+  "h4-chi-hai-xian/1/n": {
+   "hash": "138e50ccfd7e89f81509787eba867d3d06cc3835",
+   "file": "s/h4-chi-hai-xian-1.ogg"
+  },
+  "h4-chi-hai-xian/1/s": {
+   "hash": "13bf295365b19716cfee87f7468691db695371d7",
+   "file": "s/h4-chi-hai-xian-1-slow.ogg"
+  },
+  "w/饭馆": {
+   "hash": "44d51cc8dfa9c4ed8e51f52abaae06655634eff8",
+   "file": "w/d65c028d99.ogg"
+  },
+  "w/放着": {
+   "hash": "b4e6c6313a9edd5ba2a891cf70d35b7719e9f8c3",
+   "file": "w/c04126c50c.ogg"
+  },
+  "w/箱子": {
+   "hash": "e40bbf0f67b8cbc1b22910d6f0cb4fbc4aeb59b0",
+   "file": "w/41a1632f04.ogg"
+  },
+  "w/里面": {
+   "hash": "19a7396444a9a78744b659d4b69853c8c7098fb4",
+   "file": "w/39bbac3bb4.ogg"
+  },
+  "w/活": {
+   "hash": "20991cb6b09547297ff39ee2af3b14c686a4f4cf",
+   "file": "w/f3e7a5b215.ogg"
+  },
+  "w/鱼": {
+   "hash": "a68376f3c2c4aeed8742e2e1d6130372bdc20aba",
+   "file": "w/92468fdf7c.ogg"
+  },
+  "w/虾": {
+   "hash": "9c28f171b9cfa235430742092a15cbc91157b866",
+   "file": "w/5a58895213.ogg"
+  },
+  "h4-chi-hai-xian/2/n": {
+   "hash": "d0be97558b468b6af93653a08a13156b9481c614",
+   "file": "s/h4-chi-hai-xian-2.ogg"
+  },
+  "h4-chi-hai-xian/2/s": {
+   "hash": "4e15c04895a6126d9e11a6886551274a884bd2fd",
+   "file": "s/h4-chi-hai-xian-2-slow.ogg"
+  },
+  "w/服务员": {
+   "hash": "bdba9f0cf4f87427a85b0dfebac05271d70b0d58",
+   "file": "w/c31abccbf3.ogg"
+  },
+  "w/上来": {
+   "hash": "ca1d7833ce3cc6c5ccbd826a9acfa9d77d2be397",
+   "file": "w/403b249574.ogg"
+  },
+  "h4-chi-hai-xian/3/n": {
+   "hash": "1ffd1899c3c18d57f8fd8df50e563859950ee938",
+   "file": "s/h4-chi-hai-xian-3.ogg"
+  },
+  "h4-chi-hai-xian/3/s": {
+   "hash": "9cb48e51596354c6369de5da99a75671cbb2c275",
+   "file": "s/h4-chi-hai-xian-3-slow.ogg"
+  },
+  "w/套餐": {
+   "hash": "6a72645eef64744fd6a073137549b990d814f9fe",
+   "file": "w/444903bb98.ogg"
+  },
+  "w/价格": {
+   "hash": "a314618187fa9c7e7a1645e99b102dcd8db02dce",
+   "file": "w/b70c2d28a1.ogg"
+  },
+  "h4-chi-hai-xian/4/n": {
+   "hash": "1afa2097aa3aa1c6c9f64bd624f0b479148da0d6",
+   "file": "s/h4-chi-hai-xian-4.ogg"
+  },
+  "h4-chi-hai-xian/4/s": {
+   "hash": "745b86a044692c6c001d6f8f35545e9edc266aae",
+   "file": "s/h4-chi-hai-xian-4-slow.ogg"
+  },
+  "w/辣": {
+   "hash": "a116c1b5a1f95f7b7ca20c74c7d44fc20b8f4360",
+   "file": "w/e50be909f3.ogg"
+  },
+  "w/厨房": {
+   "hash": "759415955e055f4287f0e375835f52cde9184ee2",
+   "file": "w/f21473ea12.ogg"
+  },
+  "h4-chi-hai-xian/5/n": {
+   "hash": "09eafd50f86255199719f3ac679e1d055477d3ee",
+   "file": "s/h4-chi-hai-xian-5.ogg"
+  },
+  "h4-chi-hai-xian/5/s": {
+   "hash": "ee49f80f576bb566c1978306a63e459099db6b55",
+   "file": "s/h4-chi-hai-xian-5-slow.ogg"
+  },
+  "w/咸": {
+   "hash": "24e084f4c58c6b88a241c21d4d4ceeeb27fa4f47",
+   "file": "w/71800dec90.ogg"
+  },
+  "w/味道": {
+   "hash": "c77a98a1aed9be7c1f6c053938b4e8858e7cf6d1",
+   "file": "w/dfb96efbf1.ogg"
+  },
+  "w/极": {
+   "hash": "e11501e4eee96f6dde4337b7b60a0324c13ca11c",
+   "file": "w/80bc8b0fa7.ogg"
+  },
+  "h4-chi-hai-xian/6/n": {
+   "hash": "77890a6d1b951fef234adbdc2292743179ace66e",
+   "file": "s/h4-chi-hai-xian-6.ogg"
+  },
+  "h4-chi-hai-xian/6/s": {
+   "hash": "37ee898badd3155849b865309e9cdac073a60b10",
+   "file": "s/h4-chi-hai-xian-6-slow.ogg"
+  }
+ }
+}

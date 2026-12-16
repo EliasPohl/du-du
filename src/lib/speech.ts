@@ -2,6 +2,7 @@ import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
 import * as Speech from 'expo-speech';
 
 import { SENTENCE_AUDIO, WORD_AUDIO } from './audio-index';
+import { getState } from './store';
 
 const LANG = 'zh-CN';
 /** Tempo, mit dem die langsame Aufnahme erzeugt wurde (tools/audio/voice.json, slowSpeed). */
@@ -74,19 +75,18 @@ export function speakSentence(
   opts: { slow?: boolean; slowRate?: number; onDone?: () => void } = {},
 ) {
   const slowRate = opts.slowRate ?? 0.7;
-  const a = SENTENCE_AUDIO[`${textId}/${index}`];
+  const a = SENTENCE_AUDIO[getState().settings.voice]?.[`${textId}/${index}`];
   if (a && playAsset(opts.slow ? a.s : a.n, opts.slow ? slowPlaybackRate(slowRate) : 1, opts.onDone)) return;
   speak(plain, { rate: opts.slow ? slowRate : 0.95, onDone: opts.onDone });
 }
 
 /** Liest ein einzelnes Wort: Aufnahme, wenn das Wort in einem Text vorkommt, sonst die Gerätestimme. */
 export function speakWord(hanzi: string, onDone?: () => void) {
-  const a = WORD_AUDIO[hanzi];
+  const a = WORD_AUDIO[getState().settings.voice]?.[hanzi];
   if (a !== undefined && playAsset(a, 1, onDone)) return;
   speak(hanzi, { rate: 0.7, onDone });
 }
 
-export const hasRecording = (hanzi: string) => WORD_AUDIO[hanzi] !== undefined;
 
 /** Hält jede Wiedergabe an. Rückrufe laufen danach nicht mehr. */
 export function stopSpeaking() {

@@ -23,3 +23,5 @@ Neueste oben. Format: Datum · Entscheidung · Warum · Status · Verweis.
 | 16.12.2026 | Song-Schrift für Zeichen, Siegel als Fortschritt, Stempel beim Abschluss | Charakter aus der Sache statt Baukasten-Look | angenommen | [ADR 0004](../docs/adr/0004-gestaltung.md) |
 | 16.12.2026 | Flächen statt Ränder, flache Knöpfe, Filter in Tusche, gleitende Auswahl | Material 3, ruhiger, weniger Baukasten-Look | angenommen | [ADR 0004](../docs/adr/0004-gestaltung.md) |
 | 16.12.2026 | Vorlese-Stimme als mitgelieferte Aufnahmen (Kokoro, Stimme 57), Handy-Stimme nur als Rückfall | natürlich, gleich auf jedem Gerät, offline, kostenlos | angenommen | [ADR 0005](../docs/adr/0005-vorlese-stimme.md) |
+| 16.12.2026 | Zweite Stimme (Mann, 60) zur Wahl, Audio als Opus | Wunsch Elias; Opus halbiert die Größe | angenommen | [ADR 0005](../docs/adr/0005-vorlese-stimme.md) |
+| 16.12.2026 | APK nur mit ARM-Bibliotheken (armeabi-v7a, arm64-v8a), gepackt (`useLegacyPackaging`) | 112 MB, davon 53 MB nur für Emulatoren; ohne Play Store gibt es keine Aufteilung je Gerät | angenommen | [ADR 0001](../docs/adr/0001-expo-und-apk.md) |

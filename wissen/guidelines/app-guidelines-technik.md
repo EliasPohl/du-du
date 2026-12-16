@@ -67,6 +67,14 @@ sofort repariert, nie abgeschaltet. (Allgemein)
   **Belegt:** expo.dev/blog/best-practices-for-reducing-lag-in-expo-apps
 - Ziele vorher festlegen: Kaltstart (Vermutung als Richtwert: unter 2 s auf einem Mittelklasse-Handy), keine
   sichtbaren Ruckler, App-Größe. Messen mit Android-Studio-Profiler bzw. Perfetto. (Allgemein)
+- **Schwache und ältere Handys sind der Maßstab (Elias, 16.12.2026):** Die App soll später jeder laden können und
+  auf jedem üblichen Android-Handy flüssig laufen, ohne es auszulasten. Zielgerät: einfaches Handy mit 2 GB RAM,
+  etwa fünf Jahre alt, 32- oder 64-Bit-ARM. Daraus folgt: keine Rechenmodelle auf dem Gerät (Stimme vorab
+  aufgenommen, Spracherkennung vom System), Listen virtualisiert, Daten vorab gebaut statt zur Laufzeit berechnet,
+  Animationen nur über Reanimated auf dem UI-Thread. (Vermutung, bis auf echtem Gerät gemessen)
+- **Budgets, automatisch geprüft:** APK-Download höchstens 60 MB (Workflow „APK-Größe messen“), JS-Bundle (Hermes-Bytecode) höchstens
+  7 MB (Stand 16.12.2026: 6,2 MB; Bytecode wird vom Handy direkt eingeblendet, nicht geparst), Startseite und Wortliste mit sechsfach gedrosselter CPU in höchstens 3 s bedienbar (Playwright-Test
+  `e2e/leistung.spec.ts`). Ein Budget wird nur mit Begründung im PR angehoben. (Allgemein)
 - **Qualitätsgrenzen von Google Play (Android vitals):** Absturzrate höchstens 1,09 %, ANR-Rate (App reagiert
   nicht) höchstens 0,47 % der täglichen Nutzer, je Gerätemodell 8 %. Darüber sinkt die Sichtbarkeit im Store.
   **Belegt:** developer.android.com/google/play/vitals. Eigenes Ziel: deutlich darunter, praktisch null.

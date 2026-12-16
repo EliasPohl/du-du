@@ -46,6 +46,7 @@ Liste gehört als Checkliste in die PR-Vorlage. Begründungen auf [app-guideline
 - [ ] Für jeden behobenen Fehler ein Test, der ihn vorher gefangen hätte.
 - [ ] Im Release-Build auf einem echten Gerät geprüft, nicht nur im Entwicklungsmodus oder Web.
 - [ ] Flüssig: keine sichtbaren Ruckler beim Scrollen und bei Animationen; Startzeit nicht schlechter als vorher.
+- [ ] Schwache Handys: Leistungstest mit gedrosselter CPU grün, JS-Bundle und APK im Budget ([Technik](app-guidelines-technik.md#performance-budget)); keine neue Rechenlast auf dem Gerät ohne Messung.
 - [ ] Keine `console.log`-Reste, keine toten Dateien, keine auskommentierten Blöcke.
 - [ ] Neue Pakete begründet (gepflegt, Lizenz passt, mit der SDK-Version verträglich).
 

@@ -113,8 +113,20 @@ test('Vorlesen nutzt die mitgelieferte Aufnahme', async ({ page }) => {
   const errors = watchErrors(page);
   await onboard(page);
   await page.goto('/lesson/h1-wang-jia');
-  const audio = page.waitForRequest((r) => /\.m4a(\?|$)/.test(r.url()));
+  const audio = page.waitForRequest((r) => /\.ogg(\?|$)/.test(r.url()));
   await page.getByRole('button', { name: 'Satz 1 anhören' }).click();
-  expect((await audio).url()).toMatch(/h1-wang-jia-0/);
+  expect((await audio).url()).toMatch(/audio\/f\/.*h1-wang-jia-0/);
+  expect(errors).toEqual([]);
+});
+
+test('Stimme lässt sich wechseln und spielt eine Probe', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page);
+  await page.goto('/me');
+  const audio = page.waitForRequest((r) => /audio\/m\/.*h1-wang-jia-0/.test(r.url()));
+  await page.getByRole('radio', { name: 'Mann' }).click();
+  await audio;
+  await page.reload();
+  await expect(page.getByRole('radio', { name: 'Mann' })).toBeChecked();
   expect(errors).toEqual([]);
 });

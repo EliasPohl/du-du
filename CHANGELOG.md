@@ -6,6 +6,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 ## Unveröffentlicht
 
 ### Neu
+- **Stimme wählen:** In den Einstellungen gibt es jetzt eine Frauen- und eine Männerstimme. Beim Wechseln hörst du gleich eine Probe. (ADR 0005)
 - **Lesen nach Stufe:** HSK-Stufe wählen, passender Text der Serie „Familie Wang“, Pinyin in drei Stufen, Vorlesen langsam oder normal, Wort antippen für Bedeutung. (ADR 0002)
 - **Nachsprechen:** Satz sprechen, Bewertung pro Silbe mit freundlicher Rückmeldung, eigene Aufnahme anhören, kleines Quiz am Ende. (ADR 0003)
 - **Wörter:** 5.363 HSK-Wörter mit deutscher Bedeutung, nach Stufe und 14 Themen, Suche und Merken.
@@ -13,6 +14,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Icon und Startbildschirm:** rotes Siegel mit 读. (ADR 0004)
 
 ### Geändert
+- **Deutlich kleinere App:** Die APK enthält nur noch, was echte Handys brauchen, und die Aufnahmen sind platzsparender gespeichert (Opus). Erwartet: etwa 50 statt 112 MB.
 - **Natürliche Vorlese-Stimme:** Alle Sätze und Wörter der Texte sind jetzt mit einer ruhigen, natürlichen Stimme aufgenommen, normal und langsam, und klingen auf jedem Handy gleich, auch ohne Internet. Schwierige Zeichen wie 种 oder 长 werden richtig gelesen. Wörter, die in keinem Text vorkommen, liest weiter die Stimme des Handys. (ADR 0005)
 - **HSK 4:** 10 neue Texte der Familie Wang (Vorstellungsgespräch, Renovieren, Abnehmen, Klassentreffen, Schnellzug, Online-Shopping, Heimatbesuch, Gemüsegarten, Dolmetschen, Meeresfrüchte), jeweils mit Quiz.
 - **Ruhigere, glattere Oberfläche:** Ränder um Karten, Chips und Felder ersetzt durch ruhige Flächen, flache Knöpfe ohne Unterkante, gewählte Filter dunkel statt rot, Auswahl gleitet sanft, Tab-Leiste mit weicher Markierung hinter dem Zeichen. Die Lektion hat eine einzeilige Leiste für Pinyin, Deutsch und Langsam. Die HSK-Stufe wählst du in einer Zeile, das Mikrofon ist ein voller roter Knopf. Dunkelmodus mit kräftigerem Rot.
@@ -21,6 +23,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Screenreader:** Auswahlfelder (z. B. HSK-Stufe, Stimme) sagen jetzt, welche Option gewählt ist.
 - **Doppeltes Siegel bei HSK 3:** „Erkältung“ hatte dasselbe Siegel wie ein anderer Text, jetzt 冷.
 - **„Zur Startseite“ nach einer Lektion** tat nichts, wenn das Nachsprechen direkt geöffnet wurde. Jetzt geht es immer zur Startseite.
 - **Falsche Aussprache in der Wörterliste:** Rund 300 Wörter zeigten eine seltene Lesart oder einen Ortsnamen, z. B. 读 „dòu“ statt „dú“, 听 „yǐn“ statt „tīng“, 成功 als Ortsname statt „Erfolg“. Jetzt wird die übliche Lesart gewählt.
@@ -28,6 +31,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- Workflow „APK-Größe messen“: lädt die neueste APK von EAS und zeigt die Aufteilung.
 - `tools/audio/`: Aufnahmen erzeugen (Kokoro über sherpa-onnx), Lesart aus unserem Pinyin erzwingen, Gegenprüfung per Spracherkennung. `tools/check-audio.mjs` in content:check.
 - Lesart im Quelltext erzwingbar (`种|zhòng`), Test gegen Reste von `|` in den Daten; Test, dass Siegel je Stufe verschieden sind.
 - **Schrift für Schriftzeichen** auf die 1.811 Zeichen der App verkleinert (je Stärke rund 690 KB statt 14,8 MB). `tools/check-font.mjs` in `content:check` meldet fehlende Zeichen. Neuer E2E-Test für den Siegel-Ablauf.

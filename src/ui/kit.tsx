@@ -20,15 +20,18 @@ export function Icon({ name, size = 24, color }: { name: IconName; size?: number
 const APressable = Animated.createAnimatedComponent(Pressable);
 
 /** Drückbare Fläche, die beim Drücken leicht federt und Haptik gibt. */
-export function PressableScale({ children, onPress, onLongPress, style, disabled, label, role = 'button', testID }: {
+export function PressableScale({ children, onPress, onLongPress, style, disabled, label, role = 'button', testID, checked }: {
   children: ReactNode; onPress?: () => void; onLongPress?: () => void; style?: StyleProp<ViewStyle>;
   disabled?: boolean; label?: string; role?: 'button' | 'link' | 'tab' | 'radio' | 'checkbox'; testID?: string;
+  /** Für Auswahlfelder: Screenreader sagen „ausgewählt“. */
+  checked?: boolean;
 }) {
   const s = useSharedValue(1);
   const anim = useAnimatedStyle(() => ({ transform: [{ scale: s.get() }], opacity: 0.82 + 0.18 * Math.min(1, (s.get() - 0.96) / 0.04) }));
   return (
     <APressable
       accessibilityRole={role} accessibilityLabel={label} testID={testID}
+      aria-checked={checked} aria-disabled={disabled}
       disabled={disabled}
       onPressIn={() => { s.set(withSpring(0.96, { damping: 20, stiffness: 420 })); }}
       onPressOut={() => { s.set(withSpring(1, { damping: 14, stiffness: 300 })); }}
@@ -175,7 +178,7 @@ export function Segmented<V extends string | number>({ options, value, onChange 
       {options.map((o) => {
         const on = o.value === value;
         return (
-          <PressableScale key={String(o.value)} role="radio" label={o.a11y ?? o.label} onPress={() => onChange(o.value)}
+          <PressableScale key={String(o.value)} role="radio" checked={on} label={o.a11y ?? o.label} onPress={() => onChange(o.value)}
             style={{ flex: 1, minHeight: touch.min, alignItems: 'center', justifyContent: 'center' }}>
             <Text style={{ fontFamily: font[on ? 700 : 600], fontSize: 16, color: on ? c.ink : c.soft }}>{o.label}</Text>
           </PressableScale>

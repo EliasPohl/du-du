@@ -5,7 +5,8 @@ Aufruf (aus dem Repo-Ordner):
   python3 tools/audio/make-audio.py            # nur Neues oder Geändertes
   python3 tools/audio/make-audio.py --verify   # zusätzlich per Spracherkennung gegenprüfen
 
-Ergebnis: assets/audio/**.m4a, assets/audio/manifest.json und src/lib/audio-index.ts.
+Ergebnis: assets/audio/<stimme>/**.ogg (Opus), assets/audio/<stimme>/manifest.json und src/lib/audio-index.ts.
+Eine Stimme allein: --voice f (zwei Prozesse parallel sind etwas schneller).
 Ob alles aktuell ist, prüft tools/check-audio.mjs (läuft in content:check, ohne Modelle).
 """
 import argparse
@@ -31,32 +32,32 @@ KOKORO = os.path.join(MODELS, 'kokoro-multi-lang-v1_1') + '/'
 ASR = os.path.join(MODELS, 'sherpa-onnx-paraformer-zh-int8-2025-10-07') + '/'
 CONF = json.load(open(os.path.join(os.path.dirname(__file__), 'voice.json'), encoding='utf8'))
 OUT = os.path.join(ROOT, 'assets', 'audio')
-MANIFEST = os.path.join(OUT, 'manifest.json')
 INDEX = os.path.join(ROOT, 'src', 'lib', 'audio-index.ts')
 
 
-def item_hash(words, speed):
-    s = json.dumps([CONF['version'], CONF['voice'], speed, words], ensure_ascii=False, separators=(',', ':'))
+def item_hash(sid, words, speed):
+    s = json.dumps([CONF['version'], CONF['codec'], CONF['bitrate'], sid, speed, words], ensure_ascii=False,
+                   separators=(',', ':'))
     return hashlib.sha1(s.encode('utf8')).hexdigest()
 
 
-def items():
+def items(voice):
     texts = json.load(open(os.path.join(ROOT, 'assets', 'data', 'texts.json'), encoding='utf8'))['texts']
     out, seen = [], set()
     for t in texts:
         for i, s in enumerate(t['sentences']):
             words = [[w['w'], w.get('p', '')] for w in s['words']]
             for kind, speed in (('n', CONF['speed']), ('s', CONF['slowSpeed'])):
-                out.append({'key': f"{t['id']}/{i}/{kind}", 'file': f"s/{t['id']}-{i}{'-slow' if kind == 's' else ''}.m4a",
+                out.append({'key': f"{t['id']}/{i}/{kind}", 'file': f"s/{t['id']}-{i}{'-slow' if kind == 's' else ''}.ogg",
                             'words': words, 'speed': speed})
             for w in s['words']:
                 if w.get('p') and w['w'] not in seen:
                     seen.add(w['w'])
                     h = hashlib.sha1(w['w'].encode('utf8')).hexdigest()[:10]
-                    out.append({'key': f"w/{w['w']}", 'file': f'w/{h}.m4a', 'words': [[w['w'], w['p']]],
+                    out.append({'key': f"w/{w['w']}", 'file': f'w/{h}.ogg', 'words': [[w['w'], w['p']]],
                                 'speed': CONF['wordSpeed']})
     for it in out:
-        it['hash'] = item_hash(it['words'], it['speed'])
+        it['hash'] = item_hash(voice['sid'], it['words'], it['speed'])
     return out
 
 
@@ -83,15 +84,15 @@ class Engine:
                 model=KOKORO + 'model.onnx', voices=KOKORO + 'voices.bin', tokens=KOKORO + 'tokens.txt',
                 data_dir=KOKORO + 'espeak-ng-data', dict_dir=KOKORO + 'dict',
                 lexicon=KOKORO + 'lexicon-us-en.txt,' + lexfile)
-            cfg = sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(kokoro=m, num_threads=4))
+            cfg = sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(kokoro=m, num_threads=THREADS))
             if len(self.cache) > 4:
                 self.cache.pop(next(iter(self.cache)))
             self.cache[key] = sherpa_onnx.OfflineTts(cfg)
         return self.cache[key]
 
-    def render(self, words, speed, path):
+    def render(self, sid, words, speed, path):
         txt, ov = overrides(words, self.lex, self.pmap)
-        a = self.tts(ov).generate(txt, sid=CONF['sid'], speed=float(speed))
+        a = self.tts(ov).generate(txt, sid=sid, speed=float(speed))
         x = np.asarray(a.samples, dtype=np.float32)
         loud = np.flatnonzero(np.abs(x) > 0.01)
         pad = int(0.08 * a.sample_rate)
@@ -102,13 +103,13 @@ class Engine:
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with tempfile.NamedTemporaryFile(suffix='.wav') as w:
             sf.write(w.name, x, a.sample_rate)
-            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', w.name, '-ac', '1', '-ar', '24000',
-                            '-c:a', 'aac', '-b:a', CONF['bitrate'], '-movflags', '+faststart', '-map_metadata', '-1',
+            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', w.name, '-ac', '1', '-c:a', 'libopus',
+                            '-b:a', CONF['bitrate'], '-application', 'voip', '-map_metadata', '-1',
                             '-fflags', '+bitexact', '-flags:a', '+bitexact', path], check=True)
         return txt, ov
 
 
-def verify(entries):
+def verify(vid, entries):
     r = sherpa_onnx.OfflineRecognizer.from_paraformer(paraformer=ASR + 'model.int8.onnx', tokens=ASR + 'tokens.txt',
                                                       num_threads=4)
     def norm(s):
@@ -117,7 +118,7 @@ def verify(entries):
     for it in entries:
         if not it['key'].endswith('/n'):
             continue
-        out = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', os.path.join(OUT, it['file']), '-f', 'f32le',
+        out = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', os.path.join(OUT, vid, it['file']), '-f', 'f32le',
                               '-ac', '1', '-ar', '16000', '-'], check=True, capture_output=True).stdout
         st = r.create_stream()
         st.accept_waveform(16000, np.frombuffer(out, dtype=np.float32))
@@ -128,63 +129,96 @@ def verify(entries):
         if err > 0.12:
             bad.append((it['key'], round(err, 2), want, got))
     for b in bad:
-        print('PRÜFEN', *b)
+        print('PRÜFEN', vid, *b)
     print(f'Spracherkennung: {len(bad)} auffällige Sätze')
 
 
-def write_index(entries):
-    lines = ['// Automatisch erzeugt von tools/audio/make-audio.py. Nicht von Hand ändern.', '',
-             'export const SENTENCE_AUDIO: Record<string, { n: number; s: number }> = {']
-    sent = {}
-    for it in entries:
-        if it['key'].startswith('w/'):
-            continue
-        tid, i, kind = it['key'].split('/')
-        sent.setdefault(f'{tid}/{i}', {})[kind] = it['file']
-    for k, v in sent.items():
-        lines.append(f"  '{k}': {{ n: require('../../assets/audio/{v['n']}'), s: require('../../assets/audio/{v['s']}') }},")
-    lines += ['};', '', 'export const WORD_AUDIO: Record<string, number> = {']
-    for it in entries:
-        if it['key'].startswith('w/'):
-            lines.append(f"  '{it['key'][2:]}': require('../../assets/audio/{it['file']}'),")
+def write_index():
+    lines = ['// Automatisch erzeugt von tools/audio/make-audio.py. Nicht von Hand ändern.',
+             '/* eslint-disable @typescript-eslint/no-require-imports */', '',
+             'export type VoiceId = ' + ' | '.join(f"'{v['id']}'" for v in CONF['voices']) + ';',
+             'export const VOICES: { id: VoiceId; label: string }[] = [',
+             *[f"  {{ id: '{v['id']}', label: '{v['label']}' }}," for v in CONF['voices']], '];', '',
+             'export const SENTENCE_AUDIO: Record<VoiceId, Record<string, { n: number; s: number }>> = {']
+    words = []
+    for v in CONF['voices']:
+        entries = items(v)
+        lines.append(f"  {v['id']}: {{")
+        sent = {}
+        for it in entries:
+            if it['key'].startswith('w/'):
+                continue
+            tid, i, kind = it['key'].split('/')
+            sent.setdefault(f'{tid}/{i}', {})[kind] = it['file']
+        for k, f in sent.items():
+            base = f"../../assets/audio/{v['id']}/"
+            lines.append(f"    '{k}': {{ n: require('{base}{f['n']}'), s: require('{base}{f['s']}') }},")
+        lines.append('  },')
+        words.append((v['id'], [it for it in entries if it['key'].startswith('w/')]))
+    lines += ['};', '', 'export const WORD_AUDIO: Record<VoiceId, Record<string, number>> = {']
+    for vid, ws in words:
+        lines.append(f'  {vid}: {{')
+        for it in ws:
+            lines.append(f"    '{it['key'][2:]}': require('../../assets/audio/{vid}/{it['file']}'),")
+        lines.append('  },')
     lines += ['};', '']
     open(INDEX, 'w', encoding='utf8').write('\n'.join(lines))
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--verify', action='store_true')
-    ap.add_argument('--all', action='store_true', help='alles neu erzeugen')
-    args = ap.parse_args()
-    old = json.load(open(MANIFEST, encoding='utf8'))['items'] if os.path.exists(MANIFEST) else {}
-    entries = items()
+def run_voice(v, args):
+    vdir = os.path.join(OUT, v['id'])
+    mpath = os.path.join(vdir, 'manifest.json')
+    old = json.load(open(mpath, encoding='utf8'))['items'] if os.path.exists(mpath) else {}
+    entries = items(v)
     todo = [it for it in entries if args.all or old.get(it['key'], {}).get('hash') != it['hash']
-            or not os.path.exists(os.path.join(OUT, it['file']))]
-    print(f'{len(entries)} Aufnahmen, {len(todo)} neu zu erzeugen')
+            or not os.path.exists(os.path.join(vdir, it['file']))]
+    print(f"Stimme {v['id']} ({v['label']}): {len(entries)} Aufnahmen, {len(todo)} neu zu erzeugen", flush=True)
     eng = Engine() if todo else None
     forced = {}
     for n, it in enumerate(todo, 1):
-        _, ov = eng.render(it['words'], it['speed'], os.path.join(OUT, it['file']))
+        _, ov = eng.render(v['sid'], it['words'], it['speed'], os.path.join(vdir, it['file']))
         if ov:
             forced[it['key']] = ov
         if n % 50 == 0:
-            print(f'  {n}/{len(todo)}', flush=True)
+            print(f"  {v['id']} {n}/{len(todo)}", flush=True)
     keep = {it['file'] for it in entries}
     for sub in ('s', 'w'):
-        d = os.path.join(OUT, sub)
+        d = os.path.join(vdir, sub)
         for f in (os.listdir(d) if os.path.isdir(d) else []):
             if f'{sub}/{f}' not in keep:
                 os.remove(os.path.join(d, f))
-    manifest = {'voice': CONF, 'items': {it['key']: {'hash': it['hash'], 'file': it['file']} for it in entries}}
-    with open(MANIFEST, 'w', encoding='utf8') as f:
-        json.dump(manifest, f, ensure_ascii=False, indent=1)
+    os.makedirs(vdir, exist_ok=True)
+    with open(mpath, 'w', encoding='utf8') as f:
+        json.dump({'sid': v['sid'], 'items': {it['key']: {'hash': it['hash'], 'file': it['file']} for it in entries}},
+                  f, ensure_ascii=False, indent=1)
         f.write('\n')
-    write_index(entries)
     for k, ov in forced.items():
-        print('Lesart erzwungen', k, {w: ' '.join(p) for w, p in ov.items()})
+        print('Lesart erzwungen', v['id'], k, {w: ' '.join(p) for w, p in ov.items()})
     if args.verify:
-        verify(entries)
+        verify(v['id'], entries)
 
+
+def main():
+    global THREADS
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--verify', action='store_true')
+    ap.add_argument('--all', action='store_true', help='alles neu erzeugen')
+    ap.add_argument('--voice', help='nur diese Stimme (id aus voice.json)')
+    ap.add_argument('--threads', type=int, default=4)
+    args = ap.parse_args()
+    THREADS = args.threads
+    ids = {v['id'] for v in CONF['voices']}
+    for f in os.listdir(OUT) if os.path.isdir(OUT) else []:  # Reste alter Formate und Stimmen
+        p = os.path.join(OUT, f)
+        if f not in ids and not args.voice:
+            subprocess.run(['rm', '-rf', p], check=True)
+    for v in CONF['voices']:
+        if not args.voice or v['id'] == args.voice:
+            run_voice(v, args)
+    write_index()
+
+
+THREADS = 4
 
 if __name__ == '__main__':
     main()
