@@ -65,7 +65,7 @@ export default function Words() {
         initialNumToRender={20}
         contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 24, flexGrow: 1 }}
         ListEmptyComponent={level === 'mine' && !query
-          ? <EmptyState icon="star-outline" title="Noch keine eigenen Wörter" text="Tippe beim Lesen auf ein Wort oder hier auf den Stern. Es landet dann in „Meine“ und in der Wiederholung." />
+          ? <EmptyState icon="star-outline" title="Noch keine eigenen Wörter" text="Tippe auf den Stern bei einem Wort. Es landet dann in „Meine“ und in der Wiederholung. Nach jedem Siegel kommen die neuen Wörter der Geschichte dazu." />
           : <EmptyState icon="magnify-close" title="Nichts gefunden" text="Versuch es mit Pinyin ohne Töne (z. B. mao) oder einem deutschen Wort." />}
         renderItem={({ item: w }) => {
           const st = wordStatus(cards[w.hanzi]);

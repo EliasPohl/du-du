@@ -6,7 +6,7 @@ import { speakWord } from '@/lib/speech';
 import { dueCards } from '@/lib/srs';
 import { actions, getState } from '@/lib/store';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
-import { Button, Card, EmptyState, Hz, ProgressBar, Row, Screen, T } from '@/ui/kit';
+import { Button, Card, EmptyState, Hz, IconButton, ProgressBar, Row, Screen, T } from '@/ui/kit';
 import { useTheme } from '@/ui/theme';
 
 export default function Review() {
@@ -15,17 +15,20 @@ export default function Review() {
   const [queue] = useState(() => dueCards(Object.values(getState().cards)));
   const [i, setI] = useState(0);
   const [shown, setShown] = useState(false);
-  const [knewCount, setKnew] = useState(0);
+  /** Bewertung je Karte; übersprungene Karten bleiben fällig. */
+  const [rated, setRated] = useState<Record<number, boolean>>({});
+  const knewCount = Object.values(rated).filter(Boolean).length;
+  const ratedCount = Object.keys(rated).length;
 
   if (i >= queue.length) {
     return (
       <Screen edges={['bottom', 'left', 'right']}>
         <Animated.View entering={FadeIn.duration(300)}>
           {queue.length ? (
-            <EmptyState icon="check-decagram" title="Alles wiederholt!" text={`${knewCount} von ${queue.length} gewusst. Die nächsten Wörter kommen, wenn sie dran sind.`}
+            <EmptyState icon="check-decagram" title="Alles wiederholt!" text={`${knewCount} von ${ratedCount} gewusst.${ratedCount < queue.length ? ` ${queue.length - ratedCount} übersprungen, die kommen beim nächsten Mal wieder.` : ''} Die nächsten Wörter kommen, wenn sie dran sind.`}
               action={{ title: 'Fertig', icon: 'check', onPress: () => router.back() }} />
           ) : (
-            <EmptyState icon="coffee-outline" title="Gerade ist nichts fällig" text="Tippe beim Lesen auf Wörter, dann tauchen sie hier zur richtigen Zeit wieder auf."
+            <EmptyState icon="coffee-outline" title="Gerade ist nichts fällig" text="Merke dir Wörter mit dem Stern, und nach jedem Siegel kommen die neuen Wörter der Geschichte dazu. Sie tauchen hier zur richtigen Zeit wieder auf."
               action={{ title: 'Zurück', icon: 'arrow-left', onPress: () => router.back() }} />
           )}
         </Animated.View>
@@ -39,17 +42,22 @@ export default function Review() {
   const example = src?.sentences.find((s) => s.words.some((t) => t.w === card.hanzi));
   const gloss = src?.sentences.flatMap((s) => s.words).find((t) => t.w === card.hanzi)?.g;
 
+  const done = rated[i];
+  const goTo = (n: number) => { setShown(rated[n] !== undefined); setI(n); };
   const answer = (knew: boolean) => {
     actions.reviewWord(card.hanzi, knew);
-    if (knew) setKnew(knewCount + 1);
-    setShown(false);
-    setI(i + 1);
+    setRated({ ...rated, [i]: knew });
+    goTo(i + 1);
   };
 
   return (
     <Screen edges={['bottom', 'left', 'right']}>
-      <T variant="small" color={c.soft} center>{i + 1} von {queue.length}</T>
-      <ProgressBar value={i / queue.length} color={c.jade} height={8} />
+      <Row style={{ justifyContent: 'space-between' }}>
+        {i > 0 ? <IconButton icon="chevron-left" label="Vorheriges Wort" color={c.ink} onPress={() => goTo(i - 1)} /> : <View style={{ width: 48 }} />}
+        <T variant="label" color={c.soft} center>{i + 1} von {queue.length}</T>
+        <IconButton icon="chevron-right" label={done === undefined ? 'Wort überspringen' : 'Nächstes Wort'} color={c.ink} onPress={() => goTo(i + 1)} />
+      </Row>
+      <ProgressBar value={ratedCount / queue.length} color={c.jade} height={8} />
       <Animated.View key={i} entering={FadeInDown.duration(250)}>
       <Card label="Karte aufdecken" style={{ alignItems: 'center', paddingVertical: 40, gap: 12, minHeight: 280, justifyContent: 'center' }} onPress={() => { setShown(true); speakWord(card.hanzi); }}>
         <Hz size={hz(72)} bold center>{card.hanzi}</Hz>
@@ -67,7 +75,12 @@ export default function Review() {
         ) : <T color={c.soft}>Weißt du es? Dann tippe zum Aufdecken.</T>}
       </Card>
       </Animated.View>
-      {shown ? (
+      {done !== undefined ? (
+        <Row>
+          <T variant="label" color={done ? c.jade : c.gold} style={{ flex: 1 }}>{done ? 'Schon bewertet: gewusst' : 'Schon bewertet: nochmal'}</T>
+          <Button title="Weiter" icon="arrow-right" onPress={() => goTo(i + 1)} />
+        </Row>
+      ) : shown ? (
         <Row>
           <Button title="Nochmal" icon="restore" kind="secondary" style={{ flex: 1 }} onPress={() => answer(false)} />
           <Button title="Gewusst" icon="check" style={{ flex: 1 }} onPress={() => answer(true)} />

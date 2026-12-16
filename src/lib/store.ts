@@ -95,21 +95,24 @@ export const actions = {
   addMinutes(min: number) {
     set({ ...state, progress: touch(state, min) });
   },
-  finishText(id: string) {
+  /** Siegel: Text gilt als gelesen, seine neuen Wörter kommen sofort in die Wiederholung. Gibt die Zahl neuer Wörter zurück. */
+  finishText(id: string, words: string[] = []) {
     const readTexts = [...state.progress.readTexts.filter((t) => t !== id), id];
-    set({ ...state, progress: { ...touch(state), readTexts } });
+    const cards = { ...state.cards };
+    let added = 0;
+    for (const w of words) if (!cards[w]) { cards[w] = newCard(w, id); added++; }
+    set({ ...state, cards, progress: { ...touch(state), readTexts } });
+    return added;
   },
-  /** Angetippte unbekannte Wörter wandern automatisch in die Wiederholung. */
-  learnWord(hanzi: string, fromText?: string) {
-    if (state.cards[hanzi]) return;
-    set({ ...state, cards: { ...state.cards, [hanzi]: newCard(hanzi, fromText) } });
-  },
-  toggleStar(hanzi: string) {
-    const starred = state.starred.includes(hanzi)
-      ? state.starred.filter((h) => h !== hanzi)
-      : [...state.starred, hanzi];
-    const cards = state.cards[hanzi] ? state.cards : { ...state.cards, [hanzi]: newCard(hanzi) };
-    set({ ...state, starred, cards });
+  /** Stern: Wort merken (kommt in „Meine“ und in die Wiederholung) oder wieder ganz entfernen. */
+  toggleStar(hanzi: string, fromText?: string) {
+    if (state.starred.includes(hanzi)) {
+      const { [hanzi]: _removed, ...cards } = state.cards;
+      set({ ...state, starred: state.starred.filter((h) => h !== hanzi), cards });
+      return;
+    }
+    const cards = state.cards[hanzi] ? state.cards : { ...state.cards, [hanzi]: newCard(hanzi, fromText) };
+    set({ ...state, starred: [...state.starred, hanzi], cards });
   },
   reviewWord(hanzi: string, knew: boolean) {
     const c = state.cards[hanzi];

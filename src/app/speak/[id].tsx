@@ -9,6 +9,7 @@ import { sealChar, textById, TEXTS } from '@/lib/data';
 import { feedback, scoreAttempt, type Score, type SyllableStatus } from '@/lib/scoring';
 import { speakSentence, stopSpeaking } from '@/lib/speech';
 import { actions, useApp } from '@/lib/store';
+import { wordsToReview } from '@/lib/textbank';
 import { isWord } from '@/lib/types';
 import { Button, Card, Icon, PressableScale, ProgressBar, Row, Stamp, success, T, tap } from '@/ui/kit';
 import { font, useTheme, zh } from '@/ui/theme';
@@ -28,6 +29,7 @@ export default function Speak() {
   const [error, setError] = useState<string | null>(null);
   const [q, setQ] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
+  const [added, setAdded] = useState(0);
   const player = useRef<AudioPlayer | null>(null);
   const transcript = useRef('');
 
@@ -88,7 +90,7 @@ export default function Speak() {
     setScore(null); setHeard(''); setRecording(null); setError(null);
     if (i + 1 < text.sentences.length) { setI(i + 1); setPhase('idle'); return; }
     setPhase(text.questions.length ? 'quiz' : 'done');
-    if (!text.questions.length) { actions.finishText(text.id); success(); }
+    if (!text.questions.length) { setAdded(actions.finishText(text.id, wordsToReview(text))); success(); }
   };
 
   if (phase === 'quiz' || phase === 'done') {
@@ -98,7 +100,7 @@ export default function Speak() {
         <Stack.Screen options={{ title: phase === 'done' ? 'Geschafft' : 'Verstehen' }} />
         <ScrollView contentContainerStyle={{ padding: 20, gap: 14 }}>
           {phase === 'done' ? (
-            <DoneView char={sealChar(text)} title={text.title.de} level={text.level} />
+            <DoneView char={sealChar(text)} title={text.title.de} level={text.level} added={added} />
           ) : (
             <>
               <T variant="small" color={c.soft}>Frage {q + 1} von {text.questions.length}</T>
@@ -122,7 +124,7 @@ export default function Speak() {
                 <Button title={q + 1 < text.questions.length ? 'Nächste Frage' : 'Fertig'} icon="arrow-right" onPress={() => {
                   setPicked(null);
                   if (q + 1 < text.questions.length) setQ(q + 1);
-                  else { actions.finishText(text.id); success(); setPhase('done'); }
+                  else { setAdded(actions.finishText(text.id, wordsToReview(text))); success(); setPhase('done'); }
                 }} />
               )}
             </>
@@ -206,7 +208,7 @@ export default function Speak() {
 }
 
 /** Abschluss: das Siegel des Textes wird auf das Papier gestempelt. */
-function DoneView({ char, title, level }: { char: string; title: string; level: number }) {
+function DoneView({ char, title, level, added }: { char: string; title: string; level: number; added: number }) {
   const { c } = useTheme();
   const read = useApp((st) => st.progress.readTexts);
   const atLevel = TEXTS.filter((t) => t.level === level);
@@ -216,9 +218,13 @@ function DoneView({ char, title, level }: { char: string; title: string; level: 
       <Stamp char={char} size={132} />
       <Animated.View entering={FadeIn.delay(650).duration(400)} style={{ alignItems: 'center', gap: 10, alignSelf: 'stretch' }}>
         <T variant="title" center style={{ marginTop: 12 }}>Siegel verdient</T>
-        <T center color={c.soft}>Du hast „{title}“ gelesen und nachgesprochen. Die neuen Wörter warten jetzt in der Wiederholung.</T>
+        <T center color={c.soft}>Du hast „{title}“ gelesen und nachgesprochen.{added > 0 ? ` ${added === 1 ? 'Ein neues Wort ist' : `${added} neue Wörter sind`} jetzt in der Wiederholung.` : ''}</T>
         <T variant="label" color={c.red} center>HSK {level}: {got} von {atLevel.length} Siegeln</T>
-        <Button title="Zur Startseite" icon="home-outline" style={{ alignSelf: 'stretch', marginTop: 12 }} onPress={() => (router.canDismiss() ? router.dismissAll() : router.replace('/'))} />
+        {added > 0 && (
+          <Button title="Wörter jetzt wiederholen" icon="cards-outline" style={{ alignSelf: 'stretch', marginTop: 12 }} onPress={() => router.replace('/review')} />
+        )}
+        <Button title="Zur Startseite" icon="home-outline" kind={added > 0 ? 'secondary' : 'primary'} style={{ alignSelf: 'stretch', marginTop: added > 0 ? 0 : 12 }}
+          onPress={() => (router.canDismiss() ? router.dismissAll() : router.replace('/'))} />
       </Animated.View>
     </View>
   );

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { shortMeaning, TEXTS } from '../data';
-import { pickNextText } from '../textbank';
+import { pickNextText, wordsToReview } from '../textbank';
 import { currentStreak, nextStreak } from '../days';
 
 describe('pickNextText', () => {
@@ -54,5 +54,20 @@ describe('shortMeaning', () => {
   it('stellt Dialekt- und Umgangsbedeutungen nach hinten', () => {
     expect(shortMeaning('cat; (dialect) to hide oneself; (coll.) modem')).toBe('cat');
     expect(shortMeaning('a; b; c', 2)).toBe('a; b');
+  });
+});
+
+describe('wordsToReview', () => {
+  it('nimmt neue Wörter der Stufe, aber keine Namen, leichteren Wörter oder Doppelten', () => {
+    const t = TEXTS.find((x) => x.id === 'h2-sheng-ri')!;
+    const w = wordsToReview(t);
+    expect(w).toContain('画');
+    expect(w).toContain('惊喜');
+    expect(w).not.toContain('王明');
+    expect(w).not.toContain('妈妈');
+    expect(new Set(w).size).toBe(w.length);
+  });
+  it('liefert für jeden Text etwas zum Wiederholen', () => {
+    for (const t of TEXTS) expect(wordsToReview(t).length, t.id).toBeGreaterThan(0);
   });
 });

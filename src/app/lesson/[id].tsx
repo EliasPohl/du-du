@@ -109,7 +109,7 @@ export default function Lesson() {
                     <View key={j} style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
                       {g.map((t, k) => isWord(t) ? (
                         <Pressable key={k} accessibilityRole="button" accessibilityLabel={`${t.w}, ${t.p}`} testID="inline-word"
-                          onPress={() => { tap(); setSheet(t); if (!t.name) actions.learnWord(t.w, text.id); speakWord(t.w); }}
+                          onPress={() => { tap(); setSheet(t); speakWord(t.w); }}
                           style={({ pressed }) => ({ alignItems: 'center', paddingHorizontal: 2, minHeight: 48, justifyContent: 'flex-end', borderRadius: 10, backgroundColor: pressed ? c.redBg : 'transparent' })}>
                           <Text style={{ fontSize: 15, color: c.soft, minHeight: 20, fontFamily: font[400] }}>{showPinyin(t) ? t.p.replace(/ /g, '') : ' '}</Text>
                           <Text style={{ fontSize: hz(30), color: c.ink, lineHeight: hz(42), fontFamily: zh[500],
@@ -141,7 +141,7 @@ export default function Lesson() {
         <Button title={playing ? 'Pause' : 'Vorlesen'} icon={playing ? 'pause' : 'play'} kind="secondary" onPress={togglePlay} />
         <Button title="Nachsprechen" icon="microphone" style={{ flex: 1 }} onPress={() => { stopSpeaking(); playRef.current = false; router.push(`/speak/${text.id}`); }} />
       </View>
-      <WordSheet token={sheet} onClose={() => setSheet(null)} />
+      <WordSheet token={sheet} textId={text.id} onClose={() => setSheet(null)} />
     </SafeAreaView>
   );
 }
