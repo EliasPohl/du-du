@@ -19,6 +19,7 @@ eas.json
 package.json
 package-lock.json
 tsconfig.json
+metro.config.js
 README.md
 LICENSE
 CHANGELOG.md
