@@ -15,6 +15,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Icon und Startbildschirm:** rotes Siegel mit 读. (ADR 0004)
 
 ### Geändert
+- **HSK 5:** 10 neue Texte der Familie Wang (Kündigung, neue Nachbarn, Mondfest, Taifun, Kalligrafie, Allergie, Museum, Sofakauf, Papas Führerschein, Peking-Ente), jeweils mit Quiz und Aufnahmen in beiden Stimmen.
 - **Deutlich kleinere App:** Die APK enthält nur noch, was echte Handys brauchen, und die Aufnahmen sind platzsparender gespeichert (Opus). Erwartet: etwa 50 statt 112 MB.
 - **Natürliche Vorlese-Stimme:** Alle Sätze und Wörter der Texte sind jetzt mit einer ruhigen, natürlichen Stimme aufgenommen, normal und langsam, und klingen auf jedem Handy gleich, auch ohne Internet. Schwierige Zeichen wie 种 oder 长 werden richtig gelesen. Wörter, die in keinem Text vorkommen, liest weiter die Stimme des Handys. (ADR 0005)
 - **HSK 4:** 10 neue Texte der Familie Wang (Vorstellungsgespräch, Renovieren, Abnehmen, Klassentreffen, Schnellzug, Online-Shopping, Heimatbesuch, Gemüsegarten, Dolmetschen, Meeresfrüchte), jeweils mit Quiz.

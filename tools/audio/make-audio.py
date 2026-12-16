@@ -4,6 +4,7 @@ Aufruf (aus dem Repo-Ordner):
   tools/audio/fetch-models.sh
   python3 tools/audio/make-audio.py            # nur Neues oder Geändertes
   python3 tools/audio/make-audio.py --verify   # zusätzlich per Spracherkennung gegenprüfen
+  python3 tools/audio/make-audio.py --verify --only h5-   # nur neue Texte gegenprüfen
 
 Ergebnis: assets/audio/<stimme>/**.ogg (Opus), assets/audio/<stimme>/manifest.json und src/lib/audio-index.ts.
 Eine Stimme allein: --voice f (zwei Prozesse parallel sind etwas schneller).
@@ -109,14 +110,14 @@ class Engine:
         return txt, ov
 
 
-def verify(vid, entries):
+def verify(vid, entries, only=None):
     r = sherpa_onnx.OfflineRecognizer.from_paraformer(paraformer=ASR + 'model.int8.onnx', tokens=ASR + 'tokens.txt',
                                                       num_threads=4)
     def norm(s):
         return re.sub(r'[^一-鿿]', '', s)
     bad = []
     for it in entries:
-        if not it['key'].endswith('/n'):
+        if not it['key'].endswith('/n') or (only and not it['key'].startswith(only)):
             continue
         out = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', os.path.join(OUT, vid, it['file']), '-f', 'f32le',
                               '-ac', '1', '-ar', '16000', '-'], check=True, capture_output=True).stdout
@@ -195,13 +196,14 @@ def run_voice(v, args):
     for k, ov in forced.items():
         print('Lesart erzwungen', v['id'], k, {w: ' '.join(p) for w, p in ov.items()})
     if args.verify:
-        verify(v['id'], entries)
+        verify(v['id'], entries, args.only)
 
 
 def main():
     global THREADS
     ap = argparse.ArgumentParser()
     ap.add_argument('--verify', action='store_true')
+    ap.add_argument('--only', help='Gegenprüfung nur für Texte, deren id so beginnt (z. B. h5-)')
     ap.add_argument('--all', action='store_true', help='alles neu erzeugen')
     ap.add_argument('--voice', help='nur diese Stimme (id aus voice.json)')
     ap.add_argument('--threads', type=int, default=4)

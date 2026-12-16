@@ -121,3 +121,8 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Unklar:** wie man Make-Me-a-Hanzi-Daten in React Native zeichnet, ohne hanzi-writer (braucht DOM).
 - **Jetzt bekannt:** Die Pfade haben y nach oben (`translate(0,900) scale(1,-1)`). Mittellinien reichen nicht immer bis ans Strichende; den echten Umriss nach jedem Strich darüberlegen. Daten nach Codepunkt auf kleine Dateien verteilen, dann liest die App nur, was sie braucht. (Belegt im Web-Test, hell und dunkel)
 - **Worauf achten:** Auf dem echten Android-Handy prüfen, ob ClipPath mit Transform richtig sitzt.
+
+### 一/不 in Wörtern: Wörterbuch-Lesart, wenn dort tonlos (16.12.2026)
+- **Unklar:** warum 舍不得 als „shè bù dé“ im Text stand.
+- **Jetzt bekannt:** `build-texts.mjs` nahm für alle Wörter mit 一 oder 不 die automatische Lesart (wegen Tonwechsel). Steht 一/不 im Wörterbuch tonlos (舍不得 shě bu de), gilt jetzt das Wörterbuch. In den 50 Texten änderte das nur dieses eine Wort. (Belegt per Vergleich vorher/nachher)
+- **Worauf achten:** Nach neuen Texten Text-Pinyin gegen Wörterbuch vergleichen; Gegenprüfung neuer Aufnahmen mit `make-audio.py --verify --only h5-`.
