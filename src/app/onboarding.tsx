@@ -1,10 +1,10 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
-import { LEVELS } from '@/lib/data';
+import { levelChar, LEVELS } from '@/lib/data';
 import { actions } from '@/lib/store';
 import Animated, { FadeInDown } from 'react-native-reanimated';
-import { Button, Card, Icon, Row, Screen, Seal, T } from '@/ui/kit';
+import { Button, Card, Hz, Icon, Row, Screen, Seal, T } from '@/ui/kit';
 import { useTheme } from '@/ui/theme';
 
 const LEVEL_INFO: Record<number, string> = {
@@ -21,10 +21,11 @@ export default function Onboarding() {
   const [level, setLevel] = useState<number | null>(null);
   return (
     <Screen>
-      <View style={{ backgroundColor: c.red, borderRadius: 30, padding: 24, gap: 12, marginTop: 8 }}>
-        <Seal size={64} />
-        <T variant="display" color={c.onRed}>你好！{'\n'}Willkommen bei Dúdu.</T>
-        <T color={c.onRed}>Jeden Tag ein kurzer Text auf deinem Niveau: lesen, anhören, nachsprechen.</T>
+      <View style={{ gap: 10, marginTop: 16, marginBottom: 8 }}>
+        <Seal size={72} />
+        <Hz size={52} bold style={{ marginTop: 12 }}>你好</Hz>
+        <T variant="display">Willkommen bei Dúdu</T>
+        <T color={c.soft}>Jeden Tag ein kurzer Text auf deinem Niveau. Du liest, hörst ihn dir an und sprichst ihn nach.</T>
       </View>
       <T variant="title">Wie gut kannst du schon Chinesisch?</T>
       <View style={{ gap: 10 }}>
@@ -33,10 +34,7 @@ export default function Onboarding() {
           <Card label={`HSK ${l}`} onPress={() => setLevel(l)}
             style={{ borderWidth: 2, borderColor: level === l ? c.red : c.line, backgroundColor: level === l ? c.redBg : c.card, padding: 14 }}>
             <Row gap={14}>
-              <View style={{ width: 48, height: 48, borderRadius: 14, alignItems: 'center', justifyContent: 'center',
-                backgroundColor: level === l ? c.red : c.goldBg }}>
-                <T size={20} weight="800" color={level === l ? c.onRed : c.gold}>{l}</T>
-              </View>
+              <Seal char={levelChar(l)} size={48} filled={level === l} color={level === l ? c.red : c.soft} />
               <View style={{ flex: 1 }}>
                 <T variant="heading">HSK {l}</T>
                 <T variant="small" color={c.soft}>{LEVEL_INFO[l]}</T>

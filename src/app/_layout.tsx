@@ -23,6 +23,8 @@ export default function RootLayout() {
     'Figtree-600': require('../../assets/fonts/Figtree-600.ttf'),
     'Figtree-700': require('../../assets/fonts/Figtree-700.ttf'),
     'Figtree-800': require('../../assets/fonts/Figtree-800.ttf'),
+    'NotoSerifSC-500': require('../../assets/fonts/NotoSerifSC-500.ttf'),
+    'NotoSerifSC-700': require('../../assets/fonts/NotoSerifSC-700.ttf'),
   });
 
   useEffect(() => { prepareVoice(); }, []);

@@ -4,11 +4,11 @@ import { speak } from '@/lib/speech';
 import { actions, useApp } from '@/lib/store';
 import { wordStatus } from '@/lib/srs';
 import type { TextToken } from '@/lib/types';
-import { Button, Chip, IconButton, Row, T } from './kit';
+import { Button, Chip, Hz, IconButton, Row, T } from './kit';
 import { useTheme } from './theme';
 import { themeIcon } from './theme-icons';
 
-const STATUS = { new: 'Neu', learning: 'Wird gelernt', known: 'Bekannt' } as const;
+const STATUS = { new: 'neu', learning: 'wird gelernt', known: 'bekannt' } as const;
 
 /** Wort-Popup: Pinyin, Bedeutung, Stufe, Themen, Vorlesen, Merken. */
 export function WordSheet({ token, onClose }: { token: TextToken | null; onClose: () => void }) {
@@ -24,11 +24,11 @@ export function WordSheet({ token, onClose }: { token: TextToken | null; onClose
       <View style={{ backgroundColor: c.paper, borderTopLeftRadius: 28, borderTopRightRadius: 28, padding: 24, paddingTop: 12, gap: 14, paddingBottom: 40 }}>
         <View style={{ alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: c.line }} />
         <Row gap={16}>
-          <T size={hz(52)} style={{ lineHeight: hz(64), fontFamily: undefined, fontWeight: '700' }}>{token.w}</T>
+          <Hz size={hz(52)} bold>{token.w}</Hz>
           <View style={{ flex: 1 }}>
             <T variant="title" color={c.red}>{token.p}</T>
             <T variant="small" color={c.soft}>
-              {entry ? `HSK ${entry.level}` : token.name ? 'Eigenname' : 'außerhalb der HSK-Liste'} · {STATUS[wordStatus(card)]}
+              {entry ? `HSK ${entry.level}` : token.name ? 'Eigenname' : 'Nicht in der HSK-Liste'}, {STATUS[wordStatus(card)]}
             </T>
           </View>
           <IconButton icon="close" label="Schließen" color={c.soft} onPress={onClose} />

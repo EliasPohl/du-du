@@ -63,4 +63,4 @@ die Spracherkennung des Handys (bei Google-Geräten ggf. online).
 Code: MIT. Vokabeln: complete-hsk-vocabulary (MIT), englische Bedeutungen aus CC-CEDICT (CC BY-SA 4.0), deutsche
 Bedeutungen aus [HanDeDict](https://github.com/gugray/HanDeDict) (CC BY-SA 2.0). `assets/data/vocab.json` steht deshalb
 unter CC BY-SA.
-Icon-Schrift: Noto Serif SC (SIL Open Font License), nur das Zeichen 读.
+Schriften (SIL Open Font License): Figtree für lateinische Texte, Noto Serif SC für Schriftzeichen, verkleinert auf die Zeichen der App (`tools/subset-hanzi-font.py`, geprüft mit `tools/check-font.mjs`). Das Icon nutzt ebenfalls Noto Serif SC.

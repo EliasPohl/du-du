@@ -1,6 +1,6 @@
 # ADR 0004: Gestaltung
 
-Stand: 16.12.2026 · Status: angenommen
+Stand: 16.12.2026, Status: angenommen
 
 ## Anlass
 Wohlfühlfaktor und einfache Bedienung für einen Erwachsenen ohne App-Erfahrung mit Lern-Apps.
@@ -13,6 +13,11 @@ Ergänzung 16.12.2026: Schrift Figtree (OFL) für lateinische Texte, Zeichen in 
 Material Community Icons, nie Emoji. Bausteine nur aus `src/ui/kit.tsx`. Messbare Regeln stehen in
 [wissen/gestaltung.md](../../wissen/gestaltung.md) (48 dp, Kontrast 4,5:1, Zurück-Knopf, Leerzustände). Mikrofon wird
 angetippt statt gehalten.
+
+Ergänzung 16.12.2026 (Elias: „sei kreativ und mach es wirklich perfekt“): Schriftzeichen in Noto Serif SC (Song-Stil,
+OFL), auf die Zeichen der App verkleinert. Das Siegel ist das Erkennungszeichen: Fortschritt als Siegelbuch (ein
+Siegel je Text), Abschluss als Stempel-Moment. Keine Etiketten in Großbuchstaben, keine „·“-Aufzählungen. Verworfen:
+eigene Pinselschrift (zu schwer lesbar für Lernende), Kaiti-Stil (wirkt verspielt, kleine Größen unscharf).
 
 ## Alternativen
 Icons B (Sprechblase) und C (Pinselkreis) verworfen (Wahl von Elias).

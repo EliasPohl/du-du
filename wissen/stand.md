@@ -5,7 +5,7 @@ sicherheit: belegt
 
 # Stand
 
-**Stand 16.12.2026, 1 Uhr** (Belegt, geprüft mit `npm run check` und `npm run e2e`)
+**Stand 16.12.2026, 11 Uhr** (Belegt, geprüft mit `npm run check` und `npm run e2e`)
 
 ## Fertig
 - Alle Bildschirme: Einstieg mit HSK-Stufe, Lesen (Pinyin in drei Stufen, Vorlesen langsam und normal, Wortkarte),
@@ -15,12 +15,13 @@ sicherheit: belegt
 - 30 Lesetexte „Familie Wang“: HSK 1, 2 und 3 je 10. Pinyin je Wort aus dem Wörterbuch, Sandhi für 一 und 不, Partikeln neutral.
 - Icon „rotes Siegel 读“, Startbildschirm.
 - Neue Oberfläche nach `wissen/gestaltung.md`: Symbole, Figtree, 48-dp-Knöpfe, Zurück-Knopf, Leerzustände, Dunkelmodus.
-- Prüfungen: Lint, Typen, 48 Unit-Tests mit Mindestabdeckung, Inhaltsprüfung, Wissensprüfung, Android-Bundle,
-  16 Playwright-Tests (davon 10 für Knopfgrößen und Zurück-Knopf). GitHub Actions, Pre-Push-Hook.
+- Eigener Charakter: Schriftzeichen in Noto Serif SC, Siegelbuch auf der Startseite, Stempel beim Abschluss.
+- Prüfungen: Lint, Typen, 51 Unit-Tests mit Mindestabdeckung, Inhaltsprüfung, Wissensprüfung, Android-Bundle,
+  17 Playwright-Tests (davon 10 für Knopfgrößen und Zurück-Knopf). GitHub Actions, Pre-Push-Hook.
 
 ## Nächste Schritte
-1. Elias: neue Oberfläche auf dem Handy ansehen (neuer Preview-Build).
-2. App-Guidelines aus dem Brain nach `wissen/guidelines/` übernehmen.
+1. Elias: Siegel-Gestaltung auf dem Handy ansehen (neuer Preview-Build).
+2. Bestätigte Gestaltung in `wissen/guidelines/app-design-referenzen.md` und im Brain unter „Was funktioniert hat“ eintragen.
 3. Mehr Texte: HSK 4 beginnen; erster Handy-Test abwarten.
 4. Natürliche Stimme: Audio vorab erzeugen (ADR folgt).
 5. Test auf Papas Handy, fertige APK bis 23.12.

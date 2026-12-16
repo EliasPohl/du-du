@@ -66,3 +66,18 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Jetzt bekannt:** Grüne Tests sagen nichts über Wirkung. Elias empfand die App als „gevibed“. Erst die Bildschirmfotos zeigten Emoji als Knöpfe, abgeschnittene Knöpfe auf 360 dp und Satzzeichen allein am Zeilenanfang. (Belegt)
 - **Worauf achten:** Vor jedem PR mit sichtbarer Änderung `node tools/screens.mjs` laufen lassen und hell, dunkel, 360 dp und große Schrift ansehen; Einblende-Animationen abwarten (1,6 s).
 
+### Baukasten-Merkmale erkennen (16.12.2026)
+- **Unklar:** warum die App nach dem ersten Feinschliff noch „gewöhnlich“ wirkte.
+- **Jetzt bekannt:** Etiketten in Großbuchstaben, Aufzählungen mit „·“, gleiche Kästen nebeneinander und Schriftzeichen in der Systemschrift sind typische Merkmale schnell gebauter Apps. Erst Song-Schrift und das Siegel als durchgehender Gedanke gaben der App Charakter. (Vermutung, bis Elias es auf dem Handy bestätigt)
+- **Worauf achten:** vor dem Bau einen Gedanken aus der Sache wählen und nur dort mutig sein.
+
+### Schrift für Schriftzeichen verkleinern (16.12.2026)
+- **Unklar:** ob eine chinesische Schrift die App zu groß macht.
+- **Jetzt bekannt:** Noto Serif SC hat 14,8 MB je Stärke. Auf die 1.811 Zeichen der App verkleinert sind es rund 690 KB. (Belegt)
+- **Worauf achten:** Nach neuen Texten oder Wörtern meldet `content:check` fehlende Zeichen. Dann `tools/subset-hanzi-font.py` neu laufen lassen.
+
+### Web-Test: Rollen und Navigation (16.12.2026)
+- **Unklar:** warum E2E-Tests Siegel und Startseite nicht fanden.
+- **Jetzt bekannt:** `accessibilityRole="image"` heißt im Web `img`; nach Label suchen ist robuster. Die Startseite bleibt unsichtbar im DOM, daher Knöpfe über `testID` oder `filter({ visible: true })` wählen. `router.dismissAll()` tut nichts ohne Verlauf, darum vorher `canDismiss()` prüfen. (Belegt)
+- **Worauf achten:** Ablauf-Tests direkt per Adresse starten, dann fallen solche Fehler auf.
+

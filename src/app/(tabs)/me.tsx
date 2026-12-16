@@ -4,7 +4,7 @@ import { LEVELS, levelsWithTexts } from '@/lib/data';
 import { currentStreak } from '@/lib/days';
 import { wordStatus } from '@/lib/srs';
 import { actions, useApp, type PinyinMode } from '@/lib/store';
-import { Card, Icon, ListItem, Row, Screen, Section, Segmented, T, type IconName } from '@/ui/kit';
+import { Card, Icon, ListItem, Screen, Section, Segmented, T, type IconName } from '@/ui/kit';
 import { useTheme } from '@/ui/theme';
 
 const PINYIN: { value: PinyinMode; label: string }[] = [{ value: 'all', label: 'Immer' }, { value: 'new', label: 'Neue' }, { value: 'off', label: 'Aus' }];
@@ -15,11 +15,11 @@ const GOALS = [5, 10, 15, 20].map((g) => ({ value: g, label: `${g} Min.` }));
 function Stat({ value, label, icon, color }: { value: number; label: string; icon: IconName; color: string }) {
   const { c } = useTheme();
   return (
-    <Card style={{ flex: 1, alignItems: 'center', padding: 14, gap: 2 }}>
-      <Icon name={icon} size={24} color={color} />
-      <T variant="title" color={c.ink}>{value}</T>
-      <T size={14} color={c.soft} center>{label}</T>
-    </Card>
+    <View accessible accessibilityLabel={`${value} ${label}`} style={{ flex: 1, alignItems: 'center', paddingVertical: 6, gap: 2 }}>
+      <Icon name={icon} size={22} color={color} />
+      <T size={30} weight="800" color={c.ink} style={{ lineHeight: 38 }}>{value}</T>
+      <T size={15} color={c.soft} center>{label}</T>
+    </View>
   );
 }
 
@@ -47,11 +47,13 @@ export default function Me() {
   return (
     <Screen>
       <T variant="display">Mein Stand</T>
-      <Row gap={10}>
+      <Card style={{ flexDirection: 'row', paddingHorizontal: 8, paddingVertical: 12 }}>
         <Stat value={currentStreak(p.streak, p.lastDay)} label="Tage in Folge" icon="fire" color={c.gold} />
-        <Stat value={p.readTexts.length} label="Texte gelesen" icon="book-open-variant" color={c.red} />
+        <View style={{ width: 1, backgroundColor: c.line }} />
+        <Stat value={p.readTexts.length} label="Siegel" icon="seal-variant" color={c.red} />
+        <View style={{ width: 1, backgroundColor: c.line }} />
         <Stat value={known} label="Wörter sicher" icon="check-decagram" color={c.jade} />
-      </Row>
+      </Card>
 
       <Section title="Lernen">
         <Setting title="Mein Niveau" hint={levelHint}>
@@ -85,7 +87,7 @@ export default function Me() {
           subtitle={Updates.updateId ? `Update ${Updates.updateId.slice(0, 8)}` : 'Kostenlos und Open Source'} />
         <ListItem icon="shield-check-outline" iconBg={c.jadeBg} iconColor={c.jade} title="Deine Daten bleiben auf diesem Handy" subtitle="Kein Konto, kein Tracking" />
       </Section>
-      <T size={13} color={c.soft}>Vokabeln: complete-hsk-vocabulary (MIT), Deutsch: HanDeDict (CC BY-SA 2.0), Englisch: CC-CEDICT. Schrift: Figtree (OFL).</T>
+      <T variant="small" color={c.soft}>Vokabeln: complete-hsk-vocabulary (MIT), Deutsch: HanDeDict (CC BY-SA 2.0), Englisch: CC-CEDICT. Schriften: Figtree und Noto Serif SC (beide OFL).</T>
     </Screen>
   );
 }

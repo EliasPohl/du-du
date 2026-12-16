@@ -7,7 +7,7 @@ import { speak } from '@/lib/speech';
 import { dueCards, wordStatus } from '@/lib/srs';
 import { actions, useApp } from '@/lib/store';
 import { Button, Chip, EmptyState, Icon, IconButton, PressableScale, Row, T } from '@/ui/kit';
-import { font, useTheme } from '@/ui/theme';
+import { font, useTheme, zh } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
 
 export default function Words() {
@@ -54,7 +54,7 @@ export default function Words() {
           <Chip label="Alle Themen" active={!theme} onPress={() => setTheme(null)} />
           {THEMES.map((t) => <Chip key={t.id} icon={themeIcon(t.id)} label={t.label} active={theme === t.id} onPress={() => setTheme(t.id)} />)}
         </ScrollView>
-        <T variant="small" color={c.soft}>{list.length} Wörter · antippen zum Anhören</T>
+        <T variant="small" color={c.soft}>{list.length} Wörter. Antippen zum Anhören.</T>
       </View>
       <FlatList
         data={list}
@@ -70,7 +70,7 @@ export default function Words() {
           return (
             <PressableScale onPress={() => speak(w.hanzi, { rate: 0.7 })} label={`${w.hanzi}, ${w.pinyin}, ${meaningOf(w)}`}
               style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, minHeight: 72, borderBottomWidth: 1, borderBottomColor: c.line }}>
-              <Text style={{ fontSize: hz(26), color: c.ink, minWidth: 64 }}>{w.hanzi}</Text>
+              <Text style={{ fontSize: hz(26), lineHeight: hz(36), color: c.ink, minWidth: 64, fontFamily: zh[500] }}>{w.hanzi}</Text>
               <View style={{ flex: 1 }}>
                 <T variant="label" color={c.red}>{w.pinyin}</T>
                 <T variant="small" color={c.soft} lines={2}>{meaningOf(w)}</T>

@@ -20,7 +20,8 @@ test('Onboarding führt zur heutigen Lektion', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByText('Wie gut kannst du schon Chinesisch?')).toBeVisible();
   await onboard(page);
-  await expect(page.getByText(/heutige lektion · hsk 1/i)).toBeVisible();
+  await expect(page.getByText('Heute lesen')).toBeVisible();
+  await expect(page.getByText('HSK 1', { exact: true }).first()).toBeVisible();
   await page.screenshot({ path: 'e2e/screens/home.png' });
   expect(errors).toEqual([]);
 });
@@ -35,7 +36,7 @@ test('Lesen: Pinyin, Übersetzung, Wort-Popup mit deutscher Bedeutung', async ({
   await expect(page.getByText('Ich heiße Wang Ming.')).toBeVisible();
   await page.getByText('猫', { exact: true }).first().click();
   await expect(page.getByText('Katze', { exact: true })).toBeVisible();
-  await expect(page.getByText(/HSK 2 · Wird gelernt/)).toBeVisible();
+  await expect(page.getByText(/HSK 2, wird gelernt/)).toBeVisible();
   await page.screenshot({ path: 'e2e/screens/lesson-word.png' });
   expect(errors).toEqual([]);
 });
@@ -86,5 +87,24 @@ test('Einstellungen bleiben nach dem Neuladen erhalten', async ({ page }) => {
   await page.getByText('HSK 3', { exact: true }).click();
   await page.reload();
   await page.goto('/');
-  await expect(page.getByText(/heutige lektion · hsk 3/i)).toBeVisible();
+  await expect(page.getByText('HSK 3: 0 von 10')).toBeVisible();
 });
+
+test('Abschluss stempelt ein Siegel ins Siegelbuch', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page);
+  await expect(page.getByText('HSK 1: 0 von 10')).toBeVisible();
+  await page.goto('/speak/h1-wang-jia');
+  for (let i = 0; i < 7; i++) await page.getByText(/Satz überspringen|Weiter zum Quiz/).filter({ visible: true }).click();
+  while (await page.getByText(/Frage \d+ von/).filter({ visible: true }).count()) {
+    await page.getByTestId('quiz-option').first().click();
+    await page.getByText(/Nächste Frage|Fertig/).filter({ visible: true }).click();
+  }
+  await expect(page.getByText('Siegel verdient')).toBeVisible();
+  await expect(page.getByLabel('Siegel 家')).toBeVisible();
+  await page.getByText('Zur Startseite').click();
+  await expect(page.getByText('HSK 1: 1 von 10')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Wang Mings Familie, gelesen' })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
