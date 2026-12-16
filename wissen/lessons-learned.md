@@ -96,3 +96,8 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Unklar:** ob pinyin-pro Zeichen wie 种, 长, 地, 只 im Zusammenhang richtig liest.
 - **Jetzt bekannt:** Steht das Zeichen allein als Wort, rät die Bibliothek oft die falsche Lesart (种 zhǒng statt zhòng „pflanzen“). Im Quelltext wird die Lesart darum fest angegeben (`种|zhòng`). Ein neuer Test fand außerdem zwei Texte mit gleichem Siegel in HSK 3. (Belegt)
 - **Worauf achten:** Bei jedem neuen Text die Einzelzeichen mit mehreren Lesarten gegenlesen; neue Stufen laufen automatisch durch den Siegel-Test.
+
+### Vorlese-Stimme: Fehler stecken in der Lesart, nicht im Klang (16.12.2026)
+- **Unklar:** ob eine offene Stimme (Kokoro) für Lernende gut genug ist.
+- **Jetzt bekannt:** Alle getesteten Stimmen wurden von einer Spracherkennung zu über 95 % richtig verstanden. Fehler entstehen bei Zeichen mit mehreren Lesarten, weil die Stimme ihr eigenes Wörterbuch nutzt. Unser Pinyin ins Wörterbuch der Stimme zu übertragen löst das; nur 20 von 272 Sätzen brauchten das. (Belegt)
+- **Worauf achten:** Nach jeder Textänderung `tools/audio/make-audio.py` laufen lassen; CI meldet es sonst. Gegenprüfung mit `--verify`.

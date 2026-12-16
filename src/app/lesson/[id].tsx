@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { textById, themeById } from '@/lib/data';
-import { speak, stopSpeaking } from '@/lib/speech';
+import { speakSentence, speakWord, stopSpeaking } from '@/lib/speech';
 import { actions, useApp, type PinyinMode } from '@/lib/store';
 import { wordStatus } from '@/lib/srs';
 import { isWord, type Sentence, type TextToken } from '@/lib/types';
@@ -55,8 +55,8 @@ export default function Lesson() {
   const playFrom = (i: number) => {
     if (i >= text.sentences.length) { setPlaying(false); playRef.current = false; setCurrent(null); return; }
     setCurrent(i);
-    speak(sentenceText(text.sentences[i]), {
-      rate: slow ? settings.slowRate : 0.95,
+    speakSentence(text.id, i, sentenceText(text.sentences[i]), {
+      slow, slowRate: settings.slowRate,
       onDone: () => { if (playRef.current) setTimeout(() => playFrom(i + 1), 450); },
     });
   };
@@ -98,7 +98,7 @@ export default function Lesson() {
         <View style={{ backgroundColor: c.card, borderRadius: radius.l, overflow: 'hidden' }}>
         {text.sentences.map((s, i) => {
           const active = current === i;
-          const playOne = () => { setCurrent(i); playRef.current = false; setPlaying(false); speak(sentenceText(s), { rate: slow ? settings.slowRate : 0.95 }); };
+          const playOne = () => { setCurrent(i); playRef.current = false; setPlaying(false); speakSentence(text.id, i, sentenceText(s), { slow, slowRate: settings.slowRate }); };
           return (
             <View key={i} accessibilityLabel={`Satz ${i + 1}`}
               style={{ paddingVertical: 12, paddingLeft: 14, paddingRight: 6, backgroundColor: active ? c.goldBg : 'transparent',
@@ -109,7 +109,7 @@ export default function Lesson() {
                     <View key={j} style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
                       {g.map((t, k) => isWord(t) ? (
                         <Pressable key={k} accessibilityRole="button" accessibilityLabel={`${t.w}, ${t.p}`} testID="inline-word"
-                          onPress={() => { tap(); setSheet(t); if (!t.name) actions.learnWord(t.w, text.id); speak(t.w, { rate: 0.7 }); }}
+                          onPress={() => { tap(); setSheet(t); if (!t.name) actions.learnWord(t.w, text.id); speakWord(t.w); }}
                           style={({ pressed }) => ({ alignItems: 'center', paddingHorizontal: 2, minHeight: 48, justifyContent: 'flex-end', borderRadius: 10, backgroundColor: pressed ? c.redBg : 'transparent' })}>
                           <Text style={{ fontSize: 15, color: c.soft, minHeight: 20, fontFamily: font[400] }}>{showPinyin(t) ? t.p.replace(/ /g, '') : ' '}</Text>
                           <Text style={{ fontSize: hz(30), color: c.ink, lineHeight: hz(42), fontFamily: zh[500],

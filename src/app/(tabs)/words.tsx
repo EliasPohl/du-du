@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { FlatList, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LEVELS, meaningOf, THEMES, WORDS } from '@/lib/data';
-import { speak } from '@/lib/speech';
+import { speakWord } from '@/lib/speech';
 import { dueCards, wordStatus } from '@/lib/srs';
 import { actions, useApp } from '@/lib/store';
 import { Button, Chip, EmptyState, Icon, IconButton, PressableScale, Row, T } from '@/ui/kit';
@@ -68,7 +68,7 @@ export default function Words() {
           const st = wordStatus(cards[w.hanzi]);
           const star = starred.includes(w.hanzi);
           return (
-            <PressableScale onPress={() => speak(w.hanzi, { rate: 0.7 })} label={`${w.hanzi}, ${w.pinyin}, ${meaningOf(w)}`}
+            <PressableScale onPress={() => speakWord(w.hanzi)} label={`${w.hanzi}, ${w.pinyin}, ${meaningOf(w)}`}
               style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, minHeight: 72, borderBottomWidth: 1, borderBottomColor: c.line }}>
               <Text style={{ fontSize: hz(26), lineHeight: hz(36), color: c.ink, minWidth: 64, fontFamily: zh[500] }}>{w.hanzi}</Text>
               <View style={{ flex: 1 }}>

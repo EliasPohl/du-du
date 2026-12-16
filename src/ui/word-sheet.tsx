@@ -1,6 +1,6 @@
 import { Modal, Pressable, View } from 'react-native';
 import { lookupWord, meaningOf, themeById } from '@/lib/data';
-import { speak } from '@/lib/speech';
+import { speakWord } from '@/lib/speech';
 import { actions, useApp } from '@/lib/store';
 import { wordStatus } from '@/lib/srs';
 import type { TextToken } from '@/lib/types';
@@ -40,7 +40,7 @@ export function WordSheet({ token, onClose }: { token: TextToken | null; onClose
           </Row>
         )}
         <Row>
-          <Button title="Anhören" icon="volume-high" kind="secondary" style={{ flex: 1 }} onPress={() => speak(token.w, { rate: 0.7 })} />
+          <Button title="Anhören" icon="volume-high" kind="secondary" style={{ flex: 1 }} onPress={() => speakWord(token.w)} />
           {!token.name && (
             <Button title={starred ? 'Gemerkt' : 'Merken'} icon={starred ? 'star' : 'star-outline'} kind={starred ? 'primary' : 'secondary'} style={{ flex: 1 }}
               onPress={() => actions.toggleStar(token.w)} />

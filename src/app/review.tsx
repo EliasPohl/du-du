@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { lookupWord, meaningOf, textById } from '@/lib/data';
-import { speak } from '@/lib/speech';
+import { speakWord } from '@/lib/speech';
 import { dueCards } from '@/lib/srs';
 import { actions, getState } from '@/lib/store';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
@@ -51,7 +51,7 @@ export default function Review() {
       <T variant="small" color={c.soft} center>{i + 1} von {queue.length}</T>
       <ProgressBar value={i / queue.length} color={c.jade} height={8} />
       <Animated.View key={i} entering={FadeInDown.duration(250)}>
-      <Card label="Karte aufdecken" style={{ alignItems: 'center', paddingVertical: 40, gap: 12, minHeight: 280, justifyContent: 'center' }} onPress={() => { setShown(true); speak(card.hanzi, { rate: 0.7 }); }}>
+      <Card label="Karte aufdecken" style={{ alignItems: 'center', paddingVertical: 40, gap: 12, minHeight: 280, justifyContent: 'center' }} onPress={() => { setShown(true); speakWord(card.hanzi); }}>
         <Hz size={hz(72)} bold center>{card.hanzi}</Hz>
         {shown ? (
           <View style={{ alignItems: 'center', gap: 6 }}>
@@ -73,7 +73,7 @@ export default function Review() {
           <Button title="Gewusst" icon="check" style={{ flex: 1 }} onPress={() => answer(true)} />
         </Row>
       ) : (
-        <Button title="Aufdecken" icon="eye-outline" kind="secondary" onPress={() => { setShown(true); speak(card.hanzi, { rate: 0.7 }); }} />
+        <Button title="Aufdecken" icon="eye-outline" kind="secondary" onPress={() => { setShown(true); speakWord(card.hanzi); }} />
       )}
     </Screen>
   );

@@ -67,7 +67,7 @@ for (const file of files) {
       const words = raw.map((t, k) => {
         const [w, forced] = t.split('|');
         if (PUNCT.test(w)) return { w };
-        const p = forced ?? wordPinyin(w, tokens[k + 1]);
+        const p = forced ? forced.replace(/~/g, ' ') : wordPinyin(w, tokens[k + 1]);
         total++;
         const lvl = names.includes(w) ? 0 : levelOf.get(w) ?? null;
         if (glossary[w] || knownAt(w, src.level, names)) known++; else unknown.add(w);

@@ -13,6 +13,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Icon und Startbildschirm:** rotes Siegel mit 读. (ADR 0004)
 
 ### Geändert
+- **Natürliche Vorlese-Stimme:** Alle Sätze und Wörter der Texte sind jetzt mit einer ruhigen, natürlichen Stimme aufgenommen, normal und langsam, und klingen auf jedem Handy gleich, auch ohne Internet. Schwierige Zeichen wie 种 oder 长 werden richtig gelesen. Wörter, die in keinem Text vorkommen, liest weiter die Stimme des Handys. (ADR 0005)
 - **HSK 4:** 10 neue Texte der Familie Wang (Vorstellungsgespräch, Renovieren, Abnehmen, Klassentreffen, Schnellzug, Online-Shopping, Heimatbesuch, Gemüsegarten, Dolmetschen, Meeresfrüchte), jeweils mit Quiz.
 - **Ruhigere, glattere Oberfläche:** Ränder um Karten, Chips und Felder ersetzt durch ruhige Flächen, flache Knöpfe ohne Unterkante, gewählte Filter dunkel statt rot, Auswahl gleitet sanft, Tab-Leiste mit weicher Markierung hinter dem Zeichen. Die Lektion hat eine einzeilige Leiste für Pinyin, Deutsch und Langsam. Die HSK-Stufe wählst du in einer Zeile, das Mikrofon ist ein voller roter Knopf. Dunkelmodus mit kräftigerem Rot.
 - **Eigener Charakter: Lesepult und Siegel.** Schriftzeichen stehen jetzt überall in einer Song-Schrift wie in einem Buch. Jeder gelesene und nachgesprochene Text bekommt ein rotes Siegel mit seinem Zeichen. Auf der Startseite sammelst du sie im Siegelbuch und kannst jeden Text dort direkt öffnen. Am Ende einer Lektion wird das Siegel mit einem spürbaren Stempel aufs Papier gedrückt. Der Lesetext ist eine zusammenhängende Seite, der Einstieg begrüßt mit 你好 statt einer roten Fläche, und Etiketten in Großbuchstaben sind verschwunden.
@@ -27,6 +28,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- `tools/audio/`: Aufnahmen erzeugen (Kokoro über sherpa-onnx), Lesart aus unserem Pinyin erzwingen, Gegenprüfung per Spracherkennung. `tools/check-audio.mjs` in content:check.
 - Lesart im Quelltext erzwingbar (`种|zhòng`), Test gegen Reste von `|` in den Daten; Test, dass Siegel je Stufe verschieden sind.
 - **Schrift für Schriftzeichen** auf die 1.811 Zeichen der App verkleinert (je Stärke rund 690 KB statt 14,8 MB). `tools/check-font.mjs` in `content:check` meldet fehlende Zeichen. Neuer E2E-Test für den Siegel-Ablauf.
 - **App-Guidelines übernommen:** sieben Leitlinien aus dem Brain unter `wissen/guidelines/` (Einstieg, Definition of Done, UX/UI, Design, Referenz-Apps, Technik, Sicherheit). AGENTS.md verlangt sie als Pflichtlektüre, die PR-Vorlage enthält die Definition of Done.
