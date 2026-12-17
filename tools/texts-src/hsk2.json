@@ -1274,5 +1274,656 @@
         "answer": 0
       }
     ]
+  },
+  {
+    "id": "h2-da-gong",
+    "level": 2,
+    "theme": "arbeit",
+    "series": "wang",
+    "title": {
+      "zh": "小月 打工",
+      "de": "Xiaoyues Ferienjob"
+    },
+    "names": [
+      "小月"
+    ],
+    "glossary": {
+      "咖啡": "Kaffee"
+    },
+    "sentences": [
+      {
+        "zh": "放假 了 ， 小月 在 学校 旁边 的 咖啡 店 打工 。",
+        "de": "In den Ferien jobbt Xiaoyue in einem Café neben der Schule."
+      },
+      {
+        "zh": "第一 天 ， 她 很 紧张 ， 一直 怕 做 错 。",
+        "de": "Am ersten Tag ist sie sehr nervös und hat ständig Angst, etwas falsch zu machen."
+      },
+      {
+        "zh": "一 位 客人 要 一 杯 热 咖啡 ， 她 给 了 一 杯 凉 的 。",
+        "de": "Ein Gast bestellt einen heißen Kaffee, sie gibt ihm einen kalten."
+      },
+      {
+        "zh": "客人 没有 生气 ， 笑 着 说 ： “ 没关系 ， 慢慢 来 。 ”",
+        "de": "Der Gast ärgert sich nicht und sagt lächelnd: „Macht nichts, immer mit der Ruhe.“"
+      },
+      {
+        "zh": "经理 也 很 热情 ， 教|jiāo 她 怎么 做 咖啡 。",
+        "de": "Die Chefin ist auch sehr freundlich und zeigt ihr, wie man Kaffee macht."
+      },
+      {
+        "zh": "一 个 星期 以后 ， 小月 已经 做 得 又 快 又 好 。",
+        "de": "Eine Woche später ist Xiaoyue schon schnell und gut."
+      },
+      {
+        "zh": "拿到 第一 份 钱 ， 她 给 妈妈 买 了 一 个 礼物 。",
+        "de": "Von ihrem ersten Lohn kauft sie Mama ein Geschenk."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was passiert mit dem ersten Gast?",
+        "options": [
+          "Er bekommt kalten statt heißen Kaffee",
+          "Er bezahlt nicht",
+          "Er ist sehr böse"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was macht Xiaoyue mit ihrem ersten Lohn?",
+        "options": [
+          "Sie spart ihn",
+          "Sie kauft Mama ein Geschenk",
+          "Sie kauft neue Schuhe"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h2-qian-bao",
+    "level": 2,
+    "theme": "gefuehle",
+    "series": "wang",
+    "title": {
+      "zh": "钱包 不见 了",
+      "de": "Das verlorene Portemonnaie"
+    },
+    "names": [
+      "王明"
+    ],
+    "glossary": {},
+    "sentences": [
+      {
+        "zh": "王明 下 了 公共汽车 ， 发现 钱包 不见 了 。",
+        "de": "Wang Ming steigt aus dem Bus und merkt, dass sein Portemonnaie weg ist."
+      },
+      {
+        "zh": "里边 有 钱 、 银行卡 和 他 的 学生 卡 。",
+        "de": "Darin sind Geld, die Bankkarte und sein Studentenausweis."
+      },
+      {
+        "zh": "他 非常 着急 ， 马上 给 公交 公司 打电话 。",
+        "de": "Er ist sehr aufgeregt und ruft sofort bei der Busgesellschaft an."
+      },
+      {
+        "zh": "一 个 小时 以后 ， 一 个 不 认识 的 人 给 他 打电话 。",
+        "de": "Eine Stunde später ruft ihn ein Unbekannter an."
+      },
+      {
+        "zh": "“ 你 好 ， 我 在 车 上 看到 了 你 的 钱包 。 ”",
+        "de": "„Hallo, ich habe im Bus Ihr Portemonnaie gefunden.“"
+      },
+      {
+        "zh": "原来 这个 人 是 从 学生 卡 上 知道 王明 的 电话 的 。",
+        "de": "Der Mann hatte Wang Mings Nummer auf dem Studentenausweis gefunden."
+      },
+      {
+        "zh": "王明 想 请 他 吃饭 ， 他 说 ： “ 不用 ， 这 是 应该 的 。 ”",
+        "de": "Wang Ming will ihn zum Essen einladen, doch er sagt: „Nicht nötig, das ist selbstverständlich.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wo hat Wang Ming sein Portemonnaie verloren?",
+        "options": [
+          "im Bus",
+          "in der Schule",
+          "im Supermarkt"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Woher hatte der Finder die Telefonnummer?",
+        "options": [
+          "von der Bankkarte",
+          "vom Studentenausweis",
+          "von der Busgesellschaft"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h2-lan-qiu",
+    "level": 2,
+    "theme": "freizeit",
+    "series": "wang",
+    "title": {
+      "zh": "篮球 比赛",
+      "de": "Das Basketballspiel"
+    },
+    "names": [
+      "王明",
+      "马克"
+    ],
+    "glossary": {},
+    "sentences": [
+      {
+        "zh": "星期五 下午 ， 王明 的 学校 有 一 场 篮球 比赛 。",
+        "de": "Am Freitagnachmittag gibt es an Wang Mings Uni ein Basketballspiel."
+      },
+      {
+        "zh": "王明 和 马克 都 在 球队 里 ， 他们 练习 了 很 长|cháng 时间 。",
+        "de": "Wang Ming und Mark sind beide in der Mannschaft und haben lange trainiert."
+      },
+      {
+        "zh": "比赛 开始 了 ， 对面 的 球队 个子 都 很 高 。",
+        "de": "Das Spiel beginnt, die Spieler der anderen Mannschaft sind alle sehr groß."
+      },
+      {
+        "zh": "上半场 ， 王明 他们 一直 比 别人 少 十 分 。",
+        "de": "In der ersten Halbzeit liegen Wang Ming und sein Team immer zehn Punkte zurück."
+      },
+      {
+        "zh": "队长 说 ： “ 别 怕 ， 我们 一定 可以 ！ ” 大家 都 喊 ： “ 加油 ！ ”",
+        "de": "Der Kapitän sagt: „Keine Angst, wir schaffen das!“ Alle rufen: „Los!“"
+      },
+      {
+        "zh": "下半场 ， 马克 一 个 人 就 进 了 八 个 球 。",
+        "de": "In der zweiten Halbzeit wirft Mark allein acht Körbe."
+      },
+      {
+        "zh": "最后 他们 多 了 两 分 ， 大家 高兴 得 跳 了 起来 。",
+        "de": "Am Ende gewinnen sie mit zwei Punkten, alle springen vor Freude."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wie sieht es nach der ersten Halbzeit aus?",
+        "options": [
+          "Sie führen",
+          "Sie liegen zehn Punkte zurück",
+          "Unentschieden"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wie endet das Spiel?",
+        "options": [
+          "Sie gewinnen mit zwei Punkten",
+          "Sie verlieren",
+          "Es wird abgebrochen"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h2-zhong-qiu",
+    "level": 2,
+    "theme": "zeit",
+    "series": "wang",
+    "title": {
+      "zh": "中秋节",
+      "de": "Das Mondfest"
+    },
+    "names": [
+      "王明",
+      "小月"
+    ],
+    "glossary": {
+      "中秋节": "Mondfest (Mitte Herbst)",
+      "月饼": "Mondkuchen"
+    },
+    "sentences": [
+      {
+        "zh": "八 月 十五 是 中秋节 ， 是 中国 很 重要 的 节日 。",
+        "de": "Der fünfzehnte Tag des achten Monats ist das Mondfest, ein wichtiger chinesischer Feiertag."
+      },
+      {
+        "zh": "这 天 晚上 ， 家人 要 在 一起 吃饭 、 看 月亮 。",
+        "de": "An diesem Abend isst die Familie zusammen und schaut den Mond an."
+      },
+      {
+        "zh": "王明 从 外地 回来 ， 给 家里 带 了 一 盒 月饼 。",
+        "de": "Wang Ming kommt von auswärts zurück und bringt eine Schachtel Mondkuchen mit."
+      },
+      {
+        "zh": "奶奶 说 ， 圆圆 的 月亮 和 月饼 都 是 一家人 在 一起 的 意思 。",
+        "de": "Oma sagt, der runde Mond und die Mondkuchen bedeuten, dass die Familie zusammen ist."
+      },
+      {
+        "zh": "吃 完 饭 ， 大家 坐 在 院子 里 ， 一边 喝 茶 一边 聊天 。",
+        "de": "Nach dem Essen sitzen alle im Hof, trinken Tee und plaudern."
+      },
+      {
+        "zh": "小月 拿出 手机 ， 给 月亮 照 了 很 多 照片 。",
+        "de": "Xiaoyue holt ihr Handy heraus und macht viele Fotos vom Mond."
+      },
+      {
+        "zh": "她 说 ： “ 今年 的 月亮 特别 亮 ， 也 特别 漂亮 ！ ”",
+        "de": "Sie sagt: „Dieses Jahr ist der Mond besonders hell und schön!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was bringt Wang Ming mit?",
+        "options": [
+          "Obst",
+          "Mondkuchen",
+          "Tee"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Was bedeutet der runde Mond laut Oma?",
+        "options": [
+          "Glück im Beruf",
+          "Die Familie ist zusammen",
+          "Gutes Wetter"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h2-xi-yi-ji",
+    "level": 2,
+    "theme": "wohnen",
+    "series": "wang",
+    "title": {
+      "zh": "洗衣机 坏 了",
+      "de": "Die Waschmaschine ist kaputt"
+    },
+    "names": [
+      "王明"
+    ],
+    "glossary": {},
+    "sentences": [
+      {
+        "zh": "早上 ， 妈妈 发现 洗衣机 不 动 了 。",
+        "de": "Am Morgen merkt Mama, dass die Waschmaschine nicht mehr läuft."
+      },
+      {
+        "zh": "里边 都 是 水 ， 衣服 也 还 没 洗 完 。",
+        "de": "Drinnen steht überall Wasser, und die Wäsche ist noch nicht fertig."
+      },
+      {
+        "zh": "爸爸 看 了 半天 ， 说 ： “ 我 也 不 懂 ， 找 人 来 吧 。 ”",
+        "de": "Papa schaut lange hin und sagt: „Ich verstehe das auch nicht, holen wir jemanden.“"
+      },
+      {
+        "zh": "王明 在 网上 查 了 查 ， 找到 一 个 办法 。",
+        "de": "Wang Ming sucht im Internet und findet eine Lösung."
+      },
+      {
+        "zh": "他 把 下边 的 一 个 小 门 打开 ， 拿出 了 一 只|zhī 袜子 。",
+        "de": "Er öffnet eine kleine Klappe unten und holt eine Socke heraus."
+      },
+      {
+        "zh": "洗衣机 又 开始 工作 了 ！",
+        "de": "Die Waschmaschine läuft wieder!"
+      },
+      {
+        "zh": "妈妈 笑 着 说 ： “ 还是 儿子 有 办法 ！ ”",
+        "de": "Mama sagt lachend: „Der Sohn weiß eben Rat!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was war das Problem?",
+        "options": [
+          "Eine Socke steckte fest",
+          "Der Strom war weg",
+          "Kein Waschmittel"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wie findet Wang Ming die Lösung?",
+        "options": [
+          "Er fragt Opa",
+          "Er sucht im Internet",
+          "Er ruft einen Handwerker"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h2-wai-mai",
+    "level": 2,
+    "theme": "essen",
+    "series": "wang",
+    "title": {
+      "zh": "点 外卖",
+      "de": "Essen bestellen"
+    },
+    "names": [
+      "王明",
+      "马克"
+    ],
+    "glossary": {},
+    "sentences": [
+      {
+        "zh": "晚上 ， 王明 和 马克 在 家 复习 ， 都 不 想 做饭 。",
+        "de": "Abends lernen Wang Ming und Mark zu Hause, keiner hat Lust zu kochen."
+      },
+      {
+        "zh": "王明 说 ： “ 我们 点 外卖 吧 ， 很 方便 。 ”",
+        "de": "Wang Ming sagt: „Lass uns Essen bestellen, das ist bequem.“"
+      },
+      {
+        "zh": "他 打开 手机 ， 上面 有 很 多 饭馆 和 菜 。",
+        "de": "Er öffnet das Handy, darauf gibt es viele Restaurants und Gerichte."
+      },
+      {
+        "zh": "马克 想 吃 饺子 ， 王明 要 了 一 碗 面条 。",
+        "de": "Mark möchte Jiaozi, Wang Ming bestellt eine Schüssel Nudeln."
+      },
+      {
+        "zh": "半 个 小时 以后 ， 外卖 送到 了 ， 菜 还 是 热 的 。",
+        "de": "Nach einer halben Stunde ist das Essen da, noch warm."
+      },
+      {
+        "zh": "马克 吃 了 一 口 ， 说 ： “ 太 好吃 了 ， 还 很 便宜 ！ ”",
+        "de": "Mark probiert und sagt: „Sehr lecker und auch noch günstig!“"
+      },
+      {
+        "zh": "吃饱 了 以后 ， 他们 又 开始 复习 了 。",
+        "de": "Satt machen sie mit dem Lernen weiter."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum bestellen sie Essen?",
+        "options": [
+          "Keiner will kochen",
+          "Die Küche ist kaputt",
+          "Sie haben Gäste"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was bestellt Mark?",
+        "options": [
+          "Nudeln",
+          "Jiaozi",
+          "Reis"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h2-zhu-yuan",
+    "level": 2,
+    "theme": "koerper",
+    "series": "wang",
+    "title": {
+      "zh": "奶奶 住院",
+      "de": "Oma im Krankenhaus"
+    },
+    "names": [
+      "王明",
+      "小月"
+    ],
+    "glossary": {},
+    "sentences": [
+      {
+        "zh": "奶奶 走路 的 时候 不 小心 ， 腿 受 了 伤 。",
+        "de": "Oma hat beim Gehen nicht aufgepasst und sich am Bein verletzt."
+      },
+      {
+        "zh": "医生 检查 以后 说 ， 她 要 住院 一 个 星期 。",
+        "de": "Nach der Untersuchung sagt der Arzt, sie muss eine Woche im Krankenhaus bleiben."
+      },
+      {
+        "zh": "王明 和 小月 每天 下课 以后 都 去 医院 看 她 。",
+        "de": "Wang Ming und Xiaoyue besuchen sie jeden Tag nach dem Unterricht."
+      },
+      {
+        "zh": "小月 给 奶奶 带 了 水果 和 她 最 喜欢 的 报纸 。",
+        "de": "Xiaoyue bringt Oma Obst und ihre Lieblingszeitung mit."
+      },
+      {
+        "zh": "王明 给 她 讲 学校 里 有意思 的 事情 ， 奶奶 笑 个 不 停 。",
+        "de": "Wang Ming erzählt lustige Geschichten aus der Schule, Oma lacht ununterbrochen."
+      },
+      {
+        "zh": "一 个 星期 以后 ， 奶奶 可以 出院 了 。",
+        "de": "Nach einer Woche darf Oma nach Hause."
+      },
+      {
+        "zh": "她 说 ： “ 有 你们 在 ， 我 好 得 特别 快 ！ ”",
+        "de": "Sie sagt: „Weil ihr da wart, bin ich ganz schnell gesund geworden!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wie lange bleibt Oma im Krankenhaus?",
+        "options": [
+          "drei Tage",
+          "eine Woche",
+          "einen Monat"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Was bringt Xiaoyue mit?",
+        "options": [
+          "Blumen",
+          "Obst und eine Zeitung",
+          "Kuchen"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h2-xue-ying-yu",
+    "level": 2,
+    "theme": "sprache",
+    "series": "wang",
+    "title": {
+      "zh": "小月 学 英语",
+      "de": "Xiaoyue lernt Englisch"
+    },
+    "names": [
+      "小月",
+      "马克"
+    ],
+    "glossary": {},
+    "sentences": [
+      {
+        "zh": "小月 下 个 月 有 英语 考试 ， 她 有点 担心 。",
+        "de": "Xiaoyue hat nächsten Monat eine Englischprüfung und macht sich Sorgen."
+      },
+      {
+        "zh": "她 的 英语 读 得 不错 ， 可是 说 得 不 太 流利 。",
+        "de": "Sie liest gut Englisch, spricht aber nicht ganz flüssig."
+      },
+      {
+        "zh": "马克 说 ： “ 我 可以 帮助 你 ， 我们 每天 用 英语 聊 半 个 小时 。 ”",
+        "de": "Mark sagt: „Ich helfe dir, wir unterhalten uns jeden Tag eine halbe Stunde auf Englisch.“"
+      },
+      {
+        "zh": "作为 回报 ， 小月 帮 马克 练习 汉语 的 声调 。",
+        "de": "Im Gegenzug hilft Xiaoyue Mark, die chinesischen Töne zu üben."
+      },
+      {
+        "zh": "一开始 小月 不 好意思 说 ， 怕 说 错 。",
+        "de": "Anfangs traut sich Xiaoyue nicht zu sprechen, aus Angst vor Fehlern."
+      },
+      {
+        "zh": "马克 告诉|gào~su 她 ： “ 说 错 了 没关系 ， 多 说 就 好 了 。 ”",
+        "de": "Mark sagt ihr: „Fehler machen nichts, je mehr du sprichst, desto besser.“"
+      },
+      {
+        "zh": "考试 那 天 ， 小月 说 得 很 流利 ， 老师 也 很 满意 。",
+        "de": "Am Prüfungstag spricht Xiaoyue flüssig, und die Lehrerin ist sehr zufrieden."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was fällt Xiaoyue schwer?",
+        "options": [
+          "Lesen",
+          "flüssig sprechen",
+          "Schreiben"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Was macht Xiaoyue im Gegenzug für Mark?",
+        "options": [
+          "Sie kocht für ihn",
+          "Sie übt mit ihm die Töne",
+          "Sie zahlt ihm Geld"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h2-gong-yuan",
+    "level": 2,
+    "theme": "natur",
+    "series": "wang",
+    "title": {
+      "zh": "春天 的 公园",
+      "de": "Der Park im Frühling"
+    },
+    "names": [
+      "小月"
+    ],
+    "glossary": {},
+    "sentences": [
+      {
+        "zh": "春天 来 了 ， 天气 越来越 暖和 。",
+        "de": "Der Frühling ist da, es wird immer wärmer."
+      },
+      {
+        "zh": "星期天 早上 ， 爷爷 带 小月 去 家 旁边 的 公园 。",
+        "de": "Am Sonntagmorgen geht Opa mit Xiaoyue in den Park neben dem Haus."
+      },
+      {
+        "zh": "公园 里 的 花 都 开 了 ， 有 红色 的 ， 也 有 黄色 的 。",
+        "de": "Im Park blühen die Blumen, rote und gelbe."
+      },
+      {
+        "zh": "很 多 老人 在 草地 上 打 太极拳 。",
+        "de": "Viele ältere Leute machen auf der Wiese Taijiquan."
+      },
+      {
+        "zh": "湖 边 有 几 个 孩子 在 喂 鱼 ， 小 鸟 在 树 上 唱歌 。",
+        "de": "Am See füttern ein paar Kinder Fische, auf den Bäumen singen kleine Vögel."
+      },
+      {
+        "zh": "爷爷 说 ： “ 空气 这么 好 ， 我们 以后 每 个 周末 都 来 吧 。 ”",
+        "de": "Opa sagt: „Die Luft ist so gut, lass uns künftig jedes Wochenende herkommen.“"
+      },
+      {
+        "zh": "小月 高兴 地 说 ： “ 好 啊 ， 下次 我 也 跟 您 学 太极拳 ！ ”",
+        "de": "Xiaoyue sagt fröhlich: „Gern, nächstes Mal lerne ich auch Taijiquan von dir!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was machen die älteren Leute im Park?",
+        "options": [
+          "Fische füttern",
+          "Taijiquan",
+          "Singen"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Was schlägt Opa vor?",
+        "options": [
+          "Jedes Wochenende in den Park zu gehen",
+          "Blumen zu kaufen",
+          "Einen Vogel zu kaufen"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h2-lao-zhao-pian",
+    "level": 2,
+    "theme": "familie",
+    "series": "wang",
+    "title": {
+      "zh": "老 照片",
+      "de": "Alte Fotos"
+    },
+    "names": [
+      "王明",
+      "小月"
+    ],
+    "glossary": {},
+    "sentences": [
+      {
+        "zh": "下雨 天 ， 小月 在 家里 找到 一 本 很 旧 的 照片 本 。",
+        "de": "An einem Regentag findet Xiaoyue zu Hause ein sehr altes Fotoalbum."
+      },
+      {
+        "zh": "第一 张 照片 上 有 一 个 年轻 的 男人 ， 他 骑 着 自行车 。",
+        "de": "Auf dem ersten Foto ist ein junger Mann auf einem Fahrrad."
+      },
+      {
+        "zh": "妈妈 说 ： “ 这 是 你 爸爸 ， 那时 他 才 二十 岁 。 ”",
+        "de": "Mama sagt: „Das ist dein Papa, damals war er erst zwanzig.“"
+      },
+      {
+        "zh": "还有 一 张 是 爸爸 妈妈 结婚 的 时候 照 的 。",
+        "de": "Ein anderes wurde bei der Hochzeit von Papa und Mama gemacht."
+      },
+      {
+        "zh": "小月 笑 了 ： “ 妈妈 ， 你 那时 的 头发 真 长|cháng ！ ”",
+        "de": "Xiaoyue lacht: „Mama, damals hattest du ja lange Haare!“"
+      },
+      {
+        "zh": "最后 一 张 是 王明 小时候 ， 他 在 哭 ， 手 里 拿 着 一 个 球 。",
+        "de": "Das letzte zeigt Wang Ming als Kind, er weint und hält einen Ball."
+      },
+      {
+        "zh": "王明 回来 看到 了 ， 不好意思 地 说 ： “ 别 看 了 ！ ”",
+        "de": "Wang Ming kommt heim, sieht es und sagt verlegen: „Hört auf zu gucken!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wer ist der junge Mann auf dem ersten Foto?",
+        "options": [
+          "Opa",
+          "Papa",
+          "Mark"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Was macht Wang Ming auf seinem Kinderfoto?",
+        "options": [
+          "Er lacht",
+          "Er weint",
+          "Er schläft"
+        ],
+        "answer": 1
+      }
+    ]
   }
 ]

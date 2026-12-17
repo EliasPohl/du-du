@@ -1372,5 +1372,699 @@
         "answer": 0
       }
     ]
+  },
+  {
+    "id": "h4-fang-dong",
+    "level": 4,
+    "theme": "wohnen",
+    "series": "wang",
+    "title": {
+      "zh": "王明 的 新 房东",
+      "de": "Die neue Vermieterin"
+    },
+    "names": [
+      "王明"
+    ],
+    "glossary": {},
+    "sentences": [
+      {
+        "zh": "王明 换 了 新 工作 ， 公司 离 家 太 远 ， 他 决定 在 公司 附近 租 房子 。",
+        "de": "Wang Ming hat eine neue Stelle. Die Firma ist weit weg, darum will er in der Nähe eine Wohnung mieten."
+      },
+      {
+        "zh": "他 在 网上 看 了 很 多 房子 ， 有 的 太 贵 ， 有 的 太 小 。",
+        "de": "Er schaut sich im Internet viele Wohnungen an. Manche sind zu teuer, manche zu klein."
+      },
+      {
+        "zh": "周末 ， 他 跟 房东 约 好 ， 一 天 看 了 五 套 房子 。",
+        "de": "Am Wochenende verabredet er sich mit Vermietern und sieht an einem Tag fünf Wohnungen."
+      },
+      {
+        "zh": "最后 一 套 房子 虽然 有些 旧 ， 但是 很 干净 ， 阳光 也 很 好 。",
+        "de": "Die letzte ist zwar etwas alt, aber sehr sauber und hell."
+      },
+      {
+        "zh": "房东 是 一 位 老 奶奶 ， 她 说 ： “ 我 只|zhǐ 希望 找 一 个 安静 、 爱 干净 的 人 。 ”",
+        "de": "Die Vermieterin ist eine alte Dame. Sie sagt: „Ich wünsche mir nur jemanden, der ruhig und ordentlich ist.“"
+      },
+      {
+        "zh": "王明 马上 说 ： “ 我 不 抽烟 ， 也 很 少 请 朋友 来 家里 。 ”",
+        "de": "Wang Ming sagt sofort: „Ich rauche nicht und lade selten Freunde ein.“"
+      },
+      {
+        "zh": "老 奶奶 笑 了 ， 价格 也 便宜 了 一些 。",
+        "de": "Die alte Dame lächelt, und der Preis wird auch ein bisschen günstiger."
+      },
+      {
+        "zh": "第二 天 ， 王明 就 搬 了 进去 ， 现在 他 走路 十 分钟 就 能 到 公司 。",
+        "de": "Am nächsten Tag zieht Wang Ming ein. Jetzt ist er in zehn Minuten zu Fuß im Büro."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum sucht Wang Ming eine Wohnung?",
+        "options": [
+          "Die Firma ist weit weg",
+          "Er heiratet",
+          "Seine Wohnung ist kaputt"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was wünscht sich die Vermieterin?",
+        "options": [
+          "Einen ruhigen, ordentlichen Mieter",
+          "Viel Geld",
+          "Einen Studenten"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-xue-you-yong",
+    "level": 4,
+    "theme": "freizeit",
+    "series": "wang",
+    "title": {
+      "zh": "四十 岁 学 游泳",
+      "de": "Mit vierzig schwimmen lernen"
+    },
+    "names": [
+      "小月"
+    ],
+    "glossary": {},
+    "sentences": [
+      {
+        "zh": "妈妈 小时候 住 在 山里 ， 一直 没有 机会 学 游泳 。",
+        "de": "Mama wohnte als Kind in den Bergen und hatte nie Gelegenheit, schwimmen zu lernen."
+      },
+      {
+        "zh": "今年 夏天 ， 小月 给 她 报 了 一 个 游泳 班 。",
+        "de": "Diesen Sommer meldet Xiaoyue sie zu einem Schwimmkurs an."
+      },
+      {
+        "zh": "第一 次 下 水 的 时候 ， 妈妈 紧张 得 一直 抓 着 旁边 的 东西 。",
+        "de": "Beim ersten Mal im Wasser ist Mama so nervös, dass sie sich ständig am Rand festhält."
+      },
+      {
+        "zh": "教练 很 耐心 ， 告诉 她 ： “ 别 怕 ， 先 学会 在 水 里 呼吸 。 ”",
+        "de": "Der Trainer ist geduldig und sagt: „Keine Angst, lernen Sie zuerst, im Wasser zu atmen.“"
+      },
+      {
+        "zh": "班 里 的 同学 大部分 是 孩子 ， 妈妈 开始 觉得 不好意思 。",
+        "de": "Die meisten im Kurs sind Kinder, und Mama ist es anfangs etwas peinlich."
+      },
+      {
+        "zh": "可是 孩子们 常常 鼓励 她 ， 还 叫 她 “ 游泳 阿姨 ” 。",
+        "de": "Doch die Kinder machen ihr oft Mut und nennen sie „Schwimm-Tante“."
+      },
+      {
+        "zh": "一 个 月 以后 ， 妈妈 终于 能 自己 游 二十 米 了 。",
+        "de": "Nach einem Monat schafft Mama endlich zwanzig Meter allein."
+      },
+      {
+        "zh": "她 高兴 地 说 ： “ 原来 学 东西 ， 什么 时候 开始 都 不 晚 。 ”",
+        "de": "Sie sagt froh: „Etwas zu lernen ist also nie zu spät.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wer meldet Mama zum Kurs an?",
+        "options": [
+          "Xiaoyue",
+          "Papa",
+          "Wang Ming"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wie weit schwimmt Mama nach einem Monat?",
+        "options": [
+          "20 Meter",
+          "50 Meter",
+          "100 Meter"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-cun-qian",
+    "level": 4,
+    "theme": "zahlen",
+    "series": "wang",
+    "title": {
+      "zh": "小月 的 存钱 计划",
+      "de": "Xiaoyues Sparplan"
+    },
+    "names": [
+      "小月"
+    ],
+    "glossary": {
+      "存钱": "Geld sparen"
+    },
+    "sentences": [
+      {
+        "zh": "小月 想 在 暑假 去 云南 旅游 ， 可是 她 算 了 一下 ， 至少 需要 三千 块 。",
+        "de": "Xiaoyue möchte in den Sommerferien nach Yunnan reisen, braucht aber mindestens dreitausend Yuan."
+      },
+      {
+        "zh": "她 不 想 向 爸爸 妈妈 要 钱 ， 决定 自己 存钱 。",
+        "de": "Sie will ihre Eltern nicht um Geld bitten und beschließt, selbst zu sparen."
+      },
+      {
+        "zh": "她 每 个 月 有 一千五百 块 生活费 ， 打算 每 个 月 存 五百 。",
+        "de": "Sie bekommt jeden Monat 1500 Yuan zum Leben und will davon 500 sparen."
+      },
+      {
+        "zh": "以前 她 经常 买 奶茶 ， 一 杯 要 十五 块 ， 一 个 月 就 是 四百 多 。",
+        "de": "Früher hat sie oft Milchtee gekauft, 15 Yuan der Becher, über 400 im Monat."
+      },
+      {
+        "zh": "现在 她 自己 带 水 ， 吃饭 也 去 学校 的 食堂 。",
+        "de": "Jetzt nimmt sie eigenes Wasser mit und isst in der Mensa."
+      },
+      {
+        "zh": "她 还 把 每 一 笔 钱 都 记 在 手机 上 ， 看看 钱 都 花 在 哪儿 了 。",
+        "de": "Außerdem notiert sie jede Ausgabe im Handy, um zu sehen, wofür das Geld draufgeht."
+      },
+      {
+        "zh": "六 个 月 以后 ， 她 不但 存 够 了 三千 块 ， 还 多 了 两百 。",
+        "de": "Nach sechs Monaten hat sie nicht nur 3000 Yuan, sondern sogar 200 mehr."
+      },
+      {
+        "zh": "爸爸 知道 以后 ， 骄傲 地 说 ： “ 我们 的 女儿 长大 了 。 ”",
+        "de": "Als Papa es erfährt, sagt er stolz: „Unsere Tochter ist erwachsen geworden.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wie viel will Xiaoyue jeden Monat sparen?",
+        "options": [
+          "500 Yuan",
+          "1500 Yuan",
+          "3000 Yuan"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Worauf verzichtet sie?",
+        "options": [
+          "Milchtee",
+          "Bücher",
+          "Busfahrten"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-ma-ma-de-wei-dao",
+    "level": 4,
+    "theme": "essen",
+    "series": "wang",
+    "title": {
+      "zh": "妈妈 的 味道",
+      "de": "Wie bei Mama"
+    },
+    "names": [
+      "王明"
+    ],
+    "glossary": {
+      "红烧肉": "geschmortes Schweinefleisch"
+    },
+    "sentences": [
+      {
+        "zh": "王明 一个人 住 以后 ， 最 想念 的 就是 妈妈 做 的 红烧肉 。",
+        "de": "Seit Wang Ming allein wohnt, vermisst er am meisten Mamas geschmortes Schweinefleisch."
+      },
+      {
+        "zh": "他 在 饭馆 吃 过 很 多 次 ， 可是 味道 总是 不 一样 。",
+        "de": "Er hat es oft im Restaurant gegessen, aber es schmeckt nie gleich."
+      },
+      {
+        "zh": "于是 他 给 妈妈 打 电话 ， 请 她 教|jiāo 自己 做 。",
+        "de": "Also ruft er Mama an und bittet sie, es ihm beizubringen."
+      },
+      {
+        "zh": "妈妈 很 详细 地 告诉 他 ： 先 放 糖 ， 再 放 肉 ， 最后 用 小 火 慢慢 做 。",
+        "de": "Mama erklärt genau: erst Zucker, dann das Fleisch, zum Schluss auf kleiner Flamme langsam garen."
+      },
+      {
+        "zh": "第一 次 ， 王明 的 火 太 大 了 ， 肉 都 黑 了 。",
+        "de": "Beim ersten Mal ist die Flamme zu groß, und das Fleisch wird schwarz."
+      },
+      {
+        "zh": "第二 次 ， 他 按照 妈妈 说 的 ， 耐心 地 等 了 一 个 小时 。",
+        "de": "Beim zweiten Mal wartet er, wie Mama gesagt hat, geduldig eine Stunde."
+      },
+      {
+        "zh": "这 次 的 味道 跟 妈妈 做 的 差不多 了 ， 他 拍 了 照片 发给 妈妈 。",
+        "de": "Diesmal schmeckt es fast wie bei Mama, und er schickt ihr ein Foto."
+      },
+      {
+        "zh": "妈妈 回答 ： “ 不错 ！ 不过 还是 回家 来 吃 吧 ， 我们 都 想 你 了 。 ”",
+        "de": "Mama antwortet: „Nicht schlecht! Aber komm trotzdem zum Essen nach Hause, wir vermissen dich.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was ging beim ersten Versuch schief?",
+        "options": [
+          "Die Flamme war zu groß",
+          "Es fehlte Zucker",
+          "Das Fleisch war roh"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was schreibt Mama zurück?",
+        "options": [
+          "Er soll nach Hause kommen",
+          "Er soll mehr Zucker nehmen",
+          "Er soll ein Restaurant eröffnen"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-chi-dao",
+    "level": 4,
+    "theme": "zeit",
+    "series": "wang",
+    "title": {
+      "zh": "又 迟到 了",
+      "de": "Schon wieder zu spät"
+    },
+    "names": [
+      "小月"
+    ],
+    "glossary": {},
+    "sentences": [
+      {
+        "zh": "小月 有 一 个 坏 习惯 ： 早上 总是 起不来 。",
+        "de": "Xiaoyue hat eine schlechte Angewohnheit: Morgens kommt sie nie aus dem Bett."
+      },
+      {
+        "zh": "这个 星期 她 已经 迟到 三 次 了 ， 老师 很 不 满意 。",
+        "de": "Diese Woche war sie schon dreimal zu spät, und die Lehrerin ist unzufrieden."
+      },
+      {
+        "zh": "她 发现 ， 原因 是 晚上 玩 手机 玩 得 太 晚 。",
+        "de": "Sie merkt, dass der Grund das lange Handyspielen am Abend ist."
+      },
+      {
+        "zh": "于是 她 给 自己 定 了 一 个 规定 ： 晚上 十一 点 以后 不 看 手机 。",
+        "de": "Also stellt sie sich eine Regel auf: Nach elf Uhr abends kein Handy mehr."
+      },
+      {
+        "zh": "开始 几 天 很 难 ， 她 总 想 看看 有没有 新 消息 。",
+        "de": "Die ersten Tage sind schwer, ständig will sie nach neuen Nachrichten sehen."
+      },
+      {
+        "zh": "后来 她 把 手机 放 在 客厅 ， 睡觉 前 看 半 个 小时 书 。",
+        "de": "Dann legt sie das Handy ins Wohnzimmer und liest vor dem Schlafen ein wenig."
+      },
+      {
+        "zh": "慢慢 地 ， 她 睡 得 早 了 ， 早上 也 不 用 妈妈 叫 了 。",
+        "de": "Nach und nach schläft sie früher und braucht morgens Mama nicht mehr zum Wecken."
+      },
+      {
+        "zh": "一 个 月 以后 ， 她 一 次 也 没有 迟到 ， 上课 的 精神 也 好 多 了 。",
+        "de": "Nach einem Monat war sie kein einziges Mal zu spät und ist im Unterricht viel wacher."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum kam Xiaoyue zu spät?",
+        "options": [
+          "Sie spielte abends lange am Handy",
+          "Der Bus war voll",
+          "Sie war krank"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wo liegt das Handy jetzt nachts?",
+        "options": [
+          "Im Wohnzimmer",
+          "Unter dem Kissen",
+          "In der Schule"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-chao-jia",
+    "level": 4,
+    "theme": "gefuehle",
+    "series": "wang",
+    "title": {
+      "zh": "和 好朋友 吵架",
+      "de": "Streit mit der besten Freundin"
+    },
+    "names": [
+      "小月",
+      "丽丽"
+    ],
+    "glossary": {},
+    "sentences": [
+      {
+        "zh": "小月 和 丽丽 是 最 好 的 朋友 ， 可是 上 个 星期 她们 吵架 了 。",
+        "de": "Xiaoyue und Lili sind beste Freundinnen, aber letzte Woche haben sie gestritten."
+      },
+      {
+        "zh": "原因 很 简单 ： 丽丽 忘 了 小月 的 生日 。",
+        "de": "Der Grund ist einfach: Lili hat Xiaoyues Geburtstag vergessen."
+      },
+      {
+        "zh": "小月 很 生气 ， 好 几 天 都 不 跟 丽丽 说话 。",
+        "de": "Xiaoyue ist wütend und spricht tagelang nicht mit Lili."
+      },
+      {
+        "zh": "妈妈 看出来 她 不 开心 ， 就 问 她 发生 了 什么 。",
+        "de": "Mama merkt, dass sie traurig ist, und fragt, was passiert ist."
+      },
+      {
+        "zh": "听 完 以后 ， 妈妈 说 ： “ 丽丽 最近 家里 有 事 ， 你 了解 过 吗 ？ ”",
+        "de": "Mama hört zu und sagt: „Lili hat gerade Probleme zu Hause. Hast du dich danach erkundigt?“"
+      },
+      {
+        "zh": "小月 这 才 想 起来 ， 丽丽 的 奶奶 正在 住院 。",
+        "de": "Erst jetzt fällt Xiaoyue ein, dass Lilis Oma im Krankenhaus liegt."
+      },
+      {
+        "zh": "她 马上 给 丽丽 发 了 消息 ， 说 对不起 ， 还 问 奶奶 怎么样 了 。",
+        "de": "Sie schreibt Lili sofort, entschuldigt sich und fragt, wie es der Oma geht."
+      },
+      {
+        "zh": "第二 天 ， 丽丽 带 着 一 个 小 蛋糕 来 找 她 ， 两 个 人 又 笑 了 。",
+        "de": "Am nächsten Tag kommt Lili mit einem kleinen Kuchen vorbei, und beide lachen wieder."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum war Xiaoyue wütend?",
+        "options": [
+          "Lili hatte ihren Geburtstag vergessen",
+          "Lili hatte gelogen",
+          "Lili war zu spät"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was bringt Lili mit?",
+        "options": [
+          "Einen kleinen Kuchen",
+          "Blumen",
+          "Ein Buch"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-ba-ba-tui-xiu",
+    "level": 4,
+    "theme": "familie",
+    "series": "wang",
+    "title": {
+      "zh": "爸爸 退休 以后",
+      "de": "Papa im Ruhestand"
+    },
+    "names": [],
+    "glossary": {
+      "退休": "in Rente gehen"
+    },
+    "sentences": [
+      {
+        "zh": "爸爸 工作 了 三十 多 年 ， 今年 终于 退休 了 。",
+        "de": "Papa hat über dreißig Jahre gearbeitet und ist dieses Jahr endlich in Rente."
+      },
+      {
+        "zh": "刚 开始 ， 他 每天 早上 还是 六 点 起床 ， 却 不 知道 该 做 什么 。",
+        "de": "Anfangs steht er immer noch um sechs auf, weiß aber nicht, was er tun soll."
+      },
+      {
+        "zh": "他 在 家里 走来走去 ， 有时候 看 电视 ， 有时候 看 报纸 。",
+        "de": "Er läuft in der Wohnung hin und her, mal sieht er fern, mal liest er Zeitung."
+      },
+      {
+        "zh": "妈妈 建议 他 去 公园 ， 跟 别的 老人 一起 打 太极拳 。",
+        "de": "Mama schlägt vor, im Park mit anderen Älteren Taiji zu machen."
+      },
+      {
+        "zh": "在 那里 ， 他 认识 了 几 个 新 朋友 ， 还 一起 学 起 了 京剧 。",
+        "de": "Dort lernt er neue Freunde kennen und fängt mit ihnen sogar Peking-Oper an."
+      },
+      {
+        "zh": "现在 他 比 上班 的 时候 还 忙 ， 每天 的 安排 都 很 满 。",
+        "de": "Jetzt ist er beschäftigter als zur Arbeitszeit, jeder Tag ist voll."
+      },
+      {
+        "zh": "周末 孩子们 回家 ， 他 总是 兴奋 地 给 大家 唱 一 段 。",
+        "de": "Wenn die Kinder am Wochenende kommen, singt er ihnen begeistert etwas vor."
+      },
+      {
+        "zh": "妈妈 笑 着 说 ： “ 你 爸爸 退休 以后 ， 比 以前 年轻 多 了 。 ”",
+        "de": "Mama sagt lachend: „Seit dein Vater in Rente ist, wirkt er viel jünger.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was schlägt Mama vor?",
+        "options": [
+          "Im Park Taiji machen",
+          "Wieder arbeiten",
+          "Verreisen"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was lernt Papa mit seinen neuen Freunden?",
+        "options": [
+          "Peking-Oper",
+          "Klavier",
+          "Englisch"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-kan-ri-chu",
+    "level": 4,
+    "theme": "natur",
+    "series": "wang",
+    "title": {
+      "zh": "在 山 顶 看 日出",
+      "de": "Sonnenaufgang auf dem Gipfel"
+    },
+    "names": [
+      "王明",
+      "马克"
+    ],
+    "glossary": {
+      "日出": "Sonnenaufgang",
+      "黄山": "Huangshan (Gebirge)"
+    },
+    "sentences": [
+      {
+        "zh": "王明 和 马克 去 黄山 旅游 ， 听说 山 顶 的 日出 特别 美 。",
+        "de": "Wang Ming und Mark fahren zum Huangshan. Der Sonnenaufgang auf dem Gipfel soll besonders schön sein."
+      },
+      {
+        "zh": "为了 看 日出 ， 他们 前 一 天 晚上 就 住 在 了 山上 的 宾馆 。",
+        "de": "Dafür übernachten sie schon am Abend davor im Hotel auf dem Berg."
+      },
+      {
+        "zh": "早上 四 点 ， 天 还 很 黑 ， 外面 也 很 冷 。",
+        "de": "Um vier Uhr morgens ist es noch dunkel und draußen kalt."
+      },
+      {
+        "zh": "他们 穿 上 厚 衣服 ， 跟 很 多 游客 一起 往 山 顶 走 。",
+        "de": "Sie ziehen dicke Kleidung an und gehen mit vielen Touristen zum Gipfel."
+      },
+      {
+        "zh": "到 了 山 顶 ， 大家 都 安静 地 等 着 ， 只|zhǐ 听见 风 的 声音 。",
+        "de": "Oben warten alle still, man hört nur den Wind."
+      },
+      {
+        "zh": "突然 ， 远处 的 云 变成 了 红色 ， 太阳 慢慢 地 出来 了 。",
+        "de": "Plötzlich färben sich die Wolken in der Ferne rot, und die Sonne geht langsam auf."
+      },
+      {
+        "zh": "马克 激动 得 说不出 话 来 ， 只是 不停 地 拍照 。",
+        "de": "Mark ist so bewegt, dass er kein Wort herausbringt und nur fotografiert."
+      },
+      {
+        "zh": "下山 的 时候 ， 他 说 ： “ 虽然 很 累 ， 但是 我 永远 不会 忘记 今天 。 ”",
+        "de": "Beim Abstieg sagt er: „Es war anstrengend, aber diesen Tag vergesse ich nie.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wann stehen sie auf?",
+        "options": [
+          "Um vier Uhr",
+          "Um sechs Uhr",
+          "Um Mitternacht"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was macht Mark beim Sonnenaufgang?",
+        "options": [
+          "Er fotografiert",
+          "Er singt",
+          "Er schläft"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-chu-chai",
+    "level": 4,
+    "theme": "arbeit",
+    "series": "wang",
+    "title": {
+      "zh": "第一 次 出差",
+      "de": "Die erste Dienstreise"
+    },
+    "names": [
+      "王明"
+    ],
+    "glossary": {
+      "出差": "Dienstreise",
+      "广州": "Guangzhou"
+    },
+    "sentences": [
+      {
+        "zh": "经理 让 王明 去 广州 出差 三 天 ， 跟 一 家 公司 谈 合作 。",
+        "de": "Der Chef schickt Wang Ming für drei Tage nach Guangzhou, um mit einer Firma über Zusammenarbeit zu sprechen."
+      },
+      {
+        "zh": "这 是 他 第一 次 一个人 出差 ， 心里 又 兴奋 又 紧张 。",
+        "de": "Es ist seine erste Dienstreise allein, er ist aufgeregt und nervös zugleich."
+      },
+      {
+        "zh": "出发 前 ， 他 把 要 说 的 内容 准备 了 好 几 遍 。",
+        "de": "Vor der Abreise bereitet er alles, was er sagen will, mehrmals vor."
+      },
+      {
+        "zh": "到 了 广州 ， 天气 又 热 又 湿 ， 跟 北京 完全 不 一样 。",
+        "de": "In Guangzhou ist es heiß und feucht, ganz anders als in Peking."
+      },
+      {
+        "zh": "第一 次 见面 的 时候 ， 对方 说 的 普通话 有 很 重 的 口音 ， 他 有些 听不懂 。",
+        "de": "Beim ersten Treffen spricht die Gegenseite Hochchinesisch mit starkem Akzent, und er versteht manches nicht."
+      },
+      {
+        "zh": "他 没有 着急 ， 而是 礼貌 地 请 对方 说 得 慢 一些 。",
+        "de": "Er bleibt ruhig und bittet höflich, etwas langsamer zu sprechen."
+      },
+      {
+        "zh": "经过 两 天 的 讨论 ， 两 家 公司 终于 签 了 合同 。",
+        "de": "Nach zwei Tagen Verhandlung unterschreiben beide Firmen den Vertrag."
+      },
+      {
+        "zh": "回到 北京 ， 经理 表扬 了 他 ， 他 也 给 家人 带 了 广州 的 点心 。",
+        "de": "Zurück in Peking lobt ihn der Chef, und er bringt der Familie Gebäck aus Guangzhou mit."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wie lange dauert die Reise?",
+        "options": [
+          "Drei Tage",
+          "Eine Woche",
+          "Einen Tag"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was war beim ersten Treffen schwierig?",
+        "options": [
+          "Der starke Akzent",
+          "Das Essen",
+          "Der Weg"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-lao-jie",
+    "level": 4,
+    "theme": "orte",
+    "series": "wang",
+    "title": {
+      "zh": "照片 上 的 老 街",
+      "de": "Die alte Straße auf dem Foto"
+    },
+    "names": [
+      "小月"
+    ],
+    "glossary": {
+      "博物馆": "Museum"
+    },
+    "sentences": [
+      {
+        "zh": "小月 的 学校 要求 学生 写 一 篇 关于 历史 的 文章 。",
+        "de": "Xiaoyues Schule verlangt einen Aufsatz über Geschichte."
+      },
+      {
+        "zh": "她 决定 带 爷爷 一起 去 博物馆 找 材料 。",
+        "de": "Sie beschließt, mit Opa ins Museum zu gehen und Material zu sammeln."
+      },
+      {
+        "zh": "博物馆 里 有 很 多 老 照片 ， 还有 以前 人们 用 的 东西 。",
+        "de": "Im Museum gibt es viele alte Fotos und Dinge, die die Menschen früher benutzt haben."
+      },
+      {
+        "zh": "爷爷 在 一 张 照片 前面 停 了 下来 ， 看 了 很 久 。",
+        "de": "Opa bleibt vor einem Foto stehen und schaut es lange an."
+      },
+      {
+        "zh": "原来 照片 上 的 那 条 街 ， 就是 爷爷 小时候 住 过 的 地方 。",
+        "de": "Die Straße auf dem Foto ist genau dort, wo Opa als Kind gewohnt hat."
+      },
+      {
+        "zh": "他 给 小月 讲 了 很 多 那个 时候 的 故事 ， 比 博物馆 的 介绍 还 有意思 。",
+        "de": "Er erzählt Xiaoyue viele Geschichten von damals, spannender als die Museumstexte."
+      },
+      {
+        "zh": "小月 一边 听 一边 记 ， 回家 以后 很 快 就 写 完 了 文章 。",
+        "de": "Xiaoyue hört zu und schreibt mit, zu Hause ist der Aufsatz schnell fertig."
+      },
+      {
+        "zh": "老师 说 ， 这 是 全班 写 得 最 好 的 一 篇 ， 因为 里面 有 真实 的 故事 。",
+        "de": "Die Lehrerin sagt, es sei der beste Aufsatz der Klasse, weil echte Geschichten darin stehen."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum gehen sie ins Museum?",
+        "options": [
+          "Für einen Schulaufsatz",
+          "Wegen des Regens",
+          "Opa hat Geburtstag"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was zeigt das Foto?",
+        "options": [
+          "Opas Straße aus der Kindheit",
+          "Die Große Mauer",
+          "Xiaoyues Schule"
+        ],
+        "answer": 0
+      }
+    ]
   }
 ]

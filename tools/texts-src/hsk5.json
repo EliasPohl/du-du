@@ -1399,5 +1399,705 @@
         "answer": 0
       }
     ]
+  },
+  {
+    "id": "h5-xia-xiang-qi",
+    "level": 5,
+    "theme": "gefuehle",
+    "series": "wang",
+    "title": {
+      "zh": "和 李爷爷 下 象棋",
+      "de": "Schach mit Opa Li"
+    },
+    "names": [
+      "小月",
+      "李爷爷"
+    ],
+    "glossary": {
+      "养老院": "Altenheim",
+      "志愿者": "Ehrenamtliche"
+    },
+    "sentences": [
+      {
+        "zh": "寒假 期间 ， 小月 报名 当 了 养老院 的 志愿者 ， 每 周 去 两 次 。",
+        "de": "In den Winterferien meldet sich Xiaoyue als Ehrenamtliche im Altenheim und geht zweimal pro Woche hin."
+      },
+      {
+        "zh": "她 本来 以为 这 份 工作 很 轻松 ， 只要 陪 老人 聊天 就 行 了 。",
+        "de": "Sie dachte, die Arbeit sei leicht: einfach mit den alten Leuten plaudern."
+      },
+      {
+        "zh": "没想到 ， 有 的 老人 耳朵 不 好 ， 有 的 脾气 很 怪 ， 根本 不 愿意 跟 她 说话 。",
+        "de": "Doch manche hören schlecht, manche sind launisch und wollen gar nicht mit ihr reden."
+      },
+      {
+        "zh": "有 一 位 李爷爷 ， 每次 见到 她 ， 连 看 都 不 看 她 一 眼 。",
+        "de": "Ein alter Herr, Opa Li, schaut sie jedes Mal nicht einmal an."
+      },
+      {
+        "zh": "后来 护士 告诉 她 ， 李爷爷 的 孩子 都 在 国外 ， 好几 年 没 回来 了 。",
+        "de": "Später erzählt ihr eine Pflegerin, dass Opa Lis Kinder im Ausland leben und seit Jahren nicht da waren."
+      },
+      {
+        "zh": "小月 没有 放弃 ， 她 发现 李爷爷 喜欢 下 象棋 ， 就 专门 回家 跟 爸爸 学 。",
+        "de": "Xiaoyue gibt nicht auf. Sie merkt, dass er gern Schach spielt, und lernt es extra bei Papa."
+      },
+      {
+        "zh": "第一 次 下 象棋 ， 她 输 得 很 难看 ， 李爷爷 却 第一 次 笑 了 。",
+        "de": "Beim ersten Spiel verliert sie deutlich, doch Opa Li lacht zum ersten Mal."
+      },
+      {
+        "zh": "寒假 结束 的 那 天 ， 他 送给 小月 一 套 旧 象棋 ， 说 ： “ 下 个 假期 再 来 ， 我 等 你 。 ”",
+        "de": "Am letzten Ferientag schenkt er ihr ein altes Schachspiel: „Komm in den nächsten Ferien wieder, ich warte auf dich.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum war Opa Li anfangs abweisend?",
+        "options": [
+          "Seine Kinder kommen nie",
+          "Er war krank",
+          "Er mochte keine Studenten"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wie gewinnt Xiaoyue sein Vertrauen?",
+        "options": [
+          "Sie spielt mit ihm Schach",
+          "Sie singt ihm vor",
+          "Sie bringt Kuchen"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h5-xing-li",
+    "level": 5,
+    "theme": "verkehr",
+    "series": "wang",
+    "title": {
+      "zh": "行李 去 哪儿 了",
+      "de": "Wo ist der Koffer?"
+    },
+    "names": [
+      "王明"
+    ],
+    "glossary": {
+      "成都": "Chengdu"
+    },
+    "sentences": [
+      {
+        "zh": "王明 坐 飞机 到 成都 开会 ， 下 了 飞机 却 怎么 也 等不到 自己 的 行李 。",
+        "de": "Wang Ming fliegt zu einer Konferenz nach Chengdu, doch sein Koffer kommt einfach nicht."
+      },
+      {
+        "zh": "他 去 服务台 询问 ， 工作 人员 查 了 半天 ， 说 行李 可能 被 送到 了 别的 城市 。",
+        "de": "Am Schalter sucht ein Mitarbeiter lange und sagt, der Koffer sei vielleicht in eine andere Stadt geschickt worden."
+      },
+      {
+        "zh": "王明 非常 着急 ， 因为 第二 天 开会 要 穿 的 西装 就 在 箱子 里 。",
+        "de": "Wang Ming ist sehr beunruhigt, denn der Anzug für die Konferenz liegt im Koffer."
+      },
+      {
+        "zh": "工作 人员 让 他 填 了 一 张 表 ， 保证 一 有 消息 就 马上 通知 他 。",
+        "de": "Er füllt ein Formular aus, und man verspricht, ihn sofort zu benachrichtigen."
+      },
+      {
+        "zh": "晚上 ， 他 只好 去 商场 临时 买 了 一 件 衬衫 和 一 条 领带 。",
+        "de": "Abends kauft er notgedrungen im Kaufhaus ein Hemd und eine Krawatte."
+      },
+      {
+        "zh": "第二 天 的 会 很 顺利 ， 没有 人 注意 到 他 穿 的 不是 西装 。",
+        "de": "Die Konferenz läuft gut, niemand bemerkt, dass er keinen Anzug trägt."
+      },
+      {
+        "zh": "会议 结束 时 ， 机场 打来 电话 ， 说 行李 找到 了 ， 原来 它 去 了 一 趟 昆明 。",
+        "de": "Am Ende ruft der Flughafen an: Der Koffer ist da, er war einmal in Kunming."
+      },
+      {
+        "zh": "王明 笑 着 对 同事 说 ： “ 我 的 箱子 比 我 旅行 的 地方 还 多 。 ”",
+        "de": "Wang Ming sagt lachend zu den Kollegen: „Mein Koffer ist weiter herumgekommen als ich.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was war im Koffer?",
+        "options": [
+          "Der Anzug für die Konferenz",
+          "Sein Laptop",
+          "Geschenke"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wo war der Koffer?",
+        "options": [
+          "In Kunming",
+          "In Peking",
+          "In Shanghai"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h5-gang-qin",
+    "level": 5,
+    "theme": "freizeit",
+    "series": "wang",
+    "title": {
+      "zh": "重新 弹 钢琴",
+      "de": "Wieder Klavier spielen"
+    },
+    "names": [],
+    "glossary": {
+      "弹": "(Instrument) spielen"
+    },
+    "sentences": [
+      {
+        "zh": "妈妈 年轻 的 时候 学 过 十 年 钢琴 ， 结婚 以后 就 再 也 没 弹 过 。",
+        "de": "Mama hat als junge Frau zehn Jahre Klavier gelernt und nach der Hochzeit nie wieder gespielt."
+      },
+      {
+        "zh": "今年 她 生日 那 天 ， 全家 偷偷 地 给 她 买 了 一 架 二手 钢琴 。",
+        "de": "Zu ihrem Geburtstag kauft ihr die Familie heimlich ein gebrauchtes Klavier."
+      },
+      {
+        "zh": "看到 钢琴 的 一 刹那 ， 妈妈 愣 住 了 ， 眼睛 一下子 就 红 了 。",
+        "de": "Als sie es sieht, erstarrt sie, und ihre Augen werden sofort feucht."
+      },
+      {
+        "zh": "她 坐 下来 试 了 试 ， 手指 却 很 不 灵活 ， 很多 曲子 都 想不起来 了 。",
+        "de": "Sie probiert es aus, doch die Finger sind steif, und viele Stücke hat sie vergessen."
+      },
+      {
+        "zh": "从 那 以后 ， 她 每天 晚饭 后 都 练习 半 个 小时 。",
+        "de": "Seitdem übt sie jeden Abend nach dem Essen eine halbe Stunde."
+      },
+      {
+        "zh": "刚 开始 ， 邻居 还 以为 是 哪 家 的 孩子 在 学 琴 。",
+        "de": "Anfangs glauben die Nachbarn, irgendein Kind lerne Klavier."
+      },
+      {
+        "zh": "三 个 月 后 ， 她 已经 能 完整 地 弹 一 首 自己 年轻 时 最 喜欢 的 曲子 了 。",
+        "de": "Nach drei Monaten spielt sie ein Lieblingsstück aus ihrer Jugend ganz durch."
+      },
+      {
+        "zh": "爸爸 听 着 听 着 ， 说 ： “ 我们 就是 听 这 首 曲子 认识 的 。 ”",
+        "de": "Papa hört zu und sagt: „Bei diesem Stück haben wir uns kennengelernt.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was schenkt die Familie Mama?",
+        "options": [
+          "Ein gebrauchtes Klavier",
+          "Eine Reise",
+          "Noten"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wie oft übt sie?",
+        "options": [
+          "Jeden Abend eine halbe Stunde",
+          "Einmal pro Woche",
+          "Nur am Wochenende"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h5-shi-mian",
+    "level": 5,
+    "theme": "koerper",
+    "series": "wang",
+    "title": {
+      "zh": "爸爸 失眠 了",
+      "de": "Papa kann nicht schlafen"
+    },
+    "names": [],
+    "glossary": {
+      "失眠": "Schlaflosigkeit"
+    },
+    "sentences": [
+      {
+        "zh": "最近 一 个 月 ， 爸爸 每天 晚上 都 要 到 两三 点 才 睡得着|shuì~de~zháo 。",
+        "de": "Seit einem Monat schläft Papa erst gegen zwei oder drei Uhr ein."
+      },
+      {
+        "zh": "白天 他 没 精神 ， 脾气 也 变 得 很 急躁 。",
+        "de": "Tagsüber ist er müde und leicht gereizt."
+      },
+      {
+        "zh": "妈妈 劝 他 去 医院 看看 ， 他 却 觉得 失眠 不 算 什么 病 。",
+        "de": "Mama rät ihm, zum Arzt zu gehen, doch er hält Schlaflosigkeit nicht für eine Krankheit."
+      },
+      {
+        "zh": "直到 有 一 天 开车 时 几乎 睡着 ， 他 才 害怕 了 。",
+        "de": "Erst als er beim Autofahren fast einschläft, bekommt er Angst."
+      },
+      {
+        "zh": "医生 仔细 地 问 了 他 的 生活 习惯 ， 发现 他 每天 下午 都 要 喝 三四 杯 浓茶 。",
+        "de": "Der Arzt fragt genau nach seinen Gewohnheiten und erfährt, dass er nachmittags drei, vier Tassen starken Tee trinkt."
+      },
+      {
+        "zh": "医生 建议 他 下午 不再 喝茶 ， 睡觉 前 不 看 手机 ， 并且 每天 散步 半 小时 。",
+        "de": "Der Arzt rät: nachmittags kein Tee, vor dem Schlafen kein Handy, und täglich eine halbe Stunde spazieren."
+      },
+      {
+        "zh": "爸爸 坚持 了 两 个 星期 ， 果然 睡 得 越来越 好 。",
+        "de": "Papa hält zwei Wochen durch und schläft tatsächlich immer besser."
+      },
+      {
+        "zh": "他 感慨 地 说 ： “ 原来 让 我 睡不着|shuì~bu~zháo 的 ， 是 我 最 喜欢 的 茶 。 ”",
+        "de": "Er seufzt: „Ausgerechnet mein Lieblingstee hat mich wach gehalten.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was war der Grund für die Schlaflosigkeit?",
+        "options": [
+          "Starker Tee am Nachmittag",
+          "Lärm",
+          "Sorgen um die Arbeit"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wann bekam Papa Angst?",
+        "options": [
+          "Als er beim Fahren fast einschlief",
+          "Als er krank wurde",
+          "Als Mama schimpfte"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h5-jie-shui",
+    "level": 5,
+    "theme": "natur",
+    "series": "wang",
+    "title": {
+      "zh": "一 滴 水 也 不 浪费",
+      "de": "Kein Tropfen Wasser verschwendet"
+    },
+    "names": [
+      "小月"
+    ],
+    "glossary": {
+      "滴": "Tropfen"
+    },
+    "sentences": [
+      {
+        "zh": "这 年 夏天 特别 干旱 ， 城市 的 用水 受到 了 限制 。",
+        "de": "In diesem Sommer ist es sehr trocken, und das Wasser in der Stadt wird rationiert."
+      },
+      {
+        "zh": "小月 在 学校 学 了 关于 节约 用水 的 知识 ， 回家 就 当 起 了 “ 节水 小 老师 ” 。",
+        "de": "Xiaoyue hat in der Schule übers Wassersparen gelernt und wird zu Hause zur „kleinen Spar-Lehrerin“."
+      },
+      {
+        "zh": "她 先 检查 了 家里 的 水管 ， 发现 厨房 的 水龙头 一直 在 滴水 。",
+        "de": "Zuerst prüft sie die Leitungen und entdeckt, dass der Küchenhahn ständig tropft."
+      },
+      {
+        "zh": "爸爸 说 一 滴 水 没 什么 ， 小月 就 拿 了 一 个 杯子 放 在 下面 。",
+        "de": "Papa meint, ein Tropfen sei nichts. Xiaoyue stellt einen Becher darunter."
+      },
+      {
+        "zh": "第二 天 早上 ， 杯子 已经 满 了 ， 爸爸 只好 马上 修好 了 水龙头 。",
+        "de": "Am Morgen ist der Becher voll, und Papa repariert den Hahn sofort."
+      },
+      {
+        "zh": "接着 ， 她 让 大家 把 洗菜 的 水 用来 浇花 ， 洗澡 的 时间 也 缩短 到 十 分钟 。",
+        "de": "Danach gießt die Familie die Blumen mit dem Gemüsewasser, und Duschen wird auf zehn Minuten begrenzt."
+      },
+      {
+        "zh": "月底 交 水费 的 时候 ， 妈妈 惊讶 地 发现 ， 比 上 个 月 少 了 将近 一半 。",
+        "de": "Bei der Monatsabrechnung staunt Mama: fast die Hälfte weniger als im Vormonat."
+      },
+      {
+        "zh": "从此 以后 ， 节约 用水 成 了 全家 的 习惯 ， 连 爷爷 都 主动 关 水龙头 。",
+        "de": "Seitdem ist Wassersparen Familiengewohnheit, sogar Opa dreht den Hahn von selbst zu."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was zeigt der Becher?",
+        "options": [
+          "Wie viel Wasser tropft",
+          "Wie viel Tee Papa trinkt",
+          "Wie viel es regnet"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wie stark sinkt die Wasserrechnung?",
+        "options": [
+          "Fast um die Hälfte",
+          "Um ein Zehntel",
+          "Gar nicht"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h5-yan-jiang",
+    "level": 5,
+    "theme": "sprache",
+    "series": "wang",
+    "title": {
+      "zh": "马克 的 演讲 比赛",
+      "de": "Marks Redewettbewerb"
+    },
+    "names": [
+      "马克",
+      "王明"
+    ],
+    "glossary": {
+      "演讲": "Rede"
+    },
+    "sentences": [
+      {
+        "zh": "马克 报名 参加 了 外国人 汉语 演讲 比赛 ， 题目 是 “ 我 眼中 的 中国 ” 。",
+        "de": "Mark nimmt an einem Chinesisch-Redewettbewerb für Ausländer teil, Thema: „China mit meinen Augen“."
+      },
+      {
+        "zh": "他 写 好 了 稿子 ， 请 王明 帮 他 改 一下 语法 。",
+        "de": "Er schreibt seine Rede und bittet Wang Ming, die Grammatik zu verbessern."
+      },
+      {
+        "zh": "王明 发现 ， 马克 的 句子 虽然 没有 错误 ， 但是 读 起来 像 课本 一样 。",
+        "de": "Wang Ming merkt: Die Sätze sind fehlerfrei, klingen aber wie aus dem Lehrbuch."
+      },
+      {
+        "zh": "他 建议 马克 少 用 大 道理 ， 多 讲 自己 在 中国 的 真实 经历 。",
+        "de": "Er rät Mark, weniger große Worte zu machen und mehr echte Erlebnisse zu erzählen."
+      },
+      {
+        "zh": "于是 马克 重新 写 了 稿子 ， 讲 了 他 刚 来 时 把 “ 水饺 ” 说成 “ 睡觉 ” 的 笑话 。",
+        "de": "Mark schreibt neu und erzählt, wie er anfangs „Teigtaschen“ und „schlafen“ verwechselt hat."
+      },
+      {
+        "zh": "比赛 那 天 ， 他 一 开口 ， 台下 的 观众 就 笑 了 起来 。",
+        "de": "Am Wettbewerbstag lacht das Publikum, sobald er anfängt."
+      },
+      {
+        "zh": "虽然 他 的 发音 不 是 最 标准 的 ， 但是 评委 说 他 的 演讲 最 打动 人 。",
+        "de": "Seine Aussprache ist nicht die beste, aber die Jury findet seine Rede am bewegendsten."
+      },
+      {
+        "zh": "最后 他 得|dé 了 二等奖 ， 奖品 是 一 本 很 厚 的 汉语 词典 。",
+        "de": "Er gewinnt den zweiten Preis: ein sehr dickes Chinesisch-Wörterbuch."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was rät Wang Ming?",
+        "options": [
+          "Echte Erlebnisse erzählen",
+          "Mehr Grammatik lernen",
+          "Kürzer reden"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Welchen Preis gewinnt Mark?",
+        "options": [
+          "Den zweiten",
+          "Den ersten",
+          "Keinen"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h5-dai-kuan",
+    "level": 5,
+    "theme": "zahlen",
+    "series": "wang",
+    "title": {
+      "zh": "买房 还是 租房",
+      "de": "Kaufen oder mieten?"
+    },
+    "names": [
+      "王明"
+    ],
+    "glossary": {
+      "贷款": "Kredit",
+      "首付": "Anzahlung"
+    },
+    "sentences": [
+      {
+        "zh": "王明 工作 五 年 了 ， 父母 一直 劝 他 买 一 套 自己 的 房子 。",
+        "de": "Wang Ming arbeitet seit fünf Jahren, und seine Eltern drängen ihn, eine eigene Wohnung zu kaufen."
+      },
+      {
+        "zh": "他 看 中|zhòng 了 一 套 八十 平方米 的 房子 ， 总价 三百万 。",
+        "de": "Ihm gefällt eine Wohnung mit achtzig Quadratmetern für drei Millionen Yuan."
+      },
+      {
+        "zh": "首付 要 百分之三十 ， 也 就是 九十万 ， 剩下 的 需要 向 银行 贷款 。",
+        "de": "Die Anzahlung beträgt dreißig Prozent, also 900.000, der Rest wäre ein Bankkredit."
+      },
+      {
+        "zh": "他 算 了 一下 ， 如果 贷款 三十 年 ， 每 个 月 要 还|huán 一万 多 块 。",
+        "de": "Er rechnet: Bei dreißig Jahren Laufzeit wären es über 10.000 Yuan im Monat."
+      },
+      {
+        "zh": "而 他 现在 租 的 房子 ， 每 个 月 只|zhǐ 需要 四千 块 。",
+        "de": "Seine Mietwohnung kostet dagegen nur 4.000 im Monat."
+      },
+      {
+        "zh": "爸爸 认为 ， 有 了 自己 的 房子 心里 才 踏实 ； 王明 却 担心 压力 太 大 。",
+        "de": "Papa meint, erst mit eigener Wohnung habe man Sicherheit. Wang Ming fürchtet die Belastung."
+      },
+      {
+        "zh": "经过 几 次 讨论 ， 全家 决定 先 不 着急 ， 等 王明 多 存 两 年 钱 再说 。",
+        "de": "Nach mehreren Gesprächen beschließt die Familie, nichts zu überstürzen und erst zwei Jahre zu sparen."
+      },
+      {
+        "zh": "王明 松 了 一 口 气 ， 至少 现在 他 还 能 每 年 出去 旅行 一 次 。",
+        "de": "Wang Ming atmet auf: So kann er wenigstens noch einmal im Jahr verreisen."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wie hoch wäre die Anzahlung?",
+        "options": [
+          "900.000 Yuan",
+          "300.000 Yuan",
+          "3 Millionen Yuan"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was beschließt die Familie?",
+        "options": [
+          "Erst zwei Jahre sparen",
+          "Sofort kaufen",
+          "Eine größere Wohnung mieten"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h5-ling-yang",
+    "level": 5,
+    "theme": "familie",
+    "series": "wang",
+    "title": {
+      "zh": "领养 一 只 小狗",
+      "de": "Ein Hund aus dem Tierheim"
+    },
+    "names": [
+      "小月"
+    ],
+    "glossary": {},
+    "sentences": [
+      {
+        "zh": "小月 从小 就 想 养 一 只 狗 ， 可是 妈妈 一直 不 同意 。",
+        "de": "Xiaoyue wünscht sich seit ihrer Kindheit einen Hund, doch Mama ist dagegen."
+      },
+      {
+        "zh": "妈妈 的 理由 很 现实 ： 家里 没 人 有 时间 遛 狗 ， 而且 狗 会 把 家里 弄 脏 。",
+        "de": "Mamas Gründe sind praktisch: Niemand hat Zeit zum Gassigehen, und ein Hund macht alles schmutzig."
+      },
+      {
+        "zh": "为了 说服 妈妈 ， 小月 写 了 一 份 详细 的 “ 养狗 计划 ” 。",
+        "de": "Um Mama zu überzeugen, schreibt Xiaoyue einen genauen „Hundeplan“."
+      },
+      {
+        "zh": "计划 里 写 着 ： 早上 她 负责 遛 狗 ， 晚上 爸爸 负责 ， 周末 她 给 狗 洗澡 。",
+        "de": "Darin steht: Morgens geht sie mit dem Hund, abends Papa, am Wochenende badet sie ihn."
+      },
+      {
+        "zh": "她 还 去 宠物 店 打听 了 每 个 月 的 费用 ， 并且 表示 愿意 用 自己 的 零花钱 。",
+        "de": "Sie erkundigt sich im Tiergeschäft nach den Kosten und will ihr Taschengeld beisteuern."
+      },
+      {
+        "zh": "妈妈 被 她 的 认真 打动 了 ， 但是 提出 一 个 条件 ： 先 去 朋友 家 帮忙 照顾 狗 一 个 月 。",
+        "de": "Mama ist gerührt, stellt aber eine Bedingung: erst einen Monat bei Freunden auf deren Hund aufpassen."
+      },
+      {
+        "zh": "这 一 个 月 ， 小月 每天 六 点 起床 ， 下雨 也 不 例外 。",
+        "de": "In diesem Monat steht Xiaoyue jeden Tag um sechs auf, auch bei Regen."
+      },
+      {
+        "zh": "一 个 月 后 ， 妈妈 带 她 去 了 动物 保护 中心 ， 她们 一起 领养 了 一 只 小 黄 狗 。",
+        "de": "Danach fährt Mama mit ihr ins Tierheim, und gemeinsam adoptieren sie einen kleinen gelben Hund."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Welche Bedingung stellt Mama?",
+        "options": [
+          "Erst einen Monat einen fremden Hund betreuen",
+          "Bessere Noten",
+          "Selbst alles bezahlen"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Woher kommt der Hund?",
+        "options": [
+          "Aus dem Tierheim",
+          "Aus dem Tiergeschäft",
+          "Von den Nachbarn"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h5-cai-shi-chang",
+    "level": 5,
+    "theme": "einkaufen",
+    "series": "wang",
+    "title": {
+      "zh": "奶奶 和 菜市场",
+      "de": "Oma und der Gemüsemarkt"
+    },
+    "names": [],
+    "glossary": {
+      "菜市场": "Gemüsemarkt"
+    },
+    "sentences": [
+      {
+        "zh": "奶奶 每天 早上 都 去 菜市场 ， 几十 年 来 从来 没有 改变 过 。",
+        "de": "Oma geht jeden Morgen auf den Gemüsemarkt, seit Jahrzehnten."
+      },
+      {
+        "zh": "她 跟 每 个 摊主 都 很 熟 ， 谁 家 的 菜 新鲜 ， 谁 家 的 价格 公道 ， 她 心里 清清楚楚 。",
+        "de": "Sie kennt jeden Händler und weiß genau, wer frisches Gemüse und faire Preise hat."
+      },
+      {
+        "zh": "有 一 天 ， 小月 说 现在 网上 买菜 更 方便 ， 半 个 小时 就 能 送到 家 。",
+        "de": "Eines Tages sagt Xiaoyue, online sei es bequemer, in einer halben Stunde sei alles da."
+      },
+      {
+        "zh": "奶奶 半信半疑 地 让 她 试 一 次 。",
+        "de": "Oma lässt sie es skeptisch einmal ausprobieren."
+      },
+      {
+        "zh": "送来 的 菜 确实 很 快 ， 可是 西红柿 有 两 个 已经 坏 了 ， 鱼 也 不 够 新鲜 。",
+        "de": "Die Lieferung kommt tatsächlich schnell, aber zwei Tomaten sind schlecht und der Fisch nicht frisch genug."
+      },
+      {
+        "zh": "奶奶 摇摇头 说 ： “ 买菜 要 亲眼 看 、 亲手 挑 ， 这 是 学问 。 ”",
+        "de": "Oma schüttelt den Kopf: „Gemüse muss man mit eigenen Augen sehen und selbst aussuchen, das ist eine Kunst.“"
+      },
+      {
+        "zh": "不过 她 也 承认 ， 下雨 天 或者 买 大米 这样 重 的 东西 ， 网上 买 确实 省事 。",
+        "de": "Doch sie gibt zu: Bei Regen oder für schwere Sachen wie Reis ist online wirklich praktisch."
+      },
+      {
+        "zh": "后来 ， 奶奶 还是 每天 去 菜市场 ， 只是 手机 里 多 了 一 个 买菜 的 软件 。",
+        "de": "Oma geht weiter jeden Tag auf den Markt, nur hat ihr Handy jetzt eine Einkaufs-App."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was war am Online-Einkauf schlecht?",
+        "options": [
+          "Tomaten verdorben, Fisch nicht frisch",
+          "Er kam zu spät",
+          "Er war zu teuer"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wofür nutzt Oma die App?",
+        "options": [
+          "Für schwere Sachen und bei Regen",
+          "Für alles",
+          "Gar nicht"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h5-duan-wu",
+    "level": 5,
+    "theme": "zeit",
+    "series": "wang",
+    "title": {
+      "zh": "端午节 看 龙舟",
+      "de": "Drachenboote zum Duanwu-Fest"
+    },
+    "names": [
+      "马克",
+      "王明"
+    ],
+    "glossary": {
+      "端午节": "Drachenbootfest",
+      "龙舟": "Drachenboot",
+      "粽子": "Klebreis-Päckchen",
+      "屈原": "Qu Yuan (Dichter)"
+    },
+    "sentences": [
+      {
+        "zh": "端午节 那 天 ， 王明 带 马克 去 河边 看 龙舟 比赛 。",
+        "de": "Am Drachenbootfest nimmt Wang Ming Mark mit an den Fluss zum Drachenbootrennen."
+      },
+      {
+        "zh": "河 两边 早就 站满 了 人 ， 鼓声 和 加油 声 一 阵 比 一 阵 响 。",
+        "de": "Beide Ufer sind schon voller Menschen, Trommeln und Anfeuerungsrufe werden immer lauter."
+      },
+      {
+        "zh": "马克 好奇 地 问 ， 为什么 要 在 这 一 天 划|huá 龙舟 。",
+        "de": "Mark fragt neugierig, warum man an diesem Tag Drachenboot fährt."
+      },
+      {
+        "zh": "王明 告诉 他 ， 这 是 为了 纪念 两千 多 年 前 的 诗人 屈原 。",
+        "de": "Wang Ming erklärt, es sei zum Gedenken an den Dichter Qu Yuan vor über zweitausend Jahren."
+      },
+      {
+        "zh": "传说 屈原 跳 河 以后 ， 人们 划|huá 船 去 找 他 ， 还 往 河 里 扔 粽子 ， 不 让 鱼 吃 他 。",
+        "de": "Der Legende nach ruderten die Menschen los, um ihn zu suchen, und warfen Zongzi ins Wasser, damit die Fische ihn nicht fressen."
+      },
+      {
+        "zh": "比赛 结束 后 ， 王明 的 妈妈 请 他们 回家 吃 自己 包 的 粽子 。",
+        "de": "Nach dem Rennen lädt Wang Mings Mutter sie zu selbstgemachten Zongzi ein."
+      },
+      {
+        "zh": "马克 第一 次 吃 ， 不 知道 要 先 把 外面 的 叶子 剥 掉 ， 大家 都 笑 了 。",
+        "de": "Mark isst zum ersten Mal und weiß nicht, dass man die Blätter abmachen muss. Alle lachen."
+      },
+      {
+        "zh": "他 说 ： “ 在 德国 ， 我们 过 节 吃 蛋糕 ； 在 中国 ， 过 节 好像 总是 跟 历史 有 关系 。 ”",
+        "de": "Er sagt: „In Deutschland essen wir zu Festen Kuchen, in China hat ein Fest anscheinend immer mit Geschichte zu tun.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "An wen erinnert das Fest?",
+        "options": [
+          "An den Dichter Qu Yuan",
+          "An einen Kaiser",
+          "An einen Fischer"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was hat Mark beim Essen falsch gemacht?",
+        "options": [
+          "Er wollte die Blätter mitessen",
+          "Er aß zu schnell",
+          "Er nahm Stäbchen falsch"
+        ],
+        "answer": 0
+      }
+    ]
   }
 ]
