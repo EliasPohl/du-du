@@ -44,6 +44,10 @@ npx eas-cli@latest build -p android --profile preview      # signierte APK zum I
 npx eas-cli@latest update --channel preview -m "…"         # spätere Updates ohne neue APK
 ```
 
+Ohne Expo-Kontingent (der kostenlose Plan hat nur wenige Android-Builds im Monat): Workflow
+„Android-APK (auf GitHub gebaut)“ starten. Er baut mit `eas build --local` auf dem GitHub-Rechner, nutzt denselben
+Schlüssel und legt die APK als Release zum Herunterladen ab.
+
 ## Inhalte
 
 - `tools/build-vocab.mjs` baut `assets/data/vocab.json` aus

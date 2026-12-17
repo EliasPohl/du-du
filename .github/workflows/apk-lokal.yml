@@ -1,0 +1,83 @@
+name: Android-APK (auf GitHub gebaut)
+
+# Baut die APK auf dem GitHub-Rechner statt bei Expo (`eas build --local`).
+# Kostet kein Expo-Kontingent (der kostenlose Plan hat nur wenige Android-Builds im Monat).
+# Der Signierschlüssel kommt weiter von EAS: Die APK lässt sich über jede bisherige Dúdu-APK installieren.
+# Ergebnis: ein GitHub-Release mit der APK zum Herunterladen (Link steht in der Zusammenfassung des Laufs).
+# Starten: Actions → „Android-APK (auf GitHub gebaut)“ → Run workflow. Braucht das Secret EXPO_TOKEN.
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: 'Build-Profil'
+        type: choice
+        options: [preview, production]
+        default: preview
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-lokal
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - name: Token vorhanden?
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Secret EXPO_TOKEN fehlt. Settings → Secrets and variables → Actions → New repository secret."
+            exit 1
+          fi
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - name: APK bauen (dauert etwa 20 bis 40 Minuten)
+        env:
+          GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx6g -Dorg.gradle.daemon=false
+        run: eas build --platform android --profile ${{ inputs.profile }} --local --non-interactive --output "$RUNNER_TEMP/du-du.apk"
+      - name: Größe prüfen (Budget 80 MB, ADR 0005)
+        run: |
+          bytes=$(stat -c %s "$RUNNER_TEMP/du-du.apk")
+          mb=$(awk "BEGIN { printf \"%.1f\", $bytes / 1e6 }")
+          echo "APK: $mb MB"
+          echo "MB=$mb" >> "$GITHUB_ENV"
+          if [ "$bytes" -gt 80000000 ]; then
+            echo "::error::APK ist $mb MB und damit über dem Budget von 80 MB."
+            exit 1
+          fi
+      - name: Als Release zum Herunterladen ablegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          short=$(git rev-parse --short HEAD)
+          tag="apk-$(date -u +%Y%m%d-%H%M)-$short"
+          name="du-du-$(date -u +%Y%m%d)-$short.apk"
+          cp "$RUNNER_TEMP/du-du.apk" "$RUNNER_TEMP/$name"
+          gh release create "$tag" "$RUNNER_TEMP/$name" \
+            --target "$GITHUB_SHA" --prerelease \
+            --title "Dúdu APK $(date -u +%d.%m.%Y) ($short)" \
+            --notes "Android-APK (${{ inputs.profile }}), $MB MB, gebaut aus $GITHUB_SHA. Auf dem Handy öffnen und installieren; sie ersetzt eine ältere Dúdu-APK, der Lernstand bleibt."
+          url="https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$name"
+          echo "APK: $url"
+          {
+            echo "### APK fertig ($MB MB)"
+            echo ""
+            echo "[Herunterladen]($url)"
+          } >> "$GITHUB_STEP_SUMMARY"
