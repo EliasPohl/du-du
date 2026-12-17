@@ -64,8 +64,8 @@ test('Einführung nach der Stufenwahl, später unter Stand wieder aufrufbar', as
   await page.getByText('HSK 2', { exact: true }).click();
   await page.getByText("Los geht's").click();
   await expect(page.getByText('Kurze Einführung')).toBeVisible();
-  for (const title of ['Lesen', 'Hören', 'Nachsprechen']) {
-    await expect(page.getByLabel(new RegExp(`Seite \\d von 4: ${title}`))).toBeVisible();
+  for (const title of ['Lesen', 'Hören', 'Nachsprechen', 'Schreiben']) {
+    await expect(page.getByLabel(new RegExp(`Seite \\d von 5: ${title}`))).toBeVisible();
     await page.getByRole('button', { name: 'Weiter' }).click();
   }
   await expect(page.getByText('Dranbleiben', { exact: true })).toBeInViewport();
