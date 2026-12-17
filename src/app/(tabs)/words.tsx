@@ -59,6 +59,13 @@ export default function Words() {
   const listRef = useRef<FlatList<Word>>(null);
   useEffect(() => { listRef.current?.scrollToOffset({ offset: 0, animated: false }); }, [listMode, theme, browseAll, level]);
 
+  // Stufe wechseln: Thema behalten, wenn es auf der neuen Stufe Wörter hat, sonst zur Übersicht.
+  // „Meine“ hat keine Themen-Übersicht, darum dort Thema und „Alle Wörter“ zurücksetzen.
+  const chooseLevel = (l: number | 'mine') => {
+    if (l === 'mine' || (theme && !WORDS.some((w) => w.level === l && w.themes.includes(theme)))) { setTheme(null); setBrowseAll(false); }
+    setLevel(l);
+  };
+
   const backToOverview = useCallback(() => {
     setTheme(null); setBrowseAll(false); setStatus('all'); setQuery('');
     if (level === 'mine') setLevel(myLevel);
@@ -77,8 +84,9 @@ export default function Words() {
   );
   const levelTally = useMemo(() => tally(levelWords, cards), [levelWords, cards]);
   const themeTally = useMemo(() => tallyByTheme(levelWords, cards), [levelWords, cards]);
-  const scope = useMemo(() => (theme ? levelWords.filter((w) => w.themes.includes(theme)) : levelWords), [levelWords, theme]);
-  const scopeTally = theme ? (themeTally[theme] ?? levelTally) : levelTally;
+  // „Meine“ zeigt immer alle eigenen Wörter, ohne verstecktes Thema von vorher.
+  const scope = useMemo(() => (theme && level !== 'mine' ? levelWords.filter((w) => w.themes.includes(theme)) : levelWords), [levelWords, theme, level]);
+  const scopeTally = theme && level !== 'mine' ? (themeTally[theme] ?? levelTally) : levelTally;
 
   const list = useMemo(() => {
     if (!listMode) return [];
@@ -110,10 +118,10 @@ export default function Words() {
         <Row style={{ justifyContent: 'space-between' }}>
           <T variant="small" color={c.soft}>HSK-Stufe</T>
           <Chip icon={level === 'mine' ? 'star' : 'star-outline'} label={`Meine (${Object.keys(cards).length})`} active={level === 'mine'}
-            onPress={() => (level === 'mine' ? backToOverview() : setLevel('mine'))} />
+            onPress={() => (level === 'mine' ? backToOverview() : chooseLevel('mine'))} />
         </Row>
         <Segmented options={LEVELS.map((l) => ({ value: l as number | 'mine', label: String(l), a11y: `HSK ${l}` }))} value={level}
-          onChange={(l) => setLevel(l)} />
+          onChange={chooseLevel} />
       </View>
     </View>
   );

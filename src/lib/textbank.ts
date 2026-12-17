@@ -9,6 +9,36 @@ export interface PickOptions {
 }
 
 /**
+ * Zufall, der bei gleichem Schlüssel gleich bleibt (mulberry32 über einen Text-Hash).
+ * Die Startseite nimmt Tag, Stufe, Thema und gelesene Texte als Schlüssel. So springt die vorgeschlagene
+ * Lektion nicht bei jedem Neuzeichnen (früher Math.random), sondern erst, wenn sich etwas davon ändert.
+ */
+export function seededRandom(key: string): () => number {
+  let h = 2166136261;
+  for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 16777619);
+  let a = h >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Themen der Texte einer Stufe, mit Zahl der Texte und der noch ungelesenen, häufigste zuerst. */
+export function textThemes(texts: readonly ReadingText[], level: number, read: ReadonlySet<string>) {
+  const out = new Map<string, { id: string; total: number; unread: number }>();
+  for (const t of texts) {
+    if (t.level !== level) continue;
+    const e = out.get(t.theme) ?? { id: t.theme, total: 0, unread: 0 };
+    e.total++;
+    if (!read.has(t.id)) e.unread++;
+    out.set(t.theme, e);
+  }
+  return [...out.values()].sort((a, b) => b.total - a.total || a.id.localeCompare(b.id));
+}
+
+/**
  * Wählt den nächsten Lesetext:
  * 1. ungelesene Texte der eigenen Stufe (optional nur ein Thema),
  * 2. Fortsetzungsgeschichten in ihrer Reihenfolge zuerst,

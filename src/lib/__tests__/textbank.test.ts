@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { shortMeaning, TEXTS } from '../data';
-import { pickNextText, wordsToReview } from '../textbank';
+import { pickNextText, seededRandom, textThemes, wordsToReview } from '../textbank';
 import { currentStreak, nextStreak } from '../days';
 
 describe('pickNextText', () => {
@@ -70,5 +70,31 @@ describe('wordsToReview', () => {
   });
   it('liefert für jeden Text etwas zum Wiederholen', () => {
     for (const t of TEXTS) expect(wordsToReview(t).length, t.id).toBeGreaterThan(0);
+  });
+});
+
+describe('Startseite: Lektion und Themen', () => {
+  it('gleicher Schlüssel, gleiche Lektion (springt nicht beim Neuzeichnen)', () => {
+    const pick = (key: string) => pickNextText(TEXTS, { level: 3, read: new Set(), random: seededRandom(key) })?.id;
+    expect(pick('2026-12-17|3|-|0')).toBe(pick('2026-12-17|3|-|0'));
+    // Anderer Schlüssel (z. B. nächster Tag), andere Zufallsfolge.
+    expect(seededRandom('2026-12-17')()).not.toBe(seededRandom('2026-12-18')());
+    const r = seededRandom('x');
+    for (let i = 0; i < 100; i++) { const v = r(); expect(v).toBeGreaterThanOrEqual(0); expect(v).toBeLessThan(1); }
+  });
+
+  it('bietet nur Themen an, die es auf der Stufe gibt, und zählt Ungelesenes', () => {
+    const themes = textThemes(TEXTS, 2, new Set());
+    for (const t of themes) expect(TEXTS.some((x) => x.level === 2 && x.theme === t.id)).toBe(true);
+    expect(themes.reduce((n, t) => n + t.total, 0)).toBe(TEXTS.filter((x) => x.level === 2).length);
+    const first = TEXTS.find((x) => x.level === 2)!;
+    const after = textThemes(TEXTS, 2, new Set([first.id])).find((t) => t.id === first.theme)!;
+    expect(after.unread).toBe(after.total - 1);
+  });
+
+  it('mit Thema kommt ein Text genau dieses Themas', () => {
+    for (const t of textThemes(TEXTS, 4, new Set())) {
+      expect(pickNextText(TEXTS, { level: 4, read: new Set(), theme: t.id, random: seededRandom('x') })?.theme).toBe(t.id);
+    }
   });
 });

@@ -6,6 +6,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 ## Unveröffentlicht
 
 ### Neu
+- **Tab „Schreiben“:** Die Schreib-Übung hat jetzt einen eigenen Tab unten (写). Dort startest du eine Übungsrunde oder tippst ein Wort an: deine Wörter aus den Geschichten oder alle Wörter einer HSK-Stufe. Geschriebene Wörter haben ein Häkchen.
 - **Zeichen schreiben:** Neue Übung neben Lesen, Nachsprechen und Wiederholen. Du schreibst jedes Zeichen Strich für Strich mit Stift oder Finger nach, die App prüft Reihenfolge und Richtung sofort und hilft nach zwei Fehlversuchen. Mit Vorlage oder aus dem Kopf, „Vorführen“ zeigt die Strichfolge. Start über „Zeichen schreiben“ auf der Startseite oder „Schreiben üben“ im Wort-Fenster. (ADR 0008)
 - **30 Texte je Stufe:** 60 neue Geschichten, jetzt 180 statt 120. Unter anderem Xiaoyues Sparplan, Mama lernt mit vierzig schwimmen, Papa im Ruhestand, Sonnenaufgang auf dem Huangshan, Opas alte Straße auf einem Museumsfoto, Mama spielt wieder Klavier, Schach mit Opa Li im Altenheim, Marks Redewettbewerb, das Drachenbootfest, KI im Büro, ein Aufzug für das alte Haus, Omas Haushaltsbuch und Zelten mit der Familie. Alle mit Quiz, Aufnahmen in beiden Stimmen und Mitlesen.
 - **Jedes Wort mit Aufnahme:** Alle 5.363 Wörter der HSK-Liste haben jetzt eine eigene Aufnahme in beiden Stimmen, nicht nur die Wörter aus den Texten. Antippen in der Wortliste oder beim Wiederholen spielt sie ab, auch auf Handys ohne chinesische Systemstimme. (ADR 0005)
@@ -50,6 +51,9 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Themen der Wörter:** Die Wörter waren über Stichwörter in den englischen Bedeutungen einsortiert, dadurch standen z. B. 的 und 他 unter „Zeit“ und 是 unter „Orte“. Jetzt sind alle 5.363 Wörter von Hand ihren Themen zugeordnet, Grammatikwörter stehen unter „Kleine Wörter & Grammatik“.
+- **Thema auf der Startseite:** Die vorgeschlagene Lektion wechselte bei jedem Neuzeichnen zufällig. Jetzt bleibt sie, bis du sie liest oder ein anderes Thema wählst. Das Thema wählst du in einem Blatt mit Kacheln statt in einer seitlichen Leiste (die beim Wischen zwischen den Tabs störte). Es gibt nur noch Themen, die auf deiner Stufe Texte haben, mit Anzahl der neuen Texte.
+- **Wortliste:** „Meine“ zeigt wieder alle eigenen Wörter, auch wenn vorher ein Thema offen war. Beim Stufenwechsel bleibt das Thema offen, wenn es auf der neuen Stufe Wörter hat.
 - **Jedes Siegel nur einmal:** Neunzehn Texte teilten sich ihr Siegel-Zeichen mit einem anderen Text (z. B. zweimal 家). Jetzt hat jeder Text sein eigenes.
 - **Lesart von 过:** In „过了三天“ und „没过多久“ steht jetzt guò statt der Partikel guo, auch in der Aufnahme.
 - **Nachsprechen ehrlich:** Während der Aufnahme lässt sich der Satz nicht mehr vorlesen. So bewertet die App nicht ihre eigene Stimme.
