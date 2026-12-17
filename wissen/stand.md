@@ -21,7 +21,7 @@ sicherheit: belegt
 - Wischen zwischen den drei Tabs (Android), dezente Rückmeldung beim Drücken (ADR 0007).
 - Zeichen schreiben: eigene Übung, Strich für Strich mit Stift oder Finger, Prüfung pro Strich offline (ADR 0008).
 - Große Bildschirme: Inhalt als mittige Spalte (höchstens 720 dp), auch Wort-Fenster.
-- Kurze Einführung (4 Seiten) nach der Stufenwahl, unter „Stand“ wieder aufrufbar.
+- Kurze Einführung (5 Seiten, mit Schreiben) nach der Stufenwahl, unter „Stand“ wieder aufrufbar.
 - Mitlesen beim Vorlesen: Zeitmarken je Wort aus den Aufnahmen (ADR 0005, Nachtrag).
 - Icon „rotes Siegel 读“, Startbildschirm.
 - Neue Oberfläche nach `wissen/gestaltung.md`: Symbole, Figtree, 48-dp-Knöpfe, Zurück-Knopf, Leerzustände, Dunkelmodus.

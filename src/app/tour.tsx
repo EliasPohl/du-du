@@ -1,4 +1,4 @@
-// Kurze Einführung: vier Seiten, je eine Idee, mit echten Bausteinen der App als Bild.
+// Kurze Einführung: fünf Seiten, je eine Idee, mit echten Bausteinen der App als Bild.
 // Nach Material 3 und den Onboarding-Regeln von NN/g: kurz, jederzeit überspringbar, später unter „Stand“ wieder aufrufbar.
 import { router } from 'expo-router';
 import { useRef, useState, type ReactNode } from 'react';
@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { speakSentence } from '@/lib/speech';
 import { actions } from '@/lib/store';
 import { Button, Hz, Icon, PressableScale, Row, Seal, T } from '@/ui/kit';
+import { StrokeOrder } from '@/ui/stroke-order';
 import { useTheme } from '@/ui/theme';
 
 /** Kleiner Satz mit Pinyin über jedem Wort, wie in der Lektion. */
@@ -81,6 +82,14 @@ function SpeakPicture() {
   );
 }
 
+function WritePicture() {
+  return (
+    <View style={{ alignItems: 'center' }}>
+      <StrokeOrder word="写" size={150} />
+    </View>
+  );
+}
+
 function KeepPicture() {
   const { c } = useTheme();
   return (
@@ -107,6 +116,8 @@ const PAGES: { title: string; text: string; picture: () => ReactNode }[] = [
     text: 'Jeder Satz wird dir vorgelesen, normal oder langsam. Oben blendest du Pinyin und die deutsche Übersetzung ein oder aus.' },
   { title: 'Nachsprechen', picture: SpeakPicture,
     text: 'Tippe auf das Mikrofon und sprich den Satz nach. Die App zeigt dir für jede Silbe, was schon gut klingt. Du kannst dich auch selbst anhören.' },
+  { title: 'Schreiben', picture: WritePicture,
+    text: 'Schreib die Zeichen selbst, mit Stift oder Finger. Die App prüft jeden Strich und hilft dir, wenn er nicht passt. Du findest die Übung auf der Startseite und im Wort-Fenster.' },
   { title: 'Dranbleiben', picture: KeepPicture,
     text: 'Für jeden gelesenen Text bekommst du ein Siegel. Gemerkte Wörter fragt die App zur richtigen Zeit wieder ab. Zehn Minuten am Tag reichen.' },
 ];
