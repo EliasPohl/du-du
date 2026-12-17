@@ -16,10 +16,10 @@ const base = `http://localhost:${port}`;
 
 const state = {
   settings: { level: 1, pinyin: 'all', fontScale: 1, slowRate: 0.7, showTranslation: false, dailyGoalMin: 10 },
-  progress: { readTexts: [], streak: 0, lastDay: null, minutesByDay: {}, spokenSentences: 0, bestScores: {} },
+  progress: { readTexts: [], streak: 0, lastDay: null, minutesByDay: {}, spokenSentences: 0, bestScores: {}, written: {} },
   cards: {}, starred: [],
 };
-const pages = [['home', '/'], ['lesson', '/lesson/h1-wang-jia'], ['speak', '/speak/h1-wang-jia'], ['words', '/words'], ['review', '/review'], ['me', '/me']];
+const pages = [['home', '/'], ['lesson', '/lesson/h1-wang-jia'], ['speak', '/speak/h1-wang-jia'], ['words', '/words'], ['review', '/review'], ['me', '/me'], ['write', '/write?w=%E5%AD%A6']];
 const small = { ...devices['Pixel 7'], viewport: { width: 360, height: 780 } };
 // [Name, Gerät, Farbschema, Schriftgröße der Zeichen]
 const variants = [['hell', devices['Pixel 7'], 'light', 1], ['dunkel', devices['Pixel 7'], 'dark', 1], ['360dp', small, 'light', 1], ['gross', small, 'light', 1.4]];

@@ -47,3 +47,5 @@ export const radius = { s: 12, m: 18, l: 24 };
 export const space = (n: number) => n * 4;
 /** Mindestgrößen für Touch-Ziele (dp). */
 export const touch = { min: 48, main: 56 };
+/** Breiteste Inhaltsspalte in dp. Darüber (Tablet, quer, Browser) bleibt die Spalte mittig, wie bei Lese-Apps üblich. */
+export const maxContentWidth = 720;

@@ -3,11 +3,12 @@ import { router, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { View } from 'react-native';
 import { prepareVoice } from '@/lib/speech';
 import { getState } from '@/lib/store';
 import { FeedbackTab } from '@/ui/feedback-tab';
 import { IconButton } from '@/ui/kit';
-import { font, useTheme } from '@/ui/theme';
+import { font, maxContentWidth, useTheme } from '@/ui/theme';
 
 /** Großer Zurück-Knopf (48 dp); ohne Verlauf geht es zur Startseite. */
 function BackButton() {
@@ -38,23 +39,27 @@ export default function RootLayout() {
   if (!loaded) return null;
 
   return (
-    <>
-      <StatusBar style={dark ? 'light' : 'dark'} />
-      <Stack screenOptions={{
-        headerStyle: { backgroundColor: c.paper }, headerTintColor: c.ink, headerShadowVisible: false,
-        headerTitleStyle: { fontFamily: font[700], fontSize: 20 }, headerBackButtonDisplayMode: 'minimal',
-        contentStyle: { backgroundColor: c.paper }, animation: 'slide_from_right',
-        headerLeft: () => <BackButton />,
-      }}>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="onboarding" options={{ headerShown: false, gestureEnabled: false, animation: 'fade' }} />
-        <Stack.Screen name="tour" options={{ headerShown: false, animation: 'fade' }} />
-        <Stack.Screen name="lesson/[id]" options={{ title: 'Lesen' }} />
-        <Stack.Screen name="speak/[id]" options={{ title: 'Nachsprechen' }} />
-        <Stack.Screen name="review" options={{ title: 'Wiederholen' }} />
-        <Stack.Screen name="feedback" options={{ title: 'Feedback' }} />
-      </Stack>
-      <FeedbackTab />
-    </>
+    // Auf breiten Bildschirmen eine mittige Spalte (maxContentWidth), Kopfzeile und Tab-Leiste eingeschlossen.
+    <View style={{ flex: 1, backgroundColor: c.paper, alignItems: 'center' }}>
+      <View style={{ flex: 1, width: '100%', maxWidth: maxContentWidth }}>
+        <StatusBar style={dark ? 'light' : 'dark'} />
+        <Stack screenOptions={{
+          headerStyle: { backgroundColor: c.paper }, headerTintColor: c.ink, headerShadowVisible: false,
+          headerTitleStyle: { fontFamily: font[700], fontSize: 20 }, headerBackButtonDisplayMode: 'minimal',
+          contentStyle: { backgroundColor: c.paper }, animation: 'slide_from_right',
+          headerLeft: () => <BackButton />,
+        }}>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="onboarding" options={{ headerShown: false, gestureEnabled: false, animation: 'fade' }} />
+          <Stack.Screen name="tour" options={{ headerShown: false, animation: 'fade' }} />
+          <Stack.Screen name="lesson/[id]" options={{ title: 'Lesen' }} />
+          <Stack.Screen name="speak/[id]" options={{ title: 'Nachsprechen' }} />
+          <Stack.Screen name="review" options={{ title: 'Wiederholen' }} />
+          <Stack.Screen name="write" options={{ title: 'Schreiben', gestureEnabled: false }} />
+          <Stack.Screen name="feedback" options={{ title: 'Feedback' }} />
+        </Stack>
+        <FeedbackTab />
+      </View>
+    </View>
   );
 }

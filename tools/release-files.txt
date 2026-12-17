@@ -21,6 +21,7 @@ src/lib/store.ts
 src/lib/textbank.ts
 src/lib/timing.ts
 src/lib/types.ts
+src/lib/writing.ts
 src/ui/
 assets/
 app.json

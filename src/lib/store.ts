@@ -23,6 +23,7 @@ export interface Progress {
   minutesByDay: Record<string, number>;
   spokenSentences: number;
   bestScores: Record<string, number>; // "textId:satz" → Prozent
+  written: Record<string, number>; // Wort → wie oft fertig geschrieben (Schreiben üben)
 }
 
 export interface AppState {
@@ -36,7 +37,7 @@ const KEY = 'dudu.state.v1';
 
 const initial: AppState = {
   settings: { level: null, pinyin: 'all', fontScale: 1, slowRate: 0.7, voice: 'f', showTranslation: false, dailyGoalMin: 10, tourSeen: false },
-  progress: { readTexts: [], streak: 0, lastDay: null, minutesByDay: {}, spokenSentences: 0, bestScores: {} },
+  progress: { readTexts: [], streak: 0, lastDay: null, minutesByDay: {}, spokenSentences: 0, bestScores: {}, written: {} },
   cards: {},
   starred: [],
 };
@@ -123,6 +124,11 @@ export const actions = {
     const best = Math.max(state.progress.bestScores[key] ?? 0, percent);
     set({ ...state, progress: { ...touch(state), spokenSentences: state.progress.spokenSentences + 1,
       bestScores: { ...state.progress.bestScores, [key]: best } } });
+  },
+  /** Schreiben üben: ein Wort ist fertig geschrieben. */
+  recordWriting(hanzi: string) {
+    const written = { ...state.progress.written, [hanzi]: (state.progress.written[hanzi] ?? 0) + 1 };
+    set({ ...state, progress: { ...touch(state), written } });
   },
   reset() {
     set(initial);

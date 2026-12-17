@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { Modal, Pressable, View } from 'react-native';
 import { lookupWord, meaningOf, themeById } from '@/lib/data';
 import { speakWord } from '@/lib/speech';
@@ -5,7 +6,7 @@ import { actions, useApp } from '@/lib/store';
 import { wordStatus } from '@/lib/srs';
 import type { TextToken } from '@/lib/types';
 import { Button, Chip, Hz, IconButton, Row, T } from './kit';
-import { useTheme } from './theme';
+import { maxContentWidth, useTheme } from './theme';
 import { StrokeOrder } from './stroke-order';
 import { themeIcon } from './theme-icons';
 
@@ -22,7 +23,7 @@ export function WordSheet({ token, onClose, textId }: { token: TextToken | null;
   return (
     <Modal transparent animationType="slide" visible onRequestClose={onClose}>
       <Pressable accessibilityLabel="Schließen" style={{ flex: 1, backgroundColor: c.scrim }} onPress={onClose} />
-      <View style={{ backgroundColor: c.paper, borderTopLeftRadius: 28, borderTopRightRadius: 28, padding: 24, paddingTop: 12, gap: 14, paddingBottom: 40 }}>
+      <View style={{ width: '100%', maxWidth: maxContentWidth, alignSelf: 'center', backgroundColor: c.paper, borderTopLeftRadius: 28, borderTopRightRadius: 28, padding: 24, paddingTop: 12, gap: 14, paddingBottom: 40 }}>
         <View style={{ alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: c.line }} />
         <Row gap={16}>
           <Hz size={hz(52)} bold>{token.w}</Hz>
@@ -48,6 +49,10 @@ export function WordSheet({ token, onClose, textId }: { token: TextToken | null;
               onPress={() => actions.toggleStar(token.w, textId)} />
           )}
         </Row>
+        {!token.name && (
+          <Button title="Schreiben üben" icon="draw" kind="secondary"
+            onPress={() => { onClose(); router.push({ pathname: '/write', params: { w: token.w } }); }} />
+        )}
       </View>
     </Modal>
   );
