@@ -59,6 +59,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- GitHub Actions checkout, setup-node und upload-artifact auf v7, Playwright 1.66 (ersetzt Dependabot-PRs #1 bis #4).
 - Aufnahmen kleiner: Sätze Opus 16 kbit/s statt 20, Wörter 12 kbit/s, gemessen ohne Verlust an Erkennbarkeit. Wort-Zeiten im Bundle kompakt (gemeinsame Schlüssel, Dauer je Stimme). Wortliste für Aufnahmen schreibt `tools/build-texts.mjs` nach `tools/audio/words.json`.
 - **Updates nur für passende APKs:** `runtimeVersion` richtet sich jetzt nach den nativen Paketen (`fingerprint`), damit ein Update nie eine ältere APK ohne diese Pakete erreicht. (ADR 0007)
 - **Wort-Aufnahmen als eine Datei je Stimme** (Audio-Sprite mit Zeitbereichen statt 2.100 Einzeldateien): Hermes-Bundle 6,3 statt 6,8 MB. (ADR 0005)
