@@ -44,7 +44,7 @@
     "ts-fsrs": "^5.4.2"
   },
   "devDependencies": {
-    "@playwright/test": "^1.63.0",
+    "@playwright/test": "^1.66.0",
     "@resvg/resvg-js": "^2.6.2",
     "@types/react": "~19.3.0",
     "@vitest/coverage-v8": "^5.1.2",
