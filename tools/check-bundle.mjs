@@ -1,9 +1,9 @@
-// Budget für den Programmcode: das Android-JS-Bundle (Hermes) darf höchstens 7 MB groß sein (Hermes-Bytecode; Stand 16.12.2026: 6,2 MB).
+// Budget für den Programmcode: das Android-JS-Bundle (Hermes) darf höchstens 8 MB groß sein (Hermes-Bytecode; 17.12.2026 von 7 auf 8 MB, Stand 7,3 MB mit 180 Texten und Schreib-Übung, ADR 0005).
 // Läuft nach `npm run build:android-bundle`. Siehe wissen/guidelines/app-guidelines-technik.md.
 import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const BUDGET = 7 * 1024 * 1024;
+const BUDGET = 8 * 1024 * 1024;
 const files = [];
 const walk = (d) => {
   for (const f of readdirSync(d)) {

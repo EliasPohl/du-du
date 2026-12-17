@@ -35,6 +35,13 @@ export function shortMeaning(meaning: string, n = 2): string {
 }
 
 const SEAL_OVERRIDE: Record<string, string> = {
+  'h1-zuo-zao-fan': '做', 'h1-da-che': '打',
+  'h1-xie-han-zi': '汉', 'h1-xin-tong-xue': '新', 'h2-da-gong': '月', 'h2-qian-bao': '包', 'h2-lan-qiu': '篮',
+  'h2-zhong-qiu': '秋', 'h2-xi-yi-ji': '洗', 'h2-zhu-yuan': '住', 'h2-gong-yuan': '春', 'h3-xue-kai-che': '开',
+  'h3-tong-xue-hui': '年', 'h3-zhao-gu-ye-ye': '护', 'h3-qu-shang-hai': '飞', 'h3-xue-shu-fa': '笔', 'h3-jia-ban': '加',
+  'h4-fang-dong': '房', 'h4-xue-you-yong': '四', 'h4-lao-jie': '街',
+  'h5-xia-xiang-qi': '棋', 'h5-ling-yang': '领', 'h5-yan-jiang': '演', 'h5-dai-kuan': '买', 'h5-cai-shi-chang': '菜',
+  'h6-mu-xiao': '母', 'h6-wu-ren-che': '无', 'h4-cun-qian': '存',
   'h6-ye-ye-shou-yan': '爷', 'h6-zhi-jiao': '支', 'h6-cha-guan': '茶', 'h6-hu-lian-wang-yi-liao': '网',
   'h6-gu-wan-shi-chang': '逛', 'h6-shou-ji-yi-lai': '放',
   'h1-zao-shang': '早', 'h2-xue-zuo-cai': '饺', 'h2-ba-ba-de-gong-zuo': '工', 'h3-zhao-gong-zuo': '找',

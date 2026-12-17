@@ -1433,5 +1433,713 @@
       "婚": "Heirat",
       "窗外": "vor dem Fenster, draußen"
     }
+  },
+  {
+    "id": "h6-ren-gong-zhi-neng",
+    "level": 6,
+    "theme": "arbeit",
+    "series": "wang",
+    "title": {
+      "zh": "人工智能 进 了 办公室",
+      "de": "KI im Büro"
+    },
+    "names": [
+      "王明"
+    ],
+    "glossary": {
+      "人工智能": "künstliche Intelligenz"
+    },
+    "sentences": [
+      {
+        "zh": "王明 的 公司 引进 了 一 套 人工智能 系统 ， 据说 能 自动 写 报告 、 回复 客户 。",
+        "de": "Wang Mings Firma führt ein KI-System ein, das angeblich Berichte schreibt und Kunden antwortet."
+      },
+      {
+        "zh": "消息 一 传开 ， 办公室 里 人心惶惶 ， 不少 同事 担心 自己 会 被 取代 。",
+        "de": "Kaum spricht es sich herum, herrscht Unruhe, viele fürchten, ersetzt zu werden."
+      },
+      {
+        "zh": "王明 起初 也 很 焦虑 ， 但 他 决定 与其 抱怨 ， 不如 先 弄 明白 它 到底 能 做 什么 。",
+        "de": "Auch Wang Ming ist zunächst besorgt, beschließt aber, lieber herauszufinden, was es wirklich kann, statt zu klagen."
+      },
+      {
+        "zh": "试用 了 一 个 星期 ， 他 发现 系统 处理 数据 又 快 又 准 ， 写 出来 的 文字 却 缺乏 人情味 。",
+        "de": "Nach einer Woche Test merkt er: Mit Daten ist es schnell und genau, doch die Texte wirken kalt."
+      },
+      {
+        "zh": "有 一 次 ， 系统 给 一 位 刚刚 失去 亲人 的 客户 发 了 一 封 标准 的 促销 邮件 。",
+        "de": "Einmal schickt es einem Kunden, der gerade einen Angehörigen verloren hat, eine gewöhnliche Werbemail."
+      },
+      {
+        "zh": "王明 及时 发现 ， 亲自 打 电话 道歉 ， 还 赢得 了 客户 的 信任 。",
+        "de": "Wang Ming bemerkt es rechtzeitig, entschuldigt sich persönlich am Telefon und gewinnt das Vertrauen des Kunden."
+      },
+      {
+        "zh": "经理 因此 请 他 负责 制定 规则 ： 哪些 工作 交给 机器 ， 哪些 必须 由 人 来 做 。",
+        "de": "Der Chef beauftragt ihn deshalb, Regeln aufzustellen: was die Maschine übernimmt und was ein Mensch tun muss."
+      },
+      {
+        "zh": "王明 感慨 道 ： “ 机器 越 聪明 ， 人 身上 那些 机器 学不会 的 东西 就 越 宝贵 。 ”",
+        "de": "Wang Ming meint: „Je klüger die Maschinen, desto wertvoller ist das, was sie nicht lernen können.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was ging mit dem System schief?",
+        "options": [
+          "Werbemail an einen trauernden Kunden",
+          "Falsche Zahlen im Bericht",
+          "Es fiel aus"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Welche Aufgabe bekommt Wang Ming?",
+        "options": [
+          "Regeln für Mensch und Maschine",
+          "Das System abschalten",
+          "Neue Kunden werben"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h6-dian-ti",
+    "level": 6,
+    "theme": "wohnen",
+    "series": "wang",
+    "title": {
+      "zh": "老 楼 装 电梯",
+      "de": "Ein Aufzug für das alte Haus"
+    },
+    "names": [],
+    "glossary": {
+      "电梯": "Aufzug"
+    },
+    "sentences": [
+      {
+        "zh": "爷爷 奶奶 住 的 是 一 栋 三十 年 前 建 的 六 层 老 楼 ， 一直 没有 电梯 。",
+        "de": "Opa und Oma wohnen in einem dreißig Jahre alten sechsstöckigen Haus ohne Aufzug."
+      },
+      {
+        "zh": "随着 年纪 越来越 大 ， 爬 楼梯 对 住 在 五 楼 的 他们 来说 成 了 一 件 难事 。",
+        "de": "Mit dem Alter wird das Treppensteigen in den fünften Stock für sie immer schwerer."
+      },
+      {
+        "zh": "社区 提出 可以 加装 电梯 ， 但 前提 是 全 楼 的 住户 都 同意 ， 并且 共同 承担 费用 。",
+        "de": "Die Gemeinde bietet an, einen Aufzug nachzurüsten, vorausgesetzt alle Bewohner stimmen zu und teilen die Kosten."
+      },
+      {
+        "zh": "住 在 一 楼 的 张 阿姨 坚决 反对 ， 她 认为 电梯 会 挡住 阳光 ， 自己 又 用不上 。",
+        "de": "Tante Zhang im Erdgeschoss ist strikt dagegen: Der Aufzug nehme ihr Licht, und sie brauche ihn nicht."
+      },
+      {
+        "zh": "爷爷 没有 跟 她 争论 ， 而是 请 设计师 修改 方案 ， 把 电梯 移到 了 楼 的 另 一边 。",
+        "de": "Opa streitet nicht, sondern lässt den Plan ändern, sodass der Aufzug auf die andere Seite kommt."
+      },
+      {
+        "zh": "费用 方面 ， 大家 商量 后 决定 按 楼层 分担 ， 住 得 越 高 ， 出 得 越 多 。",
+        "de": "Bei den Kosten einigt man sich: je höher die Wohnung, desto mehr zahlt man."
+      },
+      {
+        "zh": "张 阿姨 被 大家 的 诚意 打动 ， 终于 在 协议 上 签 了 字 。",
+        "de": "Tante Zhang ist von der Aufrichtigkeit gerührt und unterschreibt schließlich die Vereinbarung."
+      },
+      {
+        "zh": "电梯 启用 那 天 ， 她 却 第一 个 走 了 进去 ， 笑 着 说 要 去 六 楼 看看 风景 。",
+        "de": "Am Eröffnungstag steigt ausgerechnet sie als Erste ein und sagt lachend, sie wolle sich die Aussicht im sechsten Stock ansehen."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum war Tante Zhang dagegen?",
+        "options": [
+          "Der Aufzug würde ihr Licht nehmen",
+          "Sie hatte kein Geld",
+          "Sie zieht bald aus"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wie werden die Kosten verteilt?",
+        "options": [
+          "Nach Stockwerk",
+          "Zu gleichen Teilen",
+          "Die Gemeinde zahlt alles"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h6-zhong-yi",
+    "level": 6,
+    "theme": "koerper",
+    "series": "wang",
+    "title": {
+      "zh": "中医 还是 西医",
+      "de": "Chinesische oder westliche Medizin?"
+    },
+    "names": [
+      "马克",
+      "王明"
+    ],
+    "glossary": {
+      "中医": "chinesische Medizin",
+      "西医": "westliche Medizin",
+      "针灸": "Akupunktur"
+    },
+    "sentences": [
+      {
+        "zh": "马克 的 腰 疼 了 好几 个 月 ， 吃 了 不少 止疼药 ， 效果 都 不 明显 。",
+        "de": "Mark hat seit Monaten Rückenschmerzen, Schmerzmittel helfen kaum."
+      },
+      {
+        "zh": "王明 的 爷爷 劝 他 去 看看 中医 ， 试试 针灸 。",
+        "de": "Wang Mings Opa rät ihm, es mit chinesischer Medizin und Akupunktur zu versuchen."
+      },
+      {
+        "zh": "马克 对 此 半信半疑 ， 在 他 看来 ， 没有 科学 依据 的 东西 很 难 让 人 放心 。",
+        "de": "Mark ist skeptisch: Was nicht wissenschaftlich belegt ist, beruhigt ihn kaum."
+      },
+      {
+        "zh": "中医 大夫 并 没有 马上 扎针 ， 而是 先 详细 询问 了 他 的 作息 和 饮食 。",
+        "de": "Der Arzt sticht nicht sofort, sondern fragt erst genau nach Tagesablauf und Ernährung."
+      },
+      {
+        "zh": "得知 马克 每天 在 电脑 前 坐 十 个 小时 ， 大夫 说 ： “ 针灸 只能 帮 你 一半 ， 另 一半 要 靠 你 自己 。 ”",
+        "de": "Als er hört, dass Mark zehn Stunden am Tag vor dem Computer sitzt, sagt er: „Akupunktur hilft dir nur zur Hälfte, die andere Hälfte liegt bei dir.“"
+      },
+      {
+        "zh": "几 次 治疗 下来 ， 再 加上 每天 做 伸展 运动 ， 马克 的 腰 果然 舒服 多 了 。",
+        "de": "Nach einigen Behandlungen und täglichen Dehnübungen geht es seinem Rücken tatsächlich viel besser."
+      },
+      {
+        "zh": "后来 他 去 西医 那里 复查 ， 医生 也 认为 ， 改变 生活 习惯 才 是 根本 。",
+        "de": "Bei der Nachuntersuchung beim Schulmediziner hört er dasselbe: Entscheidend ist der Lebenswandel."
+      },
+      {
+        "zh": "马克 总结 说 ： “ 中医 和 西医 说法 不同 ， 道理 其实 是 相通 的 。 ”",
+        "de": "Mark fasst zusammen: „Die beiden Medizinen reden verschieden, meinen aber im Grunde dasselbe.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was fragt der Arzt zuerst?",
+        "options": [
+          "Nach Tagesablauf und Ernährung",
+          "Nach der Versicherung",
+          "Nach dem Alter"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was ist laut beiden Ärzten entscheidend?",
+        "options": [
+          "Die Lebensgewohnheiten",
+          "Starke Medikamente",
+          "Eine Operation"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h6-hou-niao",
+    "level": 6,
+    "theme": "natur",
+    "series": "wang",
+    "title": {
+      "zh": "湿地 里 的 候鸟",
+      "de": "Zugvögel im Feuchtgebiet"
+    },
+    "names": [
+      "小月"
+    ],
+    "glossary": {
+      "湿地": "Feuchtgebiet",
+      "候鸟": "Zugvogel",
+      "丹顶鹤": "Mandschurenkranich"
+    },
+    "sentences": [
+      {
+        "zh": "小月 的 大学 社团 每 年 冬天 都 会 去 郊区 的 湿地 观察 候鸟 。",
+        "de": "Xiaoyues Uni-Gruppe beobachtet jeden Winter Zugvögel in einem Feuchtgebiet am Stadtrand."
+      },
+      {
+        "zh": "带队 的 老师 告诉 他们 ， 十 年 前 这里 差点 被 填平 盖 成 工厂 。",
+        "de": "Der Leiter erzählt, dass das Gebiet vor zehn Jahren fast zugeschüttet und bebaut worden wäre."
+      },
+      {
+        "zh": "当时 一些 当地 居民 和 学者 联合 起来 呼吁 ， 政府 最终 把 它 列为 自然 保护区 。",
+        "de": "Damals setzten sich Anwohner und Forscher gemeinsam ein, und die Regierung erklärte es schließlich zum Schutzgebiet."
+      },
+      {
+        "zh": "如今 ， 每 年 有 上万 只 候鸟 在 这里 过冬 ， 其中 包括 珍贵 的 丹顶鹤 。",
+        "de": "Heute überwintern hier jedes Jahr Zehntausende Zugvögel, darunter seltene Mandschurenkraniche."
+      },
+      {
+        "zh": "观察 时 必须 保持 安静 ， 不能 靠 得 太 近 ， 否则 鸟 会 受到 惊吓 。",
+        "de": "Man muss leise sein und Abstand halten, sonst erschrecken die Vögel."
+      },
+      {
+        "zh": "小月 在 寒风 中 等 了 两 个 多 小时 ， 手 都 冻 僵 了 。",
+        "de": "Xiaoyue wartet über zwei Stunden im kalten Wind, bis ihre Hände steif sind."
+      },
+      {
+        "zh": "就 在 大家 准备 离开 时 ， 一 对 丹顶鹤 从 芦苇 中 飞 起 ， 在 夕阳 下 翩翩起舞 。",
+        "de": "Gerade als alle gehen wollen, fliegt ein Kranichpaar aus dem Schilf auf und tanzt im Abendlicht."
+      },
+      {
+        "zh": "那 一 刻 ， 她 深深 地 体会 到 ， 保护 一 片 土地 ， 就是 保护 一 种 美好 。",
+        "de": "In diesem Moment spürt sie tief, dass man mit einem Stück Land auch etwas Schönes bewahrt."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was wäre fast mit dem Gebiet passiert?",
+        "options": [
+          "Es wäre bebaut worden",
+          "Es wäre ausgetrocknet",
+          "Es wäre verkauft worden"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was sieht Xiaoyue am Ende?",
+        "options": [
+          "Ein tanzendes Kranichpaar",
+          "Einen Fuchs",
+          "Einen Schwarm Enten"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h6-fang-yan",
+    "level": 6,
+    "theme": "sprache",
+    "series": "wang",
+    "title": {
+      "zh": "快要 消失 的 方言",
+      "de": "Ein Dialekt verschwindet"
+    },
+    "names": [
+      "小月"
+    ],
+    "glossary": {
+      "方言": "Dialekt"
+    },
+    "sentences": [
+      {
+        "zh": "爷爷 一 辈子 说 的 都 是 家乡 的 方言 ， 普通话 反而 说 得 不 太 流利 。",
+        "de": "Opa spricht sein Leben lang den Dialekt seiner Heimat, Hochchinesisch dagegen nicht fließend."
+      },
+      {
+        "zh": "可是 到 了 小月 这 一 代 ， 几乎 没有 人 能 听懂 这种 方言 了 。",
+        "de": "Doch in Xiaoyues Generation versteht diesen Dialekt kaum noch jemand."
+      },
+      {
+        "zh": "有 一 次 ， 爷爷 用 方言 讲 了 一 个 笑话 ， 全家 只有 奶奶 一个人 笑 了 。",
+        "de": "Einmal erzählt Opa einen Witz im Dialekt, und nur Oma lacht."
+      },
+      {
+        "zh": "爷爷 叹 了 口 气 说 ： “ 等 我们 这些 老人 走 了 ， 这些 话 也 就 跟着 没 了 。 ”",
+        "de": "Opa seufzt: „Wenn wir Alten nicht mehr da sind, verschwinden diese Worte mit uns.“"
+      },
+      {
+        "zh": "这 句 话 深深 触动 了 小月 ， 她 决定 为 家乡 的 方言 做 一 份 记录 。",
+        "de": "Das berührt Xiaoyue tief, und sie beschließt, den Dialekt ihrer Heimat festzuhalten."
+      },
+      {
+        "zh": "每 个 周末 ， 她 都 请 爷爷 用 方言 讲 故事 、 唱 民歌 ， 并 用 手机 录 下来 。",
+        "de": "Jedes Wochenende lässt sie Opa im Dialekt Geschichten erzählen und Volkslieder singen und nimmt alles auf."
+      },
+      {
+        "zh": "她 还 把 录音 整理 成 视频 ， 配 上 普通话 字幕 ， 发 到 了 网上 。",
+        "de": "Sie macht Videos daraus, mit hochchinesischen Untertiteln, und stellt sie online."
+      },
+      {
+        "zh": "没想到 ， 不少 同乡 在 下面 留言 ， 说 听到 这些 声音 ， 就 好像 回到 了 童年 。",
+        "de": "Unerwartet kommentieren viele aus der Gegend, beim Zuhören fühlten sie sich wie in ihre Kindheit zurückversetzt."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wer lacht über Opas Witz?",
+        "options": [
+          "Nur Oma",
+          "Alle",
+          "Niemand"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was macht Xiaoyue mit den Aufnahmen?",
+        "options": [
+          "Videos mit Untertiteln",
+          "Ein Buch",
+          "Nichts"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h6-zhi-bo",
+    "level": 6,
+    "theme": "einkaufen",
+    "series": "wang",
+    "title": {
+      "zh": "妈妈 迷 上 了 直播",
+      "de": "Mama und der Live-Shopping-Kanal"
+    },
+    "names": [
+      "小月"
+    ],
+    "glossary": {
+      "直播": "Livestream",
+      "主播": "Moderatorin"
+    },
+    "sentences": [
+      {
+        "zh": "最近 ， 妈妈 每天 晚上 都 守 在 手机 前 ， 看 网上 的 购物 直播 。",
+        "de": "Seit Kurzem sitzt Mama jeden Abend vor dem Handy und schaut Live-Shopping."
+      },
+      {
+        "zh": "主播 说话 又 快 又 热情 ， 不停 地 强调 “ 只|zhǐ 剩 最后 一百 件 ， 错过 就 没有 了 ” 。",
+        "de": "Die Moderatorin redet schnell und begeistert und betont ständig: „Nur noch hundert Stück, dann ist es vorbei!“"
+      },
+      {
+        "zh": "妈妈 往往 还 没 来得及 考虑 ， 手指 就 已经 按 下 了 “ 购买 ” 。",
+        "de": "Oft hat Mama noch nicht nachgedacht, da hat ihr Finger schon auf „Kaufen“ gedrückt."
+      },
+      {
+        "zh": "不到 一 个 月 ， 家里 就 堆满 了 快递 ： 锅 、 面膜 、 保健品 ， 有 的 连 包装 都 没 拆 。",
+        "de": "Nach knapp einem Monat stapeln sich die Pakete: Töpfe, Gesichtsmasken, Nahrungsergänzung, manches noch verpackt."
+      },
+      {
+        "zh": "小月 没有 直接 批评 妈妈 ， 而是 陪 她 一起 算 了 一 笔 账 。",
+        "de": "Xiaoyue kritisiert Mama nicht direkt, sondern rechnet mit ihr gemeinsam nach."
+      },
+      {
+        "zh": "算 完 以后 ， 妈妈 吃惊 地 发现 ， 自己 一 个 月 花 掉 的 钱 竟然 超过 了 半 个 月 的 工资 。",
+        "de": "Mama stellt erschrocken fest, dass sie in einem Monat mehr als ein halbes Monatsgehalt ausgegeben hat."
+      },
+      {
+        "zh": "她们 一起 定 了 一 条 规矩 ： 想 买 的 东西 先 放 进 购物车 ， 三 天 以后 还 想要 再 买 。",
+        "de": "Sie stellen eine Regel auf: Was Mama will, kommt erst in den Warenkorb und wird nur gekauft, wenn sie es nach drei Tagen noch will."
+      },
+      {
+        "zh": "结果 三 天 后 ， 购物车 里 的 大部分 东西 ， 妈妈 自己 都 删 掉 了 。",
+        "de": "Nach drei Tagen löscht Mama das meiste selbst wieder."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wie hilft Xiaoyue?",
+        "options": [
+          "Sie rechnet mit Mama nach",
+          "Sie löscht die App",
+          "Sie schimpft"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was ist die neue Regel?",
+        "options": [
+          "Drei Tage warten vor dem Kauf",
+          "Nur am Wochenende kaufen",
+          "Nichts mehr online kaufen"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h6-zhang-ben",
+    "level": 6,
+    "theme": "zahlen",
+    "series": "wang",
+    "title": {
+      "zh": "奶奶 的 账本",
+      "de": "Omas Haushaltsbuch"
+    },
+    "names": [
+      "王明"
+    ],
+    "glossary": {
+      "账本": "Haushaltsbuch"
+    },
+    "sentences": [
+      {
+        "zh": "整理 旧 物 的 时候 ， 王明 在 柜子 深处 发现 了 一 叠 发黄 的 账本 。",
+        "de": "Beim Aufräumen findet Wang Ming tief im Schrank einen Stapel vergilbter Haushaltsbücher."
+      },
+      {
+        "zh": "那 是 奶奶 从 一九七八 年 开始 记 的 ， 每 一 笔 收入 和 支出 都 写 得 清清楚楚 。",
+        "de": "Oma hat sie seit 1978 geführt, jede Einnahme und Ausgabe sauber notiert."
+      },
+      {
+        "zh": "第一 本 里 ， 全家 一 个 月 的 收入 不到 一百 块 ， 买 一 斤 肉 都 要 犹豫 半天 。",
+        "de": "Im ersten Buch verdient die Familie unter hundert Yuan im Monat, und ein Pfund Fleisch will gut überlegt sein."
+      },
+      {
+        "zh": "到 了 九十 年代 ， 账本 上 开始 出现 电视机 、 洗衣机 这样 的 “ 大件 ” 。",
+        "de": "In den Neunzigern tauchen „große Anschaffungen“ wie Fernseher und Waschmaschine auf."
+      },
+      {
+        "zh": "二零零八 年 那 一 页 ， 奶奶 用 红笔 写 着 ： 王明 考上 大学 ， 学费 五千 。",
+        "de": "Auf der Seite von 2008 steht in Rot: Wang Ming besteht die Aufnahmeprüfung, Studiengebühr 5000."
+      },
+      {
+        "zh": "王明 越 看 越 感动 ， 这些 数字 背后 ， 是 一个 家庭 几十 年 的 变化 。",
+        "de": "Je mehr er liest, desto gerührter ist er: Hinter den Zahlen stecken Jahrzehnte Familiengeschichte."
+      },
+      {
+        "zh": "他 问 奶奶 为什么 现在 不 记 了 ， 奶奶 笑 着 说 ： “ 现在 都 用 手机 付钱 ， 钱 看不见 了 。 ”",
+        "de": "Auf die Frage, warum sie nicht mehr schreibt, lacht Oma: „Heute zahlt man mit dem Handy, das Geld sieht man gar nicht mehr.“"
+      },
+      {
+        "zh": "王明 决定 把 这些 账本 好好 保存 起来 ， 将来 讲给 自己 的 孩子 听 。",
+        "de": "Wang Ming beschließt, die Bücher gut aufzubewahren und sie eines Tages seinen Kindern zu erzählen."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Seit wann führt Oma die Bücher?",
+        "options": [
+          "Seit 1978",
+          "Seit 2008",
+          "Seit 1990"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Warum schreibt Oma heute nicht mehr?",
+        "options": [
+          "Man zahlt mit dem Handy",
+          "Sie sieht schlecht",
+          "Es gibt kein Papier"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h6-mu-xiao",
+    "level": 6,
+    "theme": "orte",
+    "series": "wang",
+    "title": {
+      "zh": "回 母校",
+      "de": "Zurück an die alte Schule"
+    },
+    "names": [
+      "王明"
+    ],
+    "glossary": {
+      "母校": "die alte Schule"
+    },
+    "sentences": [
+      {
+        "zh": "毕业 十五 年 后 ， 王明 应 邀 回到 母校 ， 给 高三 的 学生 做 一 次 讲座 。",
+        "de": "Fünfzehn Jahre nach dem Abschluss wird Wang Ming eingeladen, vor Abiturienten seiner alten Schule zu sprechen."
+      },
+      {
+        "zh": "走进 校门 ， 他 几乎 认不出 来 了 ： 旧 教学楼 拆 了 ， 操场 也 换 成 了 塑胶 跑道 。",
+        "de": "Er erkennt die Schule kaum wieder: Das alte Gebäude ist abgerissen, der Sportplatz hat eine Kunststoffbahn."
+      },
+      {
+        "zh": "只有 校园 角落 里 那 棵 老 槐树 还 在 ， 当年 他 常常 坐 在 树 下 背 单词 。",
+        "de": "Nur der alte Baum in der Ecke steht noch, unter dem er früher Vokabeln gelernt hat."
+      },
+      {
+        "zh": "讲座 上 ， 他 没有 谈 成功 的 经验 ， 而是 讲 了 自己 高考 失利 、 复读 一 年 的 经历 。",
+        "de": "Im Vortrag spricht er nicht über Erfolge, sondern davon, wie er durch die Aufnahmeprüfung fiel und ein Jahr wiederholte."
+      },
+      {
+        "zh": "台下 的 学生 听 得 格外 认真 ， 有 的 甚至 悄悄 擦 了 擦 眼睛 。",
+        "de": "Die Schüler hören besonders aufmerksam zu, manche wischen sich heimlich die Augen."
+      },
+      {
+        "zh": "结束 后 ， 一个 女生 跑 过来 说 ， 她 最近 压力 很 大 ， 听 了 他 的 故事 轻松 了 许多 。",
+        "de": "Danach kommt eine Schülerin und sagt, sie stehe unter großem Druck, und seine Geschichte habe sie erleichtert."
+      },
+      {
+        "zh": "王明 的 班主任 已经 白发苍苍 ， 拉 着 他 的 手 说 ： “ 你 当年 最 让 我 操心 ， 现在 最 让 我 骄傲 。 ”",
+        "de": "Sein alter Klassenlehrer, längst grauhaarig, nimmt seine Hand: „Damals hast du mir die meisten Sorgen gemacht, heute bist du mein größter Stolz.“"
+      },
+      {
+        "zh": "离开 时 ， 王明 在 老 槐树 下 站 了 很 久 ， 心里 充满 了 感激 。",
+        "de": "Beim Gehen steht Wang Ming lange unter dem alten Baum, voller Dankbarkeit."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Worüber spricht Wang Ming?",
+        "options": [
+          "Über sein Scheitern und den zweiten Versuch",
+          "Über seine Firma",
+          "Über Geld"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was ist unverändert geblieben?",
+        "options": [
+          "Der alte Baum",
+          "Das Schulgebäude",
+          "Der Sportplatz"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h6-wu-ren-che",
+    "level": 6,
+    "theme": "verkehr",
+    "series": "wang",
+    "title": {
+      "zh": "第一 次 坐 无人 出租车",
+      "de": "Im Taxi ohne Fahrer"
+    },
+    "names": [
+      "马克",
+      "王明"
+    ],
+    "glossary": {
+      "无人驾驶": "fahrerlos",
+      "武汉": "Wuhan"
+    },
+    "sentences": [
+      {
+        "zh": "马克 出差 到 武汉 ， 听说 当地 已经 有 了 无人驾驶 出租车 ， 便 决定 体验 一下 。",
+        "de": "Mark ist dienstlich in Wuhan und hört, dass es dort fahrerlose Taxis gibt. Er will es ausprobieren."
+      },
+      {
+        "zh": "他 在 手机 上 叫 了 车 ， 五 分钟 后 ， 一 辆 车顶 装 着 传感器 的 白色 汽车 停 在 了 面前 。",
+        "de": "Er bestellt per Handy, fünf Minuten später hält ein weißes Auto mit Sensoren auf dem Dach vor ihm."
+      },
+      {
+        "zh": "拉开 车门 ， 驾驶座 上 果然 空无一人 ， 方向盘 却 在 自己 转动 。",
+        "de": "Der Fahrersitz ist tatsächlich leer, doch das Lenkrad dreht sich von selbst."
+      },
+      {
+        "zh": "一开始 ， 马克 紧张 得 手心 出汗 ， 一直 盯 着 前方 。",
+        "de": "Anfangs schwitzt Mark vor Nervosität und starrt nur nach vorn."
+      },
+      {
+        "zh": "汽车 遇到 行人 会 主动 减速 ， 变 道 也 非常 平稳 ， 甚至 比 不少 司机 还 守 规矩 。",
+        "de": "Das Auto bremst für Fußgänger und wechselt sanft die Spur, regeltreuer als viele Fahrer."
+      },
+      {
+        "zh": "不过 ， 在 一个 施工 路段 ， 它 犹豫 了 很 久 ， 最后 由 远程 的 工作 人员 帮忙 才 通过 。",
+        "de": "An einer Baustelle zögert es jedoch lange und kommt erst mit Hilfe eines Fernbedieners vorbei."
+      },
+      {
+        "zh": "下车 后 ， 马克 给 王明 发 消息 说 ： “ 技术 很 惊人 ， 但 我 还是 想念 北京 司机 的 聊天 。 ”",
+        "de": "Nach der Fahrt schreibt Mark an Wang Ming: „Die Technik ist erstaunlich, aber ich vermisse die Gespräche mit Pekinger Taxifahrern.“"
+      },
+      {
+        "zh": "王明 回复 ： “ 等 哪 天 它 也 会 跟 你 聊 足球 ， 司机 们 就 真 该 担心 了 。 ”",
+        "de": "Wang Ming antwortet: „Wenn es eines Tages auch über Fußball plaudert, sollten sich die Fahrer wirklich Sorgen machen.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wo hatte das Auto Probleme?",
+        "options": [
+          "An einer Baustelle",
+          "Auf der Autobahn",
+          "Im Regen"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was vermisst Mark?",
+        "options": [
+          "Gespräche mit Taxifahrern",
+          "Sein eigenes Auto",
+          "Die U-Bahn"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h6-lu-ying",
+    "level": 6,
+    "theme": "freizeit",
+    "series": "wang",
+    "title": {
+      "zh": "一家人 去 露营",
+      "de": "Zelten mit der Familie"
+    },
+    "names": [
+      "小月",
+      "王明"
+    ],
+    "glossary": {
+      "露营": "zelten",
+      "帐篷": "Zelt"
+    },
+    "sentences": [
+      {
+        "zh": "国庆 假期 ， 王明 提议 全家 去 山里 露营 ， 远离 城市 的 喧嚣|xuān~xiāo 。",
+        "de": "In den Nationalfeiertagen schlägt Wang Ming vor, mit der Familie in den Bergen zu zelten, weg vom Lärm der Stadt."
+      },
+      {
+        "zh": "妈妈 一 开始 并 不 情愿 ， 她 担心 晚上 太 冷 ， 也 怕 有 虫子 。",
+        "de": "Mama ist anfangs nicht begeistert, sie fürchtet Kälte und Insekten."
+      },
+      {
+        "zh": "到 了 营地 ， 搭 帐篷 就 成 了 第一 个 难题 ， 说明书 看 了 三 遍 还是 搭 歪 了 。",
+        "de": "Im Lager ist das Zeltaufbauen die erste Hürde, trotz dreimal gelesener Anleitung steht es schief."
+      },
+      {
+        "zh": "爸爸 和 王明 为 怎么 搭 争 了 起来 ， 最后 还是 小月 在 网上 找到 了 办法 。",
+        "de": "Papa und Wang Ming streiten über den Aufbau, am Ende findet Xiaoyue im Internet die Lösung."
+      },
+      {
+        "zh": "傍晚 ， 大家 围 着 篝火 烤 玉米 ， 手机 没有 信号 ， 反而 聊 得 格外 开心 。",
+        "de": "Abends grillen alle Mais am Lagerfeuer, ohne Handyempfang plaudern sie umso fröhlicher."
+      },
+      {
+        "zh": "爸爸 讲起 年轻 时 下乡 的 往事 ， 连 王明 都 是 第一 次 听说 。",
+        "de": "Papa erzählt von seiner Jugend auf dem Land, sogar Wang Ming hört das zum ersten Mal."
+      },
+      {
+        "zh": "夜 里 ， 满天 的 星星 亮 得 让 人 不敢 相信 ， 妈妈 早 把 虫子 的 事 忘 在 了 脑后 。",
+        "de": "Nachts leuchten unglaublich viele Sterne, und Mama hat die Insekten längst vergessen."
+      },
+      {
+        "zh": "回家 的 路上 ， 她 主动 问 ： “ 明年 我们 还 去 吗 ？ ”",
+        "de": "Auf der Heimfahrt fragt sie von selbst: „Fahren wir nächstes Jahr wieder?“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wer löst das Zeltproblem?",
+        "options": [
+          "Xiaoyue mit Hilfe aus dem Internet",
+          "Papa",
+          "Mama"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was fragt Mama am Ende?",
+        "options": [
+          "Ob sie nächstes Jahr wieder fahren",
+          "Wann sie zu Hause sind",
+          "Wo der Mais ist"
+        ],
+        "answer": 0
+      }
+    ]
   }
 ]

@@ -36,10 +36,16 @@ def word_starts(words, tokens, times, duration):
                 chars.append(ch)
                 owner.append(wi)
     t = [None] * len(chars)
-    sm = difflib.SequenceMatcher(None, ''.join(chars), ''.join(tokens), autojunk=False)
+    # Ein Token kann mehrere Zeichen haben (Zahlen, lateinische Wörter): jedes Zeichen bekommt die Zeit seines Tokens.
+    heard, heard_t = [], []
+    for tok, x in zip(tokens, times):
+        for ch in tok:
+            heard.append(ch)
+            heard_t.append(x)
+    sm = difflib.SequenceMatcher(None, ''.join(chars), ''.join(heard), autojunk=False)
     for a, b, n in sm.get_matching_blocks():
         for k in range(n):
-            t[a + k] = times[b + k]
+            t[a + k] = heard_t[b + k]
     # Lücken gleichmäßig zwischen den bekannten Nachbarn auffüllen.
     known = [(-1, 0.0)] + [(i, x) for i, x in enumerate(t) if x is not None] + [(len(t), duration)]
     for (i0, x0), (i1, x1) in zip(known, known[1:]):

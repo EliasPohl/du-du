@@ -1334,5 +1334,698 @@
         "answer": 0
       }
     ]
+  },
+  {
+    "id": "h3-wang-gou",
+    "level": 3,
+    "theme": "einkaufen",
+    "series": "wang",
+    "title": {
+      "zh": "网上 买 鞋",
+      "de": "Schuhe online kaufen"
+    },
+    "names": [
+      "小月",
+      "王明"
+    ],
+    "glossary": {},
+    "sentences": [
+      {
+        "zh": "小月 在 网上 看到 一 双 运动鞋 ， 比 商店 里 便宜 一百 块 。",
+        "de": "Xiaoyue sieht online ein Paar Sportschuhe, hundert Yuan billiger als im Laden."
+      },
+      {
+        "zh": "她 没有 多 想 ， 马上 就 买 了 。",
+        "de": "Ohne lange nachzudenken, kauft sie sie sofort."
+      },
+      {
+        "zh": "三 天 以后 ， 鞋 到 了 ， 可是 穿 上 以后 发现 太 小 了 。",
+        "de": "Drei Tage später kommen die Schuhe, aber beim Anprobieren merkt sie, dass sie zu klein sind."
+      },
+      {
+        "zh": "她 很 着急 ， 不 知道 能 不 能 换 。",
+        "de": "Sie ist besorgt und weiß nicht, ob sie sie umtauschen kann."
+      },
+      {
+        "zh": "王明 告诉|gào~su 她 ， 网上 买 的 东西|dōng~xi 七 天 内 一般 都 可以 退 。",
+        "de": "Wang Ming sagt ihr, dass man online gekaufte Sachen meist innerhalb von sieben Tagen zurückgeben kann."
+      },
+      {
+        "zh": "小月 联系 了 店家 ， 对方 很 快 同意 给 她 换 大 一|yí 号 的 。",
+        "de": "Xiaoyue kontaktiert den Händler, der schnell zustimmt, ihr eine Nummer größer zu schicken."
+      },
+      {
+        "zh": "新 的 鞋 很 合适 ， 穿 着 也 很 舒服 。",
+        "de": "Die neuen Schuhe passen gut und sind bequem."
+      },
+      {
+        "zh": "从 那 以后 ， 她 买 东西|dōng~xi 以前 都 先 认真 看 一下 大小 。",
+        "de": "Seitdem schaut sie vor jedem Kauf erst genau auf die Größe."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was war das Problem mit den Schuhen?",
+        "options": [
+          "Sie waren zu klein",
+          "Sie waren kaputt",
+          "Sie hatten die falsche Farbe"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was macht der Händler?",
+        "options": [
+          "Er gibt das Geld zurück",
+          "Er schickt eine größere Nummer",
+          "Er antwortet nicht"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h3-xue-kai-che",
+    "level": 3,
+    "theme": "verkehr",
+    "series": "wang",
+    "title": {
+      "zh": "学 开车",
+      "de": "Autofahren lernen"
+    },
+    "names": [
+      "王明"
+    ],
+    "glossary": {
+      "驾照": "Führerschein"
+    },
+    "sentences": [
+      {
+        "zh": "王明 二十二 岁 了 ， 他 决定 去 学 开车 。",
+        "de": "Wang Ming ist zweiundzwanzig und beschließt, Autofahren zu lernen."
+      },
+      {
+        "zh": "第一 次 坐 在 车 里 ， 他 紧张 得 手 都 出 汗 了 。",
+        "de": "Als er das erste Mal am Steuer sitzt, ist er so nervös, dass seine Hände schwitzen."
+      },
+      {
+        "zh": "教练 是 一 个 很 有 经验 的 老 司机 ， 说话 很 慢 ， 也 很 耐心 。",
+        "de": "Der Fahrlehrer ist ein erfahrener alter Fahrer, spricht langsam und ist sehr geduldig."
+      },
+      {
+        "zh": "他 告诉|gào~su 王明 ： “ 别 着急 ， 先 看 清楚 ， 再 慢慢 开 。 ”",
+        "de": "Er sagt zu Wang Ming: „Keine Eile, erst genau schauen, dann langsam fahren.“"
+      },
+      {
+        "zh": "最 难 的 是 倒车|dào~chē ， 王明 练习 了 一 个 多 月 。",
+        "de": "Am schwersten ist das Rückwärtsfahren, Wang Ming übt über einen Monat lang."
+      },
+      {
+        "zh": "考试 那 天 下 着 小 雨 ， 可是 他 开 得 很 稳 。",
+        "de": "Am Prüfungstag nieselt es, aber er fährt sehr ruhig."
+      },
+      {
+        "zh": "他 终于 拿到 了 驾照 ， 高兴 得 给 全家 人 打电话 。",
+        "de": "Endlich hat er den Führerschein und ruft vor Freude die ganze Familie an."
+      },
+      {
+        "zh": "周末 ， 他 第一 次 开车 带 爷爷 奶奶 去 公园 。",
+        "de": "Am Wochenende fährt er Oma und Opa zum ersten Mal in den Park."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was ist für Wang Ming am schwersten?",
+        "options": [
+          "Anfahren",
+          "Rückwärtsfahren",
+          "Bremsen"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wen fährt er am Wochenende in den Park?",
+        "options": [
+          "Mark",
+          "Oma und Opa",
+          "Xiaoyue"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h3-zuo-dan-gao",
+    "level": 3,
+    "theme": "essen",
+    "series": "wang",
+    "title": {
+      "zh": "做 蛋糕",
+      "de": "Einen Kuchen backen"
+    },
+    "names": [
+      "小月",
+      "马克"
+    ],
+    "glossary": {
+      "蛋糕": "Kuchen",
+      "烤箱": "Backofen"
+    },
+    "sentences": [
+      {
+        "zh": "下 个 星期 是 马克 的 生日 ， 小月 想 给 他 做 一 个 蛋糕 。",
+        "de": "Nächste Woche hat Mark Geburtstag, Xiaoyue möchte ihm einen Kuchen backen."
+      },
+      {
+        "zh": "她 从来 没有 做 过 ， 就 在 网上 找 了 一 个 简单 的 方法 。",
+        "de": "Sie hat noch nie einen gebacken und sucht im Internet ein einfaches Rezept."
+      },
+      {
+        "zh": "她 准备 了 鸡蛋 、 牛奶 和 糖 ， 按照 方法 一 步 一 步 地 做 。",
+        "de": "Sie besorgt Eier, Milch und Zucker und geht Schritt für Schritt nach Rezept vor."
+      },
+      {
+        "zh": "可是 第一 个 蛋糕 放 在 烤箱 里 时间 太 长|cháng ， 变成 了 黑色 。",
+        "de": "Doch der erste Kuchen bleibt zu lange im Ofen und wird schwarz."
+      },
+      {
+        "zh": "妈妈 笑 着 说 ： “ 没关系 ， 第一 次 都 是 这样 。 ”",
+        "de": "Mama sagt lachend: „Macht nichts, beim ersten Mal ist das immer so.“"
+      },
+      {
+        "zh": "第二 个 蛋糕 成功 了 ， 又 香 又 甜 。",
+        "de": "Der zweite Kuchen gelingt, er duftet und ist süß."
+      },
+      {
+        "zh": "马克 生日 那 天 ， 看到 蛋糕 上面 用 汉字 写 着 “ 生日 快乐 ” 。",
+        "de": "An seinem Geburtstag sieht Mark, dass auf dem Kuchen auf Chinesisch „Alles Gute zum Geburtstag“ steht."
+      },
+      {
+        "zh": "他 感动 地 说 ： “ 这 是 我 吃 过 的 最 好吃 的 蛋糕 ！ ”",
+        "de": "Gerührt sagt er: „Das ist der leckerste Kuchen, den ich je gegessen habe!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was passiert mit dem ersten Kuchen?",
+        "options": [
+          "Er fällt herunter",
+          "Er wird schwarz",
+          "Er ist zu süß"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Was steht auf dem Kuchen?",
+        "options": [
+          "Marks Name",
+          "Alles Gute zum Geburtstag",
+          "Danke"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h3-tong-xue-hui",
+    "level": 3,
+    "theme": "gefuehle",
+    "series": "wang",
+    "title": {
+      "zh": "二十 年 后 的 同学",
+      "de": "Klassentreffen nach zwanzig Jahren"
+    },
+    "names": [],
+    "glossary": {},
+    "sentences": [
+      {
+        "zh": "妈妈 收到 一 个 消息 ： 高中 同学 要 在 周末 见面 。",
+        "de": "Mama bekommt eine Nachricht: Ihre Schulfreunde vom Gymnasium wollen sich am Wochenende treffen."
+      },
+      {
+        "zh": "他们 已经 二十 年 没有 见面 了 ， 妈妈 又 高兴 又 紧张 。",
+        "de": "Sie haben sich zwanzig Jahre nicht gesehen, Mama ist froh und aufgeregt zugleich."
+      },
+      {
+        "zh": "那 天 晚上 ， 她 换 了 好几 件 衣服 ， 才 决定 穿 哪 件 。",
+        "de": "An dem Abend probiert sie mehrere Kleider an, bevor sie sich entscheidet."
+      },
+      {
+        "zh": "到 了 饭店 ， 她 差点 认 不 出来 以前 的 同学 。",
+        "de": "Im Restaurant erkennt sie ihre alten Klassenkameraden fast nicht wieder."
+      },
+      {
+        "zh": "有 的 人 胖 了 ， 有 的 人 头发 白 了 ， 可是 笑声 还是 一样 。",
+        "de": "Manche sind dicker geworden, manche haben graue Haare, aber das Lachen ist dasselbe."
+      },
+      {
+        "zh": "大家 一边 吃饭 ， 一边 聊 起 了 上学 时候 的 故事 。",
+        "de": "Beim Essen erzählen alle Geschichten aus der Schulzeit."
+      },
+      {
+        "zh": "他们 的 老师 也 来 了 ， 已经 七十 多 岁 ， 但是 身体 还 很 好 。",
+        "de": "Auch ihr Lehrer kommt, über siebzig, aber noch sehr fit."
+      },
+      {
+        "zh": "回家 以后 ， 妈妈 说 ： “ 时间 过|guò 得 真 快 ， 可 朋友 还是 老 朋友 。 ”",
+        "de": "Zu Hause sagt Mama: „Die Zeit vergeht so schnell, aber Freunde bleiben alte Freunde.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wie lange haben sich die Klassenkameraden nicht gesehen?",
+        "options": [
+          "zehn Jahre",
+          "zwanzig Jahre",
+          "dreißig Jahre"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Was ist gleich geblieben?",
+        "options": [
+          "die Haare",
+          "das Lachen",
+          "die Kleidung"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h3-zhao-gu-ye-ye",
+    "level": 3,
+    "theme": "familie",
+    "series": "wang",
+    "title": {
+      "zh": "照顾 爷爷",
+      "de": "Für Opa sorgen"
+    },
+    "names": [
+      "王明"
+    ],
+    "glossary": {},
+    "sentences": [
+      {
+        "zh": "奶奶 去 外地 看 朋友 了 ， 这 一 个 星期 由 王明 照顾|zhào~gù 爷爷 。",
+        "de": "Oma besucht eine Freundin in einer anderen Stadt, diese Woche kümmert sich Wang Ming um Opa."
+      },
+      {
+        "zh": "爷爷 每天 早上 要 吃 药 ， 王明 把 时间 记 在 手机 上 。",
+        "de": "Opa muss jeden Morgen Medizin nehmen, Wang Ming notiert die Zeiten im Handy."
+      },
+      {
+        "zh": "他 不 太 会 做饭 ， 第一 天 的 菜 不是 太 咸 就是 太 淡 。",
+        "de": "Er kann nicht gut kochen, am ersten Tag ist das Essen entweder zu salzig oder zu fade."
+      },
+      {
+        "zh": "爷爷 没有 批评 他 ， 还 教|jiāo 他 怎么 做 西红柿 炒 鸡蛋 。",
+        "de": "Opa kritisiert ihn nicht und bringt ihm sogar bei, wie man Rührei mit Tomaten macht."
+      },
+      {
+        "zh": "下午 ， 他们 一起 去 公园 散步 ， 爷爷 给 他 讲 年轻 时候 的 事 。",
+        "de": "Nachmittags gehen sie zusammen im Park spazieren, Opa erzählt von früher."
+      },
+      {
+        "zh": "晚上 ， 王明 陪 爷爷 下棋 ， 每次 都 输 。",
+        "de": "Abends spielt Wang Ming mit Opa Schach und verliert jedes Mal."
+      },
+      {
+        "zh": "奶奶 回来 的 时候 ， 爷爷 说 ： “ 这 个 星期 我 过|guò 得 特别 开心 。 ”",
+        "de": "Als Oma zurückkommt, sagt Opa: „Diese Woche war ich besonders glücklich.“"
+      },
+      {
+        "zh": "王明 也 觉得 ， 他 跟 爷爷 的 关系 比 以前 更 近 了 。",
+        "de": "Auch Wang Ming findet, dass er Opa jetzt näher ist als früher."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was bringt Opa Wang Ming bei?",
+        "options": [
+          "Schach",
+          "Rührei mit Tomaten",
+          "Medizin nehmen"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wer gewinnt beim Schach?",
+        "options": [
+          "Wang Ming",
+          "Opa",
+          "unentschieden"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h3-qu-shang-hai",
+    "level": 3,
+    "theme": "orte",
+    "series": "wang",
+    "title": {
+      "zh": "坐 飞机 去 上海",
+      "de": "Mit dem Flugzeug nach Shanghai"
+    },
+    "names": [
+      "马克",
+      "王明"
+    ],
+    "glossary": {
+      "外滩": "der Bund (Uferpromenade in Shanghai)"
+    },
+    "sentences": [
+      {
+        "zh": "马克 的 公司 让 他 去 上海 开会 ， 这 是 他 第一 次 去 上海 。",
+        "de": "Marks Firma schickt ihn zu einem Treffen nach Shanghai, das erste Mal für ihn."
+      },
+      {
+        "zh": "飞机 早上 八 点 起飞 ， 他 六 点 就 到 了 机场 。",
+        "de": "Das Flugzeug startet um acht, er ist schon um sechs am Flughafen."
+      },
+      {
+        "zh": "可是 因为 天气 不 好 ， 飞机 晚 了 两 个 小时 。",
+        "de": "Doch wegen schlechten Wetters hat das Flugzeug zwei Stunden Verspätung."
+      },
+      {
+        "zh": "他 在 机场 喝 了 一 杯 咖啡 ， 用 电脑 准备 会议 的 内容 。",
+        "de": "Er trinkt am Flughafen einen Kaffee und bereitet am Laptop das Treffen vor."
+      },
+      {
+        "zh": "到 了 上海 ， 会议 进行 得 很 顺利 。",
+        "de": "In Shanghai läuft das Treffen sehr gut."
+      },
+      {
+        "zh": "晚上 ， 同事 带 他 去 外滩 ， 那里 的 灯 非常 漂亮 。",
+        "de": "Abends nimmt ihn ein Kollege mit zum Bund, die Lichter dort sind wunderschön."
+      },
+      {
+        "zh": "马克 发现 ， 上海 人 说话 和 北京 人 不 太 一样 。",
+        "de": "Mark merkt, dass die Leute in Shanghai anders sprechen als in Peking."
+      },
+      {
+        "zh": "他 给 王明 发 了 一 张 照片 ： “ 上海 太 美 了 ， 下次 我们 一起 来 ！ ”",
+        "de": "Er schickt Wang Ming ein Foto: „Shanghai ist wunderschön, nächstes Mal kommen wir zusammen!“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum hat das Flugzeug Verspätung?",
+        "options": [
+          "schlechtes Wetter",
+          "ein technisches Problem",
+          "zu viele Passagiere"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was fällt Mark in Shanghai auf?",
+        "options": [
+          "Das Essen ist teuer",
+          "Die Leute sprechen anders als in Peking",
+          "Es gibt keine Taxis"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h3-yang-hua",
+    "level": 3,
+    "theme": "natur",
+    "series": "wang",
+    "title": {
+      "zh": "阳台 上 的 花",
+      "de": "Blumen auf dem Balkon"
+    },
+    "names": [],
+    "glossary": {
+      "阳台": "Balkon"
+    },
+    "sentences": [
+      {
+        "zh": "退休 以后 ， 爷爷 在 阳台 上 养 了 很 多 花 。",
+        "de": "Seit der Rente zieht Opa viele Blumen auf dem Balkon."
+      },
+      {
+        "zh": "他 每天 早上 都 给 花 浇水 ， 还 跟 它们 说话 。",
+        "de": "Jeden Morgen gießt er sie und spricht sogar mit ihnen."
+      },
+      {
+        "zh": "奶奶 笑 他 ： “ 花 又 听 不 懂 。 ” 爷爷 说 ： “ 它们 能 感觉 到 。 ”",
+        "de": "Oma lacht ihn aus: „Die Blumen verstehen dich doch nicht.“ Opa sagt: „Sie spüren es.“"
+      },
+      {
+        "zh": "有 一 次 ， 爷爷 去 医院 住 了 几 天 ， 没有 人 照顾|zhào~gù 花 。",
+        "de": "Einmal muss Opa ein paar Tage ins Krankenhaus, und niemand kümmert sich um die Blumen."
+      },
+      {
+        "zh": "奶奶 虽然 嘴 上 不 说 ， 可是 每天 都 偷偷 地 给 花 浇水 。",
+        "de": "Oma sagt zwar nichts, aber gießt sie jeden Tag heimlich."
+      },
+      {
+        "zh": "爷爷 回来 的 时候 ， 有 一 盆 花 正好 开 了 。",
+        "de": "Als Opa zurückkommt, blüht gerade eine der Pflanzen auf."
+      },
+      {
+        "zh": "他 很 奇怪 ： “ 我 不 在 ， 花 怎么 还 长|zhǎng 得 这么 好 ？ ”",
+        "de": "Er wundert sich: „Ich war nicht da, wie sind die Blumen so gut gewachsen?“"
+      },
+      {
+        "zh": "奶奶 没有 回答 ， 只|zhǐ 是 笑 了 笑 。",
+        "de": "Oma antwortet nicht, sie lächelt nur."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was macht Opa jeden Morgen?",
+        "options": [
+          "Er gießt die Blumen",
+          "Er geht joggen",
+          "Er liest Zeitung"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wer kümmert sich um die Blumen, als Opa im Krankenhaus ist?",
+        "options": [
+          "Wang Ming",
+          "Oma, heimlich",
+          "niemand"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h3-jian-shen",
+    "level": 3,
+    "theme": "koerper",
+    "series": "wang",
+    "title": {
+      "zh": "爸爸 去 健身",
+      "de": "Papa geht ins Fitnessstudio"
+    },
+    "names": [],
+    "glossary": {
+      "健身房": "Fitnessstudio"
+    },
+    "sentences": [
+      {
+        "zh": "爸爸 最近 胖 了 不少 ， 医生 建议 他 多 运动 。",
+        "de": "Papa hat in letzter Zeit ganz schön zugenommen, der Arzt rät ihm, mehr Sport zu treiben."
+      },
+      {
+        "zh": "他 在 家 旁边 的 健身房 办 了 一 张 卡 。",
+        "de": "Er holt sich eine Mitgliedskarte im Fitnessstudio neben dem Haus."
+      },
+      {
+        "zh": "第一 个 星期 ， 他 每天 都 去 ， 回来 以后 累 得 不 想 说话 。",
+        "de": "In der ersten Woche geht er jeden Tag hin und ist danach zu müde zum Reden."
+      },
+      {
+        "zh": "第二 个 星期 ， 他 说 工作 太 忙 ， 只|zhǐ 去 了 一 次 。",
+        "de": "In der zweiten Woche sagt er, die Arbeit sei zu viel, und geht nur einmal."
+      },
+      {
+        "zh": "妈妈 想 了 一 个 办法 ： 她 也 办 了 卡 ， 每天 晚上 陪 他 一起 去 。",
+        "de": "Mama hat eine Idee: Sie holt sich auch eine Karte und geht jeden Abend mit."
+      },
+      {
+        "zh": "两 个 人 一起 运动 ， 互相 鼓励 ， 坚持 了 下来 。",
+        "de": "Zu zweit motivieren sie sich gegenseitig und bleiben dran."
+      },
+      {
+        "zh": "三 个 月 以后 ， 爸爸 瘦 了 五 公斤 ， 身体 也 比 以前 好 多 了 。",
+        "de": "Nach drei Monaten hat Papa fünf Kilo abgenommen und fühlt sich viel besser."
+      },
+      {
+        "zh": "他 笑 着 说 ： “ 运动 不 难 ， 难 的 是 坚持 。 ”",
+        "de": "Er sagt lachend: „Sport ist nicht schwer, schwer ist das Dranbleiben.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum geht Papa ins Fitnessstudio?",
+        "options": [
+          "Der Arzt rät es ihm",
+          "Er will Marathon laufen",
+          "Mama hat es geschenkt"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Was hilft Papa, dranzubleiben?",
+        "options": [
+          "ein Trainer",
+          "Mama kommt mit",
+          "Musik"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h3-xue-shu-fa",
+    "level": 3,
+    "theme": "sprache",
+    "series": "wang",
+    "title": {
+      "zh": "学 写 毛笔字",
+      "de": "Kalligrafie lernen"
+    },
+    "names": [
+      "马克"
+    ],
+    "glossary": {
+      "毛笔": "Pinsel (zum Schreiben)",
+      "书法": "Kalligrafie"
+    },
+    "sentences": [
+      {
+        "zh": "马克 对 中国 书法 很 感兴趣 ， 想 跟 爷爷 学 写 毛笔字 。",
+        "de": "Mark interessiert sich für chinesische Kalligrafie und möchte bei Opa mit dem Pinsel schreiben lernen."
+      },
+      {
+        "zh": "爷爷 先 教|jiāo 他 怎么 拿 毛笔 ， 手 要 放松 ， 但是 不能 太 软 。",
+        "de": "Opa zeigt ihm zuerst, wie man den Pinsel hält: locker, aber nicht zu weich."
+      },
+      {
+        "zh": "第一 个 字 是 “ 永 ” ， 因为 这 个 字 里 有 很 多 基本 的 笔画 。",
+        "de": "Das erste Zeichen ist „永“, weil darin viele Grundstriche vorkommen."
+      },
+      {
+        "zh": "爷爷 说 ： “ 写 字 跟 做人 一样 ， 每 一 笔 都 要 认真 。 ”",
+        "de": "Opa sagt: „Schreiben ist wie das Leben: Jeder Strich verlangt Sorgfalt.“"
+      },
+      {
+        "zh": "马克 写 了 一 个 下午 ， 纸 用 了 二十 多 张 。",
+        "de": "Mark schreibt einen ganzen Nachmittag und verbraucht über zwanzig Blätter."
+      },
+      {
+        "zh": "他 发现 ， 笔画 的 顺序 很 重要 ， 顺序 对 了 ， 字 才 好看 。",
+        "de": "Er merkt, dass die Strichfolge wichtig ist: Nur in der richtigen Reihenfolge wird das Zeichen schön."
+      },
+      {
+        "zh": "最后 ， 他 写 了 一 张 “ 福 ” 字 ， 送给 了 爷爷 。",
+        "de": "Zum Schluss schreibt er das Zeichen „福“ (Glück) und schenkt es Opa."
+      },
+      {
+        "zh": "爷爷 把 它 挂 在 了 客厅 里 ， 每 个 客人 来 都 要 介绍 一下 。",
+        "de": "Opa hängt es im Wohnzimmer auf und zeigt es jedem Gast."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum ist 永 das erste Zeichen?",
+        "options": [
+          "Es ist am einfachsten",
+          "Es enthält viele Grundstriche",
+          "Es bedeutet Glück"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Was macht Opa mit dem 福?",
+        "options": [
+          "Er hängt es im Wohnzimmer auf",
+          "Er verschenkt es",
+          "Er wirft es weg"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h3-jia-ban",
+    "level": 3,
+    "theme": "arbeit",
+    "series": "wang",
+    "title": {
+      "zh": "爸爸 加班",
+      "de": "Papa macht Überstunden"
+    },
+    "names": [
+      "小月"
+    ],
+    "glossary": {
+      "加班": "Überstunden machen"
+    },
+    "sentences": [
+      {
+        "zh": "最近 爸爸 的 公司 很 忙 ， 他 每天 都 要 加班 到 很 晚 。",
+        "de": "In Papas Firma ist gerade viel los, er macht jeden Tag bis spät Überstunden."
+      },
+      {
+        "zh": "他 回家 的 时候 ， 孩子 们 一般 已经 睡觉 了 。",
+        "de": "Wenn er heimkommt, schlafen die Kinder meist schon."
+      },
+      {
+        "zh": "小月 有 一 个 星期 都 没有 跟 爸爸 好好 说 过 话 。",
+        "de": "Xiaoyue hat eine ganze Woche lang nicht richtig mit Papa gesprochen."
+      },
+      {
+        "zh": "她 给 爸爸 写 了 一 张 小 纸条 ， 放 在 他 的 包 里 。",
+        "de": "Sie schreibt Papa einen kleinen Zettel und steckt ihn in seine Tasche."
+      },
+      {
+        "zh": "纸条 上 写 着 ： “ 爸爸 ， 别 太 累 了 ， 我们 都 想 你 。 ”",
+        "de": "Darauf steht: „Papa, arbeite nicht zu viel, wir vermissen dich.“"
+      },
+      {
+        "zh": "爸爸 在 办公室 看到 纸条 ， 心里 很 感动 。",
+        "de": "Papa findet den Zettel im Büro und ist sehr gerührt."
+      },
+      {
+        "zh": "那 个 周末 ， 他 关 了 手机 ， 带 全家 人 去 郊区 玩 了 一 天 。",
+        "de": "Am Wochenende schaltet er sein Handy aus und macht mit der Familie einen Tagesausflug aufs Land."
+      },
+      {
+        "zh": "他 说 ： “ 工作 重要 ， 可是 家人 更 重要 。 ”",
+        "de": "Er sagt: „Die Arbeit ist wichtig, aber die Familie ist wichtiger.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Wo legt Xiaoyue den Zettel hin?",
+        "options": [
+          "auf den Tisch",
+          "in Papas Tasche",
+          "an die Tür"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Was macht Papa am Wochenende?",
+        "options": [
+          "Er arbeitet weiter",
+          "Er macht mit der Familie einen Ausflug",
+          "Er schläft aus"
+        ],
+        "answer": 1
+      }
+    ]
   }
 ]
