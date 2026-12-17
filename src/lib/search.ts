@@ -1,0 +1,72 @@
+// Wortsuche für Wortliste und Schreiben: Zeichen, Pinyin (mit oder ohne Töne, mit oder ohne Leerzeichen)
+// und Deutsch. Fehlertolerant: ab vier Buchstaben darf ein Buchstabe falsch sein, fehlen oder zu viel sein
+// („Kaze“ findet „Katze“, „pengyo“ findet „péngyou“). Treffer am Wortanfang stehen vor Treffern mittendrin.
+import type { Word } from './types';
+
+/** Kleinbuchstaben, ohne Töne und Umlaut-Punkte, ohne Leerzeichen und Satzzeichen. */
+export function fold(s: string): string {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss')
+    .replace(/[\s'’·\-.,;:!?()[\]"„“]/g, '');
+}
+
+/** Ist a höchstens einen Schritt (ersetzen, einfügen, löschen) von b entfernt? */
+export function withinOne(a: string, b: string): boolean {
+  if (a === b) return true;
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1);
+  return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+}
+
+const hasHan = (s: string) => /\p{Script=Han}/u.test(s);
+
+interface Indexed { pinyin: string; terms: string[] }
+const cache = new WeakMap<Word, Indexed>();
+function index(w: Word): Indexed {
+  let x = cache.get(w);
+  if (!x) {
+    // Deutsche und englische Bedeutungen in einzelne Begriffe zerlegen, Klammern weglassen.
+    const terms = [w.de, w.meaning].join(';').replace(/\([^)]*\)/g, '').split(/[;,/]/)
+      .flatMap((t) => [t, ...t.trim().split(/\s+/)]).map(fold).filter((t) => t.length > 1);
+    x = { pinyin: fold(w.pinyin), terms: [...new Set(terms)] };
+    cache.set(w, x);
+  }
+  return x;
+}
+
+/** Wie gut passt ein Wort zur Suche? 0 = gar nicht. */
+export function scoreWord(w: Word, query: string): number {
+  const raw = query.trim();
+  if (!raw) return 0;
+  if (hasHan(raw)) return w.hanzi === raw ? 100 : w.hanzi.includes(raw) ? 80 : 0;
+  const q = fold(raw);
+  if (!q) return 0;
+  const { pinyin, terms } = index(w);
+  let best = 0;
+  if (pinyin === q) best = 95;
+  else if (pinyin.startsWith(q)) best = 70;
+  else if (q.length >= 2 && pinyin.includes(q)) best = 45;
+  for (const t of terms) {
+    if (t === q) return Math.max(best, 90);
+    if (t.startsWith(q)) best = Math.max(best, 65);
+    else if (q.length >= 3 && t.includes(q)) best = Math.max(best, 40);
+  }
+  if (best || q.length < 4) return best;
+  // Tippfehler: ganzer Begriff höchstens ein Buchstabe anders. Ab sechs Buchstaben auch der Wortanfang
+  // („Schwest“ für „Schwester“); bei kürzeren wäre das zu ungenau („Kaze“ fände sonst „Kamera“).
+  for (const t of [pinyin, ...terms]) {
+    if (withinOne(q, t)) return 25;
+    if (q.length >= 6 && t.length > q.length && withinOne(q, t.slice(0, q.length))) return 20;
+  }
+  return 0;
+}
+
+/** Treffer, bester zuerst; bei gleicher Güte niedrigere HSK-Stufe und Liste-Reihenfolge (häufige Wörter zuerst). */
+export function searchWords<W extends Word>(words: readonly W[], query: string): W[] {
+  if (!query.trim()) return [...words];
+  return words.map((w, i) => ({ w, i, s: scoreWord(w, query) }))
+    .filter((x) => x.s > 0)
+    .sort((a, b) => b.s - a.s || a.w.level - b.w.level || a.i - b.i)
+    .map((x) => x.w);
+}

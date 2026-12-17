@@ -1,5 +1,5 @@
 // Kurze Einführung: fünf Seiten, je eine Idee, mit echten Bausteinen der App als Bild.
-// Nach Material 3 und den Onboarding-Regeln von NN/g: kurz, jederzeit überspringbar, später unter „Stand“ wieder aufrufbar.
+// Nach Material 3 und den Onboarding-Regeln von NN/g: kurz, jederzeit überspringbar, später unter „Ich“ wieder aufrufbar.
 import { router } from 'expo-router';
 import { useRef, useState, type ReactNode } from 'react';
 import { ScrollView, useWindowDimensions, View, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance } from 'react-native';

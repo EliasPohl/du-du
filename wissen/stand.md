@@ -16,12 +16,12 @@ sicherheit: belegt
 - Vorlese-Stimme: alle Sätze und rund 1.400 Wörter der Texte als Aufnahme (Wörter in einer Sammeldatei je Stimme, „langsam“ = Abspieltempo), Frau (57) oder Mann (60) wählbar, Opus (Kokoro, `tools/audio/`), Handy-Stimme nur als Rückfall. (ADR 0005)
 - Größe: APK vorher 112 MB, jetzt 51,0 MB (Build 43dca45a, 16.12., mit Strichfolge und HSK 5); nur ARM-Bibliotheken, gepackt (ADR 0001). Messen: Workflow „APK-Größe messen“. Seit #51 nur noch normale Aufnahmen (langsam = Abspieltempo), jeder neue Text kostet etwa 0,15 MB Audio für beide Stimmen.
 - Strichfolge für alle 1.812 Zeichen der App im Wort-Fenster (Lektion und Wortliste), offline. (ADR 0006)
-- Web-Vorschau für iPhone-Tester auf GitHub Pages (https://eliaspohl.github.io/du-du/, Workflow „Web-Vorschau“) mit Feedback-Bildschirm (Text, Diktat, Teilen oder GitHub-Issue), auch unter „Stand“.
-- Wortliste: Übersicht mit „Dein Stand“ (sicher, am Lernen, offen, antippbar als Filter) und Themen-Kacheln mit Fortschritt. Unter „Stand“ Wortschatz je HSK-Stufe und Verlauf der letzten Tage.
-- Wischen zwischen den vier Tabs Lesen, Wörter, Schreiben, Stand (Android), dezente Rückmeldung beim Drücken (ADR 0007).
+- Web-Vorschau für iPhone-Tester auf GitHub Pages (https://eliaspohl.github.io/du-du/, Workflow „Web-Vorschau“) mit Feedback-Bildschirm (Text, Diktat, Teilen oder GitHub-Issue), auch unter „Ich“.
+- Wortliste: Übersicht mit „Dein Stand“ (sicher, am Lernen, offen, antippbar als Filter) und Themen-Kacheln mit Fortschritt. Unter „Ich“ (früher „Stand“) Wortschatz je HSK-Stufe und Verlauf der letzten Tage.
+- Wischen zwischen den vier Tabs Lesen, Wörter, Schreiben, Ich (Android und Web auf Touch-Geräten), dezente Rückmeldung beim Drücken (ADR 0007).
 - Zeichen schreiben: eigene Übung, Strich für Strich mit Stift oder Finger, Prüfung pro Strich offline (ADR 0008).
 - Große Bildschirme: Inhalt als mittige Spalte (höchstens 720 dp), auch Wort-Fenster.
-- Kurze Einführung (5 Seiten, mit Schreiben) nach der Stufenwahl, unter „Stand“ wieder aufrufbar.
+- Kurze Einführung (5 Seiten, mit Schreiben) nach der Stufenwahl, unter „Ich“ wieder aufrufbar.
 - Mitlesen beim Vorlesen: Zeitmarken je Wort aus den Aufnahmen (ADR 0005, Nachtrag).
 - Icon „rotes Siegel 读“, Startbildschirm.
 - Neue Oberfläche nach `wissen/gestaltung.md`: Symbole, Figtree, 48-dp-Knöpfe, Zurück-Knopf, Leerzustände, Dunkelmodus.

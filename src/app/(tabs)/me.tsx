@@ -9,7 +9,7 @@ import { dayLabel, recentDays, tally } from '@/lib/progress';
 import { currentStreak } from '@/lib/days';
 import { wordStatus } from '@/lib/srs';
 import { actions, useApp, type PinyinMode } from '@/lib/store';
-import { Card, Icon, ListItem, PressableScale, Row, Screen, Section, Segmented, T, type IconName } from '@/ui/kit';
+import { Button, Card, Icon, ListItem, PressableScale, Row, Screen, Section, Segmented, T, type IconName } from '@/ui/kit';
 import { TallyBar, TallyLegend, tallyText } from '@/ui/progress';
 import { useTheme, zh } from '@/ui/theme';
 import { WordSheet } from '@/ui/word-sheet';
@@ -39,7 +39,11 @@ function Vocabulary() {
   const cards = useApp((x) => x.cards);
   const [sheet, setSheet] = useState<TextToken | null>(null);
   const levels = useMemo(() => LEVELS.map((l, i) => ({ l, t: tally(WORDS_BY_LEVEL[i], cards) })), [cards]);
-  const days = useMemo(() => recentDays(cards, 5), [cards]);
+  // Verlauf kompakt: erst zwei Tage mit je 12 Wörtern, auf Wunsch mehr. Sonst füllt er bei viel Übung die ganze Seite.
+  const [more, setMore] = useState(false);
+  const allDays = useMemo(() => recentDays(cards, 7), [cards]);
+  const days = more ? allDays : allDays.slice(0, 2);
+  const perDay = more ? 40 : 12;
   const all = levels.reduce((a, { t }) => ({ known: a.known + t.known, learning: a.learning + t.learning, open: a.open + t.open, total: a.total + t.total }),
     { known: 0, learning: 0, open: 0, total: 0 });
   return (
@@ -58,12 +62,12 @@ function Vocabulary() {
             </View>
           ))}
         </Card>
-        <T variant="small" color={c.soft} style={{ marginLeft: 4 }}>„Am Lernen“ heißt: Das Wort ist in deiner Wiederholung. „Sicher“ wird es, wenn du es über mehrere Wochen gewusst hast.</T>
+        <T variant="small" color={c.soft} style={{ marginLeft: 4 }}>Am Lernen: in deiner Wiederholung. Sicher: über Wochen gewusst.</T>
       </View>
       <View style={{ gap: 8 }}>
         <T variant="heading" style={{ marginLeft: 4, marginTop: 12 }}>Verlauf</T>
         <Card style={{ gap: 16 }}>
-          {days.length === 0 && <T color={c.soft}>Hier erscheinen die Wörter, die du liest und wiederholst, Tag für Tag.</T>}
+          {days.length === 0 && <T color={c.soft}>Hier stehen deine geübten Wörter, Tag für Tag.</T>}
           {days.map((d) => (
             <View key={d.day} style={{ gap: 8 }}>
               <Row style={{ justifyContent: 'space-between' }}>
@@ -71,7 +75,7 @@ function Vocabulary() {
                 <T variant="small" color={c.soft}>{d.words.length} {d.words.length === 1 ? 'Wort' : 'Wörter'}</T>
               </Row>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
-                {d.words.slice(0, 24).map((w) => {
+                {d.words.slice(0, perDay).map((w) => {
                   const info = lookupWord(w.hanzi);
                   return (
                     <PressableScale key={w.hanzi} label={`${w.hanzi}${info ? `, ${info.pinyin}` : ''}, ${w.status === 'known' ? 'sicher' : 'am Lernen'}`}
@@ -82,10 +86,13 @@ function Vocabulary() {
                     </PressableScale>
                   );
                 })}
-                {d.words.length > 24 && <T variant="small" color={c.soft} style={{ alignSelf: 'center', marginLeft: 4 }}>und {d.words.length - 24} weitere</T>}
+                {d.words.length > perDay && <T variant="small" color={c.soft} style={{ alignSelf: 'center', marginLeft: 4 }}>und {d.words.length - perDay} weitere</T>}
               </View>
             </View>
           ))}
+          {(allDays.length > 2 || allDays.some((d) => d.words.length > 12)) && (
+            <Button title={more ? 'Weniger zeigen' : 'Mehr zeigen'} kind="secondary" onPress={() => setMore(!more)} />
+          )}
         </Card>
       </View>
       <WordSheet token={sheet} onClose={() => setSheet(null)} />
@@ -116,7 +123,7 @@ export default function Me() {
 
   return (
     <Screen>
-      <T variant="display">Mein Stand</T>
+      <T variant="display">Mein Fortschritt</T>
       <Card style={{ flexDirection: 'row', paddingHorizontal: 8, paddingVertical: 12 }}>
         <Stat value={currentStreak(p.streak, p.lastDay)} label="Tage in Folge" icon="fire" color={c.gold} />
         <View style={{ width: 1, backgroundColor: c.line }} />

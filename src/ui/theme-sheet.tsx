@@ -1,57 +1,126 @@
+import { useState, type ReactNode } from 'react';
 import { Modal, Pressable, ScrollView, View } from 'react-native';
-import { themeById } from '@/lib/data';
-import { Icon, IconButton, PressableScale, Row, T } from './kit';
+import { sealChar, themeById } from '@/lib/data';
+import type { ReadingText } from '@/lib/types';
+import { Button, Hz, Icon, IconButton, PressableScale, Row, Seal, T, type IconName } from './kit';
 import { maxContentWidth, useTheme } from './theme';
 import { themeIcon } from './theme-icons';
 
-export interface ThemeOption { id: string; total: number; unread: number }
-
-/**
- * Thema für die nächste Lektion wählen. Früher eine seitlich scrollende Chip-Leiste auf der Startseite:
- * Die kollidierte mit dem Wischen zwischen den Tabs und zeigte auch Themen anderer Stufen.
- * Jetzt ein Blatt von unten mit allen Themen der Stufe als Kacheln (wie die Themen in der Wortliste).
- */
-export function ThemeSheet({ visible, level, options, value, onChange, onClose }: {
-  visible: boolean; level: number; options: ThemeOption[]; value: string | null;
-  onChange: (id: string | null) => void; onClose: () => void;
+/** Blatt von unten mit Kopf (Titel, Untertitel, Schließen) und scrollbarem Inhalt. */
+function Sheet({ title, subtitle, onClose, onBack, children }: {
+  title: string; subtitle?: string; onClose: () => void; onBack?: () => void; children: ReactNode;
 }) {
   const { c } = useTheme();
-  if (!visible) return null;
-  const unreadAll = options.reduce((n, o) => n + o.unread, 0);
-  const tile = (id: string | null, label: string, icon: Parameters<typeof Icon>[0]['name'], note: string) => {
-    const active = value === id;
-    return (
-      <PressableScale key={id ?? 'egal'} role="radio" checked={active} label={`${label}, ${note}`}
-        onPress={() => { onChange(id); onClose(); }}
-        style={{ width: '47%', flexGrow: 1, minHeight: 88, borderRadius: 18, padding: 14, gap: 8,
-          backgroundColor: active ? c.redBg : c.card, borderWidth: 2, borderColor: active ? c.red : 'transparent' }}>
-        <Row gap={10} style={{ alignItems: 'flex-start' }}>
-          <Icon name={icon} size={22} color={c.red} />
-          <T variant="label" lines={2} style={{ flex: 1 }}>{label}</T>
-        </Row>
-        <T size={14} color={c.soft}>{note}</T>
-      </PressableScale>
-    );
-  };
   return (
-    <Modal transparent animationType="slide" visible onRequestClose={onClose}>
+    <Modal transparent animationType="slide" visible onRequestClose={onBack ?? onClose}>
       <Pressable accessibilityLabel="Schließen" style={{ flex: 1, backgroundColor: c.scrim }} onPress={onClose} />
-      <View style={{ width: '100%', maxWidth: maxContentWidth, maxHeight: '80%', alignSelf: 'center', backgroundColor: c.paper,
+      <View style={{ width: '100%', maxWidth: maxContentWidth, maxHeight: '82%', alignSelf: 'center', backgroundColor: c.paper,
         borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingTop: 12 }}>
         <View style={{ alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: c.line }} />
-        <Row style={{ paddingHorizontal: 20, paddingTop: 8 }}>
+        <Row gap={4} style={{ paddingHorizontal: onBack ? 8 : 20, paddingTop: 8 }}>
+          {onBack && <IconButton icon="arrow-left" label="Zurück zu den Themen" onPress={onBack} />}
           <View style={{ flex: 1 }}>
-            <T variant="title">Thema wählen</T>
-            <T variant="small" color={c.soft}>Für die nächste Lektion in HSK {level}</T>
+            <T variant="title" lines={1}>{title}</T>
+            {subtitle && <T variant="small" color={c.soft}>{subtitle}</T>}
           </View>
           <IconButton icon="close" label="Schließen" color={c.soft} onPress={onClose} />
         </Row>
-        <ScrollView contentContainerStyle={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, padding: 20, paddingBottom: 40 }}>
-          {tile(null, 'Egal', 'shuffle-variant', unreadAll ? `${unreadAll} neue Texte` : 'Alle gelesen')}
-          {options.map((o) => tile(o.id, themeById(o.id)?.label ?? o.id, themeIcon(o.id),
-            o.unread ? `${o.unread} von ${o.total} neu` : `alle ${o.total} gelesen`))}
-        </ScrollView>
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 40, gap: 10 }}>{children}</ScrollView>
       </View>
     </Modal>
+  );
+}
+
+export interface Tile { id: string | null; label: string; icon: IconName; note: string }
+
+/** Kacheln zum Auswählen (Thema). Die gewählte ist rot umrandet. */
+export function TileGrid({ tiles, value, onPick }: { tiles: Tile[]; value: string | null; onPick: (id: string | null) => void }) {
+  const { c } = useTheme();
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+      {tiles.map((t) => {
+        const active = value === t.id;
+        return (
+          <PressableScale key={t.id ?? 'alle'} role="radio" checked={active} label={`${t.label}, ${t.note}`} onPress={() => onPick(t.id)}
+            style={{ width: '47%', flexGrow: 1, minHeight: 84, borderRadius: 18, padding: 14, gap: 8,
+              backgroundColor: active ? c.redBg : c.card, borderWidth: 2, borderColor: active ? c.red : 'transparent' }}>
+            <Row gap={10} style={{ alignItems: 'flex-start' }}>
+              <Icon name={t.icon} size={22} color={c.red} />
+              <T variant="label" lines={2} style={{ flex: 1 }}>{t.label}</T>
+            </Row>
+            <T size={14} color={c.soft}>{t.note}</T>
+          </PressableScale>
+        );
+      })}
+    </View>
+  );
+}
+
+/** Thema wählen (z. B. beim Schreiben): ein Schritt, Kacheln. */
+export function ThemeSheet({ visible, title, subtitle, tiles, value, onChange, onClose }: {
+  visible: boolean; title: string; subtitle?: string; tiles: Tile[]; value: string | null;
+  onChange: (id: string | null) => void; onClose: () => void;
+}) {
+  if (!visible) return null;
+  return (
+    <Sheet title={title} subtitle={subtitle} onClose={onClose}>
+      <TileGrid tiles={tiles} value={value} onPick={(id) => { onChange(id); onClose(); }} />
+    </Sheet>
+  );
+}
+
+const textsNote = (total: number, read: number) =>
+  read === 0 ? `${total} ${total === 1 ? 'Geschichte' : 'Geschichten'}` : read === total ? 'alle gelesen' : `${read} von ${total} gelesen`;
+
+/**
+ * Startseite: Geschichte wählen. Schritt 1 Themen als Kacheln (oder „Zufällig“),
+ * Schritt 2 die Geschichten des Themas zum direkten Öffnen, dazu „Zufällig aus diesem Thema“.
+ * Früher eine seitliche Chip-Leiste: kollidierte mit dem Tab-Wischen und zeigte Themen anderer Stufen.
+ */
+export function StorySheet({ visible, level, texts, read, value, onTheme, onOpen, onClose }: {
+  visible: boolean; level: number; texts: readonly ReadingText[]; read: ReadonlySet<string>; value: string | null;
+  onTheme: (id: string | null) => void; onOpen: (textId: string) => void; onClose: () => void;
+}) {
+  const { c } = useTheme();
+  const [open, setOpen] = useState<string | null>(null);
+  if (!visible) return null;
+  const atLevel = texts.filter((t) => t.level === level);
+  const close = () => { setOpen(null); onClose(); };
+
+  if (open) {
+    const list = atLevel.filter((t) => t.theme === open);
+    return (
+      <Sheet title={themeById(open)?.label ?? open} subtitle={`HSK ${level}, ${textsNote(list.length, list.filter((t) => read.has(t.id)).length)}`}
+        onClose={close} onBack={() => setOpen(null)}>
+        <Button title="Zufällig aus diesem Thema" icon="shuffle-variant" kind="secondary" onPress={() => { onTheme(open); close(); }} />
+        {list.map((t) => {
+          const done = read.has(t.id);
+          return (
+            <PressableScale key={t.id} testID="story" label={`${t.title.de}${done ? ', gelesen' : ''}`} onPress={() => { close(); onOpen(t.id); }}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 12, borderRadius: 18, backgroundColor: c.card, minHeight: 72 }}>
+              <Seal char={sealChar(t)} size={44} filled={done} dashed={!done} color={done ? c.red : c.soft} />
+              <View style={{ flex: 1 }}>
+                <Hz size={22} bold lines={1}>{t.title.zh.replace(/ /g, '')}</Hz>
+                <T variant="small" color={c.soft} lines={2}>{t.title.de}</T>
+              </View>
+              <Icon name="chevron-right" size={24} color={c.soft} />
+            </PressableScale>
+          );
+        })}
+      </Sheet>
+    );
+  }
+
+  const themes = [...new Set(atLevel.map((t) => t.theme))]
+    .map((id) => ({ id, total: atLevel.filter((t) => t.theme === id).length, read: atLevel.filter((t) => t.theme === id && read.has(t.id)).length }))
+    .sort((a, b) => b.total - a.total || a.id.localeCompare(b.id));
+  const tiles: Tile[] = [
+    { id: null, label: 'Zufällig', icon: 'shuffle-variant', note: `Aus allen ${atLevel.length}` },
+    ...themes.map((t) => ({ id: t.id, label: themeById(t.id)?.label ?? t.id, icon: themeIcon(t.id), note: textsNote(t.total, t.read) })),
+  ];
+  return (
+    <Sheet title="Geschichte wählen" subtitle={`HSK ${level}. Thema antippen zeigt seine Geschichten.`} onClose={close}>
+      <TileGrid tiles={tiles} value={value} onPick={(id) => { if (id) setOpen(id); else { onTheme(null); close(); } }} />
+    </Sheet>
   );
 }

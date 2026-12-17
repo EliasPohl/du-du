@@ -58,7 +58,7 @@ test('Wort-Fenster zeichnet die Strichfolge', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('Einführung nach der Stufenwahl, später unter Stand wieder aufrufbar', async ({ page }) => {
+test('Einführung nach der Stufenwahl, später unter Ich wieder aufrufbar', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('/');
   await page.getByText('HSK 2', { exact: true }).click();
@@ -76,7 +76,7 @@ test('Einführung nach der Stufenwahl, später unter Stand wieder aufrufbar', as
   await page.getByRole('button', { name: 'Einführung ansehen' }).click();
   await expect(page.getByText('Kurze Einführung')).toBeVisible();
   await page.getByRole('button', { name: 'Einführung überspringen' }).click();
-  await expect(page.getByText('Mein Stand')).toBeVisible();
+  await expect(page.getByText('Mein Fortschritt')).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -139,7 +139,7 @@ test('Wortliste: Stufe folgt der Einstellung, Themen als Kacheln mit Stand', asy
   await expect(page.getByText('953 Wörter in HSK 3')).toBeVisible();
   await page.screenshot({ path: 'e2e/screens/themen.png' });
   await page.getByRole('button', { name: /^Essen & Trinken, \d+ Wörter/ }).click();
-  await expect(page.getByText(/^\d+ Wörter\. Antippen/)).toBeVisible();
+  await expect(page.getByText(/^\d+ Wörter$/)).toBeVisible();
   await page.getByRole('button', { name: 'Zurück zur Übersicht' }).click();
   await page.getByRole('button', { name: /^Alle Wörter, 953 Wörter/ }).click();
   await expect(page.getByText(/^953 Wörter/)).toBeVisible();
@@ -295,7 +295,7 @@ test('Einzelnen Satz anhören lässt sich wieder stoppen, neue Wörter sind erkl
   const errors = watchErrors(page);
   await onboard(page);
   await page.goto('/lesson/h1-wang-jia');
-  await expect(page.getByText(/Rot unterstrichen: neu für dich/)).toBeVisible();
+  await expect(page.getByText(/Rot unterstrichen = neues Wort/)).toBeVisible();
   await page.getByRole('button', { name: 'Satz 2 anhören' }).click();
   // Während der Satz läuft: Knopf am Satz und unten zeigen „stoppen“.
   await expect(page.getByRole('button', { name: 'Satz 2 stoppen' })).toBeVisible();
@@ -381,12 +381,21 @@ test('Startseite: Thema wählen im Blatt, Lektion bleibt stehen', async ({ page 
   await page.getByRole('tab', { name: 'Wörter' }).click();
   await page.getByRole('tab', { name: 'Lesen' }).click();
   expect(await page.getByTestId('start-lesson').locator('xpath=..').innerText()).toBe(title);
-  await page.getByRole('button', { name: /^Thema: egal/ }).click();
-  await expect(page.getByText('Thema wählen')).toBeVisible();
+  await page.getByRole('button', { name: /^Thema: zufällig/ }).click();
+  await expect(page.getByText('Geschichte wählen', { exact: true })).toBeVisible();
+  await expect(page.getByText(/von \d+ neu/)).toHaveCount(0);
   await page.screenshot({ path: 'e2e/screens/thema-blatt.png' });
+  // Thema antippen zeigt seine Geschichten.
   await page.getByRole('radio', { name: /^Essen & Trinken/ }).click();
+  await expect(page.getByRole('button', { name: 'Zufällig aus diesem Thema' })).toBeVisible();
+  await page.screenshot({ path: 'e2e/screens/thema-geschichten.png' });
+  await page.getByRole('button', { name: 'Zufällig aus diesem Thema' }).click();
   await expect(page.getByText('Thema: Essen & Trinken')).toBeVisible();
-  await expect(page.getByText('Die Lektion oben ist aus diesem Thema')).toBeVisible();
+  // Eine Geschichte direkt öffnen.
+  await page.getByRole('button', { name: /^Thema: Essen/ }).click();
+  await page.getByRole('radio', { name: /^Freizeit & Hobbys/ }).click();
+  await page.getByTestId('story').first().click();
+  await expect(page.getByRole('button', { name: 'Vorlesen' })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -405,5 +414,22 @@ test('Wortliste: richtige Wörter im Thema, Stufenwechsel und „Meine“ ohne v
   // „Meine“ zeigt alle eigenen Wörter, nicht nur das Thema von vorher.
   await page.getByText(/^Meine \(/).click();
   await expect(page.getByText('Noch keine eigenen Wörter')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('Schreiben: Wort suchen (auch mit Tippfehler) und nach Thema wählen', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page);
+  await page.getByRole('tab', { name: 'Schreiben' }).click();
+  await page.getByRole('button', { name: 'Thema: alle' }).click();
+  await page.getByRole('radio', { name: /^Familie & Menschen/ }).click();
+  await expect(page.getByRole('button', { name: /^人, rén/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^的, de/ })).toHaveCount(0);
+  await page.getByLabel('Wort zum Schreiben suchen').fill('Kaze');
+  await expect(page.getByText(/Treffer in allen Stufen/)).toBeVisible();
+  await expect(page.getByRole('button', { name: /^猫, māo/ })).toBeVisible();
+  await page.screenshot({ path: 'e2e/screens/schreiben-suche.png' });
+  await page.getByRole('button', { name: /^猫, māo/ }).click();
+  await expect(page.getByTestId('write-pad')).toBeVisible();
   expect(errors).toEqual([]);
 });

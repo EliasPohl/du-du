@@ -6,6 +6,9 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 ## Unveröffentlicht
 
 ### Neu
+- **Geschichte direkt wählen:** Auf der Startseite unter „Thema: zufällig“ zeigt ein Thema seine Geschichten. Eine antippen öffnet sie sofort, oder „Zufällig aus diesem Thema“.
+- **Suche, die Tippfehler verzeiht:** In „Wörter“ und „Schreiben“ findest du Wörter über Zeichen, Pinyin (mit oder ohne Töne) oder Deutsch, auch mit einem falschen Buchstaben („Kaze“ findet 猫).
+- **Schreiben nach Thema:** Im Tab „Schreiben“ wählst du Stufe und Thema oder suchst ein Wort in allen Stufen.
 - **Tab „Schreiben“:** Die Schreib-Übung hat jetzt einen eigenen Tab unten (写). Dort startest du eine Übungsrunde oder tippst ein Wort an: deine Wörter aus den Geschichten oder alle Wörter einer HSK-Stufe. Geschriebene Wörter haben ein Häkchen.
 - **Zeichen schreiben:** Neue Übung neben Lesen, Nachsprechen und Wiederholen. Du schreibst jedes Zeichen Strich für Strich mit Stift oder Finger nach, die App prüft Reihenfolge und Richtung sofort und hilft nach zwei Fehlversuchen. Mit Vorlage oder aus dem Kopf, „Vorführen“ zeigt die Strichfolge. Start über „Zeichen schreiben“ auf der Startseite oder „Schreiben üben“ im Wort-Fenster. (ADR 0008)
 - **30 Texte je Stufe:** 60 neue Geschichten, jetzt 180 statt 120. Unter anderem Xiaoyues Sparplan, Mama lernt mit vierzig schwimmen, Papa im Ruhestand, Sonnenaufgang auf dem Huangshan, Opas alte Straße auf einem Museumsfoto, Mama spielt wieder Klavier, Schach mit Opa Li im Altenheim, Marks Redewettbewerb, das Drachenbootfest, KI im Büro, ein Aufzug für das alte Haus, Omas Haushaltsbuch und Zelten mit der Familie. Alle mit Quiz, Aufnahmen in beiden Stimmen und Mitlesen.
@@ -30,6 +33,10 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Icon und Startbildschirm:** rotes Siegel mit 读. (ADR 0004)
 
 ### Geändert
+- **Tab „Ich“ statt „Stand“:** Fortschritt und Einstellungen heißen jetzt „Ich“ (passend zum Zeichen 我).
+- **Kürzere Texte:** Hinweise in der App gekürzt, z. B. „Rot unterstrichen = neues Wort“. „Thema: egal“ heißt „Thema: zufällig“, Themen zeigen „3 Geschichten“ oder „2 von 3 gelesen“ statt „3 von 3 neu“.
+- **Verlauf kompakt:** Unter „Ich“ zeigt der Verlauf erst zwei Tage, „Mehr zeigen“ klappt bis zu sieben auf.
+- **Wischen auch im Browser:** Auf Handy und Tablet wechselst du auch in der Web-Version mit einem Wisch zwischen den Tabs.
 - **Schöneres Mitlesen:** Das gesprochene Wort bekommt eine weiche hellrote Fläche, Zeichen und Pinyin werden rot, mit sanftem Übergang. Der aktuelle Satz ist nur leicht heller abgesetzt.
 - **Neue Wörter erklärt:** Über dem Text steht, was die rote Linie bedeutet („neu für dich, antippen zeigt die Bedeutung“). Die Linie ist jetzt fein statt dick (Android zeichnete die gepunktete Linie als dicke rote Linie).
 - **Siegel nur nach dem Nachsprechen:** Das Siegel einer Geschichte gibt es erst, wenn jeder Satz einmal nachgesprochen wurde, egal wie gut. Fehlt ein Satz, zeigt die App, welcher, und führt direkt hin. Ohne Spracherkennung auf dem Handy reicht wie bisher das Lesen.

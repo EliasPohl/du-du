@@ -3,11 +3,14 @@
 // sonst zum nächsten Tab wischen.
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Text, View } from 'react-native';
-import { LEVELS, meaningOf, WORDS } from '@/lib/data';
+import { Text, TextInput, View } from 'react-native';
+import { LEVELS, meaningOf, THEMES, themeById, WORDS } from '@/lib/data';
+import { searchWords } from '@/lib/search';
 import { useApp } from '@/lib/store';
-import { Button, Icon, PressableScale, Row, Screen, Segmented, T } from '@/ui/kit';
-import { radius, useTheme, zh } from '@/ui/theme';
+import { Button, EmptyState, Icon, IconButton, ListItem, PressableScale, Row, Screen, Segmented, T } from '@/ui/kit';
+import { font, radius, useTheme, zh } from '@/ui/theme';
+import { themeIcon } from '@/ui/theme-icons';
+import { ThemeSheet } from '@/ui/theme-sheet';
 
 const PAGE = 36;
 
@@ -39,15 +42,29 @@ export default function Schreiben() {
   const [shown, setShown] = useState(PAGE);
   const [mineShown, setMineShown] = useState(12);
 
+  const [theme, setTheme] = useState<string | null>(null);
+  const [themeSheet, setThemeSheet] = useState(false);
+  const [query, setQuery] = useState('');
+
   const mine = useMemo(() => WORDS.filter((w) => cards[w.hanzi]), [cards]);
-  const atLevel = useMemo(() => WORDS.filter((w) => w.level === level), [level]);
+  const levelWords = useMemo(() => WORDS.filter((w) => w.level === level), [level]);
+  // Suche gilt für alle Stufen (man weiß oft nicht, auf welcher ein Wort steht), sonst Stufe und Thema.
+  const shownWords = useMemo(
+    () => (query.trim() ? searchWords(WORDS, query) : theme ? levelWords.filter((w) => w.themes.includes(theme)) : levelWords),
+    [query, theme, levelWords],
+  );
+  const themeTiles = useMemo(() => [
+    { id: null, label: 'Alle Themen', icon: 'view-grid-outline' as const, note: `${levelWords.length} Wörter` },
+    ...THEMES.map((t) => ({ id: t.id, label: t.label, icon: themeIcon(t.id), note: `${levelWords.filter((w) => w.themes.includes(t.id)).length} Wörter` }))
+      .filter((t) => t.note !== '0 Wörter'),
+  ], [levelWords]);
   const writtenCount = Object.keys(written).length;
 
   return (
     <Screen>
       <View style={{ gap: 4 }}>
         <T variant="display">Schreiben</T>
-        <T color={c.soft}>Zeichen Strich für Strich nachschreiben, mit Stift oder Finger.</T>
+        <T color={c.soft}>Strich für Strich, mit Stift oder Finger.</T>
       </View>
 
       <View style={{ backgroundColor: c.card, borderRadius: radius.l, padding: 20, gap: 10 }}>
@@ -57,7 +74,7 @@ export default function Schreiben() {
           </View>
           <View style={{ flex: 1 }}>
             <T variant="title">Übungsrunde</T>
-            <T variant="small" color={c.soft}>Sechs Wörter: zuerst aus deinen Geschichten, dann neue aus HSK {myLevel}.</T>
+            <T variant="small" color={c.soft}>Sechs Wörter aus deinen Geschichten und HSK {myLevel}</T>
           </View>
         </Row>
         <Button title="Runde starten" icon="play" testID="write-round" onPress={() => router.push('/write')} />
@@ -69,7 +86,6 @@ export default function Schreiben() {
       {mine.length > 0 && (
         <View style={{ gap: 10 }}>
           <T variant="heading">Deine Wörter</T>
-          <T variant="small" color={c.soft} style={{ marginTop: -6 }}>Aus deinen Geschichten und mit Stern gemerkt.</T>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
             {mine.slice(0, mineShown).map((w) => <WordTile key={w.hanzi} hanzi={w.hanzi} pinyin={w.pinyin} meaning={meaningOf(w)} done={written[w.hanzi] ?? 0} />)}
           </View>
@@ -78,15 +94,37 @@ export default function Schreiben() {
       )}
 
       <View style={{ gap: 10 }}>
-        <T variant="heading">Wörter nach Stufe</T>
-        <Segmented options={LEVELS.map((l) => ({ value: l as number, label: String(l), a11y: `HSK ${l}` }))} value={level}
-          onChange={(l) => { setLevel(l); setShown(PAGE); }} />
-        <T variant="small" color={c.soft}>{atLevel.length} Wörter in HSK {level}. Antippen zum Schreiben.</T>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-          {atLevel.slice(0, shown).map((w) => <WordTile key={w.hanzi} hanzi={w.hanzi} pinyin={w.pinyin} meaning={meaningOf(w)} done={written[w.hanzi] ?? 0} />)}
+        <T variant="heading">Wort aussuchen</T>
+        <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: c.card, borderRadius: 16, paddingLeft: 14 }}>
+          <Icon name="magnify" color={c.soft} />
+          <TextInput value={query} onChangeText={(t) => { setQuery(t); setShown(PAGE); }} placeholder="Suchen: 猫, mao, Katze" accessibilityLabel="Wort zum Schreiben suchen"
+            placeholderTextColor={c.soft} returnKeyType="search"
+            style={{ flex: 1, paddingHorizontal: 10, minHeight: 52, fontSize: 18, color: c.ink, fontFamily: font[400] }} />
+          {!!query && <IconButton icon="close-circle" label="Suche löschen" color={c.soft} onPress={() => setQuery('')} />}
         </View>
-        {atLevel.length > shown && <Button title="Mehr zeigen" kind="secondary" onPress={() => setShown(shown + PAGE)} />}
+        {!query.trim() && (
+          <>
+            <Segmented options={LEVELS.map((l) => ({ value: l as number, label: String(l), a11y: `HSK ${l}` }))} value={level}
+              onChange={(l) => { setLevel(l); setShown(PAGE); }} />
+            <View style={{ backgroundColor: c.card, borderRadius: radius.m, paddingHorizontal: 16 }}>
+              <ListItem icon={theme ? themeIcon(theme) : 'view-grid-outline'} iconBg={c.paper} iconColor={c.red}
+                title={theme ? `Thema: ${themeById(theme)?.label ?? theme}` : 'Thema: alle'} onPress={() => setThemeSheet(true)} />
+            </View>
+          </>
+        )}
+        <T variant="small" color={c.soft}>
+          {query.trim() ? `${shownWords.length} Treffer in allen Stufen` : `${shownWords.length} Wörter`}
+        </T>
+        {shownWords.length === 0 && (
+          <EmptyState icon="magnify-close" title="Nichts gefunden" text="Versuch es mit Pinyin ohne Töne (mao) oder einem deutschen Wort." />
+        )}
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+          {shownWords.slice(0, shown).map((w) => <WordTile key={w.hanzi} hanzi={w.hanzi} pinyin={w.pinyin} meaning={meaningOf(w)} done={written[w.hanzi] ?? 0} />)}
+        </View>
+        {shownWords.length > shown && <Button title="Mehr zeigen" kind="secondary" onPress={() => setShown(shown + PAGE)} />}
       </View>
+      <ThemeSheet visible={themeSheet} title="Thema wählen" subtitle={`Wörter aus HSK ${level}`} tiles={themeTiles} value={theme}
+        onChange={(id) => { setTheme(id); setShown(PAGE); }} onClose={() => setThemeSheet(false)} />
     </Screen>
   );
 }

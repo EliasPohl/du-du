@@ -4,6 +4,7 @@ import { BackHandler, FlatList, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LEVELS, meaningOf, THEMES, themeById, WORDS } from '@/lib/data';
 import { tally, tallyByTheme, type Tally } from '@/lib/progress';
+import { searchWords } from '@/lib/search';
 import { speakWord } from '@/lib/speech';
 import { dueCards, wordStatus } from '@/lib/srs';
 import { actions, useApp } from '@/lib/store';
@@ -43,7 +44,7 @@ export default function Words() {
   const cards = useApp((s) => s.cards);
   const starred = useApp((s) => s.starred);
   const [level, setLevel] = useState<number | 'mine'>(myLevel);
-  // Ändert sich die Stufe unter „Stand“, folgt die Liste (der Tab bleibt sonst mit der alten Stufe stehen).
+  // Ändert sich die Stufe unter „Ich“, folgt die Liste (der Tab bleibt sonst mit der alten Stufe stehen).
   const [seenLevel, setSeenLevel] = useState(myLevel);
   if (seenLevel !== myLevel) { setSeenLevel(myLevel); setLevel(myLevel); }
   // Übersicht (Stand + Themen-Kacheln) oder Liste. Liste bei Thema, „Alle Wörter“, Statusfilter, Suche oder „Meine“.
@@ -90,13 +91,9 @@ export default function Words() {
 
   const list = useMemo(() => {
     if (!listMode) return [];
-    return scope.filter((w) => {
-      if (status !== 'all' && STATUS_OF[wordStatus(cards[w.hanzi])] !== status) return false;
-      if (!q) return true;
-      const plain = w.pinyin.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s/g, '');
-      return w.hanzi.includes(q) || plain.includes(q.replace(/\s/g, '')) || w.de.toLowerCase().includes(q) || w.meaning.toLowerCase().includes(q);
-    });
-  }, [listMode, scope, status, q, cards]);
+    const byStatus = status === 'all' ? scope : scope.filter((w) => STATUS_OF[wordStatus(cards[w.hanzi])] === status);
+    return q ? searchWords(byStatus, query) : byStatus;
+  }, [listMode, scope, status, q, query, cards]);
 
   const levelName = level === 'mine' ? 'Meine Wörter' : `HSK ${level}`;
   const scopeName = level === 'mine' ? 'Meine Wörter' : theme ? themeById(theme)?.label ?? '' : `Alle Wörter HSK ${level}`;
@@ -109,7 +106,7 @@ export default function Words() {
       </Row>
       <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: c.card, borderRadius: 16, paddingLeft: 14 }}>
         <Icon name="magnify" color={c.soft} />
-        <TextInput value={query} onChangeText={setQuery} placeholder="Suchen: 猫, mao oder Katze" accessibilityLabel="Wörter suchen"
+        <TextInput value={query} onChangeText={setQuery} placeholder="Suchen: 猫, mao, Katze" accessibilityLabel="Wörter suchen"
           placeholderTextColor={c.soft} returnKeyType="search"
           style={{ flex: 1, paddingHorizontal: 10, minHeight: 52, fontSize: 18, color: c.ink, fontFamily: font[400] }} />
         {!!query && <IconButton icon="close-circle" label="Suche löschen" color={c.soft} onPress={() => setQuery('')} />}
@@ -157,7 +154,7 @@ export default function Words() {
       )}
       {!q && <TallyBar t={scopeTally} height={8} />}
       {!q && <TallyLegend t={scopeTally} value={status} onChange={setStatus} />}
-      <T variant="small" color={c.soft}>{list.length} Wörter. Antippen zum Anhören und für Details.</T>
+      <T variant="small" color={c.soft}>{list.length} Wörter</T>
     </View>
   );
 
