@@ -7,6 +7,7 @@ import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { sealChar, textById, TEXTS } from '@/lib/data';
 import { feedback, scoreAttempt, type Score, type SyllableStatus } from '@/lib/scoring';
+import { unspokenSentences } from '@/lib/progress';
 import { speakSentence, stopSpeaking } from '@/lib/speech';
 import { actions, useApp } from '@/lib/store';
 import { wordsToReview } from '@/lib/textbank';
@@ -14,13 +15,17 @@ import { isWord } from '@/lib/types';
 import { Button, Card, Icon, PressableScale, ProgressBar, Row, Stamp, success, T, tap } from '@/ui/kit';
 import { font, useTheme, zh } from '@/ui/theme';
 
-type Phase = 'idle' | 'listening' | 'result' | 'quiz' | 'done';
+type Phase = 'idle' | 'listening' | 'result' | 'missing' | 'quiz' | 'done';
 
 export default function Speak() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const text = textById(id)!;
   const { c, hz } = useTheme();
   const slowRate = useApp((s) => s.settings.slowRate);
+  const bestScores = useApp((s) => s.progress.bestScores);
+  // Ohne Spracherkennung auf dem Gerät kann niemand nachsprechen: dann reicht das Lesen für das Siegel.
+  const [canListen] = useState(() => ExpoSpeechRecognitionModule.isRecognitionAvailable());
+  const missing = canListen ? unspokenSentences(text.id, text.sentences.length, bestScores) : [];
   const [i, setI] = useState(0);
   const [phase, setPhase] = useState<Phase>('idle');
   const [score, setScore] = useState<Score | null>(null);
@@ -96,9 +101,30 @@ export default function Speak() {
     tap();
     setScore(null); setHeard(''); setRecording(null); setError(null);
     if (i + 1 < text.sentences.length) { setI(i + 1); setPhase('idle'); return; }
+    if (missing.length) { setPhase('missing'); return; }
     setPhase(text.questions.length ? 'quiz' : 'done');
     if (!text.questions.length) { setAdded(actions.finishText(text.id, wordsToReview(text))); success(); }
   };
+
+  if (phase === 'missing') {
+    const first = missing[0] ?? 0;
+    return (
+      <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['bottom', 'left', 'right']}>
+        <Stack.Screen options={{ title: 'Fast geschafft' }} />
+        <ScrollView contentContainerStyle={{ padding: 20, gap: 14, paddingTop: 40 }}>
+          <View style={{ alignSelf: 'center' }}><Icon name="microphone-outline" size={56} color={c.red} /></View>
+          <T variant="title" center>{missing.length === 1 ? 'Noch ein Satz fehlt' : `Noch ${missing.length} Sätze fehlen`}</T>
+          <T center color={c.soft}>
+            Das Siegel gibt es, wenn du jeden Satz einmal nachgesprochen hast. Wie gut, ist egal: Üben zählt.
+          </T>
+          <Button title={`Zu Satz ${first + 1}`} icon="microphone" style={{ marginTop: 12 }}
+            onPress={() => { tap(); setI(first); setPhase('idle'); }} />
+          <Button title="Später weitermachen" kind="secondary"
+            onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} />
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
 
   if (phase === 'quiz' || phase === 'done') {
     const question = text.questions[q];

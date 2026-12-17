@@ -28,6 +28,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Icon und Startbildschirm:** rotes Siegel mit 读. (ADR 0004)
 
 ### Geändert
+- **Siegel nur nach dem Nachsprechen:** Das Siegel einer Geschichte gibt es erst, wenn jeder Satz einmal nachgesprochen wurde, egal wie gut. Fehlt ein Satz, zeigt die App, welcher, und führt direkt hin. Ohne Spracherkennung auf dem Handy reicht wie bisher das Lesen.
 - **Große Bildschirme:** Auf Tablets, quer gehaltenen Handys und im Browser bleibt der Inhalt eine ruhige Spalte in der Mitte, statt sich über die ganze Breite zu ziehen.
 - **Themen als Kacheln:** Die Wortliste beginnt mit einer Übersicht aller Themen als Kacheln mit Symbol, Wortzahl und Fortschrittsbalken. Antippen öffnet die Wörter des Themas, Zurück (auch die Android-Taste) führt zur Übersicht.
 - **Dezenteres Drücken:** Knöpfe und Zeilen tönen sich beim Drücken nur leicht und geben kaum nach, statt deutlich zu schrumpfen und blass zu werden.
