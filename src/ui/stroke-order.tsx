@@ -74,7 +74,8 @@ function CharBox({ item, index, size, t }: { item: Prepared; index: number; size
 }
 
 /** Strichfolge eines Wortes. Spielt beim Öffnen einmal ab; Tippen auf „Nochmal“ wiederholt. */
-export function StrokeOrder({ word }: { word: string }) {
+/** `size`: feste Kachelgröße, z. B. so groß wie das Schreibfeld. */
+export function StrokeOrder({ word, size: fixed }: { word: string; size?: number }) {
   const { c } = useTheme();
   const reduced = useReducedMotion();
   const chars = useMemo(() => [...word].filter(isHan), [word]);
@@ -118,7 +119,7 @@ export function StrokeOrder({ word }: { word: string }) {
 
   if (!chars.length) return null;
   const strokes = items?.reduce((n, it) => n + (it.data?.strokes.length ?? 0), 0) ?? 0;
-  const size = chars.length === 1 ? 132 : chars.length === 2 ? 112 : chars.length === 3 ? 92 : 72;
+  const size = fixed ?? (chars.length === 1 ? 132 : chars.length === 2 ? 112 : chars.length === 3 ? 92 : 72);
 
   return (
     <View accessibilityLabel={`Strichfolge von ${word}${strokes ? `, ${strokes} Striche` : ''}`} testID="strichfolge" style={{ gap: 8 }}>

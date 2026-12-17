@@ -19,6 +19,8 @@ sicherheit: belegt
 - Web-Vorschau für iPhone-Tester auf GitHub Pages (https://eliaspohl.github.io/du-du/, Workflow „Web-Vorschau“) mit Feedback-Bildschirm (Text, Diktat, Teilen oder GitHub-Issue), auch unter „Stand“.
 - Wortliste: Übersicht mit „Dein Stand“ (sicher, am Lernen, offen, antippbar als Filter) und Themen-Kacheln mit Fortschritt. Unter „Stand“ Wortschatz je HSK-Stufe und Verlauf der letzten Tage.
 - Wischen zwischen den drei Tabs (Android), dezente Rückmeldung beim Drücken (ADR 0007).
+- Zeichen schreiben: eigene Übung, Strich für Strich mit Stift oder Finger, Prüfung pro Strich offline (ADR 0008).
+- Große Bildschirme: Inhalt als mittige Spalte (höchstens 720 dp), auch Wort-Fenster.
 - Kurze Einführung (4 Seiten) nach der Stufenwahl, unter „Stand“ wieder aufrufbar.
 - Mitlesen beim Vorlesen: Zeitmarken je Wort aus den Aufnahmen (ADR 0005, Nachtrag).
 - Icon „rotes Siegel 读“, Startbildschirm.
@@ -35,4 +37,4 @@ sicherheit: belegt
 4. Test auf Papas Handy, fertige APK bis 23.12.
 
 ## Offen
-- HSK-Niveau des Vaters und sein Handy-Modell.
+- Papa: etwa HSK 3 bis 4, Samsung Galaxy mit Stift (vermutlich S25 Ultra). Schreiben mit S Pen auf dem echten Gerät prüfen.

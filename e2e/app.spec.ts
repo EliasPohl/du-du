@@ -276,3 +276,51 @@ test('Stimme lässt sich wechseln und spielt eine Probe', async ({ page }) => {
   await expect(page.getByRole('radio', { name: 'Mann' })).toBeChecked();
   expect(errors).toEqual([]);
 });
+
+test('Breiter Bildschirm: Inhalt bleibt eine mittige Spalte', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await onboard(page);
+  const box = await page.getByText('Lektion starten').boundingBox();
+  expect(box).not.toBeNull();
+  // Spalte höchstens 720 dp (maxContentWidth), mittig: Knopf beginnt rechts von (1280 - 720) / 2.
+  expect(box!.x).toBeGreaterThan(280);
+  expect(box!.x + box!.width).toBeLessThan(1000);
+  expect(errors).toEqual([]);
+});
+
+// Zieht einen Strich im Schreibfeld; Punkte relativ zur Feldgröße (0 bis 1, y nach unten).
+async function stroke(page: Page, from: [number, number], to: [number, number]) {
+  const box = (await page.getByTestId('write-pad').boundingBox())!;
+  const at = ([x, y]: [number, number]) => [box.x + x * box.width, box.y + y * box.height] as const;
+  const [x0, y0] = at(from); const [x1, y1] = at(to);
+  await page.mouse.move(x0, y0);
+  await page.mouse.down();
+  for (let k = 1; k <= 12; k++) await page.mouse.move(x0 + ((x1 - x0) * k) / 12, y0 + ((y1 - y0) * k) / 12);
+  await page.mouse.up();
+}
+
+test('Schreiben: Zeichen Strich für Strich, falsche Richtung wird erkannt', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page);
+  await page.getByText('Zeichen schreiben', { exact: true }).click();
+  await expect(page.getByTestId('write-pad')).toBeVisible();
+  await expect(page.getByText('Mit Vorlage')).toBeVisible();
+
+  // Ein bestimmtes Wort direkt (so öffnet es auch das Wort-Fenster): 十
+  await page.goBack();
+  await page.goto('/write?w=%E5%8D%81');
+  const pad = page.getByTestId('write-pad');
+  await expect(pad).toBeVisible();
+  await expect(page.getByTestId('write-message')).toHaveText('Strich 1 von 2');
+  // Waagrecht, aber von rechts nach links: falsche Richtung
+  await stroke(page, [0.91, 0.41], [0.11, 0.45]);
+  await expect(page.getByTestId('write-message')).toContainText(/Richtung/);
+  await stroke(page, [0.11, 0.45], [0.91, 0.41]);
+  await expect(page.getByTestId('write-message')).toHaveText('Strich 2 von 2');
+  await stroke(page, [0.45, 0.09], [0.5, 0.91]);
+  await expect(page.getByText('Ein Fehlversuch')).toBeVisible();
+  await page.screenshot({ path: 'e2e/screens/write.png' });
+  await page.getByText('Fertig', { exact: true }).click();
+  expect(errors).toEqual([]);
+});

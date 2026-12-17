@@ -101,6 +101,12 @@ export default function Home() {
         </View>
       )}
 
+      {/* Schreiben: eigene Übung neben Lesen, Nachsprechen und Wiederholen */}
+      <View style={{ backgroundColor: c.card, borderRadius: radius.m, paddingHorizontal: 16 }}>
+        <ListItem icon="draw" iconBg={c.paper} iconColor={c.red} title="Zeichen schreiben"
+          subtitle="Strich für Strich, mit Stift oder Finger" onPress={() => router.push('/write')} />
+      </View>
+
       {/* Siegelbuch: jeder gelesene Text bekommt ein Siegel */}
       <View style={{ gap: 12, marginTop: 8 }}>
         <Row style={{ justifyContent: 'space-between', alignItems: 'baseline' }}>
