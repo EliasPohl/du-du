@@ -30,6 +30,8 @@ describe('Wortsuche', () => {
   it('verzeiht einen Tippfehler', () => {
     expect(top('Kaze', 3)).toContain('猫');
     expect(searchWords(WORDS, 'Kaze').length).toBeLessThan(8);
+    // Englisch nur genau, nicht fehlertolerant: „Kaze“ darf nicht über „gaze“ 目光 finden.
+    expect(searchWords(WORDS, 'Kaze').map((w) => w.hanzi)).not.toContain('目光');
     expect(top('Schwster', 10).some((h) => ['姐姐', '妹妹', '姐', '妹'].includes(h))).toBe(true);
   });
 

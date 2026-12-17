@@ -21,15 +21,16 @@ export function withinOne(a: string, b: string): boolean {
 
 const hasHan = (s: string) => /\p{Script=Han}/u.test(s);
 
-interface Indexed { pinyin: string; terms: string[] }
+interface Indexed { pinyin: string; terms: string[]; de: string[] }
 const cache = new WeakMap<Word, Indexed>();
 function index(w: Word): Indexed {
   let x = cache.get(w);
   if (!x) {
     // Deutsche und englische Bedeutungen in einzelne Begriffe zerlegen, Klammern weglassen.
-    const terms = [w.de, w.meaning].join(';').replace(/\([^)]*\)/g, '').split(/[;,/]/)
+    const split = (s: string) => s.replace(/\([^)]*\)/g, '').split(/[;,/]/)
       .flatMap((t) => [t, ...t.trim().split(/\s+/)]).map(fold).filter((t) => t.length > 1);
-    x = { pinyin: fold(w.pinyin), terms: [...new Set(terms)] };
+    const de = [...new Set(split(w.de))];
+    x = { pinyin: fold(w.pinyin), terms: [...new Set([...de, ...split(w.meaning)])], de };
     cache.set(w, x);
   }
   return x;
@@ -42,7 +43,7 @@ export function scoreWord(w: Word, query: string): number {
   if (hasHan(raw)) return w.hanzi === raw ? 100 : w.hanzi.includes(raw) ? 80 : 0;
   const q = fold(raw);
   if (!q) return 0;
-  const { pinyin, terms } = index(w);
+  const { pinyin, terms, de } = index(w);
   let best = 0;
   if (pinyin === q) best = 95;
   else if (pinyin.startsWith(q)) best = 70;
@@ -55,7 +56,8 @@ export function scoreWord(w: Word, query: string): number {
   if (best || q.length < 4) return best;
   // Tippfehler: ganzer Begriff höchstens ein Buchstabe anders. Ab sechs Buchstaben auch der Wortanfang
   // („Schwest“ für „Schwester“); bei kürzeren wäre das zu ungenau („Kaze“ fände sonst „Kamera“).
-  for (const t of [pinyin, ...terms]) {
+  // Nur Pinyin und Deutsch: englische Bedeutungen brächten Zufallstreffer („Kaze“ ≈ „gaze“).
+  for (const t of [pinyin, ...de]) {
     if (withinOne(q, t)) return 25;
     if (q.length >= 6 && t.length > q.length && withinOne(q, t.slice(0, q.length))) return 20;
   }
