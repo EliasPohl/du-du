@@ -326,7 +326,11 @@ async function stroke(page: Page, from: [number, number], to: [number, number]) 
 test('Schreiben: Zeichen Strich für Strich, falsche Richtung wird erkannt', async ({ page }) => {
   const errors = watchErrors(page);
   await onboard(page);
-  await page.getByText('Zeichen schreiben', { exact: true }).click();
+  // Eigener Tab „Schreiben“: Runde starten oder ein Wort antippen.
+  await page.getByRole('tab', { name: 'Schreiben' }).click();
+  await expect(page.getByText('Übungsrunde')).toBeVisible();
+  await page.screenshot({ path: 'e2e/screens/schreiben-tab.png' });
+  await page.getByTestId('write-round').click();
   await expect(page.getByTestId('write-pad')).toBeVisible();
   await expect(page.getByText('Mit Vorlage')).toBeVisible();
 
@@ -345,5 +349,40 @@ test('Schreiben: Zeichen Strich für Strich, falsche Richtung wird erkannt', asy
   await expect(page.getByText('Ein Fehlversuch')).toBeVisible();
   await page.screenshot({ path: 'e2e/screens/write.png' });
   await page.getByText('Fertig', { exact: true }).click();
+  expect(errors).toEqual([]);
+});
+
+test('Startseite: Thema wählen im Blatt, Lektion bleibt stehen', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page, 'HSK 3');
+  // Ohne Zutun bleibt dieselbe Lektion (früher sprang sie bei jedem Neuzeichnen).
+  const title = await page.getByTestId('start-lesson').locator('xpath=..').innerText();
+  await page.getByRole('tab', { name: 'Wörter' }).click();
+  await page.getByRole('tab', { name: 'Lesen' }).click();
+  expect(await page.getByTestId('start-lesson').locator('xpath=..').innerText()).toBe(title);
+  await page.getByRole('button', { name: /^Thema: egal/ }).click();
+  await expect(page.getByText('Thema wählen')).toBeVisible();
+  await page.screenshot({ path: 'e2e/screens/thema-blatt.png' });
+  await page.getByRole('radio', { name: /^Essen & Trinken/ }).click();
+  await expect(page.getByText('Thema: Essen & Trinken')).toBeVisible();
+  await expect(page.getByText('Die Lektion oben ist aus diesem Thema')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('Wortliste: richtige Wörter im Thema, Stufenwechsel und „Meine“ ohne verstecktes Thema', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page);
+  await page.goto('/words');
+  await page.getByRole('button', { name: /^Zeit & Datum, \d+ Wörter/ }).click();
+  await expect(page.getByText('今天', { exact: true })).toBeVisible();
+  // 的 ist ein kleines Grammatikwort und gehört nicht zu „Zeit“ (früher falsch einsortiert).
+  await expect(page.getByText('的', { exact: true })).toHaveCount(0);
+  // Stufe wechseln: Thema bleibt, Liste zeigt die Wörter der neuen Stufe.
+  await page.getByRole('radio', { name: 'HSK 2' }).click();
+  await expect(page.getByText('Zeit & Datum', { exact: true })).toBeVisible();
+  await expect(page.getByText('周末', { exact: true })).toBeVisible();
+  // „Meine“ zeigt alle eigenen Wörter, nicht nur das Thema von vorher.
+  await page.getByText(/^Meine \(/).click();
+  await expect(page.getByText('Noch keine eigenen Wörter')).toBeVisible();
   expect(errors).toEqual([]);
 });

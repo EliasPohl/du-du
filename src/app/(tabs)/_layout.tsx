@@ -4,11 +4,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { tap } from '@/ui/kit';
 import { font, useTheme, zh } from '@/ui/theme';
 
-// Drei Tabs, zwischen denen man auch wischen kann (Elias-Wunsch, wie bei WhatsApp oder Google Fotos).
+// Vier Tabs, zwischen denen man auch wischen kann (Elias-Wunsch, wie bei WhatsApp oder Google Fotos).
 // Technik: Expo Routers TopTabs (react-native-tab-view mit nativem pager-view), Leiste unten.
 // Im Browser kein Wischen: Safari nutzt waagerechtes Wischen schon für Zurück und Vor.
-// Tab-Symbole sind Schriftzeichen: 读 lesen, 字 Wörter, 我 ich/Stand.
-const CHAR: Record<string, string> = { index: '读', words: '字', me: '我' };
+// Tab-Symbole sind Schriftzeichen: 读 lesen, 字 Wörter, 写 schreiben, 我 ich/Stand.
+const CHAR: Record<string, string> = { index: '读', words: '字', schreiben: '写', me: '我' };
 
 /**
  * Untere Leiste im Stil von Material 3: weiche Markierung hinter dem Zeichen.
@@ -56,6 +56,7 @@ export default function TabsLayout() {
       screenOptions={{ swipeEnabled: Platform.OS !== 'web', lazy: true, lazyPreloadDistance: 1, sceneStyle: { backgroundColor: c.paper } }}>
       <TopTabs.Screen name="index" options={{ title: 'Lesen' }} />
       <TopTabs.Screen name="words" options={{ title: 'Wörter' }} />
+      <TopTabs.Screen name="schreiben" options={{ title: 'Schreiben' }} />
       <TopTabs.Screen name="me" options={{ title: 'Stand' }} />
     </TopTabs>
   );

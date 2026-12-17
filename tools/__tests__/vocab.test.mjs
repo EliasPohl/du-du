@@ -22,3 +22,38 @@ describe('Wörterbuch-Lesarten', () => {
     expect(words.filter((w) => /ZEW|\[[a-z]+\d\]/.test(w[5])).length).toBeLessThan(20);
   });
 });
+
+describe('Themen der Wörter', () => {
+  const themesOf = (h) => get(h)[4];
+  it('ordnet vieldeutige Zeichen richtig ein (früher 的 unter „Zeit“)', () => {
+    for (const h of ['的', '了', '是', '就', '吗']) expect(themesOf(h)).toEqual(['grammatik']);
+    expect(themesOf('爸爸')).toContain('familie');
+    expect(themesOf('吃')).toContain('essen');
+    expect(themesOf('今天')).toContain('zeit');
+    expect(themesOf('钱')).toContain('einkaufen');
+    expect(themesOf('天气')).toContain('natur');
+  });
+
+  it('jedes Wort hat ein Thema, und jedes Thema gibt es', async () => {
+    const { themes } = JSON.parse(readFileSync(new URL('../../assets/data/vocab.json', import.meta.url), 'utf8'));
+    const ids = new Set(themes.map((t) => t.id));
+    for (const w of words) {
+      expect(w[4].length).toBeGreaterThan(0);
+      for (const t of w[4]) expect(ids.has(t)).toBe(true);
+    }
+  });
+
+  it('die Listen von Hand passen zur Wortliste (keine Tippfehler)', async () => {
+    const { manualThemes } = await import('../themes/manual.mjs');
+    const { problems } = manualThemes(words.map((w) => ({ hanzi: w[0], level: w[3] })));
+    expect(problems).toEqual([]);
+  });
+
+  it('auf den unteren Stufen landen nur wenige Wörter in „Weitere Wörter“', () => {
+    for (const level of [1, 2]) {
+      const atLevel = words.filter((w) => w[3] === level);
+      const other = atLevel.filter((w) => w[4].includes('sonstiges')).length;
+      expect(other / atLevel.length).toBeLessThan(0.15);
+    }
+  });
+});

@@ -1,16 +1,17 @@
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { sealChar, TEXTS, themeById } from '@/lib/data';
 import { currentStreak, dayKey } from '@/lib/days';
 import { dueCards } from '@/lib/srs';
 import { useApp } from '@/lib/store';
-import { pickNextText } from '@/lib/textbank';
+import { pickNextText, seededRandom, textThemes } from '@/lib/textbank';
 import type { ReadingText } from '@/lib/types';
-import { Button, Chip, Hz, Icon, ListItem, PressableScale, ProgressBar, Row, Screen, Seal, T } from '@/ui/kit';
+import { Button, Hz, Icon, ListItem, PressableScale, ProgressBar, Row, Screen, Seal, T } from '@/ui/kit';
 import { radius, useTheme } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
+import { ThemeSheet } from '@/ui/theme-sheet';
 
 function greeting() {
   const h = new Date().getHours();
@@ -26,14 +27,21 @@ export default function Home() {
   const goal = useApp((s) => s.settings.dailyGoalMin);
   const progress = useApp((s) => s.progress);
   const cards = useApp((s) => s.cards);
-  const [theme, setTheme] = useState<string | null>(null);
+  const [chosenTheme, setTheme] = useState<string | null>(null);
+  const [themeSheet, setThemeSheet] = useState(false);
 
   const read = useMemo(() => new Set(progress.readTexts), [progress.readTexts]);
-  const next = pickNextText(TEXTS, { level, read, theme });
+  // Nur Themen der eigenen Stufe. Ein Thema einer anderen Stufe (nach Stufenwechsel) gilt nicht mehr.
+  const themes = useMemo(() => textThemes(TEXTS, level, read), [level, read]);
+  const theme = chosenTheme && themes.some((t) => t.id === chosenTheme) ? chosenTheme : null;
+  // Fester Zufall je Tag, Stufe, Thema und Lesestand: Die Lektion wechselt nicht bei jedem Neuzeichnen.
+  const next = useMemo(
+    () => pickNextText(TEXTS, { level, read, theme, random: seededRandom(`${dayKey()}|${level}|${theme ?? '-'}|${read.size}`) }),
+    [level, read, theme],
+  );
   const due = dueCards(Object.values(cards)).length;
   const minutes = progress.minutesByDay[dayKey()] ?? 0;
   const streak = currentStreak(progress.streak, progress.lastDay);
-  const themes = [...new Set(TEXTS.filter((t) => t.level <= level).map((t) => t.theme))];
   const atLevel = TEXTS.filter((t) => t.level === level);
   const readAtLevel = atLevel.filter((t) => read.has(t.id)).length;
   const g = greeting();
@@ -82,16 +90,14 @@ export default function Home() {
         </View>
       )}
 
-      {/* Thema wählen: verändert die heutige Lektion */}
-      <View style={{ gap: 8 }}>
-        <T variant="label" color={c.soft}>Lieber ein bestimmtes Thema?</T>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingRight: 20 }} style={{ marginRight: -20 }}>
-          <Chip label="Egal" icon="shuffle-variant" active={!theme} onPress={() => setTheme(null)} />
-          {themes.map((t) => (
-            <Chip key={t} label={themeById(t)?.label ?? t} icon={themeIcon(t)} active={theme === t} onPress={() => setTheme(t)} />
-          ))}
-        </ScrollView>
+      {/* Thema wählen: verändert die heutige Lektion. Blatt statt seitlicher Leiste (die kollidierte mit dem Tab-Wischen). */}
+      <View style={{ backgroundColor: c.card, borderRadius: radius.m, paddingHorizontal: 16 }}>
+        <ListItem icon={theme ? themeIcon(theme) : 'shuffle-variant'} iconBg={c.paper} iconColor={c.red}
+          title={theme ? `Thema: ${themeById(theme)?.label ?? theme}` : 'Thema: egal'}
+          subtitle={theme ? 'Die Lektion oben ist aus diesem Thema' : 'Lieber ein bestimmtes Thema?'}
+          onPress={() => setThemeSheet(true)} />
       </View>
+      <ThemeSheet visible={themeSheet} level={level} options={themes} value={theme} onChange={setTheme} onClose={() => setThemeSheet(false)} />
 
       {due > 0 && (
         <View style={{ backgroundColor: c.jadeBg, borderRadius: radius.m, paddingHorizontal: 16 }}>

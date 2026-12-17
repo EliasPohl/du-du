@@ -18,7 +18,7 @@ sicherheit: belegt
 - Strichfolge für alle 1.812 Zeichen der App im Wort-Fenster (Lektion und Wortliste), offline. (ADR 0006)
 - Web-Vorschau für iPhone-Tester auf GitHub Pages (https://eliaspohl.github.io/du-du/, Workflow „Web-Vorschau“) mit Feedback-Bildschirm (Text, Diktat, Teilen oder GitHub-Issue), auch unter „Stand“.
 - Wortliste: Übersicht mit „Dein Stand“ (sicher, am Lernen, offen, antippbar als Filter) und Themen-Kacheln mit Fortschritt. Unter „Stand“ Wortschatz je HSK-Stufe und Verlauf der letzten Tage.
-- Wischen zwischen den drei Tabs (Android), dezente Rückmeldung beim Drücken (ADR 0007).
+- Wischen zwischen den vier Tabs Lesen, Wörter, Schreiben, Stand (Android), dezente Rückmeldung beim Drücken (ADR 0007).
 - Zeichen schreiben: eigene Übung, Strich für Strich mit Stift oder Finger, Prüfung pro Strich offline (ADR 0008).
 - Große Bildschirme: Inhalt als mittige Spalte (höchstens 720 dp), auch Wort-Fenster.
 - Kurze Einführung (5 Seiten, mit Schreiben) nach der Stufenwahl, unter „Stand“ wieder aufrufbar.

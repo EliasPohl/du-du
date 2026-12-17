@@ -6,7 +6,8 @@ import { pinyin } from 'pinyin-pro';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { GRAMMAR, OTHER, THEMES, themesFor } from './themes.mjs';
+import { GRAMMAR, OTHER, THEMES } from './themes.mjs';
+import { manualThemes } from './themes/manual.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = 'https://raw.githubusercontent.com/drkameleon/complete-hsk-vocabulary/main/complete.min.json';
@@ -84,11 +85,15 @@ for (const e of raw) {
     m: meanings.join('; '),
     de: germanFor(e.s, form.i.y),
     l: level,
-    t: themesFor(form.m, e.p ?? []),
     q: e.q ?? 999999,
   });
 }
 words.sort((a, b) => a.l - b.l || a.q - b.q);
+
+// Themen von Hand (tools/themes/hskN.txt). Nicht genannte Wörter: „Weitere Wörter“.
+const manual = manualThemes(words.map((w) => ({ hanzi: w.h, level: w.l })));
+for (const p of manual.problems) console.warn(p);
+for (const w of words) w.t = manual.byLevel.get(w.l)?.get(w.h) ?? [OTHER.id];
 
 const themes = [...THEMES, GRAMMAR, OTHER].map(({ id, label, icon }) => ({ id, label, icon }));
 const data = {
