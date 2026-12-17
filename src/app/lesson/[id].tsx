@@ -155,7 +155,7 @@ export default function Lesson() {
         {hasNew && (
           <Row gap={8} style={{ paddingHorizontal: 4, marginTop: -4, marginBottom: 8 }}>
             <View style={{ width: 22, height: 2, borderRadius: 1, backgroundColor: c.red, opacity: 0.6 }} />
-            <T variant="small" color={c.soft} style={{ flex: 1 }}>Rot unterstrichen: neu für dich. Antippen zeigt die Bedeutung.</T>
+            <T variant="small" color={c.soft} style={{ flex: 1 }}>Rot unterstrichen = neues Wort</T>
           </Row>
         )}
         <View onLayout={(e) => { cardY.current = e.nativeEvent.layout.y; }} style={{ backgroundColor: c.card, borderRadius: radius.l, overflow: 'hidden' }}>

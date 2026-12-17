@@ -45,7 +45,7 @@ export default function Onboarding() {
           </Animated.View>
         ))}
       </View>
-      <T variant="small" color={c.soft}>Unsicher? Nimm lieber eine Stufe leichter. Du kannst sie jederzeit unter „Stand“ ändern.</T>
+      <T variant="small" color={c.soft}>Unsicher? Nimm lieber eine Stufe leichter. Ändern geht jederzeit unter „Ich“.</T>
       <Button title="Los geht's" disabled={level == null} onPress={() => { actions.updateSettings({ level }); router.replace('/tour'); }} />
     </Screen>
   );

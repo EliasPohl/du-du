@@ -6,8 +6,9 @@ import { font, useTheme, zh } from '@/ui/theme';
 
 // Vier Tabs, zwischen denen man auch wischen kann (Elias-Wunsch, wie bei WhatsApp oder Google Fotos).
 // Technik: Expo Routers TopTabs (react-native-tab-view mit nativem pager-view), Leiste unten.
-// Im Browser kein Wischen: Safari nutzt waagerechtes Wischen schon für Zurück und Vor.
-// Tab-Symbole sind Schriftzeichen: 读 lesen, 字 Wörter, 写 schreiben, 我 ich/Stand.
+// Im Browser nur auf Touch-Geräten (Handy, Tablet); Safaris Zurück-Wischen vom Rand bleibt davon unberührt.
+const touchWeb = Platform.OS === 'web' && typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
+// Tab-Symbole sind Schriftzeichen: 读 lesen, 字 Wörter, 写 schreiben, 我 ich (Fortschritt und Einstellungen).
 const CHAR: Record<string, string> = { index: '读', words: '字', schreiben: '写', me: '我' };
 
 /**
@@ -53,11 +54,11 @@ export default function TabsLayout() {
     <TopTabs
       tabBarPosition="bottom"
       tabBar={(props) => <TabBar {...props} />}
-      screenOptions={{ swipeEnabled: Platform.OS !== 'web', lazy: true, lazyPreloadDistance: 1, sceneStyle: { backgroundColor: c.paper } }}>
+      screenOptions={{ swipeEnabled: Platform.OS !== 'web' || touchWeb, lazy: true, lazyPreloadDistance: 1, sceneStyle: { backgroundColor: c.paper } }}>
       <TopTabs.Screen name="index" options={{ title: 'Lesen' }} />
       <TopTabs.Screen name="words" options={{ title: 'Wörter' }} />
       <TopTabs.Screen name="schreiben" options={{ title: 'Schreiben' }} />
-      <TopTabs.Screen name="me" options={{ title: 'Stand' }} />
+      <TopTabs.Screen name="me" options={{ title: 'Ich' }} />
     </TopTabs>
   );
 }

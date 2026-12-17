@@ -11,7 +11,7 @@ import type { ReadingText } from '@/lib/types';
 import { Button, Hz, Icon, ListItem, PressableScale, ProgressBar, Row, Screen, Seal, T } from '@/ui/kit';
 import { radius, useTheme } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
-import { ThemeSheet } from '@/ui/theme-sheet';
+import { StorySheet } from '@/ui/theme-sheet';
 
 function greeting() {
   const h = new Date().getHours();
@@ -93,11 +93,12 @@ export default function Home() {
       {/* Thema wählen: verändert die heutige Lektion. Blatt statt seitlicher Leiste (die kollidierte mit dem Tab-Wischen). */}
       <View style={{ backgroundColor: c.card, borderRadius: radius.m, paddingHorizontal: 16 }}>
         <ListItem icon={theme ? themeIcon(theme) : 'shuffle-variant'} iconBg={c.paper} iconColor={c.red}
-          title={theme ? `Thema: ${themeById(theme)?.label ?? theme}` : 'Thema: egal'}
-          subtitle={theme ? 'Die Lektion oben ist aus diesem Thema' : 'Lieber ein bestimmtes Thema?'}
+          title={theme ? `Thema: ${themeById(theme)?.label ?? theme}` : 'Thema: zufällig'}
+          subtitle="Thema oder Geschichte wählen"
           onPress={() => setThemeSheet(true)} />
       </View>
-      <ThemeSheet visible={themeSheet} level={level} options={themes} value={theme} onChange={setTheme} onClose={() => setThemeSheet(false)} />
+      <StorySheet visible={themeSheet} level={level} texts={TEXTS} read={read} value={theme} onTheme={setTheme}
+        onOpen={(id) => router.push(`/lesson/${id}`)} onClose={() => setThemeSheet(false)} />
 
       {due > 0 && (
         <View style={{ backgroundColor: c.jadeBg, borderRadius: radius.m, paddingHorizontal: 16 }}>

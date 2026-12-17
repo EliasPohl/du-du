@@ -13,7 +13,7 @@ export interface Settings {
   voice: 'f' | 'm'; // Vorlese-Stimme: Frau oder Mann (tools/audio/voice.json)
   showTranslation: boolean;
   dailyGoalMin: number;
-  tourSeen: boolean; // Einführung einmal gesehen (unter „Stand“ jederzeit wieder aufrufbar)
+  tourSeen: boolean; // Einführung einmal gesehen (unter „Ich“ jederzeit wieder aufrufbar)
 }
 
 export interface Progress {

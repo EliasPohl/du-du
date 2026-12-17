@@ -162,3 +162,9 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Unklar:** warum das Hermes-Bundle mit jedem Text wuchs, obwohl Audio nicht im Bundle liegt.
 - **Jetzt bekannt:** Jedes `require()` eines Assets wird ein eigenes Modul mit Metadaten (rund 285 Byte). 2.000 Wort-Dateien waren 0,5 MB Bundle. Eine Sammeldatei mit Zeitbereichen spart das fast ganz.
 - **Worauf achten:** Bei vielen gleichartigen Assets (Audio, Strichdaten) an Sammeldateien denken. Bundle-Größe nur im Haupt-Checkout messen, nicht in einem Worktree mit verlinktem `node_modules` (falsche 2,7 MB).
+
+## 17.12.2026: Themen von Hand, Texte kurz halten
+
+- **Vorher:** Themen per Stichwort in englischen Bedeutungen; Hinweise in der App als ganze Sätze.
+- **Jetzt bekannt:** Stichwortsuche ordnet vieldeutige Zeichen falsch ein (的 unter „Zeit“). Von Hand in `tools/themes/hskN.txt` ist zuverlässig. Elias findet lange Hinweise störend: Hinweise in der App auf wenige Wörter kürzen („Rot unterstrichen = neues Wort“). Zähler wie „3 von 3 neu“ verwirren; besser „3 Geschichten“ oder „2 von 3 gelesen“.
+- **Fehlertolerante Suche:** Ein Buchstabe Abstand nur auf ganze Begriffe, Wortanfänge erst ab sechs Buchstaben, sonst zu viele Treffer („Kaze“ fand „Kamera“). (Belegt per Unit-Test)

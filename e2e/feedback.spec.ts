@@ -20,12 +20,12 @@ test('Feedback: Reiter, Text, Link zu GitHub', async ({ page, context }) => {
   expect(errors).toEqual([]);
 });
 
-test('Feedback unter Stand erreichbar', async ({ page }) => {
+test('Feedback unter Ich erreichbar', async ({ page }) => {
   await page.goto('/');
   await page.getByText('HSK 1', { exact: true }).click();
   await page.getByText("Los geht's").click();
   await page.getByRole('button', { name: 'Einführung überspringen' }).click();
-  await page.getByRole('tab', { name: 'Stand' }).click();
+  await page.getByRole('tab', { name: 'Ich' }).click();
   await page.getByText('Feedback geben').click();
   await expect(page.getByTestId('feedback-text')).toBeVisible();
 });

@@ -12,6 +12,7 @@ src/lib/kv.ts
 src/lib/kv.web.ts
 src/lib/progress.ts
 src/lib/scoring.ts
+src/lib/search.ts
 src/lib/speech.ts
 src/lib/srs.ts
 src/lib/stroke-files.ts
