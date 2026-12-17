@@ -283,8 +283,29 @@ test('Mitlesen: beim Vorlesen wird das gesprochene Wort markiert', async ({ page
   await page.goto('/lesson/h1-wang-jia');
   await page.getByRole('button', { name: 'Vorlesen' }).click();
   await expect(page.getByTestId('spoken-word')).toHaveCount(1, { timeout: 5000 });
+  await page.screenshot({ path: 'e2e/screens/mitlesen.png' });
   await page.getByRole('button', { name: 'Pause' }).click();
   await expect(page.getByTestId('spoken-word')).toHaveCount(0);
+  // Nach der Pause geht es am selben Satz weiter.
+  await expect(page.getByRole('button', { name: 'Weiter vorlesen' }).or(page.getByRole('button', { name: 'Vorlesen' }))).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('Einzelnen Satz anhören lässt sich wieder stoppen, neue Wörter sind erklärt', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page);
+  await page.goto('/lesson/h1-wang-jia');
+  await expect(page.getByText(/Rot unterstrichen: neu für dich/)).toBeVisible();
+  await page.getByRole('button', { name: 'Satz 2 anhören' }).click();
+  // Während der Satz läuft: Knopf am Satz und unten zeigen „stoppen“.
+  await expect(page.getByRole('button', { name: 'Satz 2 stoppen' })).toBeVisible();
+  await page.getByRole('button', { name: 'Stopp', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Satz 2 anhören' })).toBeVisible();
+  await expect(page.getByTestId('spoken-word')).toHaveCount(0);
+  // Auch der Knopf am Satz selbst stoppt.
+  await page.getByRole('button', { name: 'Satz 2 anhören' }).click();
+  await page.getByRole('button', { name: 'Satz 2 stoppen' }).click();
+  await expect(page.getByRole('button', { name: 'Satz 2 anhören' })).toBeVisible();
   expect(errors).toEqual([]);
 });
 

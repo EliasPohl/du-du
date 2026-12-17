@@ -1,7 +1,7 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, Text, View, type ScrollViewInstance } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { textById, themeById } from '@/lib/data';
 import { speakSentence, speakWord, stopSpeaking } from '@/lib/speech';
@@ -28,13 +28,29 @@ function groupTokens<W extends { p?: string }>(words: W[]): W[][] {
   return groups;
 }
 
-/** Mitlesen: weiche Markierung hinter dem Wort, das gerade vorgelesen wird. */
-function SpokenMark({ on }: { on: boolean }) {
+/**
+ * Ein Wort im Text. Mitlesen: Das gesprochene Wort hebt sich wie unter einer Leselampe ab
+ * (weiche hellrote Fläche, Zeichen in Rot, leicht größer), weich ein- und ausgeblendet. Der Satz dazu
+ * ist nur leicht heller abgesetzt, damit die Markierung des Wortes das Auffälligste bleibt.
+ * Neue Wörter tragen eine feine rote Linie darunter (eigene Linie statt textDecoration:
+ * Android zeichnet „dotted“ als dicke durchgezogene Linie).
+ */
+function WordFace({ word, pinyin, spoken, isNew, size, line }: { word: string; pinyin: string; spoken: boolean; isNew: boolean; size: number; line: number }) {
   const { c } = useTheme();
   const v = useSharedValue(0);
-  useEffect(() => { v.set(withTiming(on ? 1 : 0, { duration: on ? 120 : 260 })); }, [on, v]);
-  const style = useAnimatedStyle(() => ({ opacity: v.get() * 0.2, transform: [{ scale: 0.92 + v.get() * 0.08 }] }));
-  return <Animated.View pointerEvents="none" testID={on ? 'spoken-word' : undefined} style={[{ position: 'absolute', left: 0, right: 0, top: 2, bottom: 2, borderRadius: 10, backgroundColor: c.red }, style]} />;
+  useEffect(() => { v.set(withTiming(spoken ? 1 : 0, { duration: spoken ? 140 : 320 })); }, [spoken, v]);
+  const mark = useAnimatedStyle(() => ({ opacity: v.get(), transform: [{ scale: 0.9 + v.get() * 0.1 }] }));
+  const face = useAnimatedStyle(() => ({ color: interpolateColor(v.get(), [0, 1], [c.ink, c.red]), transform: [{ scale: 1 + v.get() * 0.04 }] }));
+  const sound = useAnimatedStyle(() => ({ color: interpolateColor(v.get(), [0, 1], [c.soft, c.red]) }));
+  return (
+    <>
+      <Animated.View pointerEvents="none" testID={spoken ? 'spoken-word' : undefined}
+        style={[{ position: 'absolute', left: -2, right: -2, top: 0, bottom: 0, borderRadius: 12, backgroundColor: c.redBg }, mark]} />
+      <Animated.Text style={[{ fontSize: 15, minHeight: 20, fontFamily: font[400] }, sound]}>{pinyin}</Animated.Text>
+      <Animated.Text style={[{ fontSize: size, lineHeight: line, fontFamily: zh[500] }, face]}>{word}</Animated.Text>
+      {isNew && <View testID="new-word-line" pointerEvents="none" style={{ position: 'absolute', left: 6, right: 6, bottom: 3, height: 2, borderRadius: 1, backgroundColor: c.red, opacity: 0.6 }} />}
+    </>
+  );
 }
 
 export default function Lesson() {
@@ -44,7 +60,8 @@ export default function Lesson() {
   const settings = useApp((s) => s.settings);
   const cards = useApp((s) => s.cards);
   const [current, setCurrent] = useState<number | null>(null);
-  const [playing, setPlaying] = useState(false);
+  /** Was gerade vorgelesen wird: die ganze Geschichte, ein einzelner Satz (Index) oder nichts. */
+  const [audio, setAudio] = useState<'all' | number | null>(null);
   /** Mitlesen: gerade gesprochenes Wort (Satz, Index in s.words). */
   const [spoken, setSpoken] = useState<{ s: number; w: number } | null>(null);
   const scroll = useRef<ScrollViewInstance>(null);
@@ -55,10 +72,12 @@ export default function Lesson() {
   const [sheet, setSheet] = useState<TextToken | null>(null);
   const started = useRef(0);
   const playRef = useRef(false);
+  const gap = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     started.current = Date.now();
     return () => {
+    if (gap.current) clearTimeout(gap.current);
     stopSpeaking();
     const min = Math.max(1, Math.round((Date.now() - started.current) / 60000));
     actions.addMinutes(min);
@@ -67,18 +86,39 @@ export default function Lesson() {
 
   if (!text) return <T>Text nicht gefunden.</T>;
 
+  // Alles anhalten: auch die kurze Pause zwischen zwei Sätzen, sonst startete danach der nächste Satz
+  // ohne Stopp-Knopf (früherer Fehler).
+  const stopAll = () => {
+    playRef.current = false;
+    if (gap.current) { clearTimeout(gap.current); gap.current = null; }
+    stopSpeaking();
+    setAudio(null);
+    setSpoken(null);
+  };
   const playFrom = (i: number) => {
-    if (i >= text.sentences.length) { setPlaying(false); playRef.current = false; setCurrent(null); return; }
+    if (i >= text.sentences.length) { playRef.current = false; setAudio(null); setCurrent(null); return; }
     setCurrent(i);
     scroll.current?.scrollTo({ y: Math.max(0, cardY.current + (rowY.current[i] ?? 0) - 16), animated: true });
     speakSentence(text.id, i, sentenceText(text.sentences[i]), {
       slow, slowRate: settings.slowRate, onWord: (w) => setSpoken(w == null ? null : { s: i, w }),
-      onDone: () => { if (playRef.current) setTimeout(() => playFrom(i + 1), 450); },
+      onDone: () => {
+        if (!playRef.current) return;
+        gap.current = setTimeout(() => { gap.current = null; if (playRef.current) playFrom(i + 1); }, 450);
+      },
     });
   };
   const togglePlay = () => {
-    if (playing) { playRef.current = false; setPlaying(false); stopSpeaking(); return; }
-    playRef.current = true; setPlaying(true); playFrom(current ?? 0);
+    if (audio !== null) { stopAll(); return; }
+    playRef.current = true; setAudio('all'); playFrom(current ?? 0);
+  };
+  const playOne = (i: number) => {
+    if (audio === i) { stopAll(); return; }
+    stopAll();
+    setCurrent(i); setAudio(i);
+    speakSentence(text.id, i, sentenceText(text.sentences[i]), {
+      slow, slowRate: settings.slowRate, onWord: (w) => setSpoken(w == null ? null : { s: i, w }),
+      onDone: () => setAudio((a) => (a === i ? null : a)),
+    });
   };
 
   const showPinyin = (t: TextToken) => {
@@ -87,6 +127,7 @@ export default function Lesson() {
     return wordStatus(cards[t.w]) !== 'known' && (t.l == null || t.l >= text.level);
   };
   const isNew = (t: TextToken) => !t.name && !cards[t.w] && (t.l == null || t.l > text.level || !!t.g);
+  const hasNew = text.sentences.some((s) => s.words.some((t) => isWord(t) && isNew(t)));
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['bottom', 'left', 'right']}>
@@ -111,13 +152,18 @@ export default function Lesson() {
           </View>
           <T variant="label" color={c.soft} style={{ marginTop: 10 }}>HSK {text.level}</T>
         </Row>
+        {hasNew && (
+          <Row gap={8} style={{ paddingHorizontal: 4, marginTop: -4, marginBottom: 8 }}>
+            <View style={{ width: 22, height: 2, borderRadius: 1, backgroundColor: c.red, opacity: 0.6 }} />
+            <T variant="small" color={c.soft} style={{ flex: 1 }}>Rot unterstrichen: neu für dich. Antippen zeigt die Bedeutung.</T>
+          </Row>
+        )}
         <View onLayout={(e) => { cardY.current = e.nativeEvent.layout.y; }} style={{ backgroundColor: c.card, borderRadius: radius.l, overflow: 'hidden' }}>
         {text.sentences.map((s, i) => {
           const active = current === i;
-          const playOne = () => { setCurrent(i); playRef.current = false; setPlaying(false); speakSentence(text.id, i, sentenceText(s), { slow, slowRate: settings.slowRate, onWord: (w) => setSpoken(w == null ? null : { s: i, w }) }); };
           return (
             <View key={i} accessibilityLabel={`Satz ${i + 1}`} onLayout={(e) => { rowY.current[i] = e.nativeEvent.layout.y; }}
-              style={{ paddingVertical: 12, paddingLeft: 14, paddingRight: 6, backgroundColor: active ? c.goldBg : 'transparent',
+              style={{ paddingVertical: 12, paddingLeft: 14, paddingRight: 6, backgroundColor: active ? c.paper : 'transparent',
                 borderLeftWidth: 4, borderLeftColor: active ? c.red : 'transparent', borderTopWidth: i ? 1 : 0, borderTopColor: c.line }}>
               <Row gap={8} style={{ alignItems: 'flex-start' }}>
                 <View style={{ flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end' }}>
@@ -125,12 +171,10 @@ export default function Lesson() {
                     <View key={j} style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
                       {g.map((t, k) => isWord(t) ? (
                         <Pressable key={k} accessibilityRole="button" accessibilityLabel={`${t.w}, ${t.p}`} testID="inline-word"
-                          onPress={() => { tap(); setSheet(t); speakWord(t.w); }}
+                          onPress={() => { tap(); if (audio !== null) stopAll(); setSheet(t); speakWord(t.w); }}
                           style={({ pressed }) => ({ alignItems: 'center', paddingHorizontal: 2, minHeight: 48, justifyContent: 'flex-end', borderRadius: 10, backgroundColor: pressed ? c.redBg : 'transparent' })}>
-                          <SpokenMark on={spoken?.s === i && spoken.w === t.idx} />
-                          <Text style={{ fontSize: 15, color: c.soft, minHeight: 20, fontFamily: font[400] }}>{showPinyin(t) ? t.p.replace(/ /g, '') : ' '}</Text>
-                          <Text style={{ fontSize: hz(30), color: c.ink, lineHeight: hz(42), fontFamily: zh[500],
-                            textDecorationLine: isNew(t) ? 'underline' : 'none', textDecorationStyle: 'dotted', textDecorationColor: c.red }}>{t.w}</Text>
+                          <WordFace word={t.w} pinyin={showPinyin(t) ? t.p.replace(/ /g, '') : ' '} spoken={spoken?.s === i && spoken.w === t.idx}
+                            isNew={isNew(t)} size={hz(30)} line={hz(42)} />
                         </Pressable>
                       ) : (
                         <Text key={k} style={{ fontSize: hz(30), color: c.ink, lineHeight: hz(42), fontFamily: zh[500] }}>{t.w}</Text>
@@ -138,7 +182,8 @@ export default function Lesson() {
                     </View>
                   ))}
                 </View>
-                <IconButton icon={active ? 'volume-high' : 'volume-medium'} label={`Satz ${i + 1} anhören`} color={active ? c.gold : c.soft} onPress={playOne} />
+                <IconButton icon={audio === i ? 'stop-circle-outline' : active ? 'volume-high' : 'volume-medium'}
+                  label={audio === i ? `Satz ${i + 1} stoppen` : `Satz ${i + 1} anhören`} color={audio === i || active ? c.red : c.soft} onPress={() => playOne(i)} />
               </Row>
               {settings.showTranslation || open.has(i) ? (
                 <T variant="small" color={c.soft} style={{ marginTop: 6 }}>{s.de}</T>
@@ -155,8 +200,9 @@ export default function Lesson() {
       </ScrollView>
       <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 12, paddingTop: 12, paddingBottom: 24, flexDirection: 'row', gap: 8,
         backgroundColor: c.paper, shadowColor: c.shadow, shadowOpacity: 0.08, shadowRadius: 12, shadowOffset: { width: 0, height: -4 }, elevation: 8 }}>
-        <Button title={playing ? 'Pause' : 'Vorlesen'} icon={playing ? 'pause' : 'play'} kind="secondary" onPress={togglePlay} />
-        <Button title="Nachsprechen" icon="microphone" style={{ flex: 1 }} onPress={() => { stopSpeaking(); playRef.current = false; router.push(`/speak/${text.id}`); }} />
+        <Button title={audio === 'all' ? 'Pause' : audio !== null ? 'Stopp' : current ? 'Weiter vorlesen' : 'Vorlesen'}
+          icon={audio === 'all' ? 'pause' : audio !== null ? 'stop' : 'play'} kind="secondary" onPress={togglePlay} />
+        <Button title="Nachsprechen" icon="microphone" style={{ flex: 1 }} onPress={() => { stopAll(); router.push(`/speak/${text.id}`); }} />
       </View>
       <WordSheet token={sheet} textId={text.id} onClose={() => setSheet(null)} />
     </SafeAreaView>

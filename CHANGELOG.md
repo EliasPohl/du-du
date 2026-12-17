@@ -30,6 +30,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Icon und Startbildschirm:** rotes Siegel mit 读. (ADR 0004)
 
 ### Geändert
+- **Schöneres Mitlesen:** Das gesprochene Wort bekommt eine weiche hellrote Fläche, Zeichen und Pinyin werden rot, mit sanftem Übergang. Der aktuelle Satz ist nur leicht heller abgesetzt.
+- **Neue Wörter erklärt:** Über dem Text steht, was die rote Linie bedeutet („neu für dich, antippen zeigt die Bedeutung“). Die Linie ist jetzt fein statt dick (Android zeichnete die gepunktete Linie als dicke rote Linie).
 - **Siegel nur nach dem Nachsprechen:** Das Siegel einer Geschichte gibt es erst, wenn jeder Satz einmal nachgesprochen wurde, egal wie gut. Fehlt ein Satz, zeigt die App, welcher, und führt direkt hin. Ohne Spracherkennung auf dem Handy reicht wie bisher das Lesen.
 - **Große Bildschirme:** Auf Tablets, quer gehaltenen Handys und im Browser bleibt der Inhalt eine ruhige Spalte in der Mitte, statt sich über die ganze Breite zu ziehen.
 - **Themen als Kacheln:** Die Wortliste beginnt mit einer Übersicht aller Themen als Kacheln mit Symbol, Wortzahl und Fortschrittsbalken. Antippen öffnet die Wörter des Themas, Zurück (auch die Android-Taste) führt zur Übersicht.
@@ -51,6 +53,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Vorlesen stoppen:** Wer in der kurzen Pause zwischen zwei Sätzen auf „Pause“ tippte, bekam danach trotzdem den nächsten Satz, ohne ihn anhalten zu können. Jetzt stoppt „Pause“ immer. Auch ein einzeln angehörter Satz lässt sich anhalten: unten mit „Stopp“ oder am Satz selbst.
 - **Themen der Wörter:** Die Wörter waren über Stichwörter in den englischen Bedeutungen einsortiert, dadurch standen z. B. 的 und 他 unter „Zeit“ und 是 unter „Orte“. Jetzt sind alle 5.363 Wörter von Hand ihren Themen zugeordnet, Grammatikwörter stehen unter „Kleine Wörter & Grammatik“.
 - **Thema auf der Startseite:** Die vorgeschlagene Lektion wechselte bei jedem Neuzeichnen zufällig. Jetzt bleibt sie, bis du sie liest oder ein anderes Thema wählst. Das Thema wählst du in einem Blatt mit Kacheln statt in einer seitlichen Leiste (die beim Wischen zwischen den Tabs störte). Es gibt nur noch Themen, die auf deiner Stufe Texte haben, mit Anzahl der neuen Texte.
 - **Wortliste:** „Meine“ zeigt wieder alle eigenen Wörter, auch wenn vorher ein Thema offen war. Beim Stufenwechsel bleibt das Thema offen, wenn es auf der neuen Stufe Wörter hat.
