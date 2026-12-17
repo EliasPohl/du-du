@@ -200,8 +200,31 @@ test('Einstellungen bleiben nach dem Neuladen erhalten', async ({ page }) => {
   await expect(page.getByText(/^HSK 3: 0 von \d+$/)).toBeVisible();
 });
 
+// Ohne Spracherkennung im Browser: dann reicht das Lesen für das Siegel.
+const noRecognition = (page: Page) => page.addInitScript(() => {
+  const w = window as unknown as Record<string, unknown>;
+  delete w.SpeechRecognition; delete w.webkitSpeechRecognition;
+});
+
+test('Siegel nur, wenn jeder Satz einmal nachgesprochen wurde', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.addInitScript(() => {
+    const w = window as unknown as Record<string, unknown>;
+    w.webkitSpeechRecognition ??= function SpeechRecognition() {};
+  });
+  await onboard(page);
+  await page.goto('/speak/h1-wang-jia');
+  for (let i = 0; i < 7; i++) await page.getByText(/Satz überspringen|Weiter zum Quiz/).filter({ visible: true }).click();
+  await expect(page.getByText('Noch 7 Sätze fehlen')).toBeVisible();
+  await expect(page.getByText('Siegel verdient')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Zu Satz 1' }).click();
+  await expect(page.getByText('Nachsprechen 1/7')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test('Abschluss stempelt ein Siegel ins Siegelbuch', async ({ page }) => {
   const errors = watchErrors(page);
+  await noRecognition(page);
   await onboard(page);
   await expect(page.getByText(/^HSK 1: 0 von \d+$/)).toBeVisible();
   await page.goto('/speak/h1-wang-jia');

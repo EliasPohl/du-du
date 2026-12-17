@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dayLabel, recentDays, tally, tallyByTheme } from '../progress';
+import { dayLabel, recentDays, tally, tallyByTheme, unspokenSentences } from '../progress';
 import { newCard, review } from '../srs';
 import type { Word } from '../types';
 
@@ -37,5 +37,12 @@ describe('Lernstand', () => {
     expect(dayLabel('2026-12-16', today)).toBe('Heute');
     expect(dayLabel('2026-12-15', today)).toBe('Gestern');
     expect(dayLabel('2026-12-14', today)).toBe('Mo., 14. Dez.');
+  });
+});
+
+describe('Siegel: jeder Satz einmal gesprochen', () => {
+  it('meldet nur Sätze ohne Versuch, auch 0 % zählt als gesprochen', () => {
+    expect(unspokenSentences('h1-x', 4, { 'h1-x:0': 80, 'h1-x:2': 0, 'h1-y:1': 90 })).toEqual([1, 3]);
+    expect(unspokenSentences('h1-x', 2, { 'h1-x:0': 10, 'h1-x:1': 100 })).toEqual([]);
   });
 });

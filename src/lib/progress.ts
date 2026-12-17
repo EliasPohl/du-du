@@ -66,3 +66,13 @@ export function dayLabel(day: string, today = new Date()): string {
   const mo = ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.'][date.getMonth()];
   return `${wd}, ${d}. ${mo}`;
 }
+
+/**
+ * Sätze eines Textes, die noch nie nachgesprochen wurden (Index ab 0). Für das Siegel muss jeder Satz einmal
+ * gesprochen sein, egal wie gut (Elias, 17.12.2026). Grundlage sind die Bestwerte „textId:satz“ im Speicher.
+ */
+export function unspokenSentences(textId: string, count: number, bestScores: Record<string, number>): number[] {
+  const out: number[] = [];
+  for (let i = 0; i < count; i++) if (bestScores[`${textId}:${i}`] === undefined) out.push(i);
+  return out;
+}
