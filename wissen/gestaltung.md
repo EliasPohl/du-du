@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-16
+stand: 2026-12-18
 sicherheit: gemischt
 ---
 
@@ -30,12 +30,12 @@ Gilt für jede sichtbare Änderung. Quellen: [Material Design 3](https://m3.mate
 
 1. **Ein Bildschirm, eine Hauptsache.** Die wichtigste Aktion ist rot und groß, alles andere ruhiger.
 2. **Nichts Wichtiges nur durch Gesten.** Langes Drücken oder Wischen nur als Abkürzung, nie als einziger Weg. Beispiel: Zwischen den Tabs kann man wischen (ADR 0007), die Leiste zum Antippen bleibt.
-3. **Rückmeldung sofort, aber dezent:** Drücken legt eine Tönung von 8 % über die Fläche (Material 3: Zustandsebene), sie gibt höchstens 2 dp je Seite nach, dazu leichte Haptik. Kein Abdunkeln des Inhalts, kein großes Federn. Laden > 300 ms zeigt einen Zustand.
+3. **Rückmeldung sofort, aber dezent:** Drücken legt kurz eine Tönung von 6 % über die Fläche (Material 3: Zustandsebene), ohne Schrumpfen und ohne Vibration (Elias 18.12.: „komisches Vibrieren“). Auswahlfelder (`Segmented`, `ToggleBar`) tönen gar nicht, ihre Markierung ist die Rückmeldung. Haptik nur bei wichtigen Momenten: richtig, fertig, Siegel. Laden > 300 ms zeigt einen Zustand.
 4. **Bewegung leise:** Einblenden 200–300 ms, Feder statt Ruck. Nichts blinkt, nichts lenkt vom Lesen ab.
 5. **Ermutigen, nicht werten:** Keine roten Fehler, kein „0 Tage“. Zahlen nur, wenn sie freuen.
 6. **Deutsch, kurz, du-Form.** Knöpfe sagen, was passiert („Vorlesen“, nicht „Play“).
 7. **Abstände im 4-dp-Raster** mit Rhythmus: innerhalb einer Gruppe 6–12 dp, zwischen Gruppen 24 dp, Seitenrand 20 dp. Radien: Fläche 24, Knopf 18, Chip 16.
-8. **Dunkelmodus** mit denselben Regeln; Farben nur aus `useTheme().c`.
+8. **Dunkelmodus** mit denselben Regeln; Farben nur aus `useTheme().c`. Unter „Ich“ wählbar: Wie Handy, Hell, Dunkel.
 9. **Charakter aus der Sache: Lesepult und Siegel.** Papier, Tusche, Zinnoberrot. Schriftzeichen in Song-Schrift
    tragen die Optik. Das Siegel (印章) ist das Erkennungszeichen: jeder fertige Text bekommt eins (`Seal`), der
    Abschluss ist ein Stempel-Moment (`Stamp`, Feder plus kräftige Haptik). Mutig ist nur dieser eine Moment, der
@@ -46,7 +46,7 @@ Gilt für jede sichtbare Änderung. Quellen: [Material Design 3](https://m3.mate
     Auswahl. Trennlinien nur innerhalb einer Liste. Schatten nur für Dinge, die schweben: gewählte Option,
     Mikrofon, untere Leiste.
 12. **Knöpfe flach**, 56 dp hoch, ohne Unterkante. Rot nur für die Hauptaktion; gewählte Filter in Tusche (dunkel).
-13. **Bewegung zeigt, was sich ändert:** Auswahl gleitet mit Feder (`Segmented`), Drücken tönt leicht.
+13. **Bewegung zeigt, was sich ändert:** Auswahl gleitet kurz (200 ms, bremst aus, kein Nachfedern) und sofort beim Antippen (`Segmented`), Drücken tönt leicht. Was auf- und zuklappt und die Seite springen lässt, bekommt lieber eine eigene Seite („Ganzer Verlauf“).
 14. **Werkzeuge in einer Zeile** (`ToggleBar`), nie umbrechende Chip-Reihen.
 15. **Text-Knöpfe ohne Pfeil** (Elias 16.12.): „Weiter“, „Zurück“, „Los geht's“ sagen schon die Richtung. Symbole nur, wo sie Bedeutung tragen (Vorlesen, Mikrofon) oder ein Knopf ganz ohne Text auskommt (Zurück oben, Vor/Zurück beim Wiederholen). Listenzeilen behalten den Chevron als Hinweis, dass sie sich öffnen.
 

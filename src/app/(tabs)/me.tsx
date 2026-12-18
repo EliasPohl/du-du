@@ -3,23 +3,23 @@ import * as Updates from 'expo-updates';
 import { VOICES } from '@/lib/audio-index';
 import { speakSentence } from '@/lib/speech';
 import { useMemo, useState } from 'react';
-import { Switch, Text, View } from 'react-native';
-import { LEVELS, levelsWithTexts, lookupWord, WORDS } from '@/lib/data';
-import { dayLabel, recentDays, tally } from '@/lib/progress';
+import { Switch, View } from 'react-native';
+import { LEVELS, levelsWithTexts, WORDS } from '@/lib/data';
+import { recentDays, tally } from '@/lib/progress';
 import { REMINDER_HOURS, reminderLabel } from '@/lib/reminder';
 import { currentStreak } from '@/lib/days';
 import { wordStatus } from '@/lib/srs';
-import { actions, useApp, type PinyinMode } from '@/lib/store';
-import { Button, Card, Icon, ListItem, PressableScale, Row, Screen, Section, Segmented, T, type IconName } from '@/ui/kit';
+import { actions, useApp, type Appearance, type PinyinMode } from '@/lib/store';
+import { HistoryDays } from '@/ui/history';
+import { Card, Icon, ListItem, Row, Screen, Section, Segmented, T, type IconName } from '@/ui/kit';
 import { TallyBar, TallyLegend, tallyText } from '@/ui/progress';
 import { askReminderPermission, openNotificationSettings, reminderSupported } from '@/ui/reminder';
-import { useTheme, zh } from '@/ui/theme';
-import { WordSheet } from '@/ui/word-sheet';
-import type { TextToken } from '@/lib/types';
+import { useTheme } from '@/ui/theme';
 
 const PINYIN: { value: PinyinMode; label: string }[] = [{ value: 'all', label: 'Immer' }, { value: 'new', label: 'Neue' }, { value: 'off', label: 'Aus' }];
 const SIZES = [{ value: 1, label: 'Normal' }, { value: 1.2, label: 'Groß' }, { value: 1.4, label: 'Sehr groß' }];
 const SPEEDS = [{ value: 0.5, label: 'Sehr' }, { value: 0.7, label: 'Mittel' }, { value: 0.85, label: 'Etwas' }];
+const LOOKS: { value: Appearance; label: string }[] = [{ value: 'system', label: 'Wie Handy' }, { value: 'light', label: 'Hell' }, { value: 'dark', label: 'Dunkel' }];
 const GOALS = [5, 10, 15, 20].map((g) => ({ value: g, label: `${g} Min.` }));
 const HOURS = REMINDER_HOURS.map((h) => ({ value: h as number, label: `${h} Uhr` }));
 
@@ -46,17 +46,15 @@ function Stat({ value, label, empty, icon, color }: { value: number; label: stri
 
 const WORDS_BY_LEVEL = LEVELS.map((l) => WORDS.filter((w) => w.level === l));
 
-/** Wortschatz je HSK-Stufe und Verlauf der zuletzt geübten Wörter. */
+/** Wortschatz je HSK-Stufe und die zuletzt geübten Wörter (kurz; der ganze Verlauf hat einen eigenen Bildschirm). */
 function Vocabulary() {
-  const { c, hz } = useTheme();
+  const { c } = useTheme();
   const cards = useApp((x) => x.cards);
-  const [sheet, setSheet] = useState<TextToken | null>(null);
   const levels = useMemo(() => LEVELS.map((l, i) => ({ l, t: tally(WORDS_BY_LEVEL[i], cards) })), [cards]);
-  // Verlauf kompakt: erst zwei Tage mit je 12 Wörtern, auf Wunsch mehr. Sonst füllt er bei viel Übung die ganze Seite.
-  const [more, setMore] = useState(false);
-  const allDays = useMemo(() => recentDays(cards, 7), [cards]);
-  const days = more ? allDays : allDays.slice(0, 2);
-  const perDay = more ? 40 : 12;
+  // Kurz und immer gleich hoch: zwei Tage mit je 12 Wörtern. Mehr steht unter „Ganzer Verlauf“, damit hier nichts springt.
+  const allDays = useMemo(() => recentDays(cards, 3), [cards]);
+  const days = allDays.slice(0, 2);
+  const hasMore = allDays.length > 2 || days.some((d) => d.words.length > 12);
   const all = levels.reduce((a, { t }) => ({ known: a.known + t.known, learning: a.learning + t.learning, open: a.open + t.open, total: a.total + t.total }),
     { known: 0, learning: 0, open: 0, total: 0 });
   return (
@@ -81,34 +79,13 @@ function Vocabulary() {
         <T variant="heading" style={{ marginLeft: 4, marginTop: 12 }}>Verlauf</T>
         <Card style={{ gap: 16 }}>
           {days.length === 0 && <T color={c.soft}>Hier stehen deine geübten Wörter, Tag für Tag.</T>}
-          {days.map((d) => (
-            <View key={d.day} style={{ gap: 8 }}>
-              <Row style={{ justifyContent: 'space-between' }}>
-                <T variant="label">{dayLabel(d.day)}</T>
-                <T variant="small" color={c.soft}>{d.words.length} {d.words.length === 1 ? 'Wort' : 'Wörter'}</T>
-              </Row>
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
-                {d.words.slice(0, perDay).map((w) => {
-                  const info = lookupWord(w.hanzi);
-                  return (
-                    <PressableScale key={w.hanzi} label={`${w.hanzi}${info ? `, ${info.pinyin}` : ''}, ${w.status === 'known' ? 'sicher' : 'am Lernen'}`}
-                      onPress={() => setSheet({ w: w.hanzi, p: info?.pinyin ?? '', l: info?.level })}
-                      style={{ minHeight: 48, minWidth: 48, paddingHorizontal: 10, borderRadius: 12, alignItems: 'center', justifyContent: 'center',
-                        backgroundColor: w.status === 'known' ? c.jadeBg : c.goldBg }}>
-                      <Text style={{ fontFamily: zh[500], fontSize: hz(22), lineHeight: hz(30), color: c.ink }}>{w.hanzi}</Text>
-                    </PressableScale>
-                  );
-                })}
-                {d.words.length > perDay && <T variant="small" color={c.soft} style={{ alignSelf: 'center', marginLeft: 4 }}>und {d.words.length - perDay} weitere</T>}
-              </View>
-            </View>
-          ))}
-          {(allDays.length > 2 || allDays.some((d) => d.words.length > 12)) && (
-            <Button title={more ? 'Weniger zeigen' : 'Mehr zeigen'} kind="secondary" onPress={() => setMore(!more)} />
+          <HistoryDays days={days} perDay={12} />
+          {hasMore && (
+            <ListItem icon="history" iconBg={c.redBg} iconColor={c.red} title="Ganzer Verlauf" subtitle="Alle geübten Wörter der letzten Wochen"
+              onPress={() => router.push('/verlauf')} />
           )}
         </Card>
       </View>
-      <WordSheet token={sheet} onClose={() => setSheet(null)} />
     </>
   );
 }
@@ -192,9 +169,6 @@ export default function Me() {
         <Setting title="Pinyin über den Zeichen" hint="„Neue“ zeigt Pinyin nur bei Wörtern, die du noch nicht sicher kannst.">
           <Segmented options={PINYIN} value={s.pinyin} onChange={(m) => actions.updateSettings({ pinyin: m })} />
         </Setting>
-        <Setting title="Schriftgröße">
-          <Segmented options={SIZES} value={s.fontScale < 1 ? 1 : s.fontScale} onChange={(v) => actions.updateSettings({ fontScale: v })} />
-        </Setting>
         <Setting title="Stimme" hint="Beide sprechen Hochchinesisch. Beim Wechseln hörst du eine Probe.">
           <Segmented options={VOICES.map((v) => ({ value: v.id, label: v.label }))} value={s.voice}
             onChange={(v) => { actions.updateSettings({ voice: v }); speakSentence('h1-wang-jia', 0, '我叫王明。'); }} />
@@ -205,6 +179,15 @@ export default function Me() {
         <ListItem icon="translate" title="Deutsche Übersetzung immer zeigen" subtitle="Sonst erst nach Antippen"
           right={<Switch value={s.showTranslation} onValueChange={(v) => actions.updateSettings({ showTranslation: v })}
             trackColor={{ true: c.red, false: c.line }} thumbColor="#ffffff" accessibilityLabel="Übersetzung immer zeigen" />} />
+      </Section>
+
+      <Section title="Aussehen">
+        <Setting title="Hell oder dunkel" hint="„Wie Handy“ folgt der Einstellung deines Handys.">
+          <Segmented options={LOOKS} value={s.appearance} onChange={(v) => actions.updateSettings({ appearance: v })} />
+        </Setting>
+        <Setting title="Schriftgröße">
+          <Segmented options={SIZES} value={s.fontScale < 1 ? 1 : s.fontScale} onChange={(v) => actions.updateSettings({ fontScale: v })} />
+        </Setting>
       </Section>
 
       <Section title="Hilfe">

@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Auswahl wirkt träge, wenn die ganze App neu zeichnet (18.12.2026)
+- **Unklar:** warum die Wahl der HSK-Stufe unter „Ich“ verzögert wirkte.
+- **Jetzt bekannt:** Jede Einstellung schreibt den ganzen Speicher synchron und zeichnet alle geladenen Tabs neu (Wörter- und Schreibliste der neuen Stufe). Erst danach startete die Gleit-Bewegung. Jetzt merkt sich `Segmented` die Wahl sofort selbst und ruft `onChange` 40 ms später; die Bewegung läuft auf dem UI-Thread weiter. (Vermutung für das Handy, im Browser geprüft; auf dem Gerät mit der nächsten APK prüfen)
+- **Worauf achten:** Teure Folgen einer Eingabe nach der sichtbaren Rückmeldung auslösen. In Tests nach einer Auswahl kurz warten, bevor neu geladen wird.
+- Verweis: `src/ui/kit.tsx` (`Segmented`), `e2e/app.spec.ts`
+
 ### Für Papa schlicht statt clever (18.12.2026)
 - **Unklar:** wie man lange Wortlisten übersichtlich macht.
 - **Jetzt bekannt:** Eine A–Z-Gliederung mit Buchstaben-Blatt fand Elias unverständlich, Knöpfe „Mehr/Weniger zeigen“ zu umständlich. Gewählt wurde, was jeder aus großen Apps kennt: einfach scrollen, es lädt nach, Pfeil oder Tab-Antippen nach oben. (Belegt, Feedback Elias im Projekt-Thread 18.12.)

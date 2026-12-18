@@ -8,7 +8,7 @@ import { speakSentence, speakWord, stopSpeaking } from '@/lib/speech';
 import { actions, useApp, type PinyinMode } from '@/lib/store';
 import { wordStatus } from '@/lib/srs';
 import { isWord, type Sentence, type TextToken } from '@/lib/types';
-import { Button, Hz, Icon, IconButton, Row, T, tap, ToggleBar } from '@/ui/kit';
+import { Button, Hz, Icon, IconButton, Row, T, ToggleBar } from '@/ui/kit';
 import { font, radius, useTheme, zh } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
 import { useKeepAwakeWhile } from '@/ui/keep-awake';
@@ -181,7 +181,7 @@ export default function Lesson() {
                       <View key={j} style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
                         {g.map((t, k) => isWord(t) ? (
                           <Pressable key={k} accessibilityRole="button" accessibilityLabel={`${t.w}, ${t.p}`} testID="inline-word"
-                            onPress={() => { tap(); if (audio !== null) stopAll(); setSheet(t); speakWord(t.w); }}
+                            onPress={() => { if (audio !== null) stopAll(); setSheet(t); speakWord(t.w); }}
                             style={({ pressed }) => ({ alignItems: 'center', paddingHorizontal: 2, minHeight: 48, justifyContent: 'flex-end', borderRadius: 10, backgroundColor: pressed ? c.redBg : 'transparent' })}>
                             <WordFace word={t.w} pinyin={showPinyin(t) ? t.p.replace(/ /g, '') : ' '} spoken={spoken?.s === i && spoken.w === t.idx}
                               isNew={isNew(t)} size={hz(30)} line={hz(42)} />
