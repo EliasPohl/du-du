@@ -68,6 +68,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Erinnerung zuverlässiger:** Beim Einschalten der täglichen Erinnerung kommt sofort eine Bestätigung aufs Handy. So siehst du gleich, ob Benachrichtigungen ankommen. Außerdem legt die App den Benachrichtigungs-Kanal jetzt vor jeder Planung an, damit Android keine Erinnerung still verwirft.
 - **Vorlesen in älterem Safari:** Kann der Browser die Aufnahmen nicht abspielen, liest wieder die Gerätestimme vor, statt still zu bleiben. Die Prüfung war bei der Wort-Sammeldatei verloren gegangen.
 - **Vorlesen stoppen:** Wer in der kurzen Pause zwischen zwei Sätzen auf „Pause“ tippte, bekam danach trotzdem den nächsten Satz, ohne ihn anhalten zu können. Jetzt stoppt „Pause“ immer. Auch ein einzeln angehörter Satz lässt sich anhalten: unten mit „Stopp“ oder am Satz selbst.
 - **Themen der Wörter:** Die Wörter waren über Stichwörter in den englischen Bedeutungen einsortiert, dadurch standen z. B. 的 und 他 unter „Zeit“ und 是 unter „Orte“. Jetzt sind alle 5.363 Wörter von Hand ihren Themen zugeordnet, Grammatikwörter stehen unter „Kleine Wörter & Grammatik“.

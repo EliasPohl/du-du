@@ -5,28 +5,47 @@ import { AndroidImportance } from 'expo-notifications';
 import { useEffect } from 'react';
 import { Linking, Platform } from 'react-native';
 import { dayKey } from '@/lib/days';
-import { reminderContent, reminderTimes } from '@/lib/reminder';
+import { reminderConfirmText, reminderContent, reminderTimes } from '@/lib/reminder';
 import { useApp } from '@/lib/store';
 
 export const reminderSupported = true;
 const CHANNEL = 'erinnerung';
 
-// Ist die App gerade offen, braucht es keinen Hinweis oben.
+// Ist die App gerade offen, braucht es keinen Hinweis oben. Ausnahme: die Bestätigung beim Einschalten.
 Notifications.setNotificationHandler({
-  handleNotification: async () => ({ shouldShowBanner: false, shouldShowList: false, shouldPlaySound: false, shouldSetBadge: false }),
+  handleNotification: async (n) => {
+    const show = n.request.content.data?.confirm === true;
+    return { shouldShowBanner: show, shouldShowList: show, shouldPlaySound: false, shouldSetBadge: false };
+  },
 });
+
+/** Android-Kanal anlegen. Ohne Kanal verwirft Android die Nachricht still, darum vor jeder Planung. */
+async function ensureChannel() {
+  if (Platform.OS !== 'android') return;
+  await Notifications.setNotificationChannelAsync(CHANNEL, {
+    name: 'Tägliche Erinnerung', importance: AndroidImportance.DEFAULT,
+  });
+}
 
 /** Kanal anlegen (Android zeigt die Frage nach der Erlaubnis erst danach) und um Erlaubnis bitten. */
 export async function askReminderPermission(): Promise<boolean> {
-  if (Platform.OS === 'android') {
-    await Notifications.setNotificationChannelAsync(CHANNEL, {
-      name: 'Tägliche Erinnerung', importance: AndroidImportance.DEFAULT,
-    });
-  }
+  await ensureChannel();
   const now = await Notifications.getPermissionsAsync();
   if (now.granted) return true;
   if (!now.canAskAgain) return false;
   return (await Notifications.requestPermissionsAsync()).granted;
+}
+
+/**
+ * Sofortige Bestätigung beim Einschalten: zeigt, dass Benachrichtigungen ankommen, und nennt die Uhrzeit.
+ * Kommt sie nicht, liegt es an den Handy-Einstellungen, nicht an der Uhrzeit.
+ */
+export async function confirmReminder(hour: number): Promise<void> {
+  await ensureChannel();
+  await Notifications.scheduleNotificationAsync({
+    content: { title: 'Erinnerung ist an', body: reminderConfirmText(hour), data: { confirm: true } },
+    trigger: Platform.OS === 'android' ? { channelId: CHANNEL } : null,
+  });
 }
 
 export const openNotificationSettings = () => { Linking.openSettings().catch(() => {}); };
@@ -34,6 +53,7 @@ export const openNotificationSettings = () => { Linking.openSettings().catch(() 
 async function sync(on: boolean, hour: number, learnedToday: boolean) {
   await Notifications.cancelAllScheduledNotificationsAsync();
   if (!on || !(await Notifications.getPermissionsAsync()).granted) return;
+  await ensureChannel();
   for (const date of reminderTimes(new Date(), hour, learnedToday)) {
     await Notifications.scheduleNotificationAsync({
       content: reminderContent(date),

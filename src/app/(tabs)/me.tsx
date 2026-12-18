@@ -12,7 +12,7 @@ import { wordStatus } from '@/lib/srs';
 import { actions, useApp, type PinyinMode } from '@/lib/store';
 import { Button, Card, Icon, ListItem, PressableScale, Row, Screen, Section, Segmented, T, type IconName } from '@/ui/kit';
 import { TallyBar, TallyLegend, tallyText } from '@/ui/progress';
-import { askReminderPermission, openNotificationSettings, reminderSupported } from '@/ui/reminder';
+import { askReminderPermission, confirmReminder, openNotificationSettings, reminderSupported } from '@/ui/reminder';
 import { useTheme, zh } from '@/ui/theme';
 import { WordSheet } from '@/ui/word-sheet';
 import type { TextToken } from '@/lib/types';
@@ -134,7 +134,9 @@ function Reminder() {
     if (!on) { actions.updateSettings({ reminder: false }); return; }
     const ok = await askReminderPermission().catch(() => false);
     setDenied(!ok);
-    if (ok) actions.updateSettings({ reminder: true });
+    if (!ok) return;
+    actions.updateSettings({ reminder: true });
+    confirmReminder(s.reminderHour).catch(() => {});
   };
   return (
     <>
