@@ -1,3 +1,4 @@
+import { byPinyin } from './order';
 import type { ReadingText, Theme, Word } from './types';
 
 // Die Daten werden beim Bauen der App eingebettet (tools/build-vocab.mjs, tools/build-texts.mjs).
@@ -13,6 +14,8 @@ export const WORDS: Word[] = vocabJson.words.map(([hanzi, pinyin, meaning, level
 }));
 
 /** Bedeutung zum Anzeigen: Deutsch, sonst Englisch gekürzt. */
+/** Alle Wörter alphabetisch nach Pinyin, für Wortliste und Schreiben (Wunsch aus Feedback #95). */
+export const WORDS_ABC: Word[] = byPinyin(WORDS);
 export const meaningOf = (w: Word, n = 2): string => w.de || shortMeaning(w.meaning, n);
 export const TEXTS: ReadingText[] = textsJson.texts;
 export const LEVELS = [1, 2, 3, 4, 5, 6] as const;
