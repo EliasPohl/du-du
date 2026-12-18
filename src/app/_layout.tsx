@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 import { View } from 'react-native';
 import { prepareVoice } from '@/lib/speech';
 import { getState } from '@/lib/store';
+import { ErrorScreen } from '@/ui/error-screen';
 import { FeedbackTab } from '@/ui/feedback-tab';
 import { IconButton } from '@/ui/kit';
 import { font, maxContentWidth, useTheme } from '@/ui/theme';
@@ -17,6 +18,9 @@ function BackButton() {
 }
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
+
+/** Fängt Fehler aller Bildschirme ab: freundliche Seite mit „Nochmal versuchen“ statt Absturz (Issue #97). */
+export const ErrorBoundary = ErrorScreen;
 
 export default function RootLayout() {
   const { c, dark } = useTheme();

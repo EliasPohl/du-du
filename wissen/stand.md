@@ -5,7 +5,7 @@ sicherheit: belegt
 
 # Stand
 
-**Stand 18.12.2026, 16:10 Uhr** (Belegt, geprüft mit `npm run check` und `npm run e2e`)
+**Stand 18.12.2026, 17:30 Uhr** (Belegt, geprüft mit `npm run check` und `npm run e2e`)
 
 ## Fertig
 - Alle Bildschirme: Einstieg mit HSK-Stufe, Lesen (Pinyin in drei Stufen, Vorlesen langsam und normal, Wortkarte),
@@ -23,6 +23,7 @@ sicherheit: belegt
 - Zeichen schreiben: eigene Übung, Strich für Strich mit Stift oder Finger, Prüfung pro Strich offline (ADR 0008).
 - Große Bildschirme: Inhalt als mittige Spalte (höchstens 720 dp), auch Wort-Fenster.
 - Feinschliff nach Vorbild der Marktführer (#93): Bildschirm bleibt beim Vorlesen und Zuhören an (expo-keep-awake), Lautsprecher auf der Wiederholungs-Karte, Übersetzung je Satz per Symbol auf- und zuklappbar, keine Null-Zahlen unter „Ich“.
+- Fehlerseite statt leerem Bildschirm, wenn ein Bildschirm hakt (#97). Wortreihenfolge nach Pinyin wird beim Bauen berechnet (`assets/data/abc.json`).
 - Kurze Einführung (5 Seiten, mit Schreiben) nach der Stufenwahl, unter „Ich“ wieder aufrufbar.
 - Mitlesen beim Vorlesen: Zeitmarken je Wort aus den Aufnahmen (ADR 0005, Nachtrag).
 - Icon „rotes Siegel 读“, Startbildschirm.
@@ -37,6 +38,7 @@ sicherheit: belegt
 2. Weitere HSK-6-Texte (Ziel 20), danach per Update 30 bis 40 Texte je Stufe. Hermes-Bundle 7,3 MB von 8 MB (180 Texte, Schreib-Übung), jeder Text kostet rund 0,007 MB Bundle und 0,13 MB Audio. Ab 40 Texten je Stufe Sätze in Dateien auslagern (ADR 0005).
 3. Bestätigte Gestaltung in `wissen/guidelines/app-design-referenzen.md` und im Brain eintragen.
 4. Test auf Papas Handy, fertige APK bis 23.12.
+5. Vorschläge aus der [Best-Practice-Recherche](recherchen/2026-12-18-best-practices.md): Hinweis „Neue Version bereit“, Zurückrollen von Updates dokumentieren; mit der nächsten APK tägliche Erinnerung (OK von Elias) und eingebettete Schriften.
 
 ## Offen
 - Papa: etwa HSK 3 bis 4, Samsung Galaxy mit Stift (vermutlich S25 Ultra). Schreiben mit S Pen auf dem echten Gerät prüfen.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { WORDS } from '../data';
+import { WORDS, WORDS_ABC } from '../data';
 import { byPinyin, comparePinyin, pinyinKey } from '../order';
 
 const w = (hanzi: string, pinyin: string) => ({ hanzi, pinyin });
@@ -31,5 +31,11 @@ describe('Alphabetische Reihenfolge nach Pinyin', () => {
     expect(sorted).toHaveLength(WORDS.length);
     for (let i = 1; i < sorted.length; i++) expect(comparePinyin(sorted[i - 1], sorted[i])).toBeLessThanOrEqual(0);
     expect(WORDS[0].hanzi).toBe('的');
+  });
+
+  it('beim Bauen gespeicherte Reihenfolge (abc.json) passt zur Wortliste', () => {
+    // Schlägt fehl, wenn vocab.json neu gebaut wurde, abc.json aber nicht: `npm run content:order`.
+    expect(WORDS_ABC.map((x) => x.hanzi)).toEqual(byPinyin(WORDS).map((x) => x.hanzi));
+    expect(new Set(WORDS_ABC).size).toBe(WORDS.length);
   });
 });

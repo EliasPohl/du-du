@@ -16,7 +16,7 @@ Expo SDK 58 mit Expo Router und TypeScript. Verteilung als signierte APK über E
 
 ## Folgen
 - Spracherkennung braucht einen Development Build, nicht Expo Go.
-- Ab 2027 verlangt Android eine Entwickler-Verifizierung auch für APKs außerhalb des Stores (Allgemein; vor dem Release prüfen).
+- Ab 2027 verlangt Android weltweit eine Entwickler-Verifizierung auch für APKs außerhalb des Stores; das kostenlose Hobby-Konto erlaubt bis zu 20 Geräte (Belegt, [Android Developers Blog](https://developer.android.com/blog/posts/android-developer-verification-rolling-out-to-all-developers-on-play-console-and-android-developer-console), Stand 18.12.2026; siehe [Recherche](../../wissen/recherchen/2026-12-18-best-practices.md)).
 
 ## Lessons Learned
 Siehe [wissen/lessons-learned.md](../../wissen/lessons-learned.md) (Expo-Server in der Cloud gesperrt).
