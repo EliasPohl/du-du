@@ -9,6 +9,7 @@ Neueste oben. Format: Datum · Entscheidung · Warum · Status · Verweis.
 
 | Datum | Entscheidung | Warum | Status | Verweis |
 |---|---|---|---|---|
+| 18.12.2026 | Lange Wortlisten wie große Apps: von selbst nachladen beim Scrollen (kein „Mehr zeigen“), Pfeil „Nach oben“ ab 1,5 Bildschirmen (`ToTop` in `kit.tsx`), aktiven Tab nochmal antippen = nach oben (`useScrollToTop`); A–Z und Mehr/Weniger-Knöpfe verworfen | Elias: „simpel, geil und effizient“, „schau, wie große Apps das lösen“; Instagram, Spotify, Google Play, iOS machen es so | angenommen | Issue #101 |
 | 18.12.2026 | Tägliche Erinnerung mit `expo-notifications`, nur lokal: aus, bis man sie einschaltet; Erlaubnis erst beim Einschalten; einzelne Termine für 7 Tage, heute keine nach dem Lernen, ungefähre Uhrzeit ohne Genau-Wecker-Recht | Elias per Karte; Duolingo-Regel „protect the channel“; kein Push-Server, keine Daten nach außen | angenommen | `src/lib/reminder.ts`, [Recherche](recherchen/2026-12-18-best-practices.md) |
 | 18.12.2026 | Abstürze eines Bildschirms fängt eine Fehlerseite ab (Expo Router `ErrorBoundary`); weitergeben nur per Teilen-Menü, keine Absturzberichte an Dienste wie Sentry | Expo-Empfehlung; kein Tracking, alles bleibt auf dem Gerät | angenommen | Issue #97, `src/ui/error-screen.tsx` |
 | 18.12.2026 | Wortlisten in „Wörter“ und „Schreiben“ alphabetisch nach Pinyin, Silbe für Silbe (Buchstaben, dann Ton, ü hinter u); Suche bleibt nach Treffergüte | Feedback #95; so ordnen Xinhua und Pleco, gleiche Silben stehen beieinander | angenommen | Issue #95, `src/lib/order.ts` |

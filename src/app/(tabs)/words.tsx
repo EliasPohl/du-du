@@ -1,4 +1,4 @@
-import { router, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, useScrollToTop } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BackHandler, FlatList, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -8,7 +8,7 @@ import { searchWords } from '@/lib/search';
 import { speakWord } from '@/lib/speech';
 import { dueCards, wordStatus } from '@/lib/srs';
 import { actions, useApp } from '@/lib/store';
-import { Button, Chip, EmptyState, Icon, IconButton, PressableScale, Row, Segmented, T, type IconName } from '@/ui/kit';
+import { Button, Chip, EmptyState, Icon, IconButton, PressableScale, Row, Segmented, T, ToTop, type IconName } from '@/ui/kit';
 import { font, useTheme, zh } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
 import { TallyBar, TallyLegend, tallyText, type StatusFilter } from '@/ui/progress';
@@ -59,6 +59,10 @@ export default function Words() {
   // Beim Wechsel zwischen Übersicht und Liste oben anfangen, sonst steht man mitten in der neuen Liste.
   const listRef = useRef<FlatList<Word>>(null);
   useEffect(() => { listRef.current?.scrollToOffset({ offset: 0, animated: false }); }, [listMode, theme, browseAll, level]);
+  // Lange Liste wie bei den großen Apps: einfach scrollen (lädt von selbst), Tab „Wörter“ nochmal antippen
+  // oder der Pfeil unten rechts bringt nach oben.
+  useScrollToTop(listRef);
+  const [far, setFar] = useState(false);
 
   // Stufe wechseln: Thema behalten, wenn es auf der neuen Stufe Wörter hat, sonst zur Übersicht.
   // „Meine“ hat keine Themen-Übersicht, darum dort Thema und „Alle Wörter“ zurücksetzen.
@@ -166,6 +170,8 @@ export default function Words() {
         data={list}
         keyExtractor={(w) => w.hanzi + w.pinyin}
         initialNumToRender={20}
+        scrollEventThrottle={100}
+        onScroll={(e) => setFar(e.nativeEvent.contentOffset.y > e.nativeEvent.layoutMeasurement.height * 1.5)}
         keyboardShouldPersistTaps="handled"
         ListHeaderComponent={<View style={{ gap: 4 }}>{top}{listMode ? listHead : overview}</View>}
         contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 24, flexGrow: 1 }}
@@ -196,6 +202,7 @@ export default function Words() {
           );
         }}
       />
+      <ToTop visible={far && listMode} onPress={() => listRef.current?.scrollToOffset({ offset: 0, animated: true })} testID="words-top" />
       <WordSheet token={sheet} onClose={() => setSheet(null)} />
     </SafeAreaView>
   );

@@ -112,6 +112,23 @@ export function Button({ title, onPress, kind = 'primary', icon, disabled, style
   );
 }
 
+/**
+ * Runder Pfeil „Nach oben“ unten rechts in langen Listen, erst nach einem Stück Scrollen sichtbar
+ * (wie Google Play, Gmail). Dazu bringt erneutes Antippen des aktiven Tabs nach oben (useScrollToTop).
+ */
+export function ToTop({ visible, onPress, testID = 'to-top' }: { visible: boolean; onPress: () => void; testID?: string }) {
+  const { c } = useTheme();
+  if (!visible) return null;
+  return (
+    <PressableScale label="Nach oben" testID={testID} onPress={onPress}
+      style={{ position: 'absolute', right: 16, bottom: 16, width: 56, height: 56, borderRadius: 28, backgroundColor: c.raised,
+        alignItems: 'center', justifyContent: 'center', shadowColor: c.shadow, shadowOpacity: 0.18, shadowRadius: 10,
+        shadowOffset: { width: 0, height: 3 }, elevation: 4 }}>
+      <Icon name="arrow-up" size={26} color={c.ink} />
+    </PressableScale>
+  );
+}
+
 export function IconButton({ icon, onPress, label, color, bg, size = touch.min }: {
   icon: IconName; onPress: () => void; label: string; color?: string; bg?: string; size?: number;
 }) {

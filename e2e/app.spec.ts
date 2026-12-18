@@ -448,3 +448,33 @@ test('Schreiben: Wort suchen (auch mit Tippfehler) und nach Thema wählen', asyn
   await expect(page.getByTestId('write-pad')).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('Lange Listen: Schreiben lädt beim Scrollen nach, Pfeil und Tab bringen nach oben', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.setViewportSize({ width: 412, height: 860 });
+  await onboard(page);
+  await page.getByRole('tab', { name: 'Schreiben' }).click();
+  await expect(page.getByRole('button', { name: 'Mehr zeigen' })).toHaveCount(0);
+  // Bis ans Ende scrollen: weitere Kacheln kommen von selbst (am Anfang 36, 大学 dà xué kommt erst danach).
+  const later = page.getByRole('button', { name: /^大学, dà xué/ });
+  await expect(later).toHaveCount(0);
+  await page.mouse.move(200, 500);
+  for (let i = 0; i < 6 && !(await later.count()); i++) { await page.mouse.wheel(0, 3000); await page.waitForTimeout(200); }
+  await expect(later).toHaveCount(1);
+  await page.mouse.wheel(0, 3000);
+  await expect(page.getByTestId('write-top')).toBeVisible();
+  await page.screenshot({ path: 'e2e/screens/liste-nach-oben.png' });
+  // Tab „Schreiben“ nochmal antippen bringt nach oben, wie in Instagram oder Spotify.
+  await page.getByRole('tab', { name: 'Schreiben' }).click();
+  await expect(page.getByText('Übungsrunde')).toBeInViewport();
+  await expect(page.getByTestId('write-top')).toHaveCount(0);
+
+  // Wörter: Pfeil nach oben in der langen Liste.
+  await page.goto('/words');
+  await page.getByRole('button', { name: /^Alle Wörter, \d+ Wörter/ }).click();
+  await page.mouse.move(200, 500);
+  for (let i = 0; i < 3; i++) await page.mouse.wheel(0, 3000);
+  await page.getByTestId('words-top').click();
+  await expect(page.getByText('Alle Wörter HSK 1')).toBeInViewport();
+  expect(errors).toEqual([]);
+});

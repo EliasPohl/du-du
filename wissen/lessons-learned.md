@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Für Papa schlicht statt clever (18.12.2026)
+- **Unklar:** wie man lange Wortlisten übersichtlich macht.
+- **Jetzt bekannt:** Eine A–Z-Gliederung mit Buchstaben-Blatt fand Elias unverständlich, Knöpfe „Mehr/Weniger zeigen“ zu umständlich. Gewählt wurde, was jeder aus großen Apps kennt: einfach scrollen, es lädt nach, Pfeil oder Tab-Antippen nach oben. (Belegt, Feedback Elias im Projekt-Thread 18.12.)
+- **Worauf achten:** Erst schauen, wie bekannte Apps ein Problem lösen, und das Vertraute nehmen. Neue Bedienideen nur, wenn es nichts Bekanntes gibt. Im Web scrollt eine `ScrollView` nur mit `style={{ flex: 1 }}` selbst; sonst meldet `onScroll` die volle Inhaltshöhe als Bildschirmhöhe.
+- Verweis: Issue #101, `src/ui/kit.tsx` (`ToTop`)
+
 ### Entwickler-Verifizierung: 20 Geräte, nicht 50 (18.12.2026)
 - **Unklar:** was ab 2027 für APKs außerhalb des Play Stores gilt.
 - **Jetzt bekannt:** Seit 30.09.2026 brauchen Apps auf zertifizierten Geräten in Brasilien, Indonesien, Singapur und Thailand einen verifizierten Entwickler, 2027 weltweit. Das kostenlose Konto für Hobby-Entwickler (nur E-Mail, kein Ausweis) erlaubt bis zu 20 Geräte; frühere Notizen nannten 50. (Belegt, [Android Developers Blog](https://developer.android.com/blog/posts/android-developer-verification-rolling-out-to-all-developers-on-play-console-and-android-developer-console))
