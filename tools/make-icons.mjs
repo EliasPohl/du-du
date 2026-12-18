@@ -58,4 +58,6 @@ render('android-icon-background.png', svg('', redBg));
 render('android-icon-monochrome.png', svg(seal(0.5, '#ffffff')));
 // Splash: Siegel, Hintergrundfarbe kommt aus app.json.
 render('splash-icon.png', svg(seal(0.9, PAPER)), 512);
+// Benachrichtigung (Android): weißes Siegel auf transparentem Grund, 96 px (expo-notifications).
+render('notification-icon.png', svg(seal(0.8, '#ffffff')), 96);
 render('favicon.png', svg(seal(0.62, PAPER), redBg), 96);

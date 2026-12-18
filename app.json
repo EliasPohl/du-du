@@ -57,6 +57,13 @@
           ]
         }
       ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/notification-icon.png",
+          "color": "#b81f2d"
+        }
+      ],
       "expo-updates",
       [
         "expo-build-properties",

@@ -9,6 +9,7 @@ Neueste oben. Format: Datum · Entscheidung · Warum · Status · Verweis.
 
 | Datum | Entscheidung | Warum | Status | Verweis |
 |---|---|---|---|---|
+| 18.12.2026 | Tägliche Erinnerung mit `expo-notifications`, nur lokal: aus, bis man sie einschaltet; Erlaubnis erst beim Einschalten; einzelne Termine für 7 Tage, heute keine nach dem Lernen, ungefähre Uhrzeit ohne Genau-Wecker-Recht | Elias per Karte; Duolingo-Regel „protect the channel“; kein Push-Server, keine Daten nach außen | angenommen | `src/lib/reminder.ts`, [Recherche](recherchen/2026-12-18-best-practices.md) |
 | 18.12.2026 | Abstürze eines Bildschirms fängt eine Fehlerseite ab (Expo Router `ErrorBoundary`); weitergeben nur per Teilen-Menü, keine Absturzberichte an Dienste wie Sentry | Expo-Empfehlung; kein Tracking, alles bleibt auf dem Gerät | angenommen | Issue #97, `src/ui/error-screen.tsx` |
 | 18.12.2026 | Wortlisten in „Wörter“ und „Schreiben“ alphabetisch nach Pinyin, Silbe für Silbe (Buchstaben, dann Ton, ü hinter u); Suche bleibt nach Treffergüte | Feedback #95; so ordnen Xinhua und Pleco, gleiche Silben stehen beieinander | angenommen | Issue #95, `src/lib/order.ts` |
 | 18.12.2026 | Bildschirm beim Vorlesen und Zuhören anhalten mit `expo-keep-awake` (direkte Abhängigkeit, war schon Teil von `expo`) | Du Chinese und Musik-Apps tun es; Fingerabdruck der APK bleibt gleich (geprüft mit `@expo/fingerprint`), kommt also per Update; keine Berechtigung nötig | angenommen | Issue #93, `src/ui/keep-awake.ts` |

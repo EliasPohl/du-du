@@ -6,6 +6,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 ## Unveröffentlicht
 
 ### Neu
+- **Tägliche Erinnerung:** Unter „Ich“ lässt sich eine Erinnerung einschalten, um 8, 12, 18 oder 20 Uhr. Höchstens eine am Tag, und keine, wenn du an dem Tag schon gelernt hast. Alles bleibt auf dem Handy. Braucht die neue APK.
 - **Freundliche Fehlerseite:** Hakt ein Bildschirm, erscheint statt eines leeren Bildschirms eine Seite mit „Neu starten“, die zur Startseite zurückführt. Der Fortschritt bleibt erhalten, und „Fehler weitergeben“ schickt den Fehler auf Wunsch per Nachricht.
 - **Bildschirm bleibt an beim Vorlesen:** Solange eine Geschichte vorgelesen wird oder das Mikrofon zuhört, geht der Bildschirm nicht mehr aus. Danach gilt wieder die normale Zeit des Handys.
 - **Noch einmal anhören beim Wiederholen:** Nach dem Aufdecken steht ein Lautsprecher neben dem Pinyin, damit du das Wort so oft hören kannst, wie du willst.

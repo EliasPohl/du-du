@@ -14,6 +14,8 @@ export interface Settings {
   showTranslation: boolean;
   dailyGoalMin: number;
   tourSeen: boolean; // Einführung einmal gesehen (unter „Ich“ jederzeit wieder aufrufbar)
+  reminder: boolean; // tägliche Erinnerung (aus, bis man sie einschaltet)
+  reminderHour: number; // volle Stunde, siehe REMINDER_HOURS in reminder.ts
 }
 
 export interface Progress {
@@ -36,7 +38,7 @@ export interface AppState {
 const KEY = 'dudu.state.v1';
 
 const initial: AppState = {
-  settings: { level: null, pinyin: 'all', fontScale: 1, slowRate: 0.7, voice: 'f', showTranslation: false, dailyGoalMin: 10, tourSeen: false },
+  settings: { level: null, pinyin: 'all', fontScale: 1, slowRate: 0.7, voice: 'f', showTranslation: false, dailyGoalMin: 10, tourSeen: false, reminder: false, reminderHour: 18 },
   progress: { readTexts: [], streak: 0, lastDay: null, minutesByDay: {}, spokenSentences: 0, bestScores: {}, written: {} },
   cards: {},
   starred: [],
