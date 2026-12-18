@@ -63,7 +63,11 @@ export default function Review() {
         <Hz size={hz(72)} bold center>{card.hanzi}</Hz>
         {shown ? (
           <View style={{ alignItems: 'center', gap: 6 }}>
-            <T size={24} weight="600" color={c.red}>{w?.pinyin ?? ''}</T>
+            {/* Noch einmal anhören, wie bei Pleco und Anki: ohne die Karte neu aufzudecken. */}
+            <Row gap={4}>
+              <T size={24} weight="600" color={c.red}>{w?.pinyin ?? ''}</T>
+              <IconButton icon="volume-high" label="Noch einmal anhören" color={c.red} onPress={() => speakWord(card.hanzi)} />
+            </Row>
             <T size={18} center>{gloss ?? (w ? meaningOf(w, 3) : '')}</T>
             {example && (
               <View style={{ marginTop: 12, alignItems: 'center' }}>
