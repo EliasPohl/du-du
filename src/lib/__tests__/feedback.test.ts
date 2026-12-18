@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { deviceHint, feedbackMessage, feedbackTitle, issueUrl, joinDictation, REPO_URL } from '../feedback';
+import { deviceHint, errorReport, feedbackMessage, feedbackTitle, issueUrl, joinDictation, REPO_URL } from '../feedback';
 
 const ctx = { screen: '/lesson/h1-wang-jia', platform: 'web (iPhone/iPad)', version: '0.1.0', date: '2026-12-16T15:00:00Z' };
 
@@ -52,4 +52,18 @@ describe('feedback', () => {
     expect(joinDictation('Erst ', 'dann')).toBe('Erst dann');
     expect(joinDictation('Erst', '  ')).toBe('Erst');
   });
+
+  it('Fehlerbericht nennt Fehler, Gerät und Version, aber keinen Stapel, und ist kurz', () => {
+    const ctx = { platform: 'android', version: 'abc123', date: '2026-12-18T12:00:00Z' };
+    const err = new TypeError('x is undefined');
+    err.stack = 'geheimer/pfad.js:1:1';
+    const msg = errorReport(err, ctx);
+    expect(msg).toContain('Fehler in der App: TypeError: x is undefined');
+    expect(msg).toContain('(Gerät: android)');
+    expect(msg).toContain('(Version: abc123)');
+    expect(msg).not.toContain('pfad.js');
+    expect(errorReport(new Error('a'.repeat(1000)), ctx).length).toBeLessThan(450);
+    expect(errorReport({}, ctx)).toContain('Fehler in der App: Error:');
+  });
 });
+

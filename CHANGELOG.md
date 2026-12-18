@@ -6,6 +6,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 ## Unveröffentlicht
 
 ### Neu
+- **Freundliche Fehlerseite:** Hakt ein Bildschirm, erscheint statt eines leeren Bildschirms eine Seite mit „Neu starten“, die zur Startseite zurückführt. Der Fortschritt bleibt erhalten, und „Fehler weitergeben“ schickt den Fehler auf Wunsch per Nachricht.
 - **Bildschirm bleibt an beim Vorlesen:** Solange eine Geschichte vorgelesen wird oder das Mikrofon zuhört, geht der Bildschirm nicht mehr aus. Danach gilt wieder die normale Zeit des Handys.
 - **Noch einmal anhören beim Wiederholen:** Nach dem Aufdecken steht ein Lautsprecher neben dem Pinyin, damit du das Wort so oft hören kannst, wie du willst.
 - **Geschichte direkt wählen:** Auf der Startseite unter „Thema: zufällig“ zeigt ein Thema seine Geschichten. Eine antippen öffnet sie sofort, oder „Zufällig aus diesem Thema“.
@@ -83,6 +84,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- **Best-Practice-Recherche:** Abgleich mit Empfehlungen von Google, Expo und Duolingo und Studien zu älteren Nutzern, mit neun Vorschlägen (wissen/recherchen/2026-12-18-best-practices.md). Die alphabetische Wortreihenfolge wird jetzt beim Bauen berechnet statt bei jedem Start.
 - **Lint ohne Warnungen:** `npm run lint` scheitert jetzt schon bei einer Warnung (`--max-warnings 0`). Eine übersehene Warnung „nicht benutzt“ hatte den Safari-Fehler versteckt.
 - GitHub Actions checkout, setup-node und upload-artifact auf v7, Playwright 1.66 (ersetzt Dependabot-PRs #1 bis #4).
 - Aufnahmen kleiner: Sätze Opus 16 kbit/s statt 20, Wörter 12 kbit/s, gemessen ohne Verlust an Erkennbarkeit. Wort-Zeiten im Bundle kompakt (gemeinsame Schlüssel, Dauer je Stimme). Wortliste für Aufnahmen schreibt `tools/build-texts.mjs` nach `tools/audio/words.json`.

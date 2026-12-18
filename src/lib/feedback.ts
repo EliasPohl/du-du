@@ -65,3 +65,9 @@ export function joinDictation(base: string, heard: string): string {
   if (!base.trim()) return h;
   return /\s$/.test(base) ? `${base}${h}` : `${base} ${h}`;
 }
+
+/** Nachricht zu einem Absturz für das Teilen-Menü: Name und Meldung gekürzt, kein Stapel (Pfade bleiben privat). */
+export function errorReport(error: { name?: string; message?: string }, ctx: FeedbackContext): string {
+  const msg = `${error.name || 'Error'}: ${error.message ?? ''}`.trim().slice(0, 300);
+  return feedbackMessage(`Fehler in der App: ${msg}`, ctx);
+}

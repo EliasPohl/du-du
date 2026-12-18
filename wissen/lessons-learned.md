@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Entwickler-Verifizierung: 20 Geräte, nicht 50 (18.12.2026)
+- **Unklar:** was ab 2027 für APKs außerhalb des Play Stores gilt.
+- **Jetzt bekannt:** Seit 30.09.2026 brauchen Apps auf zertifizierten Geräten in Brasilien, Indonesien, Singapur und Thailand einen verifizierten Entwickler, 2027 weltweit. Das kostenlose Konto für Hobby-Entwickler (nur E-Mail, kein Ausweis) erlaubt bis zu 20 Geräte; frühere Notizen nannten 50. (Belegt, [Android Developers Blog](https://developer.android.com/blog/posts/android-developer-verification-rolling-out-to-all-developers-on-play-console-and-android-developer-console))
+- **Worauf achten:** Zahlen zu Fristen und Grenzen immer frisch nachsehen, sie ändern sich schneller als Notizen.
+- Verweis: [Recherche 18.12.](recherchen/2026-12-18-best-practices.md), [ADR 0001](../docs/adr/0001-expo-und-apk.md)
+
 ### Eine Lint-Warnung versteckte einen Fehler (18.12.2026)
 - **Unklar:** warum ältere Safari-Versionen beim Vorlesen still blieben, obwohl es einen Rückfall auf die Gerätestimme gab.
 - **Jetzt bekannt:** Beim Umbau auf die Wort-Sammeldatei (#59) fiel der Aufruf `canPlayRecordings()` in `playAsset` weg. ESLint meldete den nun ungenutzten Import nur als Warnung, und Warnungen ließen `npm run check` grün. (Belegt, `git log -S"canPlayRecordings()" -- src/lib/speech.ts`)
