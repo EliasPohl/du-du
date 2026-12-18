@@ -7,7 +7,7 @@ import { maxContentWidth, useTheme } from './theme';
 import { themeIcon } from './theme-icons';
 
 /** Blatt von unten mit Kopf (Titel, Untertitel, Schließen) und scrollbarem Inhalt. */
-function Sheet({ title, subtitle, onClose, onBack, children }: {
+export function Sheet({ title, subtitle, onClose, onBack, children }: {
   title: string; subtitle?: string; onClose: () => void; onBack?: () => void; children: ReactNode;
 }) {
   const { c } = useTheme();

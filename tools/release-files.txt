@@ -10,6 +10,7 @@ src/lib/days.ts
 src/lib/feedback.ts
 src/lib/kv.ts
 src/lib/kv.web.ts
+src/lib/letters.ts
 src/lib/order.ts
 src/lib/progress.ts
 src/lib/reminder.ts

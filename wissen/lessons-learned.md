@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Springen in langen Listen trifft nicht ohne feste Zeilenhöhe (18.12.2026)
+- **Unklar:** ob `SectionList.scrollToLocation` in der Wortliste (bis 1.100 Zeilen) zu einem Buchstaben springen kann.
+- **Jetzt bekannt:** Ohne `getItemLayout` kennt die Liste nur gemessene Zeilen. Ein Sprung weit nach unten scheitert (`onScrollToIndexFailed`), und die Liste misst danach nur etwa 10 bis 40 Zeilen je Schritt dazu; grob hinscrollen und erneut versuchen landete im Web-Test bei F oder S statt X. (Belegt, Playwright-Lauf mit Protokoll von `highestMeasuredFrameIndex`)
+- **Worauf achten:** Für „springen“ entweder feste Zeilenhöhen oder, wie jetzt, nach Buchstabe filtern. Bei Tests mit beiden Tabs im Speicher eindeutige testIDs je Tab (`write-jump-open`), sonst klickt Playwright den unsichtbaren Knopf.
+- Verweis: `src/ui/letter-jump.tsx`, Issue #101
+
 ### Entwickler-Verifizierung: 20 Geräte, nicht 50 (18.12.2026)
 - **Unklar:** was ab 2027 für APKs außerhalb des Play Stores gilt.
 - **Jetzt bekannt:** Seit 30.09.2026 brauchen Apps auf zertifizierten Geräten in Brasilien, Indonesien, Singapur und Thailand einen verifizierten Entwickler, 2027 weltweit. Das kostenlose Konto für Hobby-Entwickler (nur E-Mail, kein Ausweis) erlaubt bis zu 20 Geräte; frühere Notizen nannten 50. (Belegt, [Android Developers Blog](https://developer.android.com/blog/posts/android-developer-verification-rolling-out-to-all-developers-on-play-console-and-android-developer-console))

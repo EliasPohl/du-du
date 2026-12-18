@@ -6,6 +6,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 ## Unveröffentlicht
 
 ### Neu
+- **Lange Wortlisten nach Buchstaben:** In „Wörter“ und „Schreiben“ sind die Listen jetzt nach dem Anfangsbuchstaben im Pinyin gegliedert (A, B, C …). Der runde Knopf „A–Z“ unten rechts zeigt nur die Wörter eines Buchstabens, am Ende geht es mit „Weiter mit …“ zum nächsten; ein Pfeil führt zurück nach oben. „Mehr zeigen“, das die Liste immer länger machte, gibt es nicht mehr, und „Deine Wörter“ lässt sich auf- und wieder zuklappen.
 - **Tägliche Erinnerung:** Unter „Ich“ lässt sich eine Erinnerung einschalten, um 8, 12, 18 oder 20 Uhr. Höchstens eine am Tag, und keine, wenn du an dem Tag schon gelernt hast. Alles bleibt auf dem Handy. Braucht die neue APK.
 - **Freundliche Fehlerseite:** Hakt ein Bildschirm, erscheint statt eines leeren Bildschirms eine Seite mit „Neu starten“, die zur Startseite zurückführt. Der Fortschritt bleibt erhalten, und „Fehler weitergeben“ schickt den Fehler auf Wunsch per Nachricht.
 - **Bildschirm bleibt an beim Vorlesen:** Solange eine Geschichte vorgelesen wird oder das Mikrofon zuhört, geht der Bildschirm nicht mehr aus. Danach gilt wieder die normale Zeit des Handys.

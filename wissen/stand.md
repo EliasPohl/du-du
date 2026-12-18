@@ -5,7 +5,7 @@ sicherheit: belegt
 
 # Stand
 
-**Stand 18.12.2026, 17:30 Uhr** (Belegt, geprüft mit `npm run check` und `npm run e2e`)
+**Stand 18.12.2026, 19:30 Uhr** (Belegt, geprüft mit `npm run check` und `npm run e2e`)
 
 ## Fertig
 - Alle Bildschirme: Einstieg mit HSK-Stufe, Lesen (Pinyin in drei Stufen, Vorlesen langsam und normal, Wortkarte),
@@ -17,7 +17,7 @@ sicherheit: belegt
 - Größe: APK vorher 112 MB, jetzt 51,0 MB (Build 43dca45a, 16.12., mit Strichfolge und HSK 5); nur ARM-Bibliotheken, gepackt (ADR 0001). Messen: Workflow „APK-Größe messen“. Seit #51 nur noch normale Aufnahmen (langsam = Abspieltempo), jeder neue Text kostet etwa 0,15 MB Audio für beide Stimmen.
 - Strichfolge für alle 1.812 Zeichen der App im Wort-Fenster (Lektion und Wortliste), offline. (ADR 0006)
 - Web-Vorschau für iPhone-Tester auf GitHub Pages (https://eliaspohl.github.io/du-du/, Workflow „Web-Vorschau“) mit Feedback-Bildschirm (Text, Diktat, Teilen oder GitHub-Issue), auch unter „Ich“.
-- Wortlisten in „Wörter“ und „Schreiben“ alphabetisch nach Pinyin (Feedback #95, `src/lib/order.ts`).
+- Wortlisten in „Wörter“ und „Schreiben“ alphabetisch nach Pinyin (Feedback #95, `src/lib/order.ts`), gegliedert nach Anfangsbuchstabe mit „A–Z“-Knopf (zeigt einen Buchstaben, „Weiter mit …“) und „Nach oben“; kein „Mehr zeigen“ mehr (#101, `src/ui/letter-jump.tsx`).
 - Wortliste: Übersicht mit „Dein Stand“ (sicher, am Lernen, offen, antippbar als Filter) und Themen-Kacheln mit Fortschritt. Unter „Ich“ (früher „Stand“) Wortschatz je HSK-Stufe und Verlauf der letzten Tage.
 - Wischen zwischen den vier Tabs Lesen, Wörter, Schreiben, Ich (Android und Web auf Touch-Geräten), dezente Rückmeldung beim Drücken (ADR 0007).
 - Zeichen schreiben: eigene Übung, Strich für Strich mit Stift oder Finger, Prüfung pro Strich offline (ADR 0008).
@@ -31,8 +31,8 @@ sicherheit: belegt
 - Neue Oberfläche nach `wissen/gestaltung.md`: Symbole, Figtree, 48-dp-Knöpfe, Zurück-Knopf, Leerzustände, Dunkelmodus.
 - Eigener Charakter: Schriftzeichen in Noto Serif SC, Siegelbuch auf der Startseite, Stempel beim Abschluss.
 - Ruhige Oberfläche nach Material 3: Flächen statt Ränder, flache Knöpfe, gleitende Auswahl, Werkzeugzeile in der Lektion.
-- Prüfungen: Lint, Typen, 64 Unit-Tests mit Mindestabdeckung, Inhaltsprüfung, Wissensprüfung, Android-Bundle,
-  40 Playwright-Tests; Lint ohne Warnungen (`--max-warnings 0`). GitHub Actions, Pre-Push-Hook.
+- Prüfungen: Lint, Typen, 125 Unit-Tests mit Mindestabdeckung, Inhaltsprüfung, Wissensprüfung, Android-Bundle,
+  41 Playwright-Tests; Lint ohne Warnungen (`--max-warnings 0`). GitHub Actions, Pre-Push-Hook.
 
 ## Nächste Schritte
 1. Neue APK (pager-view und expo-notifications sind nativ): auf echtem Handy prüfen: Erinnerung (Erlaubnis, kommt sie zur Uhrzeit, nach Neustart), Wischen, Wort-Sammeldatei (Springen), „langsam“ per Tempo, Strichfolge.

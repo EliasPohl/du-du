@@ -448,3 +448,35 @@ test('Schreiben: Wort suchen (auch mit Tippfehler) und nach Thema wählen', asyn
   await expect(page.getByTestId('write-pad')).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('Lange Listen: Abschnitte nach Buchstaben, Buchstabe wählen, weiter, nach oben', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.setViewportSize({ width: 412, height: 860 });
+  await onboard(page);
+  // Wörter: „Alle Wörter“ ist nach Anfangsbuchstaben gegliedert.
+  await page.goto('/words');
+  await page.getByRole('button', { name: /^Alle Wörter, \d+ Wörter/ }).click();
+  await expect(page.getByText('A', { exact: true }).first()).toBeVisible();
+  await page.getByTestId('jump-open').click();
+  await expect(page.getByText('Buchstabe wählen', { exact: true })).toBeVisible();
+  await page.screenshot({ path: 'e2e/screens/buchstabe-blatt.png' });
+  await page.getByRole('button', { name: /^X, \d+ Wörter/ }).click();
+  // Nur noch X-Wörter (z. B. 谢谢 xièxie), kein A-Wort mehr; am Ende „Weiter mit Y“.
+  await expect(page.getByTestId('letter-clear')).toBeVisible();
+  await expect(page.getByRole('button', { name: /^谢谢, / })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^爱, ài/ })).toHaveCount(0);
+  await page.screenshot({ path: 'e2e/screens/buchstabe-woerter.png' });
+  await page.getByTestId('letter-next').click();
+  await expect(page.getByText('Buchstabe Y')).toBeVisible();
+  await page.getByTestId('letter-clear').click();
+  await expect(page.getByRole('button', { name: /^爱, ài/ })).toBeVisible();
+
+  // Schreiben: kein „Mehr zeigen“ mehr, Buchstabe wählen auch hier.
+  await page.getByRole('tab', { name: 'Schreiben' }).click();
+  await expect(page.getByRole('button', { name: 'Mehr zeigen' })).toHaveCount(0);
+  await page.getByTestId('write-jump-open').click();
+  await page.getByRole('button', { name: /^Z, \d+ Wörter/ }).locator('visible=true').click();
+  await expect(page.getByRole('button', { name: /^字, zì/ })).toBeVisible();
+  await page.screenshot({ path: 'e2e/screens/buchstabe-schreiben.png' });
+  expect(errors).toEqual([]);
+});

@@ -1,8 +1,9 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BackHandler, FlatList, Text, TextInput, View } from 'react-native';
+import { BackHandler, SectionList, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LEVELS, meaningOf, THEMES, themeById, WORDS, WORDS_ABC } from '@/lib/data';
+import { groupByLetter, type LetterSection } from '@/lib/letters';
 import { tally, tallyByTheme, type Tally } from '@/lib/progress';
 import { searchWords } from '@/lib/search';
 import { speakWord } from '@/lib/speech';
@@ -11,6 +12,7 @@ import { actions, useApp } from '@/lib/store';
 import { Button, Chip, EmptyState, Icon, IconButton, PressableScale, Row, Segmented, T, type IconName } from '@/ui/kit';
 import { font, useTheme, zh } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
+import { JUMP_FROM, LetterBar, LetterJump, useLetterJump } from '@/ui/letter-jump';
 import { TallyBar, TallyLegend, tallyText, type StatusFilter } from '@/ui/progress';
 import { WordSheet } from '@/ui/word-sheet';
 import type { TextToken, Word } from '@/lib/types';
@@ -57,8 +59,8 @@ export default function Words() {
   const q = query.trim().toLowerCase();
   const listMode = level === 'mine' || !!q || !!theme || browseAll || status !== 'all';
   // Beim Wechsel zwischen Übersicht und Liste oben anfangen, sonst steht man mitten in der neuen Liste.
-  const listRef = useRef<FlatList<Word>>(null);
-  useEffect(() => { listRef.current?.scrollToOffset({ offset: 0, animated: false }); }, [listMode, theme, browseAll, level]);
+  const listRef = useRef<SectionList<Word, LetterSection<Word>>>(null);
+  useEffect(() => { listRef.current?.getScrollResponder()?.scrollTo({ y: 0, animated: false }); }, [listMode, theme, browseAll, level]);
 
   // Stufe wechseln: Thema behalten, wenn es auf der neuen Stufe Wörter hat, sonst zur Übersicht.
   // „Meine“ hat keine Themen-Übersicht, darum dort Thema und „Alle Wörter“ zurücksetzen.
@@ -95,6 +97,12 @@ export default function Words() {
     const byStatus = status === 'all' ? scope : scope.filter((w) => STATUS_OF[wordStatus(cards[w.hanzi])] === status);
     return q ? searchWords(byStatus, query) : byStatus;
   }, [listMode, scope, status, q, query, cards]);
+
+  // Abschnitte nach Anfangsbuchstabe (wie im Adressbuch), mit Springen über „A–Z“ (Feedback 18.12.).
+  // Suchtreffer stehen nach Treffergüte, darum dort ohne Abschnitte.
+  const sections = useMemo<LetterSection<Word>[]>(() => (q ? (list.length ? [{ letter: '', data: list }] : []) : groupByLetter(list)), [list, q]);
+  const jump = useLetterJump(listRef, sections, `${level}|${theme}|${browseAll}|${status}|${q}`);
+  const canJump = listMode && !q && list.length >= JUMP_FROM && sections.length > 1;
 
   const levelName = level === 'mine' ? 'Meine Wörter' : `HSK ${level}`;
   const scopeName = level === 'mine' ? 'Meine Wörter' : theme ? themeById(theme)?.label ?? '' : `Alle Wörter HSK ${level}`;
@@ -155,20 +163,36 @@ export default function Words() {
       )}
       {!q && <TallyBar t={scopeTally} height={8} />}
       {!q && <TallyLegend t={scopeTally} value={status} onChange={setStatus} />}
-      <T variant="small" color={c.soft}>{list.length} Wörter</T>
+      {jump.letter
+        ? <LetterBar letter={jump.letter} count={jump.shown[0]?.data.length ?? 0} onClear={() => jump.pick(null)} />
+        : <T variant="small" color={c.soft}>{list.length} Wörter</T>}
     </View>
   );
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['top', 'left', 'right']}>
-      <FlatList
+      <SectionList
         ref={listRef}
-        data={list}
+        sections={jump.shown}
         keyExtractor={(w) => w.hanzi + w.pinyin}
         initialNumToRender={20}
+        stickySectionHeadersEnabled
+        {...jump.list}
+        ListFooterComponent={jump.letter ? (
+          <View style={{ paddingTop: 16 }}>
+            {jump.next
+              ? <Button title={`Weiter mit ${jump.next}`} kind="secondary" testID="letter-next" onPress={() => jump.pick(jump.next ?? null)} />
+              : <Button title="Alle Buchstaben" kind="secondary" onPress={() => jump.pick(null)} />}
+          </View>
+        ) : undefined}
+        renderSectionHeader={({ section }) => (section.letter ? (
+          <View style={{ backgroundColor: c.paper, paddingTop: 14, paddingBottom: 4, borderBottomWidth: 1, borderBottomColor: c.line }}>
+            <T variant="heading" color={c.red}>{section.letter}</T>
+          </View>
+        ) : null)}
         keyboardShouldPersistTaps="handled"
         ListHeaderComponent={<View style={{ gap: 4 }}>{top}{listMode ? listHead : overview}</View>}
-        contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 24, flexGrow: 1 }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: canJump ? 96 : 24, flexGrow: 1 }}
         ListEmptyComponent={!listMode ? undefined : level === 'mine' && !query
           ? <EmptyState icon="star-outline" title="Noch keine eigenen Wörter" text="Tippe auf den Stern bei einem Wort. Es landet dann in „Meine“ und in der Wiederholung. Nach jedem Siegel kommen die neuen Wörter der Geschichte dazu." />
           : status !== 'all' && !query
@@ -196,6 +220,7 @@ export default function Words() {
           );
         }}
       />
+      {canJump && <LetterJump letters={jump.letters} current={jump.letter} onPick={jump.pick} showTop={jump.showTop} onTop={jump.onTop} />}
       <WordSheet token={sheet} onClose={() => setSheet(null)} />
     </SafeAreaView>
   );
