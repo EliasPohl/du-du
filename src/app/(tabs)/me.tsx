@@ -6,11 +6,13 @@ import { useMemo, useState } from 'react';
 import { Switch, Text, View } from 'react-native';
 import { LEVELS, levelsWithTexts, lookupWord, WORDS } from '@/lib/data';
 import { dayLabel, recentDays, tally } from '@/lib/progress';
+import { REMINDER_HOURS, reminderLabel } from '@/lib/reminder';
 import { currentStreak } from '@/lib/days';
 import { wordStatus } from '@/lib/srs';
 import { actions, useApp, type PinyinMode } from '@/lib/store';
 import { Button, Card, Icon, ListItem, PressableScale, Row, Screen, Section, Segmented, T, type IconName } from '@/ui/kit';
 import { TallyBar, TallyLegend, tallyText } from '@/ui/progress';
+import { askReminderPermission, openNotificationSettings, reminderSupported } from '@/ui/reminder';
 import { useTheme, zh } from '@/ui/theme';
 import { WordSheet } from '@/ui/word-sheet';
 import type { TextToken } from '@/lib/types';
@@ -19,6 +21,7 @@ const PINYIN: { value: PinyinMode; label: string }[] = [{ value: 'all', label: '
 const SIZES = [{ value: 1, label: 'Normal' }, { value: 1.2, label: 'Groß' }, { value: 1.4, label: 'Sehr groß' }];
 const SPEEDS = [{ value: 0.5, label: 'Sehr' }, { value: 0.7, label: 'Mittel' }, { value: 0.85, label: 'Etwas' }];
 const GOALS = [5, 10, 15, 20].map((g) => ({ value: g, label: `${g} Min.` }));
+const HOURS = REMINDER_HOURS.map((h) => ({ value: h as number, label: `${h} Uhr` }));
 
 /**
  * Kennzahl unter „Ich“. Bei 0 steht statt der Zahl ein kurzer Satz, der Lust macht (gestaltung.md, Grundsatz 5:
@@ -121,6 +124,36 @@ function Setting({ title, hint, children }: { title: string; hint?: string; chil
   );
 }
 
+/** Tägliche Erinnerung: Schalter, darunter die Uhrzeit. Erlaubnis wird erst beim Einschalten erfragt. */
+function Reminder() {
+  const { c } = useTheme();
+  const s = useApp((x) => x.settings);
+  const [denied, setDenied] = useState(false);
+  if (!reminderSupported) return null;
+  const toggle = async (on: boolean) => {
+    if (!on) { actions.updateSettings({ reminder: false }); return; }
+    const ok = await askReminderPermission().catch(() => false);
+    setDenied(!ok);
+    if (ok) actions.updateSettings({ reminder: true });
+  };
+  return (
+    <>
+      <ListItem icon="bell-outline" iconBg={c.goldBg} iconColor={c.gold} title="Tägliche Erinnerung" subtitle={reminderLabel(s.reminder, s.reminderHour)}
+        right={<Switch value={s.reminder} onValueChange={(v) => { void toggle(v); }}
+          trackColor={{ true: c.red, false: c.line }} thumbColor="#ffffff" accessibilityLabel="Tägliche Erinnerung" />} />
+      {denied && (
+        <ListItem icon="bell-off-outline" title="Benachrichtigungen sind aus" subtitle="In den Einstellungen des Handys für Dúdu erlauben"
+          onPress={openNotificationSettings} />
+      )}
+      {s.reminder && (
+        <Setting title="Uhrzeit" hint="Hast du an dem Tag schon gelernt, bleibt Dúdu still.">
+          <Segmented options={HOURS} value={s.reminderHour} onChange={(h) => actions.updateSettings({ reminderHour: h })} />
+        </Setting>
+      )}
+    </>
+  );
+}
+
 export default function Me() {
   const { c } = useTheme();
   const s = useApp((x) => x.settings);
@@ -152,6 +185,7 @@ export default function Me() {
         <Setting title="Tagesziel">
           <Segmented options={GOALS} value={s.dailyGoalMin} onChange={(g) => actions.updateSettings({ dailyGoalMin: g })} />
         </Setting>
+        <Reminder />
       </Section>
 
       <Section title="Lesen und Hören">

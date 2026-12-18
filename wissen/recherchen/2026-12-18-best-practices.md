@@ -44,6 +44,13 @@ Kennzeichnung je Aussage: **Belegt** (Quelle verlinkt oder im Code nachgesehen),
    `assets/data/abc.json` aus `tools/build-order.mjs`, ein Test prüft, dass die Datei zur Wortliste passt. Entspricht
    der eigenen Regel „Daten vorab gebaut statt zur Laufzeit berechnet“ (Technik-Leitlinie).
 
+## Nachtrag: Nr. 1 gebaut
+
+Elias hat am 18.12. per Karte „Ja, mit der nächsten APK“ gewählt. Umsetzung: `src/lib/reminder.ts` (Logik mit Tests),
+`src/ui/reminder.ts` (Benachrichtigungen, im Web ausgeblendet), Schalter und Uhrzeit unter „Ich“. Einzelne Termine für
+die nächsten 7 Tage statt `DAILY`, damit nach dem Lernen am selben Tag keine kommt und nach einer Woche ohne
+App-Start Ruhe ist. Bild: `/mnt/project-files/vorschau/erinnerung-aus-an-dunkel.jpg`.
+
 ## Vorschläge, nach Nutzen geordnet
 
 | Nr. | Bereich | Vorschlag | Quelle | Braucht |

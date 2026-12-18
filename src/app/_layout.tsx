@@ -9,6 +9,7 @@ import { getState } from '@/lib/store';
 import { ErrorScreen } from '@/ui/error-screen';
 import { FeedbackTab } from '@/ui/feedback-tab';
 import { IconButton } from '@/ui/kit';
+import { useReminderSync } from '@/ui/reminder';
 import { font, maxContentWidth, useTheme } from '@/ui/theme';
 
 /** Großer Zurück-Knopf (48 dp); ohne Verlauf geht es zur Startseite. */
@@ -34,6 +35,7 @@ export default function RootLayout() {
   });
 
   useEffect(() => { prepareVoice(); }, []);
+  useReminderSync();
   useEffect(() => {
     if (!loaded) return;
     if (getState().settings.level == null) router.replace('/onboarding');

@@ -12,6 +12,7 @@ src/lib/kv.ts
 src/lib/kv.web.ts
 src/lib/order.ts
 src/lib/progress.ts
+src/lib/reminder.ts
 src/lib/scoring.ts
 src/lib/search.ts
 src/lib/speech.ts
