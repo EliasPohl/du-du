@@ -4,7 +4,7 @@
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Text, TextInput, View } from 'react-native';
-import { LEVELS, meaningOf, THEMES, themeById, WORDS } from '@/lib/data';
+import { LEVELS, meaningOf, THEMES, themeById, WORDS, WORDS_ABC } from '@/lib/data';
 import { searchWords } from '@/lib/search';
 import { useApp } from '@/lib/store';
 import { Button, EmptyState, Icon, IconButton, ListItem, PressableScale, Row, Screen, Segmented, T } from '@/ui/kit';
@@ -46,8 +46,9 @@ export default function Schreiben() {
   const [themeSheet, setThemeSheet] = useState(false);
   const [query, setQuery] = useState('');
 
-  const mine = useMemo(() => WORDS.filter((w) => cards[w.hanzi]), [cards]);
-  const levelWords = useMemo(() => WORDS.filter((w) => w.level === level), [level]);
+  // Listen alphabetisch nach Pinyin; die Suche ordnet nach Treffergüte.
+  const mine = useMemo(() => WORDS_ABC.filter((w) => cards[w.hanzi]), [cards]);
+  const levelWords = useMemo(() => WORDS_ABC.filter((w) => w.level === level), [level]);
   // Suche gilt für alle Stufen (man weiß oft nicht, auf welcher ein Wort steht), sonst Stufe und Thema.
   const shownWords = useMemo(
     () => (query.trim() ? searchWords(WORDS, query) : theme ? levelWords.filter((w) => w.themes.includes(theme)) : levelWords),

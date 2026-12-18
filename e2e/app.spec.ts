@@ -155,6 +155,9 @@ test('Wortliste: Stufe folgt der Einstellung, Themen als Kacheln mit Stand', asy
   await page.getByRole('button', { name: 'Zurück zur Übersicht' }).click();
   await page.getByRole('button', { name: /^Alle Wörter, 953 Wörter/ }).click();
   await expect(page.getByText(/^953 Wörter/)).toBeVisible();
+  // Alphabetisch nach Pinyin (Feedback #95): 爱心 ài xīn vor 安排 ān pái vor 按 àn.
+  const order = await page.getByRole('button', { name: /^(爱心|安排|按), / }).evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')?.split(',')[0]));
+  expect(order).toEqual(['爱心', '安排', '按']);
   // Filter „offen“: am Anfang ist alles offen.
   await page.getByRole('radio', { name: /^953 offen/ }).click();
   await expect(page.getByText(/^953 Wörter/)).toBeVisible();

@@ -2,7 +2,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BackHandler, FlatList, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { LEVELS, meaningOf, THEMES, themeById, WORDS } from '@/lib/data';
+import { LEVELS, meaningOf, THEMES, themeById, WORDS, WORDS_ABC } from '@/lib/data';
 import { tally, tallyByTheme, type Tally } from '@/lib/progress';
 import { searchWords } from '@/lib/search';
 import { speakWord } from '@/lib/speech';
@@ -79,8 +79,9 @@ export default function Words() {
     return () => sub.remove();
   }, [listMode, backToOverview]));
 
+  // Alphabetisch nach Pinyin (Feedback #95). Die Suche ordnet danach nach Treffergüte.
   const levelWords = useMemo(
-    () => WORDS.filter((w) => (level === 'mine' ? !!cards[w.hanzi] : w.level === level)),
+    () => WORDS_ABC.filter((w) => (level === 'mine' ? !!cards[w.hanzi] : w.level === level)),
     [level, cards],
   );
   const levelTally = useMemo(() => tally(levelWords, cards), [levelWords, cards]);

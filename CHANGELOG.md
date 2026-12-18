@@ -35,6 +35,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Icon und Startbildschirm:** rotes Siegel mit 读. (ADR 0004)
 
 ### Geändert
+- **Wörter alphabetisch:** In „Wörter“ und „Schreiben“ stehen die Wörter jetzt nach Pinyin sortiert wie im Wörterbuch (erst die Silbe, dann der Ton), statt nach Häufigkeit. Die Suche zeigt weiter die besten Treffer zuerst.
 - **Übersetzung je Satz per Symbol:** In der Lektion klappt ein kleines Übersetzen-Symbol neben dem Lautsprecher die deutsche Übersetzung direkt unter dem Satz auf und wieder zu. Die Zeile „Übersetzung zeigen“ unter jedem Satz fällt weg, der Text wirkt ruhiger.
 - **Keine Nullen unter „Ich“:** Am Anfang steht statt „0 Tage in Folge, 0 Siegel, 0 Wörter sicher“ ein kurzer, ermutigender Satz. Die Zahlen erscheinen, sobald es etwas zu zählen gibt.
 - **Tab „Ich“ statt „Stand“:** Fortschritt und Einstellungen heißen jetzt „Ich“ (passend zum Zeichen 我).
