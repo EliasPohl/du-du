@@ -6,6 +6,8 @@
   "wordBitrate": "12k",
   "speed": "1.0",
   "wordSpeed": "0.85",
+  "slowTempo": 0.7,
+  "slowBitrate": "12k",
   "voices": [
     { "id": "f", "label": "Frau", "sid": 57 },
     { "id": "m", "label": "Mann", "sid": 60 }

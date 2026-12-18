@@ -5,6 +5,7 @@ Aufruf (aus dem Repo-Ordner):
   python3 tools/audio/make-audio.py            # nur Neues oder Geändertes
   python3 tools/audio/make-audio.py --verify   # zusätzlich per Spracherkennung gegenprüfen
   python3 tools/audio/make-timing.py           # danach: Zeitmarken fürs Mitlesen
+  python3 tools/audio/make-slow.py             # danach: vorab gedehnte Dateien für „Langsam“
   python3 tools/audio/make-audio.py --verify --only h5-   # nur neue Texte gegenprüfen
 
 Ergebnis: assets/audio/<stimme>/**.ogg (Opus), assets/audio/<stimme>/manifest.json und src/lib/audio-index.ts.

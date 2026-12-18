@@ -2,6 +2,8 @@
 # Neue Produktdateien hier bewusst eintragen. Tests, Werkzeuge und Wissen bleiben auf develop.
 src/app/
 src/lib/audio-index.ts
+src/lib/audio-slow.ts
+src/lib/audio-slow-ms.ts
 src/lib/audio-timing.ts
 src/lib/can-play.ts
 src/lib/can-play.web.ts
