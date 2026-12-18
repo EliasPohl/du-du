@@ -261,9 +261,15 @@ test('Vorlesen nutzt die mitgelieferte Aufnahme', async ({ page }) => {
   const errors = watchErrors(page);
   await onboard(page);
   await page.goto('/lesson/h1-wang-jia');
-  const audio = page.waitForRequest((r) => /\.ogg(\?|$)/.test(r.url()));
+  // Standard „Langsam“: die vorab gedehnte Datei des ganzen Texts (ADR 0005, Nachtrag 18.12.).
+  const slow = page.waitForRequest((r) => /\.ogg(\?|$)/.test(r.url()));
   await page.getByRole('button', { name: 'Satz 1 anhören' }).click();
-  expect((await audio).url()).toMatch(/audio\/f\/.*h1-wang-jia-0/);
+  expect((await slow).url()).toMatch(/audio\/f\/l\/h1-wang-jia\./);
+  // Langsam aus: die normale Satzaufnahme.
+  await page.getByRole('checkbox', { name: 'Langsam' }).click();
+  const normal = page.waitForRequest((r) => /\.ogg(\?|$)/.test(r.url()));
+  await page.getByRole('button', { name: 'Satz 1 anhören' }).click();
+  expect((await normal).url()).toMatch(/audio\/f\/.*h1-wang-jia-0/);
   expect(errors).toEqual([]);
 });
 

@@ -3,8 +3,10 @@ import * as Speech from 'expo-speech';
 
 import { SENTENCE_AUDIO, type VoiceId, WORD_GAP_MS, WORD_KEYS, WORD_MS, WORD_SPRITE } from './audio-index';
 import { canPlayRecordings } from './can-play';
+import { SLOW_AUDIO } from './audio-slow';
+import { SLOW_GAP_MS, SLOW_MS, SLOW_TEMPO } from './audio-slow-ms';
 import { SENTENCE_TIMING } from './audio-timing';
-import { parseTiming, slowPlaybackRate, wordAt } from './timing';
+import { parseTiming, slowFileRate, slowPlaybackRate, slowRange, wordAt } from './timing';
 import { getState } from './store';
 
 const LANG = 'zh-CN';
@@ -79,7 +81,7 @@ function playAsset(
         if (!inRange && ms >= range[0] - 100 && ms < range[1]) inRange = true;
         if (inRange && s.playing && ms >= range[1]) { p.pause(); finish(); return; }
       }
-      if (!s.didJustFinish) { if (s.playing) onTime?.(s.currentTime); return; }
+      if (!s.didJustFinish) { if (s.playing && inRange) onTime?.(s.currentTime); return; }
       finish();
     });
     p.shouldCorrectPitch = true;
@@ -107,12 +109,21 @@ export function speakSentence(
   // Zeitmarken sind Positionen in der Datei, sie gelten bei jedem Abspieltempo.
   const starts = timing ? parseTiming(timing) : [];
   let last: number | null = null;
-  const onTime = opts.onWord && starts.length ? (sec: number) => {
-    const w = wordAt(starts, sec * 1000);
+  // `toNormal` rechnet die Abspielposition in eine Position der normalen Aufnahme um (dort gelten die Zeitmarken).
+  const onTimeFor = (toNormal: (ms: number) => number) => opts.onWord && starts.length ? (sec: number) => {
+    const w = wordAt(starts, toNormal(sec * 1000));
     if (w !== last) { last = w; wordCb?.(w); }
   } : undefined;
   const done = () => { wordCb?.(null); wordCb = undefined; opts.onDone?.(); };
-  if (a && playAsset(a, opts.slow ? slowPlaybackRate(slowRate) : 1, done, onTime)) {
+  // Langsam: vorab sauber gedehnte Datei des Texts, dort nur den Bereich des Satzes (ADR 0005, Nachtrag 18.12.).
+  const slowSrc = opts.slow ? SLOW_AUDIO[voice]?.[textId] : undefined;
+  const range = slowSrc ? slowRange(SLOW_MS[voice]?.[textId] ?? '', index, SLOW_GAP_MS) : undefined;
+  if (slowSrc && range && playAsset(slowSrc, slowFileRate(slowRate, SLOW_TEMPO), done,
+    onTimeFor((ms) => (ms - range[0]) * SLOW_TEMPO), range)) {
+    wordCb = opts.onWord;
+    return;
+  }
+  if (a && playAsset(a, opts.slow ? slowPlaybackRate(slowRate) : 1, done, onTimeFor((ms) => ms))) {
     wordCb = opts.onWord;
     return;
   }

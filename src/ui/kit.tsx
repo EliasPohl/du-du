@@ -96,18 +96,19 @@ export function Hz({ children, size = 28, bold, color, center, style, lines }: {
 }
 
 /** Knopf: flach, ohne Rand. primary = rot (eine Hauptaktion je Bildschirm), secondary = ruhige Fläche. */
-export function Button({ title, onPress, kind = 'primary', icon, disabled, style, testID }: {
+export function Button({ title, onPress, kind = 'primary', icon, iconOnly, disabled, style, testID }: {
   title: string; onPress: () => void; kind?: 'primary' | 'secondary' | 'light'; icon?: IconName;
-  disabled?: boolean; style?: StyleProp<ViewStyle>; testID?: string;
+  /** Nur das Symbol zeigen, `title` bleibt Name für Screenreader und Tests. Für Knöpfe mit wechselnder Beschriftung. */
+  iconOnly?: boolean; disabled?: boolean; style?: StyleProp<ViewStyle>; testID?: string;
 }) {
   const { c } = useTheme();
   const bg = kind === 'primary' ? c.red : kind === 'light' ? c.raised : c.card;
   const fg = kind === 'primary' ? c.onRed : kind === 'light' ? c.red : c.ink;
   return (
     <PressableScale onPress={onPress} disabled={disabled} label={title} testID={testID}
-      style={[styles.btn, { backgroundColor: bg, opacity: disabled ? 0.4 : 1 }, style]}>
-      {icon && <Icon name={icon} size={22} color={fg} />}
-      <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={{ color: fg, fontSize: 18, fontFamily: font[700], flexShrink: 1, letterSpacing: -0.1 }}>{title}</Text>
+      style={[styles.btn, iconOnly && styles.btnIcon, { backgroundColor: bg, opacity: disabled ? 0.4 : 1 }, style]}>
+      {icon && <Icon name={icon} size={iconOnly ? 28 : 22} color={fg} />}
+      {!iconOnly && <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={{ color: fg, fontSize: 18, fontFamily: font[700], flexShrink: 1, letterSpacing: -0.1 }}>{title}</Text>}
     </PressableScale>
   );
 }
@@ -325,4 +326,5 @@ export function Row({ children, gap = 12, style }: { children: ReactNode; gap?: 
 const styles = StyleSheet.create({
   btn: { minHeight: 56, borderRadius: radius.m, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,
     paddingHorizontal: 18 },
+  btnIcon: { width: 72, paddingHorizontal: 0 },
 });
