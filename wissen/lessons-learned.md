@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Erinnerung: „kommt nicht“ heißt oft „noch nicht fällig“ (18.12.2026)
+- **Unklar:** warum Elias nach Installation der APK keine Erinnerung bekam.
+- **Jetzt bekannt:** Die Uhrzeiten sind 8, 12, 18 und 20 Uhr; wer abends einschaltet, bekommt die erste erst am nächsten Tag. Ohne sofortige Rückmeldung wirkt das kaputt. expo-notifications plant ohne `SCHEDULE_EXACT_ALARM` mit `setAndAllowWhileIdle` (ungenau, aber zuverlässig, auch nach Neustart). Eine Nachricht auf einen nicht angelegten Android-Kanal wird still verworfen. (Belegt, `node_modules/expo-notifications/android/.../ExpoSchedulingDelegate.kt`)
+- **Worauf achten:** Beim Einschalten sofort eine Bestätigung zeigen; Kanal vor jeder Planung anlegen. Samsung-Akku-Optimierung kann verzögern (Allgemein).
+- Verweis: `src/ui/reminder.ts`
+
 ### Für Papa schlicht statt clever (18.12.2026)
 - **Unklar:** wie man lange Wortlisten übersichtlich macht.
 - **Jetzt bekannt:** Eine A–Z-Gliederung mit Buchstaben-Blatt fand Elias unverständlich, Knöpfe „Mehr/Weniger zeigen“ zu umständlich. Gewählt wurde, was jeder aus großen Apps kennt: einfach scrollen, es lädt nach, Pfeil oder Tab-Antippen nach oben. (Belegt, Feedback Elias im Projekt-Thread 18.12.)
