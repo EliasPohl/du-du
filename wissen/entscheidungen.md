@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-15
+stand: 2026-12-18
 sicherheit: belegt
 ---
 
@@ -9,6 +9,7 @@ Neueste oben. Format: Datum · Entscheidung · Warum · Status · Verweis.
 
 | Datum | Entscheidung | Warum | Status | Verweis |
 |---|---|---|---|---|
+| 18.12.2026 | Bildschirm beim Vorlesen und Zuhören anhalten mit `expo-keep-awake` (direkte Abhängigkeit, war schon Teil von `expo`) | Du Chinese und Musik-Apps tun es; Fingerabdruck der APK bleibt gleich (geprüft mit `@expo/fingerprint`), kommt also per Update; keine Berechtigung nötig | angenommen | Issue #93, `src/ui/keep-awake.ts` |
 | 16.12.2026 | Web-Vorschau auf GitHub Pages (PWA) für iPhone-Tester; Feedback nur per Teilen oder vorausgefülltem Issue-Link, kein Server, kein Schlüssel | kostenlos, ohne Apple-Konto; keine Geheimnisse im Client, nichts geht ohne Antippen raus | angenommen | Issue #44, `tools/web-pages.mjs` |
 | 15.12.2026 | Release nach `main` als Release-Commit aus Positivliste, nicht per Merge | `main` enthält nur das Produkt | angenommen | [AGENTS.md](../AGENTS.md#git-und-pull-requests) |
 | 15.12.2026 | Repo öffentlich unter EliasPohl/du-du, MIT | Open Source gewünscht, Actions kostenlos | angenommen | [README](../README.md) |

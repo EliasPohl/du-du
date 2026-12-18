@@ -11,6 +11,7 @@ import { isWord, type Sentence, type TextToken } from '@/lib/types';
 import { Button, Hz, Icon, IconButton, Row, T, tap, ToggleBar } from '@/ui/kit';
 import { font, radius, useTheme, zh } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
+import { useKeepAwakeWhile } from '@/ui/keep-awake';
 import { WordSheet } from '@/ui/word-sheet';
 
 const sentenceText = (s: Sentence) => s.words.map((w) => w.w).join('');
@@ -73,6 +74,8 @@ export default function Lesson() {
   const started = useRef(0);
   const playRef = useRef(false);
   const gap = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Beim Vorlesen bleibt der Bildschirm an, sonst geht er mitten in der Geschichte aus.
+  useKeepAwakeWhile(audio !== null, 'vorlesen');
 
   useEffect(() => {
     started.current = Date.now();
@@ -121,6 +124,12 @@ export default function Lesson() {
     });
   };
 
+  const toggleOpen = (i: number) => {
+    const next = new Set(open);
+    if (next.has(i)) next.delete(i); else next.add(i);
+    setOpen(next);
+  };
+
   const showPinyin = (t: TextToken) => {
     if (settings.pinyin === 'all') return true;
     if (settings.pinyin === 'off') return false;
@@ -166,33 +175,38 @@ export default function Lesson() {
               style={{ paddingVertical: 12, paddingLeft: 14, paddingRight: 6, backgroundColor: active ? c.paper : 'transparent',
                 borderLeftWidth: 4, borderLeftColor: active ? c.red : 'transparent', borderTopWidth: i ? 1 : 0, borderTopColor: c.line }}>
               <Row gap={8} style={{ alignItems: 'flex-start' }}>
-                <View style={{ flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end' }}>
-                  {groupTokens(s.words.map((t, idx) => ({ ...t, idx }))).map((g, j) => (
-                    <View key={j} style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
-                      {g.map((t, k) => isWord(t) ? (
-                        <Pressable key={k} accessibilityRole="button" accessibilityLabel={`${t.w}, ${t.p}`} testID="inline-word"
-                          onPress={() => { tap(); if (audio !== null) stopAll(); setSheet(t); speakWord(t.w); }}
-                          style={({ pressed }) => ({ alignItems: 'center', paddingHorizontal: 2, minHeight: 48, justifyContent: 'flex-end', borderRadius: 10, backgroundColor: pressed ? c.redBg : 'transparent' })}>
-                          <WordFace word={t.w} pinyin={showPinyin(t) ? t.p.replace(/ /g, '') : ' '} spoken={spoken?.s === i && spoken.w === t.idx}
-                            isNew={isNew(t)} size={hz(30)} line={hz(42)} />
-                        </Pressable>
-                      ) : (
-                        <Text key={k} style={{ fontSize: hz(30), color: c.ink, lineHeight: hz(42), fontFamily: zh[500] }}>{t.w}</Text>
-                      ))}
-                    </View>
-                  ))}
+                <View style={{ flex: 1 }}>
+                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end' }}>
+                    {groupTokens(s.words.map((t, idx) => ({ ...t, idx }))).map((g, j) => (
+                      <View key={j} style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
+                        {g.map((t, k) => isWord(t) ? (
+                          <Pressable key={k} accessibilityRole="button" accessibilityLabel={`${t.w}, ${t.p}`} testID="inline-word"
+                            onPress={() => { tap(); if (audio !== null) stopAll(); setSheet(t); speakWord(t.w); }}
+                            style={({ pressed }) => ({ alignItems: 'center', paddingHorizontal: 2, minHeight: 48, justifyContent: 'flex-end', borderRadius: 10, backgroundColor: pressed ? c.redBg : 'transparent' })}>
+                            <WordFace word={t.w} pinyin={showPinyin(t) ? t.p.replace(/ /g, '') : ' '} spoken={spoken?.s === i && spoken.w === t.idx}
+                              isNew={isNew(t)} size={hz(30)} line={hz(42)} />
+                          </Pressable>
+                        ) : (
+                          <Text key={k} style={{ fontSize: hz(30), color: c.ink, lineHeight: hz(42), fontFamily: zh[500] }}>{t.w}</Text>
+                        ))}
+                      </View>
+                    ))}
+                  </View>
+                  {/* Übersetzung direkt unter dem Satz, links neben den Werkzeugen. */}
+                  {(settings.showTranslation || open.has(i)) && (
+                    <T variant="small" color={c.soft} style={{ marginTop: 4 }}>{s.de}</T>
+                  )}
                 </View>
-                <IconButton icon={audio === i ? 'stop-circle-outline' : active ? 'volume-high' : 'volume-medium'}
-                  label={audio === i ? `Satz ${i + 1} stoppen` : `Satz ${i + 1} anhören`} color={audio === i || active ? c.red : c.soft} onPress={() => playOne(i)} />
+                {/* Werkzeuge je Satz rechts untereinander: anhören und (wie bei Du Chinese) Übersetzung auf- und zuklappen. */}
+                <View>
+                  <IconButton icon={audio === i ? 'stop-circle-outline' : active ? 'volume-high' : 'volume-medium'}
+                    label={audio === i ? `Satz ${i + 1} stoppen` : `Satz ${i + 1} anhören`} color={audio === i || active ? c.red : c.soft} onPress={() => playOne(i)} />
+                  {!settings.showTranslation && (
+                    <IconButton icon="translate" label={open.has(i) ? `Übersetzung von Satz ${i + 1} ausblenden` : `Übersetzung von Satz ${i + 1} zeigen`}
+                      color={open.has(i) ? c.red : c.soft} onPress={() => toggleOpen(i)} />
+                  )}
+                </View>
               </Row>
-              {settings.showTranslation || open.has(i) ? (
-                <T variant="small" color={c.soft} style={{ marginTop: 6 }}>{s.de}</T>
-              ) : (
-                <Pressable accessibilityRole="button" accessibilityLabel="Übersetzung zeigen" onPress={() => { tap(); setOpen(new Set(open).add(i)); }}
-                  style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }}>
-                  <Row gap={4}><Icon name="translate" size={18} color={c.soft} /><T variant="small" color={c.soft}>Übersetzung zeigen</T></Row>
-                </Pressable>
-              )}
             </View>
           );
         })}

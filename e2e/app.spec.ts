@@ -33,8 +33,11 @@ test('Lesen: Pinyin, Übersetzung, Wort-Popup mit deutscher Bedeutung', async ({
   await page.getByText('Lektion starten').click();
   await expect(page.getByText('王明的家').filter({ visible: true })).toBeVisible();
   await expect(page.getByText('jiào').first()).toBeVisible();
-  await page.getByText('Übersetzung zeigen').first().click();
+  await page.getByRole('button', { name: 'Übersetzung von Satz 1 zeigen' }).click();
   await expect(page.getByText('Ich heiße Wang Ming.')).toBeVisible();
+  // Wieder zuklappen: Das Symbol schaltet um.
+  await page.getByRole('button', { name: 'Übersetzung von Satz 1 ausblenden' }).click();
+  await expect(page.getByText('Ich heiße Wang Ming.')).toBeHidden();
   await page.getByRole('button', { name: '猫, māo', exact: true }).click();
   await expect(page.getByText('Katze', { exact: true })).toBeVisible();
   await expect(page.getByText(/HSK 2, neu/)).toBeVisible();
@@ -116,6 +119,7 @@ test('Wörter: Suche auf Deutsch, Themenfilter, Merken und Wiederholen', async (
   await page.goto('/review');
   await page.getByText('Aufdecken', { exact: true }).click();
   await expect(page.getByText('māo')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Noch einmal anhören' })).toBeVisible();
   await page.getByText('Gewusst').click();
   await expect(page.getByText('Alles wiederholt!')).toBeVisible();
   // Stern zurücknehmen entfernt das Wort wieder aus „Meine“.
@@ -126,6 +130,14 @@ test('Wörter: Suche auf Deutsch, Themenfilter, Merken und Wiederholen', async (
   await expect(page.getByText('Meine (0)')).toBeVisible();
   await expect(page.getByText('Noch keine eigenen Wörter')).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test('Ich: am Anfang ermutigende Sätze statt Nullen', async ({ page }) => {
+  await onboard(page);
+  await page.goto('/me');
+  await expect(page.getByText('Serie beginnt heute')).toBeVisible();
+  await expect(page.getByText('Dein erstes Siegel wartet')).toBeVisible();
+  await expect(page.getByText('Tage in Folge')).toHaveCount(0);
 });
 
 test('Wortliste: Stufe folgt der Einstellung, Themen als Kacheln mit Stand', async ({ page }) => {
@@ -159,7 +171,7 @@ test('Stand zeigt Wortschatz je Stufe und Verlauf', async ({ page }) => {
   await page.getByRole('button', { name: 'Merken', exact: true }).first().click();
   await page.goto('/me');
   await expect(page.getByText('Wortschatz')).toBeVisible();
-  await expect(page.getByText('Heute')).toBeVisible();
+  await expect(page.getByText('Heute', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: /^茶, chá, am Lernen/ })).toBeVisible();
   await expect(page.getByText('1 von 506 gelernt')).toBeVisible();
   expect(errors).toEqual([]);
