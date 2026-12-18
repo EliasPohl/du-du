@@ -10,7 +10,7 @@ sicherheit: belegt
 | Regeln und Arbeitsablauf | [AGENTS.md](../AGENTS.md) |
 | Gestaltung und Bedienung | [gestaltung.md](gestaltung.md) |
 | App-Guidelines (projektübergreifend, aus dem Brain) | [guidelines/app-guidelines.md](guidelines/app-guidelines.md), [Definition of Done](guidelines/app-definition-of-done.md), [UX/UI](guidelines/app-guidelines-ux-ui.md), [Design](guidelines/app-guidelines-design.md), [Referenz-Apps](guidelines/app-design-referenzen.md), [Technik](guidelines/app-guidelines-technik.md), [Sicherheit](guidelines/app-guidelines-sicherheit.md) |
-| Stand, Entscheidungen, Lessons | [stand.md](stand.md), [entscheidungen.md](entscheidungen.md), [lessons-learned.md](lessons-learned.md) |
+| Stand, Entscheidungen, Lessons | [stand.md](stand.md), [entscheidungen.md](entscheidungen.md), [lessons-learned.md](lessons-learned.md) (ältere: [Archiv](lessons-learned-archiv.md)) |
 | Architekturentscheidungen | [docs/adr/](../docs/adr/) |
 | Änderungen | [CHANGELOG.md](../CHANGELOG.md) |
 | Installation und Lizenzen | [README.md](../README.md) |

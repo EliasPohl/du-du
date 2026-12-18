@@ -13,7 +13,7 @@ import { actions, useApp, type Appearance, type PinyinMode } from '@/lib/store';
 import { HistoryDays } from '@/ui/history';
 import { Card, Icon, ListItem, Row, Screen, Section, Segmented, T, type IconName } from '@/ui/kit';
 import { TallyBar, TallyLegend, tallyText } from '@/ui/progress';
-import { askReminderPermission, openNotificationSettings, reminderSupported } from '@/ui/reminder';
+import { askReminderPermission, confirmReminder, openNotificationSettings, reminderSupported } from '@/ui/reminder';
 import { useTheme } from '@/ui/theme';
 
 const PINYIN: { value: PinyinMode; label: string }[] = [{ value: 'all', label: 'Immer' }, { value: 'new', label: 'Neue' }, { value: 'off', label: 'Aus' }];
@@ -111,7 +111,9 @@ function Reminder() {
     if (!on) { actions.updateSettings({ reminder: false }); return; }
     const ok = await askReminderPermission().catch(() => false);
     setDenied(!ok);
-    if (ok) actions.updateSettings({ reminder: true });
+    if (!ok) return;
+    actions.updateSettings({ reminder: true });
+    confirmReminder(s.reminderHour).catch(() => {});
   };
   return (
     <>

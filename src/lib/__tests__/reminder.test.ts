@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { reminderContent, reminderLabel, reminderTimes, REMINDER_DAYS } from '../reminder';
+import { reminderConfirmText, reminderContent, reminderLabel, reminderTimes, REMINDER_DAYS } from '../reminder';
 
 const at = (d: string, h: number, m = 0) => { const [y, mo, da] = d.split('-').map(Number); return new Date(y, mo - 1, da, h, m); };
 
@@ -37,5 +37,9 @@ describe('Tägliche Erinnerung', () => {
   it('Beschriftung', () => {
     expect(reminderLabel(false, 18)).toBe('Aus');
     expect(reminderLabel(true, 8)).toContain('um 8 Uhr');
+  });
+
+  it('Bestätigung nennt die Uhrzeit', () => {
+    expect(reminderConfirmText(20)).toContain('um 20 Uhr');
   });
 });

@@ -13,6 +13,12 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Worauf achten:** Teure Folgen einer Eingabe nach der sichtbaren Rückmeldung auslösen. In Tests nach einer Auswahl kurz warten, bevor neu geladen wird.
 - Verweis: `src/ui/kit.tsx` (`Segmented`), `e2e/app.spec.ts`
 
+### Erinnerung: „kommt nicht“ heißt oft „noch nicht fällig“ (18.12.2026)
+- **Unklar:** warum Elias nach Installation der APK keine Erinnerung bekam.
+- **Jetzt bekannt:** Die Uhrzeiten sind 8, 12, 18 und 20 Uhr; wer abends einschaltet, bekommt die erste erst am nächsten Tag. Ohne sofortige Rückmeldung wirkt das kaputt. expo-notifications plant ohne `SCHEDULE_EXACT_ALARM` mit `setAndAllowWhileIdle` (ungenau, aber zuverlässig, auch nach Neustart). Eine Nachricht auf einen nicht angelegten Android-Kanal wird still verworfen. (Belegt, `node_modules/expo-notifications/android/.../ExpoSchedulingDelegate.kt`)
+- **Worauf achten:** Beim Einschalten sofort eine Bestätigung zeigen; Kanal vor jeder Planung anlegen. Samsung-Akku-Optimierung kann verzögern (Allgemein).
+- Verweis: `src/ui/reminder.ts`
+
 ### Für Papa schlicht statt clever (18.12.2026)
 - **Unklar:** wie man lange Wortlisten übersichtlich macht.
 - **Jetzt bekannt:** Eine A–Z-Gliederung mit Buchstaben-Blatt fand Elias unverständlich, Knöpfe „Mehr/Weniger zeigen“ zu umständlich. Gewählt wurde, was jeder aus großen Apps kennt: einfach scrollen, es lädt nach, Pfeil oder Tab-Antippen nach oben. (Belegt, Feedback Elias im Projekt-Thread 18.12.)
@@ -147,49 +153,4 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Jetzt bekannt:** Die Spracherkennung stolpert bei Stimme 60 häufiger, vor allem bei 小月 am Satzanfang (13 statt 10 auffällige Sätze). Frau bleibt Standard. (Belegt, aber Spracherkennung ist nur ein Hinweis)
 - **Worauf achten:** Wenn Elias die Männerstimme mag, einzelne Sätze anhören; sonst eine andere Männerstimme vergleichen.
 
-### Strichdaten: y-Achse und Strichenden (16.12.2026)
-- **Unklar:** wie man Make-Me-a-Hanzi-Daten in React Native zeichnet, ohne hanzi-writer (braucht DOM).
-- **Jetzt bekannt:** Die Pfade haben y nach oben (`translate(0,900) scale(1,-1)`). Mittellinien reichen nicht immer bis ans Strichende; den echten Umriss nach jedem Strich darüberlegen. Daten nach Codepunkt auf kleine Dateien verteilen, dann liest die App nur, was sie braucht. (Belegt im Web-Test, hell und dunkel)
-- **Worauf achten:** Auf dem echten Android-Handy prüfen, ob ClipPath mit Transform richtig sitzt.
-
-### 一/不 in Wörtern: Wörterbuch-Lesart, wenn dort tonlos (16.12.2026)
-- **Unklar:** warum 舍不得 als „shè bù dé“ im Text stand.
-- **Jetzt bekannt:** `build-texts.mjs` nahm für alle Wörter mit 一 oder 不 die automatische Lesart (wegen Tonwechsel). Steht 一/不 im Wörterbuch tonlos (舍不得 shě bu de), gilt jetzt das Wörterbuch. In den 50 Texten änderte das nur dieses eine Wort. (Belegt per Vergleich vorher/nachher)
-- **Worauf achten:** Nach neuen Texten Text-Pinyin gegen Wörterbuch vergleichen; Gegenprüfung neuer Aufnahmen mit `make-audio.py --verify --only h5-`.
-
-### Tabs bleiben geladen: Startwerte aus Einstellungen veralten (16.12.2026)
-- **Unklar:** warum die Wortliste immer 953 Wörter zeigte.
-- **Jetzt bekannt:** `useState(einstellung)` liest den Wert nur beim ersten Anzeigen. Tabs bleiben geladen, darum blieb die Liste auf der alten Stufe, nachdem sie unter „Stand“ geändert wurde. Lösung: Änderung der Einstellung beim Rendern erkennen und den lokalen Filter nachziehen. (Belegt per e2e-Test)
-- **Worauf achten:** Lokaler Zustand, der aus Einstellungen startet, muss Änderungen folgen.
-
-### Zeitmarken je Wort ohne Zeitangaben der Sprachausgabe (16.12.2026)
-- **Unklar:** wie man Wort-Zeiten für Kokoro-Aufnahmen bekommt; Kokoro in sherpa-onnx liefert keine.
-- **Jetzt bekannt:** Das Paraformer-Modell `sherpa-onnx-paraformer-zh-2023-09-14` liefert Zeitstempel je Zeichen, das int8-Modell von 2025 nicht. Abgleich mit dem bekannten Text per difflib, Lücken interpolieren, 60 ms früher hervorheben. (Belegt im Web: Markierung läuft mit)
-- **Worauf achten:** Nach neuen Aufnahmen `make-timing.py` laufen lassen; `content:check` meldet es sonst.
-
-### Neue Texte: Siegel-Zeichen und Lesarten prüfen (16.12.2026)
-- **Unklar:** ob neue Texte ohne Nacharbeit durchlaufen.
-- **Jetzt bekannt:** Ein Titel mit Fragezeichen ergab das Siegel „？“, ein zweiter Titel mit 家 ein doppeltes Siegel. Der Test „Siegel je Stufe“ hat beides gefunden; `sealChar` nimmt jetzt nur Han-Zeichen. Wörterbuch-Pinyin hat Eigenheiten: 星期天 groß geschrieben, 看看 und 东西 ohne neutralen Ton, darum `|`-Lesart im Quelltext. Klingt ein Satz für die Spracherkennung in beiden Modellen falsch („王明和“ → „王敏额“), hilft Umformulieren.
-- **Worauf achten:** Nach neuen Texten die Pinyin-Liste der neuen Sätze einmal lesen und Siegel-Test laufen lassen.
-
-### Langsame Sprachausgabe: messen statt annehmen (16.12.2026)
-- **Unklar:** ob eigens langsam erzeugte Aufnahmen besser klingen als gedehnte normale.
-- **Jetzt bekannt:** Kokoro wird bei Tempo 0,7 undeutlicher (Spracherkennung 8–10 % Fehler statt 1,5 %). Normale Aufnahme beim Abspielen mit Tonhöhenkorrektur dehnen bleibt bei 1,5 % und halbiert die Größe. (Belegt, ADR 0005)
-- **Worauf achten:** Qualität von Audio-Varianten mit Spracherkennung über viele Sätze vergleichen. Nie den Branch wechseln oder stashen, während ein Hintergrundjob in den Arbeitsbaum schreibt (make-timing brach dabei ab); für Parallelarbeit `git worktree` nutzen.
-
-### 过 ist nicht immer die Partikel guo (16.12.2026)
-- **Unklar:** ob die Partikel-Regel in `build-texts.mjs` (过 → guo) immer stimmt.
-- **Jetzt bekannt:** Als Verb heißt es guò: „过了三天“, „没过多久“, „过圣诞节“. Ebenso 得 dé in „得了亚军“, 只 zhǐ statt zhī, 了 liǎo in „去不了“. Ein Durchlauf über alle Texte fand zwei alte Fehler.
-- **Worauf achten:** Bei 过, 得, 了, 着 und 只 die Pinyin-Liste neuer Sätze lesen und im Zweifel `|`-Lesart setzen.
-
-### Viele kleine Assets kosten Bundle-Platz (16.12.2026)
-- **Unklar:** warum das Hermes-Bundle mit jedem Text wuchs, obwohl Audio nicht im Bundle liegt.
-- **Jetzt bekannt:** Jedes `require()` eines Assets wird ein eigenes Modul mit Metadaten (rund 285 Byte). 2.000 Wort-Dateien waren 0,5 MB Bundle. Eine Sammeldatei mit Zeitbereichen spart das fast ganz.
-- **Worauf achten:** Bei vielen gleichartigen Assets (Audio, Strichdaten) an Sammeldateien denken. Bundle-Größe nur im Haupt-Checkout messen, nicht in einem Worktree mit verlinktem `node_modules` (falsche 2,7 MB).
-
-## 17.12.2026: Themen von Hand, Texte kurz halten
-
-- **Vorher:** Themen per Stichwort in englischen Bedeutungen; Hinweise in der App als ganze Sätze.
-- **Jetzt bekannt:** Stichwortsuche ordnet vieldeutige Zeichen falsch ein (的 unter „Zeit“). Von Hand in `tools/themes/hskN.txt` ist zuverlässig. Elias findet lange Hinweise störend: Hinweise in der App auf wenige Wörter kürzen („Rot unterstrichen = neues Wort“). Zähler wie „3 von 3 neu“ verwirren; besser „3 Geschichten“ oder „2 von 3 gelesen“.
-- **Fehlertolerante Suche:** Ein Buchstabe Abstand nur auf ganze Begriffe, Wortanfänge erst ab sechs Buchstaben, sonst zu viele Treffer („Kaze“ fand „Kamera“). (Belegt per Unit-Test)
-- **Expo-Kontingent:** Der kostenlose Expo-Plan hatte am 17.12. alle Android-Builds des Monats verbraucht (frei erst ab 01.01.). Ausweg ohne Kosten: `eas build --local` im Workflow „Android-APK (auf GitHub gebaut)“, gleicher Schlüssel von EAS, APK als GitHub-Release. Nicht für jede Kleinigkeit eine APK bauen: reine JS-Änderungen gehen auch per `eas update` (gleicher Fingerprint).
+Ältere Einträge (16.12.2026): [lessons-learned-archiv.md](lessons-learned-archiv.md)
