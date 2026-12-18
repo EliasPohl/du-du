@@ -54,6 +54,8 @@ export function speak(text: string, opts: { rate?: number; onDone?: () => void }
 function playAsset(
   src: number, rate: number, onDone?: () => void, onTime?: (sec: number) => void, range?: [number, number],
 ): boolean {
+  // Ältere Safari-Versionen spielen Ogg Opus nicht: dann liest die Gerätestimme (Prüfung ging in #59 verloren).
+  if (!canPlayRecordings()) return false;
   try {
     stopSpeaking();
     if (!player) player = createAudioPlayer(src, { updateInterval: 80 });

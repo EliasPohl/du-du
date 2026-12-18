@@ -20,13 +20,23 @@ const SIZES = [{ value: 1, label: 'Normal' }, { value: 1.2, label: 'Groß' }, { 
 const SPEEDS = [{ value: 0.5, label: 'Sehr' }, { value: 0.7, label: 'Mittel' }, { value: 0.85, label: 'Etwas' }];
 const GOALS = [5, 10, 15, 20].map((g) => ({ value: g, label: `${g} Min.` }));
 
-function Stat({ value, label, icon, color }: { value: number; label: string; icon: IconName; color: string }) {
+/**
+ * Kennzahl unter „Ich“. Bei 0 steht statt der Zahl ein kurzer Satz, der Lust macht (gestaltung.md, Grundsatz 5:
+ * kein „0 Tage“, Zahlen nur, wenn sie freuen).
+ */
+function Stat({ value, label, empty, icon, color }: { value: number; label: string; empty: string; icon: IconName; color: string }) {
   const { c } = useTheme();
   return (
-    <View accessible accessibilityLabel={`${value} ${label}`} style={{ flex: 1, alignItems: 'center', paddingVertical: 6, gap: 2 }}>
-      <Icon name={icon} size={22} color={color} />
-      <T size={30} weight="800" color={c.ink} style={{ lineHeight: 38 }}>{value}</T>
-      <T size={15} color={c.soft} center>{label}</T>
+    <View accessible accessibilityLabel={value ? `${value} ${label}` : empty} style={{ flex: 1, alignItems: 'center', paddingVertical: 6, gap: 2 }}>
+      <Icon name={icon} size={22} color={value ? color : c.soft} />
+      {value ? (
+        <>
+          <T size={30} weight="800" color={c.ink} style={{ lineHeight: 38 }}>{value}</T>
+          <T size={15} color={c.soft} center>{label}</T>
+        </>
+      ) : (
+        <T size={15} color={c.soft} center style={{ marginTop: 4 }}>{empty}</T>
+      )}
     </View>
   );
 }
@@ -125,11 +135,11 @@ export default function Me() {
     <Screen>
       <T variant="display">Mein Fortschritt</T>
       <Card style={{ flexDirection: 'row', paddingHorizontal: 8, paddingVertical: 12 }}>
-        <Stat value={currentStreak(p.streak, p.lastDay)} label="Tage in Folge" icon="fire" color={c.gold} />
+        <Stat value={currentStreak(p.streak, p.lastDay)} label="Tage in Folge" empty="Serie beginnt heute" icon="fire" color={c.gold} />
         <View style={{ width: 1, backgroundColor: c.line }} />
-        <Stat value={p.readTexts.length} label="Siegel" icon="seal-variant" color={c.red} />
+        <Stat value={p.readTexts.length} label="Siegel" empty="Dein erstes Siegel wartet" icon="seal-variant" color={c.red} />
         <View style={{ width: 1, backgroundColor: c.line }} />
-        <Stat value={known} label="Wörter sicher" icon="check-decagram" color={c.jade} />
+        <Stat value={known} label="Wörter sicher" empty="Sichere Wörter folgen bald" icon="check-decagram" color={c.jade} />
       </Card>
 
       <Vocabulary />

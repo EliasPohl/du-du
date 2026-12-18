@@ -1,11 +1,17 @@
 ---
-stand: 2026-12-16
+stand: 2026-12-18
 sicherheit: belegt
 ---
 
 # Lessons Learned
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
+
+### Eine Lint-Warnung versteckte einen Fehler (18.12.2026)
+- **Unklar:** warum ältere Safari-Versionen beim Vorlesen still blieben, obwohl es einen Rückfall auf die Gerätestimme gab.
+- **Jetzt bekannt:** Beim Umbau auf die Wort-Sammeldatei (#59) fiel der Aufruf `canPlayRecordings()` in `playAsset` weg. ESLint meldete den nun ungenutzten Import nur als Warnung, und Warnungen ließen `npm run check` grün. (Belegt, `git log -S"canPlayRecordings()" -- src/lib/speech.ts`)
+- **Worauf achten:** `npm run lint` läuft jetzt mit `--max-warnings 0`. Ein ungenutzter Import nach einem Umbau ist oft ein Hinweis auf verlorene Logik, nicht nur Aufräumarbeit.
+- Verweis: `src/lib/speech.ts`, `package.json` (Skript `lint`)
 
 ### Web-Version auf einem Unterpfad und auf dem iPhone (16.12.2026)
 - **Unklar:** was der Web-Export für GitHub Pages und Safari braucht.

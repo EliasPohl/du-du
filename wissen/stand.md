@@ -1,11 +1,11 @@
 ---
-stand: 2026-12-16
+stand: 2026-12-18
 sicherheit: belegt
 ---
 
 # Stand
 
-**Stand 16.12.2026, 18:30 Uhr** (Belegt, geprüft mit `npm run check` und `npm run e2e`)
+**Stand 18.12.2026, 12:29 Uhr** (Belegt, geprüft mit `npm run check` und `npm run e2e`)
 
 ## Fertig
 - Alle Bildschirme: Einstieg mit HSK-Stufe, Lesen (Pinyin in drei Stufen, Vorlesen langsam und normal, Wortkarte),
@@ -21,6 +21,7 @@ sicherheit: belegt
 - Wischen zwischen den vier Tabs Lesen, Wörter, Schreiben, Ich (Android und Web auf Touch-Geräten), dezente Rückmeldung beim Drücken (ADR 0007).
 - Zeichen schreiben: eigene Übung, Strich für Strich mit Stift oder Finger, Prüfung pro Strich offline (ADR 0008).
 - Große Bildschirme: Inhalt als mittige Spalte (höchstens 720 dp), auch Wort-Fenster.
+- Feinschliff nach Vorbild der Marktführer (#93): Bildschirm bleibt beim Vorlesen und Zuhören an (expo-keep-awake), Lautsprecher auf der Wiederholungs-Karte, Übersetzung je Satz per Symbol auf- und zuklappbar, keine Null-Zahlen unter „Ich“.
 - Kurze Einführung (5 Seiten, mit Schreiben) nach der Stufenwahl, unter „Ich“ wieder aufrufbar.
 - Mitlesen beim Vorlesen: Zeitmarken je Wort aus den Aufnahmen (ADR 0005, Nachtrag).
 - Icon „rotes Siegel 读“, Startbildschirm.
@@ -28,7 +29,7 @@ sicherheit: belegt
 - Eigener Charakter: Schriftzeichen in Noto Serif SC, Siegelbuch auf der Startseite, Stempel beim Abschluss.
 - Ruhige Oberfläche nach Material 3: Flächen statt Ränder, flache Knöpfe, gleitende Auswahl, Werkzeugzeile in der Lektion.
 - Prüfungen: Lint, Typen, 64 Unit-Tests mit Mindestabdeckung, Inhaltsprüfung, Wissensprüfung, Android-Bundle,
-  18 Playwright-Tests (davon 10 für Knopfgrößen und Zurück-Knopf). GitHub Actions, Pre-Push-Hook.
+  40 Playwright-Tests; Lint ohne Warnungen (`--max-warnings 0`). GitHub Actions, Pre-Push-Hook.
 
 ## Nächste Schritte
 1. Neue APK (pager-view ist nativ): auf echtem Handy prüfen: Wischen, Wort-Sammeldatei (Springen), „langsam“ per Tempo, Strichfolge.

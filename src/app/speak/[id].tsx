@@ -13,6 +13,7 @@ import { actions, useApp } from '@/lib/store';
 import { wordsToReview } from '@/lib/textbank';
 import { isWord } from '@/lib/types';
 import { Button, Card, Icon, PressableScale, ProgressBar, Row, Stamp, success, T, tap } from '@/ui/kit';
+import { useKeepAwakeWhile } from '@/ui/keep-awake';
 import { font, useTheme, zh } from '@/ui/theme';
 
 type Phase = 'idle' | 'listening' | 'result' | 'missing' | 'quiz' | 'done';
@@ -37,6 +38,7 @@ export default function Speak() {
   const [added, setAdded] = useState(0);
   const player = useRef<AudioPlayer | null>(null);
   const transcript = useRef('');
+  useKeepAwakeWhile(phase === 'listening', 'zuhoeren');
 
   const pulse = useSharedValue(0);
   useEffect(() => {

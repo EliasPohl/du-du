@@ -6,6 +6,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 ## Unveröffentlicht
 
 ### Neu
+- **Bildschirm bleibt an beim Vorlesen:** Solange eine Geschichte vorgelesen wird oder das Mikrofon zuhört, geht der Bildschirm nicht mehr aus. Danach gilt wieder die normale Zeit des Handys.
+- **Noch einmal anhören beim Wiederholen:** Nach dem Aufdecken steht ein Lautsprecher neben dem Pinyin, damit du das Wort so oft hören kannst, wie du willst.
 - **Geschichte direkt wählen:** Auf der Startseite unter „Thema: zufällig“ zeigt ein Thema seine Geschichten. Eine antippen öffnet sie sofort, oder „Zufällig aus diesem Thema“.
 - **Suche, die Tippfehler verzeiht:** In „Wörter“ und „Schreiben“ findest du Wörter über Zeichen, Pinyin (mit oder ohne Töne) oder Deutsch, auch mit einem falschen Buchstaben („Kaze“ findet 猫).
 - **Schreiben nach Thema:** Im Tab „Schreiben“ wählst du Stufe und Thema oder suchst ein Wort in allen Stufen.
@@ -33,6 +35,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Icon und Startbildschirm:** rotes Siegel mit 读. (ADR 0004)
 
 ### Geändert
+- **Übersetzung je Satz per Symbol:** In der Lektion klappt ein kleines Übersetzen-Symbol neben dem Lautsprecher die deutsche Übersetzung direkt unter dem Satz auf und wieder zu. Die Zeile „Übersetzung zeigen“ unter jedem Satz fällt weg, der Text wirkt ruhiger.
+- **Keine Nullen unter „Ich“:** Am Anfang steht statt „0 Tage in Folge, 0 Siegel, 0 Wörter sicher“ ein kurzer, ermutigender Satz. Die Zahlen erscheinen, sobald es etwas zu zählen gibt.
 - **Tab „Ich“ statt „Stand“:** Fortschritt und Einstellungen heißen jetzt „Ich“ (passend zum Zeichen 我).
 - **Kürzere Texte:** Hinweise in der App gekürzt, z. B. „Rot unterstrichen = neues Wort“. „Thema: egal“ heißt „Thema: zufällig“, Themen zeigen „3 Geschichten“ oder „2 von 3 gelesen“ statt „3 von 3 neu“.
 - **Verlauf kompakt:** Unter „Ich“ zeigt der Verlauf erst zwei Tage, „Mehr zeigen“ klappt bis zu sieben auf.
@@ -60,6 +64,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Vorlesen in älterem Safari:** Kann der Browser die Aufnahmen nicht abspielen, liest wieder die Gerätestimme vor, statt still zu bleiben. Die Prüfung war bei der Wort-Sammeldatei verloren gegangen.
 - **Vorlesen stoppen:** Wer in der kurzen Pause zwischen zwei Sätzen auf „Pause“ tippte, bekam danach trotzdem den nächsten Satz, ohne ihn anhalten zu können. Jetzt stoppt „Pause“ immer. Auch ein einzeln angehörter Satz lässt sich anhalten: unten mit „Stopp“ oder am Satz selbst.
 - **Themen der Wörter:** Die Wörter waren über Stichwörter in den englischen Bedeutungen einsortiert, dadurch standen z. B. 的 und 他 unter „Zeit“ und 是 unter „Orte“. Jetzt sind alle 5.363 Wörter von Hand ihren Themen zugeordnet, Grammatikwörter stehen unter „Kleine Wörter & Grammatik“.
 - **Thema auf der Startseite:** Die vorgeschlagene Lektion wechselte bei jedem Neuzeichnen zufällig. Jetzt bleibt sie, bis du sie liest oder ein anderes Thema wählst. Das Thema wählst du in einem Blatt mit Kacheln statt in einer seitlichen Leiste (die beim Wischen zwischen den Tabs störte). Es gibt nur noch Themen, die auf deiner Stufe Texte haben, mit Anzahl der neuen Texte.
@@ -77,6 +82,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- **Lint ohne Warnungen:** `npm run lint` scheitert jetzt schon bei einer Warnung (`--max-warnings 0`). Eine übersehene Warnung „nicht benutzt“ hatte den Safari-Fehler versteckt.
 - GitHub Actions checkout, setup-node und upload-artifact auf v7, Playwright 1.66 (ersetzt Dependabot-PRs #1 bis #4).
 - Aufnahmen kleiner: Sätze Opus 16 kbit/s statt 20, Wörter 12 kbit/s, gemessen ohne Verlust an Erkennbarkeit. Wort-Zeiten im Bundle kompakt (gemeinsame Schlüssel, Dauer je Stimme). Wortliste für Aufnahmen schreibt `tools/build-texts.mjs` nach `tools/audio/words.json`.
 - **Updates nur für passende APKs:** `runtimeVersion` richtet sich jetzt nach den nativen Paketen (`fingerprint`), damit ein Update nie eine ältere APK ohne diese Pakete erreicht. (ADR 0007)
