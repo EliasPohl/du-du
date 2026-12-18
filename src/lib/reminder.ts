@@ -41,3 +41,7 @@ export function reminderContent(day: Date): { title: string; body: string } {
 /** Kurzer Text unter dem Schalter, z. B. „Jeden Tag um 18 Uhr“. */
 export const reminderLabel = (on: boolean, hour: number): string =>
   on ? `Jeden Tag um ${hour} Uhr` : 'Aus';
+
+/** Text der Bestätigung beim Einschalten, z. B. „Dúdu meldet sich jeden Tag um 18 Uhr.“ */
+export const reminderConfirmText = (hour: number): string =>
+  `Dúdu meldet sich jeden Tag um ${hour} Uhr, außer du hast schon gelernt.`;
