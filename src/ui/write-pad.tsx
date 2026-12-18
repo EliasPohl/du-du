@@ -8,7 +8,7 @@ import Svg, { G, Line, Path, Polyline } from 'react-native-svg';
 
 import type { CharStrokes } from '@/lib/strokes-math';
 import { feedbackText, HINT_AFTER, matchesLater, matchStroke, toCharSpace, type Pt } from '@/lib/writing';
-import { success, T, tap } from './kit';
+import { success, T } from './kit';
 import { useTheme } from './theme';
 
 export interface PadResult { mistakes: number; hints: number }
@@ -35,7 +35,6 @@ export function WritePad({ data, size, template, onDone, onStroke }: {
     if (done >= total) return;
     const r = matchStroke(pts, data.medians[done]);
     if (r.ok) {
-      tap();
       const next = done + 1;
       setDone(next); setMiss(0); setWrong(null); setMessage(null);
       onStroke?.(next);
