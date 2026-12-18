@@ -414,25 +414,18 @@ test('Startseite: Thema wählen im Blatt, Lektion bleibt stehen', async ({ page 
   expect(errors).toEqual([]);
 });
 
-// Lange Listen zeigen erst 30 Wörter: „Mehr zeigen“ antippen, bis das Wort da ist.
-async function showUntil(page: Page, text: string) {
-  const word = page.getByText(text, { exact: true });
-  for (let i = 0; i < 40 && !(await word.count()); i++) await page.getByTestId('words-more-more').click();
-  await expect(word).toBeVisible();
-}
-
 test('Wortliste: richtige Wörter im Thema, Stufenwechsel und „Meine“ ohne verstecktes Thema', async ({ page }) => {
   const errors = watchErrors(page);
   await onboard(page);
   await page.goto('/words');
   await page.getByRole('button', { name: /^Zeit & Datum, \d+ Wörter/ }).click();
-  await showUntil(page, '今天');
+  await expect(page.getByText('今天', { exact: true })).toBeVisible();
   // 的 ist ein kleines Grammatikwort und gehört nicht zu „Zeit“ (früher falsch einsortiert).
   await expect(page.getByText('的', { exact: true })).toHaveCount(0);
   // Stufe wechseln: Thema bleibt, Liste zeigt die Wörter der neuen Stufe.
   await page.getByRole('radio', { name: 'HSK 2' }).click();
   await expect(page.getByText('Zeit & Datum', { exact: true })).toBeVisible();
-  await showUntil(page, '周末');
+  await expect(page.getByText('周末', { exact: true })).toBeVisible();
   // „Meine“ zeigt alle eigenen Wörter, nicht nur das Thema von vorher.
   await page.getByText(/^Meine \(/).click();
   await expect(page.getByText('Noch keine eigenen Wörter')).toBeVisible();
@@ -456,27 +449,32 @@ test('Schreiben: Wort suchen (auch mit Tippfehler) und nach Thema wählen', asyn
   expect(errors).toEqual([]);
 });
 
-test('Lange Listen: „Mehr zeigen“ und „Weniger zeigen“ in Wörter und Schreiben', async ({ page }) => {
+test('Lange Listen: Schreiben lädt beim Scrollen nach, Pfeil und Tab bringen nach oben', async ({ page }) => {
   const errors = watchErrors(page);
   await page.setViewportSize({ width: 412, height: 860 });
   await onboard(page);
+  await page.getByRole('tab', { name: 'Schreiben' }).click();
+  await expect(page.getByRole('button', { name: 'Mehr zeigen' })).toHaveCount(0);
+  // Bis ans Ende scrollen: weitere Kacheln kommen von selbst (am Anfang 36, 大学 dà xué kommt erst danach).
+  const later = page.getByRole('button', { name: /^大学, dà xué/ });
+  await expect(later).toHaveCount(0);
+  await page.mouse.move(200, 500);
+  for (let i = 0; i < 6 && !(await later.count()); i++) { await page.mouse.wheel(0, 3000); await page.waitForTimeout(200); }
+  await expect(later).toHaveCount(1);
+  await page.mouse.wheel(0, 3000);
+  await expect(page.getByTestId('write-top')).toBeVisible();
+  await page.screenshot({ path: 'e2e/screens/liste-nach-oben.png' });
+  // Tab „Schreiben“ nochmal antippen bringt nach oben, wie in Instagram oder Spotify.
+  await page.getByRole('tab', { name: 'Schreiben' }).click();
+  await expect(page.getByText('Übungsrunde')).toBeInViewport();
+  await expect(page.getByTestId('write-top')).toHaveCount(0);
+
+  // Wörter: Pfeil nach oben in der langen Liste.
   await page.goto('/words');
   await page.getByRole('button', { name: /^Alle Wörter, \d+ Wörter/ }).click();
-  await expect(page.getByText('30 von 506')).toBeVisible();
-  await page.getByTestId('words-more-more').click();
-  await expect(page.getByText('60 von 506')).toBeVisible();
-  await page.getByTestId('words-more-less').scrollIntoViewIfNeeded();
-  await page.screenshot({ path: 'e2e/screens/mehr-weniger-woerter.png' });
-  await page.getByTestId('words-more-less').click();
-  await expect(page.getByText('30 von 506')).toBeVisible();
-  await expect(page.getByTestId('words-more-less')).toHaveCount(0);
-
-  await page.getByRole('tab', { name: 'Schreiben' }).click();
-  await page.getByTestId('write-more-more').click();
-  await expect(page.getByText('72 von 506')).toBeVisible();
-  await page.getByTestId('write-more-more').scrollIntoViewIfNeeded();
-  await page.screenshot({ path: 'e2e/screens/mehr-weniger-schreiben.png' });
-  await page.getByTestId('write-more-less').click();
-  await expect(page.getByText('36 von 506')).toBeVisible();
+  await page.mouse.move(200, 500);
+  for (let i = 0; i < 3; i++) await page.mouse.wheel(0, 3000);
+  await page.getByTestId('words-top').click();
+  await expect(page.getByText('Alle Wörter HSK 1')).toBeInViewport();
   expect(errors).toEqual([]);
 });

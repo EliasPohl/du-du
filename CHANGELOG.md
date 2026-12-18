@@ -6,7 +6,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 ## Unveröffentlicht
 
 ### Neu
-- **Lange Listen kürzer:** In „Wörter“ und „Schreiben“ stehen zuerst 30 bzw. 36 Wörter, darunter „36 von 506“. „Mehr zeigen“ holt weitere dazu, und „Weniger zeigen“ steht gleich daneben, damit die Liste nie ungewollt lang bleibt. Gilt auch für „Deine Wörter“ beim Schreiben.
+- **Lange Listen wie in großen Apps:** In „Schreiben“ kommen beim Scrollen von selbst weitere Wörter dazu, „Mehr zeigen“ ist weg. In langen Listen erscheint unten rechts ein Pfeil nach oben, und ein zweites Antippen des Tabs „Wörter“ oder „Schreiben“ springt ebenfalls nach oben. „Deine Wörter“ lässt sich auf- und wieder zuklappen.
 - **Tägliche Erinnerung:** Unter „Ich“ lässt sich eine Erinnerung einschalten, um 8, 12, 18 oder 20 Uhr. Höchstens eine am Tag, und keine, wenn du an dem Tag schon gelernt hast. Alles bleibt auf dem Handy. Braucht die neue APK.
 - **Freundliche Fehlerseite:** Hakt ein Bildschirm, erscheint statt eines leeren Bildschirms eine Seite mit „Neu starten“, die zur Startseite zurückführt. Der Fortschritt bleibt erhalten, und „Fehler weitergeben“ schickt den Fehler auf Wunsch per Nachricht.
 - **Bildschirm bleibt an beim Vorlesen:** Solange eine Geschichte vorgelesen wird oder das Mikrofon zuhört, geht der Bildschirm nicht mehr aus. Danach gilt wieder die normale Zeit des Handys.

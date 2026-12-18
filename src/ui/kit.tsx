@@ -113,24 +113,19 @@ export function Button({ title, onPress, kind = 'primary', icon, disabled, style
 }
 
 /**
- * Lange Listen: erst ein Stück, dann „Mehr zeigen“ und immer auch „Weniger zeigen“ nebeneinander,
- * darüber „36 von 506“. So bleibt eine Liste nie ungewollt lang (Feedback Elias 18.12.).
+ * Runder Pfeil „Nach oben“ unten rechts in langen Listen, erst nach einem Stück Scrollen sichtbar
+ * (wie Google Play, Gmail). Dazu bringt erneutes Antippen des aktiven Tabs nach oben (useScrollToTop).
  */
-export function MoreLess({ shown, total, step, onChange, testID = 'more' }: {
-  shown: number; total: number; step: number; onChange: (n: number) => void; testID?: string;
-}) {
+export function ToTop({ visible, onPress, testID = 'to-top' }: { visible: boolean; onPress: () => void; testID?: string }) {
   const { c } = useTheme();
-  const more = shown < total;
-  const less = shown > step;
-  if (!more && !less) return null;
+  if (!visible) return null;
   return (
-    <View style={{ gap: 8, paddingTop: 8 }}>
-      <T variant="small" color={c.soft} center>{Math.min(shown, total)} von {total}</T>
-      <Row gap={10}>
-        {less && <Button title="Weniger zeigen" kind="secondary" testID={`${testID}-less`} style={{ flex: 1 }} onPress={() => onChange(step)} />}
-        {more && <Button title="Mehr zeigen" kind="secondary" testID={`${testID}-more`} style={{ flex: 1 }} onPress={() => onChange(shown + step)} />}
-      </Row>
-    </View>
+    <PressableScale label="Nach oben" testID={testID} onPress={onPress}
+      style={{ position: 'absolute', right: 16, bottom: 16, width: 56, height: 56, borderRadius: 28, backgroundColor: c.raised,
+        alignItems: 'center', justifyContent: 'center', shadowColor: c.shadow, shadowOpacity: 0.18, shadowRadius: 10,
+        shadowOffset: { width: 0, height: 3 }, elevation: 4 }}>
+      <Icon name="arrow-up" size={26} color={c.ink} />
+    </PressableScale>
   );
 }
 

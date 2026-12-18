@@ -1,17 +1,19 @@
 // Tab „Schreiben“: eigene Übung neben Lesen und Wörtern. Hier wählt man, was man schreibt.
 // Das Schreibfeld selbst ist ein eigener Bildschirm (/write): Im Tab würde ein waagrechter Strich
 // sonst zum nächsten Tab wischen.
-import { router } from 'expo-router';
-import { useMemo, useState } from 'react';
-import { Text, TextInput, View } from 'react-native';
+import { router, useScrollToTop } from 'expo-router';
+import { useMemo, useRef, useState } from 'react';
+import { ScrollView, Text, TextInput, View, type ScrollViewInstance } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { LEVELS, meaningOf, THEMES, themeById, WORDS, WORDS_ABC } from '@/lib/data';
 import { searchWords } from '@/lib/search';
 import { useApp } from '@/lib/store';
-import { Button, EmptyState, Icon, IconButton, ListItem, MoreLess, PressableScale, Row, Screen, Segmented, T } from '@/ui/kit';
+import { Button, EmptyState, Icon, IconButton, ListItem, PressableScale, Row, Segmented, T, ToTop } from '@/ui/kit';
 import { font, radius, useTheme, zh } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
 import { ThemeSheet } from '@/ui/theme-sheet';
 
+// Kacheln kommen beim Scrollen von selbst dazu (wie Google Play, Spotify), kein „Mehr zeigen“.
 const PAGE = 36;
 const MINE = 12;
 
@@ -41,7 +43,10 @@ export default function Schreiben() {
   const [seenLevel, setSeenLevel] = useState(myLevel);
   if (seenLevel !== myLevel) { setSeenLevel(myLevel); setLevel(myLevel); }
   const [shown, setShown] = useState(PAGE);
-  const [mineShown, setMineShown] = useState(MINE);
+  const [mineOpen, setMineOpen] = useState(false);
+  const scrollRef = useRef<ScrollViewInstance>(null);
+  useScrollToTop(scrollRef);
+  const [far, setFar] = useState(false);
 
   const [theme, setTheme] = useState<string | null>(null);
   const [themeSheet, setThemeSheet] = useState(false);
@@ -63,7 +68,17 @@ export default function Schreiben() {
   const writtenCount = Object.keys(written).length;
 
   return (
-    <Screen>
+    <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['top', 'left', 'right']}>
+    <ScrollView ref={scrollRef} style={{ flex: 1 }} keyboardShouldPersistTaps="handled" scrollEventThrottle={100}
+      onScroll={(e) => {
+        const { contentOffset, layoutMeasurement, contentSize } = e.nativeEvent;
+        setFar(contentOffset.y > layoutMeasurement.height * 1.5);
+        // Kurz vor dem Ende die nächsten Kacheln dazunehmen.
+        if (contentOffset.y + layoutMeasurement.height > contentSize.height - layoutMeasurement.height && shown < shownWords.length) {
+          setShown(Math.min(shownWords.length, shown + PAGE));
+        }
+      }}>
+    <View style={{ padding: 20, paddingBottom: 48, gap: 24 }}>
       <View style={{ gap: 4 }}>
         <T variant="display">Schreiben</T>
         <T color={c.soft}>Strich für Strich, mit Stift oder Finger.</T>
@@ -89,9 +104,11 @@ export default function Schreiben() {
         <View style={{ gap: 10 }}>
           <T variant="heading">Deine Wörter</T>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-            {mine.slice(0, mineShown).map((w) => <WordTile key={w.hanzi} hanzi={w.hanzi} pinyin={w.pinyin} meaning={meaningOf(w)} done={written[w.hanzi] ?? 0} />)}
+            {(mineOpen ? mine : mine.slice(0, MINE)).map((w) => <WordTile key={w.hanzi} hanzi={w.hanzi} pinyin={w.pinyin} meaning={meaningOf(w)} done={written[w.hanzi] ?? 0} />)}
           </View>
-          <MoreLess shown={mineShown} total={mine.length} step={MINE} onChange={setMineShown} testID="mine" />
+          {mine.length > MINE && (
+            <Button title={mineOpen ? 'Weniger zeigen' : `Alle ${mine.length} zeigen`} kind="secondary" testID="mine-toggle" onPress={() => setMineOpen(!mineOpen)} />
+          )}
         </View>
       )}
 
@@ -123,10 +140,12 @@ export default function Schreiben() {
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
           {shownWords.slice(0, shown).map((w) => <WordTile key={w.hanzi} hanzi={w.hanzi} pinyin={w.pinyin} meaning={meaningOf(w)} done={written[w.hanzi] ?? 0} />)}
         </View>
-        <MoreLess shown={shown} total={shownWords.length} step={PAGE} onChange={setShown} testID="write-more" />
       </View>
       <ThemeSheet visible={themeSheet} title="Thema wählen" subtitle={`Wörter aus HSK ${level}`} tiles={themeTiles} value={theme}
         onChange={(id) => { setTheme(id); setShown(PAGE); }} onClose={() => setThemeSheet(false)} />
-    </Screen>
+    </View>
+    </ScrollView>
+    <ToTop visible={far} onPress={() => scrollRef.current?.scrollTo({ y: 0, animated: true })} testID="write-top" />
+    </SafeAreaView>
   );
 }
