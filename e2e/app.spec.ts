@@ -414,18 +414,25 @@ test('Startseite: Thema wählen im Blatt, Lektion bleibt stehen', async ({ page 
   expect(errors).toEqual([]);
 });
 
+// Lange Listen zeigen erst 30 Wörter: „Mehr zeigen“ antippen, bis das Wort da ist.
+async function showUntil(page: Page, text: string) {
+  const word = page.getByText(text, { exact: true });
+  for (let i = 0; i < 40 && !(await word.count()); i++) await page.getByTestId('words-more-more').click();
+  await expect(word).toBeVisible();
+}
+
 test('Wortliste: richtige Wörter im Thema, Stufenwechsel und „Meine“ ohne verstecktes Thema', async ({ page }) => {
   const errors = watchErrors(page);
   await onboard(page);
   await page.goto('/words');
   await page.getByRole('button', { name: /^Zeit & Datum, \d+ Wörter/ }).click();
-  await expect(page.getByText('今天', { exact: true })).toBeVisible();
+  await showUntil(page, '今天');
   // 的 ist ein kleines Grammatikwort und gehört nicht zu „Zeit“ (früher falsch einsortiert).
   await expect(page.getByText('的', { exact: true })).toHaveCount(0);
   // Stufe wechseln: Thema bleibt, Liste zeigt die Wörter der neuen Stufe.
   await page.getByRole('radio', { name: 'HSK 2' }).click();
   await expect(page.getByText('Zeit & Datum', { exact: true })).toBeVisible();
-  await expect(page.getByText('周末', { exact: true })).toBeVisible();
+  await showUntil(page, '周末');
   // „Meine“ zeigt alle eigenen Wörter, nicht nur das Thema von vorher.
   await page.getByText(/^Meine \(/).click();
   await expect(page.getByText('Noch keine eigenen Wörter')).toBeVisible();
@@ -449,34 +456,27 @@ test('Schreiben: Wort suchen (auch mit Tippfehler) und nach Thema wählen', asyn
   expect(errors).toEqual([]);
 });
 
-test('Lange Listen: Abschnitte nach Buchstaben, Buchstabe wählen, weiter, nach oben', async ({ page }) => {
+test('Lange Listen: „Mehr zeigen“ und „Weniger zeigen“ in Wörter und Schreiben', async ({ page }) => {
   const errors = watchErrors(page);
   await page.setViewportSize({ width: 412, height: 860 });
   await onboard(page);
-  // Wörter: „Alle Wörter“ ist nach Anfangsbuchstaben gegliedert.
   await page.goto('/words');
   await page.getByRole('button', { name: /^Alle Wörter, \d+ Wörter/ }).click();
-  await expect(page.getByText('A', { exact: true }).first()).toBeVisible();
-  await page.getByTestId('jump-open').click();
-  await expect(page.getByText('Buchstabe wählen', { exact: true })).toBeVisible();
-  await page.screenshot({ path: 'e2e/screens/buchstabe-blatt.png' });
-  await page.getByRole('button', { name: /^X, \d+ Wörter/ }).click();
-  // Nur noch X-Wörter (z. B. 谢谢 xièxie), kein A-Wort mehr; am Ende „Weiter mit Y“.
-  await expect(page.getByTestId('letter-clear')).toBeVisible();
-  await expect(page.getByRole('button', { name: /^谢谢, / })).toBeVisible();
-  await expect(page.getByRole('button', { name: /^爱, ài/ })).toHaveCount(0);
-  await page.screenshot({ path: 'e2e/screens/buchstabe-woerter.png' });
-  await page.getByTestId('letter-next').click();
-  await expect(page.getByText('Buchstabe Y')).toBeVisible();
-  await page.getByTestId('letter-clear').click();
-  await expect(page.getByRole('button', { name: /^爱, ài/ })).toBeVisible();
+  await expect(page.getByText('30 von 506')).toBeVisible();
+  await page.getByTestId('words-more-more').click();
+  await expect(page.getByText('60 von 506')).toBeVisible();
+  await page.getByTestId('words-more-less').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: 'e2e/screens/mehr-weniger-woerter.png' });
+  await page.getByTestId('words-more-less').click();
+  await expect(page.getByText('30 von 506')).toBeVisible();
+  await expect(page.getByTestId('words-more-less')).toHaveCount(0);
 
-  // Schreiben: kein „Mehr zeigen“ mehr, Buchstabe wählen auch hier.
   await page.getByRole('tab', { name: 'Schreiben' }).click();
-  await expect(page.getByRole('button', { name: 'Mehr zeigen' })).toHaveCount(0);
-  await page.getByTestId('write-jump-open').click();
-  await page.getByRole('button', { name: /^Z, \d+ Wörter/ }).locator('visible=true').click();
-  await expect(page.getByRole('button', { name: /^字, zì/ })).toBeVisible();
-  await page.screenshot({ path: 'e2e/screens/buchstabe-schreiben.png' });
+  await page.getByTestId('write-more-more').click();
+  await expect(page.getByText('72 von 506')).toBeVisible();
+  await page.getByTestId('write-more-more').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: 'e2e/screens/mehr-weniger-schreiben.png' });
+  await page.getByTestId('write-more-less').click();
+  await expect(page.getByText('36 von 506')).toBeVisible();
   expect(errors).toEqual([]);
 });

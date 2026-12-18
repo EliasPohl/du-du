@@ -112,6 +112,28 @@ export function Button({ title, onPress, kind = 'primary', icon, disabled, style
   );
 }
 
+/**
+ * Lange Listen: erst ein Stück, dann „Mehr zeigen“ und immer auch „Weniger zeigen“ nebeneinander,
+ * darüber „36 von 506“. So bleibt eine Liste nie ungewollt lang (Feedback Elias 18.12.).
+ */
+export function MoreLess({ shown, total, step, onChange, testID = 'more' }: {
+  shown: number; total: number; step: number; onChange: (n: number) => void; testID?: string;
+}) {
+  const { c } = useTheme();
+  const more = shown < total;
+  const less = shown > step;
+  if (!more && !less) return null;
+  return (
+    <View style={{ gap: 8, paddingTop: 8 }}>
+      <T variant="small" color={c.soft} center>{Math.min(shown, total)} von {total}</T>
+      <Row gap={10}>
+        {less && <Button title="Weniger zeigen" kind="secondary" testID={`${testID}-less`} style={{ flex: 1 }} onPress={() => onChange(step)} />}
+        {more && <Button title="Mehr zeigen" kind="secondary" testID={`${testID}-more`} style={{ flex: 1 }} onPress={() => onChange(shown + step)} />}
+      </Row>
+    </View>
+  );
+}
+
 export function IconButton({ icon, onPress, label, color, bg, size = touch.min }: {
   icon: IconName; onPress: () => void; label: string; color?: string; bg?: string; size?: number;
 }) {
