@@ -40,6 +40,9 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 
 ### Geändert
 - **Ruhiger und schneller unter „Ich“:** Beim Wählen von HSK-Stufe, Tagesziel und anderen Einstellungen springt die Markierung sofort und gleitet kurz ohne Nachfedern. Knöpfe vibrieren beim Antippen nicht mehr und tönen nur noch leicht, ohne zu schrumpfen; Vibration gibt es nur noch bei Erfolgen. Der Verlauf zeigt die letzten zwei Tage, alles Weitere steht unter „Ganzer Verlauf“ auf einer eigenen Seite, statt dass die Seite auf- und zuspringt.
+- **Langsames Vorlesen klingt flüssiger:** Die langsamen Sätze sind jetzt vorab sauber verlangsamt aufgenommen, statt dass das Handy sie beim Abspielen dehnt. Das leichte Stocken ist weg, das Mitlesen läuft weiter mit. (ADR 0005)
+- **Kleinere App:** Alle Satzaufnahmen sind platzsparender gespeichert, bei gleicher Verständlichkeit. Die App ist dadurch rund 13 MB kleiner als die Version mit den neuen langsamen Aufnahmen. (ADR 0005)
+- **Ruhigere Knöpfe in der Lektion:** Vorlesen ist unten nur noch ein Symbol (Abspielen, Pause, Stopp), „Nachsprechen“ hat dadurch immer Platz und behält seine volle Schriftgröße.
 - **Wörter alphabetisch:** In „Wörter“ und „Schreiben“ stehen die Wörter jetzt nach Pinyin sortiert wie im Wörterbuch (erst die Silbe, dann der Ton), statt nach Häufigkeit. Die Suche zeigt weiter die besten Treffer zuerst.
 - **Übersetzung je Satz per Symbol:** In der Lektion klappt ein kleines Übersetzen-Symbol neben dem Lautsprecher die deutsche Übersetzung direkt unter dem Satz auf und wieder zu. Die Zeile „Übersetzung zeigen“ unter jedem Satz fällt weg, der Text wirkt ruhiger.
 - **Keine Nullen unter „Ich“:** Am Anfang steht statt „0 Tage in Folge, 0 Siegel, 0 Wörter sicher“ ein kurzer, ermutigender Satz. Die Zahlen erscheinen, sobald es etwas zu zählen gibt.
@@ -89,6 +92,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- **Werkzeug für langsame Aufnahmen:** `tools/audio/make-slow.py` dehnt die normalen Satzaufnahmen vorab, `check-audio.mjs` prüft, dass sie aktuell sind. APK-Budget 110 MB. (ADR 0005)
 - **Best-Practice-Recherche:** Abgleich mit Empfehlungen von Google, Expo und Duolingo und Studien zu älteren Nutzern, mit neun Vorschlägen (wissen/recherchen/2026-12-18-best-practices.md). Die alphabetische Wortreihenfolge wird jetzt beim Bauen berechnet statt bei jedem Start.
 - **Lint ohne Warnungen:** `npm run lint` scheitert jetzt schon bei einer Warnung (`--max-warnings 0`). Eine übersehene Warnung „nicht benutzt“ hatte den Safari-Fehler versteckt.
 - GitHub Actions checkout, setup-node und upload-artifact auf v7, Playwright 1.66 (ersetzt Dependabot-PRs #1 bis #4).

@@ -52,14 +52,14 @@ jobs:
         env:
           GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx6g -Dorg.gradle.daemon=false
         run: eas build --platform android --profile ${{ inputs.profile }} --local --non-interactive --output "$RUNNER_TEMP/du-du.apk"
-      - name: Größe prüfen (Budget 80 MB, ADR 0005)
+      - name: Größe prüfen (Budget 100 MB, ADR 0005)
         run: |
           bytes=$(stat -c %s "$RUNNER_TEMP/du-du.apk")
           mb=$(awk "BEGIN { printf \"%.1f\", $bytes / 1e6 }")
           echo "APK: $mb MB"
           echo "MB=$mb" >> "$GITHUB_ENV"
-          if [ "$bytes" -gt 80000000 ]; then
-            echo "::error::APK ist $mb MB und damit über dem Budget von 80 MB."
+          if [ "$bytes" -gt 100000000 ]; then
+            echo "::error::APK ist $mb MB und damit über dem Budget von 100 MB."
             exit 1
           fi
       - name: Als Release zum Herunterladen ablegen

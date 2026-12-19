@@ -215,7 +215,7 @@ export default function Lesson() {
       <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 12, paddingTop: 12, paddingBottom: 24, flexDirection: 'row', gap: 8,
         backgroundColor: c.paper, shadowColor: c.shadow, shadowOpacity: 0.08, shadowRadius: 12, shadowOffset: { width: 0, height: -4 }, elevation: 8 }}>
         <Button title={audio === 'all' ? 'Pause' : audio !== null ? 'Stopp' : current ? 'Weiter vorlesen' : 'Vorlesen'}
-          icon={audio === 'all' ? 'pause' : audio !== null ? 'stop' : 'play'} kind="secondary" onPress={togglePlay} />
+          icon={audio === 'all' ? 'pause' : audio !== null ? 'stop' : 'play'} kind="secondary" iconOnly onPress={togglePlay} />
         <Button title="Nachsprechen" icon="microphone" style={{ flex: 1 }} onPress={() => { stopAll(); router.push(`/speak/${text.id}`); }} />
       </View>
       <WordSheet token={sheet} textId={text.id} onClose={() => setSheet(null)} />

@@ -14,18 +14,18 @@ let count = 0;
 for (const v of conf.voices) {
   const mpath = `assets/audio/${v.id}/manifest.json`;
   const manifest = existsSync(mpath) ? JSON.parse(readFileSync(mpath, 'utf8')) : { items: {} };
-  const hash = (words, speed, bitrate) =>
+  const hash = (words, speed, bitrate, codec) =>
     createHash('sha1')
-      .update(JSON.stringify([conf.version, conf.codec, bitrate, v.sid, speed, words]))
+      .update(JSON.stringify([conf.version, codec, bitrate, v.sid, speed, words]))
       .digest('hex');
   const want = new Map();
   for (const t of texts) {
     t.sentences.forEach((s, i) => {
       const words = s.words.map((w) => [w.w, w.p ?? '']);
-      want.set(`${t.id}/${i}/n`, hash(words, conf.speed, conf.bitrate));
+      want.set(`${t.id}/${i}/n`, hash(words, conf.speed, conf.bitrate, conf.codec));
     });
   }
-  for (const [w, p] of wordList) want.set(`w/${w}`, hash([[w, p]], conf.wordSpeed, conf.wordBitrate));
+  for (const [w, p] of wordList) want.set(`w/${w}`, hash([[w, p]], conf.wordSpeed, conf.wordBitrate, conf.wordCodec));
   for (const [key, h] of want) {
     const it = manifest.items[key];
     if (!it) problems.push(`${v.id} fehlt: ${key}`);
@@ -52,6 +52,23 @@ for (const v of conf.voices) {
   for (const [key, it] of Object.entries(manifest.items)) {
     if (!/\/\d+\/n$/.test(key)) continue;
     if (timing[key]?.hash !== it.hash) problems.push(`${v.id} Zeitmarken fehlen oder veraltet: ${key} (python3 tools/audio/make-timing.py)`);
+  }
+  // Langsam: je Text eine vorab gedehnte Datei (tools/audio/make-slow.py). Schlüssel wie dort berechnet.
+  const slowPath = `assets/audio/${v.id}/slow.json`;
+  const slow = existsSync(slowPath) ? JSON.parse(readFileSync(slowPath, 'utf8')) : {};
+  const slowIndex = ['src/lib/audio-slow.ts', 'src/lib/audio-slow-ms.ts'].map((f) => (existsSync(f) ? readFileSync(f, 'utf8') : '')).join('\n');
+  for (const t of texts) {
+    const hashes = t.sentences.map((_, i) => manifest.items[`${t.id}/${i}/n`]?.hash ?? '');
+    const key = createHash('sha1')
+      .update(JSON.stringify([conf.codec, conf.slowTempo, conf.slowBitrate, 250, t.id, hashes]))
+      .digest('hex');
+    const e = slow[t.id];
+    if (e?.key !== key || e.ms.length !== t.sentences.length || !existsSync(`assets/audio/${v.id}/l/${t.id}.ogg`)) {
+      problems.push(`${v.id} langsame Aufnahme fehlt oder veraltet: ${t.id} (python3 tools/audio/make-slow.py)`);
+    } else if (!slowIndex.includes(`assets/audio/${v.id}/l/${t.id}.ogg'`) || !slowIndex.includes(`'${t.id}': '${e.ms.join(',')}'`)) {
+      problems.push(`${v.id} langsame Aufnahme nicht in audio-slow.ts oder audio-slow-ms.ts: ${t.id}`);
+    }
+    count++;
   }
   count += want.size;
 }
