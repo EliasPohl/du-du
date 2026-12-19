@@ -1,7 +1,6 @@
 import { TopTabs, type MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
 import { Animated, Platform, Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { tap } from '@/ui/kit';
 import { font, useTheme, zh } from '@/ui/theme';
 
 // Vier Tabs, zwischen denen man auch wischen kann (Elias-Wunsch, wie bei WhatsApp oder Google Fotos).
@@ -33,7 +32,7 @@ function TabBar({ state, descriptors, emitter, navigateToTab, position }: Materi
             accessibilityState={{ selected: focused }}
             onPress={() => {
               const e = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
-              if (!focused && !e.defaultPrevented) { tap(); navigateToTab(route.key); }
+              if (!focused && !e.defaultPrevented) navigateToTab(route.key);
             }}
             style={{ flex: 1, alignItems: 'center', minHeight: 56, gap: 4 }}>
             <View style={{ width: 64, height: 34, alignItems: 'center', justifyContent: 'center' }}>

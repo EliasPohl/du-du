@@ -37,7 +37,9 @@ export const type = {
 export type TypeName = keyof typeof type;
 
 export function useTheme() {
-  const scheme = useColorScheme();
+  const system = useColorScheme();
+  const pref = useApp((s) => s.settings.appearance);
+  const scheme = pref === 'system' ? system : pref;
   const fontScale = useApp((s) => s.settings.fontScale);
   const c = scheme === 'dark' ? dark : light;
   return { c, dark: scheme === 'dark', hz: (size: number) => Math.round(size * fontScale) };

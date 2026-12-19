@@ -1,14 +1,15 @@
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import * as Haptics from 'expo-haptics';
-import { useEffect, useState, type ComponentProps, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { font, radius, touch, type, useTheme, zh, type TypeName, type Weight } from './theme';
 
 // Bausteine der Oberfläche. Regeln dazu: wissen/gestaltung.md
 
-export const tap = () => Haptics.selectionAsync().catch(() => {});
+// Haptik nur bei wichtigen Momenten (richtig, fertig, Siegel), nicht bei jedem Antippen (Feedback Elias 18.12.,
+// app-guidelines-ux-ui.md: „nicht bei jeder Aktion“).
 export const success = () => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
 
 export type IconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
@@ -17,39 +18,34 @@ export function Icon({ name, size = 24, color }: { name: IconName; size?: number
   return <MaterialCommunityIcons name={name} size={size} color={color ?? c.ink} />;
 }
 
-const APressable = Animated.createAnimatedComponent(Pressable);
-
 /**
- * Drückbare Fläche. Beim Drücken legt sich eine leichte Tönung darüber (Material 3: Zustandsebene)
- * und die Fläche gibt höchstens 2 dp je Seite nach. Große Flächen wie Listenzeilen bewegen sich so kaum,
- * kleine Knöpfe spürbar, aber dezent.
+ * Drückbare Fläche. Beim Drücken legt sich kurz eine leichte Tönung darüber (Material 3: Zustandsebene).
+ * Kein Schrumpfen, keine Vibration: ruhig, aber sofort sichtbar. `quiet` lässt auch die Tönung weg, für Auswahlfelder,
+ * deren Markierung selbst schon die Rückmeldung ist (Segmented, ToggleBar).
  */
-export function PressableScale({ children, onPress, onLongPress, style, disabled, label, role = 'button', testID, checked }: {
+export function PressableScale({ children, onPress, onLongPress, style, disabled, label, role = 'button', testID, checked, quiet }: {
   children: ReactNode; onPress?: () => void; onLongPress?: () => void; style?: StyleProp<ViewStyle>;
   disabled?: boolean; label?: string; role?: 'button' | 'link' | 'tab' | 'radio' | 'checkbox'; testID?: string;
   /** Für Auswahlfelder: Screenreader sagen „ausgewählt“. */
   checked?: boolean;
+  quiet?: boolean;
 }) {
   const { c } = useTheme();
   const p = useSharedValue(0);
-  const w = useSharedValue(200);
-  const anim = useAnimatedStyle(() => ({ transform: [{ scale: 1 - p.get() * Math.min(0.02, 4 / Math.max(w.get(), 1)) }] }));
-  const layer = useAnimatedStyle(() => ({ opacity: p.get() * 0.08 }));
+  const layer = useAnimatedStyle(() => ({ opacity: p.get() * 0.06 }));
   const r = StyleSheet.flatten(style)?.borderRadius;
   return (
-    <APressable
+    <Pressable
       accessibilityRole={role} accessibilityLabel={label} testID={testID}
       aria-checked={checked} aria-disabled={disabled}
       disabled={disabled}
-      onLayout={(e) => w.set(e.nativeEvent.layout.width)}
-      onPressIn={() => { p.set(withTiming(1, { duration: 90 })); }}
-      onPressOut={() => { p.set(withTiming(0, { duration: 180 })); }}
-      onPress={onPress ? () => { tap(); onPress(); } : undefined}
-      onLongPress={onLongPress ? () => { tap(); onLongPress(); } : undefined}
-      style={[anim, style]}>
+      onPressIn={quiet ? undefined : () => { p.set(withTiming(1, { duration: 60 })); }}
+      onPressOut={quiet ? undefined : () => { p.set(withTiming(0, { duration: 160 })); }}
+      onPress={onPress} onLongPress={onLongPress}
+      style={style}>
       {children}
-      <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: c.ink, borderRadius: r }, layer]} />
-    </APressable>
+      {!quiet && <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: c.ink, borderRadius: r }, layer]} />}
+    </Pressable>
   );
 }
 
@@ -171,7 +167,7 @@ export function ToggleBar({ items }: { items: { label: string; on: boolean; onPr
   return (
     <View style={{ flexDirection: 'row', borderRadius: radius.s + 4, backgroundColor: c.card, padding: 4, gap: 4 }}>
       {items.map((it) => (
-        <PressableScale key={it.label} role="checkbox" label={it.label} onPress={it.onPress}
+        <PressableScale key={it.label} role="checkbox" quiet label={it.label} onPress={it.onPress}
           style={{ flex: 1, minHeight: touch.min, borderRadius: radius.s, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4,
             backgroundColor: it.on ? c.raised : 'transparent', shadowColor: c.shadow, shadowOpacity: it.on ? 0.1 : 0, shadowRadius: 6,
             shadowOffset: { width: 0, height: 2 }, elevation: it.on ? 2 : 0 }}>
@@ -182,18 +178,40 @@ export function ToggleBar({ items }: { items: { label: string; on: boolean; onPr
   );
 }
 
-/** Auswahl aus wenigen Möglichkeiten. Die Markierung gleitet mit einer Feder zur gewählten Option. */
+/**
+ * Auswahl aus wenigen Möglichkeiten. Die Markierung gleitet kurz und ohne Nachfedern zur gewählten Option.
+ * Sie bewegt sich sofort beim Antippen; die eigentliche Änderung (onChange) folgt einen Moment später, damit
+ * aufwendiges Neuzeichnen anderer Bildschirme (z. B. neue HSK-Stufe) die Bewegung nicht aufhält.
+ */
 export function Segmented<V extends string | number>({ options, value, onChange }: {
   options: { value: V; label: string; a11y?: string }[]; value: V; onChange: (v: V) => void;
 }) {
   const { c } = useTheme();
   const [w, setW] = useState(0);
+  // Angezeigte Wahl: folgt dem Finger sofort, sonst dem Wert von außen.
+  const [shown, setShown] = useState(value);
+  const [seen, setSeen] = useState(value);
+  if (seen !== value) { setSeen(value); setShown(value); }
   const pad = 4;
   const seg = w ? (w - pad * 2) / options.length : 0;
-  const found = options.findIndex((o) => o.value === value);
+  const found = options.findIndex((o) => o.value === shown);
   const idx = Math.max(0, found);
   const x = useSharedValue(0);
-  useEffect(() => { x.set(withSpring(idx * seg, { damping: 22, stiffness: 260 })); }, [idx, seg, x]);
+  const placed = useRef(0);
+  useEffect(() => {
+    if (!seg) return;
+    // Erste Messung oder neue Breite: ohne Bewegung hinsetzen. Sonst kurz gleiten (200 ms, bremst aus, kein Federn).
+    if (placed.current !== seg) { placed.current = seg; x.set(idx * seg); return; }
+    x.set(withTiming(idx * seg, { duration: 200, easing: Easing.out(Easing.cubic) }));
+  }, [idx, seg, x]);
+  const pending = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(pending.current), []);
+  const choose = (v: V) => {
+    if (v === shown) return;
+    setShown(v);
+    clearTimeout(pending.current);
+    pending.current = setTimeout(() => onChange(v), 40);
+  };
   const thumb = useAnimatedStyle(() => ({ transform: [{ translateX: x.get() }] }));
   return (
     <View accessibilityRole="radiogroup" onLayout={(e) => setW(e.nativeEvent.layout.width)}
@@ -204,9 +222,9 @@ export function Segmented<V extends string | number>({ options, value, onChange 
           shadowOffset: { width: 0, height: 2 }, elevation: 2 }, thumb]} />
       )}
       {options.map((o) => {
-        const on = o.value === value;
+        const on = o.value === shown;
         return (
-          <PressableScale key={String(o.value)} role="radio" checked={on} label={o.a11y ?? o.label} onPress={() => onChange(o.value)}
+          <PressableScale key={String(o.value)} role="radio" quiet checked={on} label={o.a11y ?? o.label} onPress={() => choose(o.value)}
             style={{ flex: 1, minHeight: touch.min, alignItems: 'center', justifyContent: 'center' }}>
             <Text style={{ fontFamily: font[on ? 700 : 600], fontSize: 16, color: on ? c.ink : c.soft }}>{o.label}</Text>
           </PressableScale>

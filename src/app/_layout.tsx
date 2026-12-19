@@ -3,9 +3,9 @@ import { router, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { View } from 'react-native';
+import { Appearance, View } from 'react-native';
 import { prepareVoice } from '@/lib/speech';
-import { getState } from '@/lib/store';
+import { getState, useApp } from '@/lib/store';
 import { ErrorScreen } from '@/ui/error-screen';
 import { FeedbackTab } from '@/ui/feedback-tab';
 import { IconButton } from '@/ui/kit';
@@ -35,6 +35,12 @@ export default function RootLayout() {
   });
 
   useEffect(() => { prepareVoice(); }, []);
+  // Hell/Dunkel aus „Ich“ auch für Teile, die Android selbst zeichnet (Schalter, Dialoge, Navigationsleiste).
+  // Im Browser gibt es setColorScheme nicht, dort reicht useTheme.
+  const appearance = useApp((s) => s.settings.appearance);
+  useEffect(() => {
+    if (typeof Appearance.setColorScheme === 'function') Appearance.setColorScheme(appearance === 'system' ? 'unspecified' : appearance);
+  }, [appearance]);
   useReminderSync();
   useEffect(() => {
     if (!loaded) return;
@@ -63,6 +69,7 @@ export default function RootLayout() {
           <Stack.Screen name="review" options={{ title: 'Wiederholen' }} />
           <Stack.Screen name="write" options={{ title: 'Schreiben', gestureEnabled: false }} />
           <Stack.Screen name="feedback" options={{ title: 'Feedback' }} />
+          <Stack.Screen name="verlauf" options={{ title: 'Verlauf' }} />
         </Stack>
         <FeedbackTab />
       </View>

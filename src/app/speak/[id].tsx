@@ -12,7 +12,7 @@ import { speakSentence, stopSpeaking } from '@/lib/speech';
 import { actions, useApp } from '@/lib/store';
 import { wordsToReview } from '@/lib/textbank';
 import { isWord } from '@/lib/types';
-import { Button, Card, Icon, PressableScale, ProgressBar, Row, Stamp, success, T, tap } from '@/ui/kit';
+import { Button, Card, Icon, PressableScale, ProgressBar, Row, Stamp, success, T } from '@/ui/kit';
 import { useKeepAwakeWhile } from '@/ui/keep-awake';
 import { font, useTheme, zh } from '@/ui/theme';
 
@@ -93,14 +93,12 @@ export default function Speak() {
   };
 
   const prev = () => {
-    tap();
     if (phase === 'listening') ExpoSpeechRecognitionModule.abort();
     stopSpeaking();
     setScore(null); setHeard(''); setRecording(null); setError(null);
     setI(Math.max(0, i - 1)); setPhase('idle');
   };
   const next = () => {
-    tap();
     setScore(null); setHeard(''); setRecording(null); setError(null);
     if (i + 1 < text.sentences.length) { setI(i + 1); setPhase('idle'); return; }
     if (missing.length) { setPhase('missing'); return; }
@@ -120,7 +118,7 @@ export default function Speak() {
             Das Siegel gibt es, wenn du jeden Satz einmal nachgesprochen hast. Wie gut, ist egal: Üben zählt.
           </T>
           <Button title={`Zu Satz ${first + 1}`} icon="microphone" style={{ marginTop: 12 }}
-            onPress={() => { tap(); setI(first); setPhase('idle'); }} />
+            onPress={() => { setI(first); setPhase('idle'); }} />
           <Button title="Später weitermachen" kind="secondary"
             onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} />
         </ScrollView>

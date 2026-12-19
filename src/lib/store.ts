@@ -4,6 +4,8 @@ import { dayKey, nextStreak } from './days';
 import { newCard, reviveCard, review, type WordCard } from './srs';
 
 export type PinyinMode = 'all' | 'new' | 'off';
+/** Hell, dunkel oder wie das Handy eingestellt ist. */
+export type Appearance = 'system' | 'light' | 'dark';
 
 export interface Settings {
   level: number | null; // null = noch nicht gewählt (Onboarding)
@@ -16,6 +18,7 @@ export interface Settings {
   tourSeen: boolean; // Einführung einmal gesehen (unter „Ich“ jederzeit wieder aufrufbar)
   reminder: boolean; // tägliche Erinnerung (aus, bis man sie einschaltet)
   reminderHour: number; // volle Stunde, siehe REMINDER_HOURS in reminder.ts
+  appearance: Appearance;
 }
 
 export interface Progress {
@@ -38,7 +41,7 @@ export interface AppState {
 const KEY = 'dudu.state.v1';
 
 const initial: AppState = {
-  settings: { level: null, pinyin: 'all', fontScale: 1, slowRate: 0.7, voice: 'f', showTranslation: false, dailyGoalMin: 10, tourSeen: false, reminder: false, reminderHour: 18 },
+  settings: { level: null, pinyin: 'all', fontScale: 1, slowRate: 0.7, voice: 'f', showTranslation: false, dailyGoalMin: 10, tourSeen: false, reminder: false, reminderHour: 18, appearance: 'system' },
   progress: { readTexts: [], streak: 0, lastDay: null, minutesByDay: {}, spokenSentences: 0, bestScores: {}, written: {} },
   cards: {},
   starred: [],

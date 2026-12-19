@@ -180,6 +180,38 @@ test('Stand zeigt Wortschatz je Stufe und Verlauf', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('Ich: Hell oder dunkel wählen, ganzer Verlauf auf eigener Seite', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page);
+  await page.goto('/words');
+  await page.getByPlaceholder(/Suchen/).fill('Tee');
+  await page.getByRole('button', { name: 'Merken', exact: true }).first().click();
+  await page.goto('/me');
+  // Kurzer Verlauf ohne Mehr/Weniger-Knopf, der die Seite springen lässt.
+  await expect(page.getByRole('button', { name: /Mehr zeigen|Weniger zeigen/ })).toHaveCount(0);
+  // Hintergrund der Seite: erster Vorfahr der Überschrift mit eigener Farbe.
+  const bg = () => page.getByText('Mein Fortschritt').evaluate((el) => {
+    let n: HTMLElement | null = el as HTMLElement;
+    while (n && getComputedStyle(n).backgroundColor === 'rgba(0, 0, 0, 0)') n = n.parentElement;
+    return n ? getComputedStyle(n).backgroundColor : '';
+  });
+  await page.getByRole('radio', { name: 'Dunkel' }).click();
+  await expect.poll(bg).toBe('rgb(23, 18, 15)');
+  await page.getByRole('radio', { name: 'Hell' }).click();
+  await expect.poll(bg).toBe('rgb(255, 253, 250)');
+  // Wahl bleibt nach Neuladen.
+  await page.getByRole('radio', { name: 'Dunkel' }).click();
+  await expect.poll(bg).toBe('rgb(23, 18, 15)');
+  await page.waitForTimeout(200);
+  await page.reload();
+  await expect.poll(bg).toBe('rgb(23, 18, 15)');
+  await page.getByRole('radio', { name: 'Wie Handy' }).click();
+  await page.goto('/verlauf');
+  await expect(page.getByText('Heute', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^茶, chá, am Lernen/ })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test('Wiederholen: vor und zurück springen, Übersprungene bleiben fällig', async ({ page }) => {
   const errors = watchErrors(page);
   await onboard(page);
@@ -210,6 +242,8 @@ test('Einstellungen bleiben nach dem Neuladen erhalten', async ({ page }) => {
   await page.goto('/me');
   await page.getByText('Sehr groß').click();
   await page.getByRole('radio', { name: 'HSK 3' }).click();
+  // Die Auswahl speichert einen Moment nach der Bewegung der Markierung (Segmented in kit.tsx).
+  await page.waitForTimeout(200);
   await page.reload();
   await page.goto('/');
   await expect(page.getByText(/^HSK 3: 0 von \d+$/)).toBeVisible();
