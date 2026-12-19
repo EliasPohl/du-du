@@ -38,7 +38,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Icon und Startbildschirm:** rotes Siegel mit 读. (ADR 0004)
 
 ### Geändert
-- **Langsames Vorlesen klingt flüssiger:** Die langsamen Sätze sind jetzt vorab sauber verlangsamt aufgenommen, statt dass das Handy sie beim Abspielen dehnt. Das leichte Stocken ist weg, das Mitlesen läuft weiter mit. Die App wird dadurch rund 27 MB größer. (ADR 0005)
+- **Langsames Vorlesen klingt flüssiger:** Die langsamen Sätze sind jetzt vorab sauber verlangsamt aufgenommen, statt dass das Handy sie beim Abspielen dehnt. Das leichte Stocken ist weg, das Mitlesen läuft weiter mit. (ADR 0005)
+- **Kleinere App:** Alle Satzaufnahmen sind platzsparender gespeichert, bei gleicher Verständlichkeit. Die App ist dadurch rund 13 MB kleiner als die Version mit den neuen langsamen Aufnahmen. (ADR 0005)
 - **Ruhigere Knöpfe in der Lektion:** Vorlesen ist unten nur noch ein Symbol (Abspielen, Pause, Stopp), „Nachsprechen“ hat dadurch immer Platz und behält seine volle Schriftgröße.
 - **Wörter alphabetisch:** In „Wörter“ und „Schreiben“ stehen die Wörter jetzt nach Pinyin sortiert wie im Wörterbuch (erst die Silbe, dann der Ton), statt nach Häufigkeit. Die Suche zeigt weiter die besten Treffer zuerst.
 - **Übersetzung je Satz per Symbol:** In der Lektion klappt ein kleines Übersetzen-Symbol neben dem Lautsprecher die deutsche Übersetzung direkt unter dem Satz auf und wieder zu. Die Zeile „Übersetzung zeigen“ unter jedem Satz fällt weg, der Text wirkt ruhiger.

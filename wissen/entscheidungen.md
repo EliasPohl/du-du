@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-18
+stand: 2026-12-19
 sicherheit: belegt
 ---
 
@@ -9,6 +9,7 @@ Neueste oben. Format: Datum · Entscheidung · Warum · Status · Verweis.
 
 | Datum | Entscheidung | Warum | Status | Verweis |
 |---|---|---|---|---|
+| 19.12.2026 | Sätze 12 kbit/s, langsame Dateien 10 kbit/s, beide mit 60-ms-Opus-Paketen; APK-Budget 110 → 100 MB | Elias: komprimieren; gemessen gleich deutlich und weiter Breitband, 13 MB weniger | angenommen | ADR 0005 (Nachtrag 19.12.) |
 | 18.12.2026 | „Langsam“ als vorab gedehnte Aufnahme (Rubber Band, Tempo 0,7, je Text eine Datei) statt Dehnen beim Abspielen; APK-Budget 80 → 110 MB. Vorlesen-Knopf in der Lektion nur als Symbol | Elias: langsame Stimmen „leggen“, Knöpfe unten „verbuggt“; Android dehnt live mit Sonic hörbar stockend; wechselnde Beschriftung ließ „Nachsprechen“ schrumpfen | angenommen | ADR 0005 (Nachtrag 18.12.) |
 | 18.12.2026 | Lange Wortlisten wie große Apps: von selbst nachladen beim Scrollen (kein „Mehr zeigen“), Pfeil „Nach oben“ ab 1,5 Bildschirmen (`ToTop` in `kit.tsx`), aktiven Tab nochmal antippen = nach oben (`useScrollToTop`); A–Z und Mehr/Weniger-Knöpfe verworfen | Elias: „simpel, geil und effizient“, „schau, wie große Apps das lösen“; Instagram, Spotify, Google Play, iOS machen es so | angenommen | Issue #101 |
 | 18.12.2026 | Tägliche Erinnerung mit `expo-notifications`, nur lokal: aus, bis man sie einschaltet; Erlaubnis erst beim Einschalten; einzelne Termine für 7 Tage, heute keine nach dem Lernen, ungefähre Uhrzeit ohne Genau-Wecker-Recht | Elias per Karte; Duolingo-Regel „protect the channel“; kein Push-Server, keine Daten nach außen | angenommen | `src/lib/reminder.ts`, [Recherche](recherchen/2026-12-18-best-practices.md) |

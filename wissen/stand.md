@@ -1,11 +1,11 @@
 ---
-stand: 2026-12-18
+stand: 2026-12-19
 sicherheit: belegt
 ---
 
 # Stand
 
-**Stand 18.12.2026, 23:45 Uhr** (Belegt, geprüft mit `npm run check` und `npm run e2e`)
+**Stand 19.12.2026, 10:30 Uhr** (Belegt, geprüft mit `npm run check` und `npm run e2e`)
 
 ## Fertig
 - Alle Bildschirme: Einstieg mit HSK-Stufe, Lesen (Pinyin in drei Stufen, Vorlesen langsam und normal, Wortkarte),
@@ -35,7 +35,7 @@ sicherheit: belegt
   41 Playwright-Tests; Lint ohne Warnungen (`--max-warnings 0`). GitHub Actions, Pre-Push-Hook.
 
 ## Nächste Schritte
-1. Neue APK (Budget jetzt 110 MB, geschätzt rund 106 MB): auf echtem Handy prüfen: „Langsam“ (flüssig? Sprung zum Satz in der Textdatei, Mitlesen), Erinnerung (Erlaubnis, kommt sie zur Uhrzeit, nach Neustart), Wischen, Wort-Sammeldatei (Springen), Strichfolge.
+1. Neue APK (Budget 100 MB, geschätzt rund 93 MB nach kleinerer Kodierung am 19.12.): auf echtem Handy prüfen: „Langsam“ (flüssig? Sprung zum Satz in der Textdatei, Mitlesen), Erinnerung (Erlaubnis, kommt sie zur Uhrzeit, nach Neustart), Wischen, Wort-Sammeldatei (Springen), Strichfolge.
 2. Weitere HSK-6-Texte (Ziel 20), danach per Update 30 bis 40 Texte je Stufe. Hermes-Bundle 7,3 MB von 8 MB (180 Texte, Schreib-Übung), jeder Text kostet rund 0,007 MB Bundle und 0,13 MB Audio. Ab 40 Texten je Stufe Sätze in Dateien auslagern (ADR 0005).
 3. Bestätigte Gestaltung in `wissen/guidelines/app-design-referenzen.md` und im Brain eintragen.
 4. Test auf Papas Handy, fertige APK bis 23.12.
