@@ -14,18 +14,18 @@ let count = 0;
 for (const v of conf.voices) {
   const mpath = `assets/audio/${v.id}/manifest.json`;
   const manifest = existsSync(mpath) ? JSON.parse(readFileSync(mpath, 'utf8')) : { items: {} };
-  const hash = (words, speed, bitrate) =>
+  const hash = (words, speed, bitrate, codec) =>
     createHash('sha1')
-      .update(JSON.stringify([conf.version, conf.codec, bitrate, v.sid, speed, words]))
+      .update(JSON.stringify([conf.version, codec, bitrate, v.sid, speed, words]))
       .digest('hex');
   const want = new Map();
   for (const t of texts) {
     t.sentences.forEach((s, i) => {
       const words = s.words.map((w) => [w.w, w.p ?? '']);
-      want.set(`${t.id}/${i}/n`, hash(words, conf.speed, conf.bitrate));
+      want.set(`${t.id}/${i}/n`, hash(words, conf.speed, conf.bitrate, conf.codec));
     });
   }
-  for (const [w, p] of wordList) want.set(`w/${w}`, hash([[w, p]], conf.wordSpeed, conf.wordBitrate));
+  for (const [w, p] of wordList) want.set(`w/${w}`, hash([[w, p]], conf.wordSpeed, conf.wordBitrate, conf.wordCodec));
   for (const [key, h] of want) {
     const it = manifest.items[key];
     if (!it) problems.push(`${v.id} fehlt: ${key}`);
@@ -60,7 +60,7 @@ for (const v of conf.voices) {
   for (const t of texts) {
     const hashes = t.sentences.map((_, i) => manifest.items[`${t.id}/${i}/n`]?.hash ?? '');
     const key = createHash('sha1')
-      .update(JSON.stringify([conf.slowTempo, conf.slowBitrate, 250, t.id, hashes]))
+      .update(JSON.stringify([conf.codec, conf.slowTempo, conf.slowBitrate, 250, t.id, hashes]))
       .digest('hex');
     const e = slow[t.id];
     if (e?.key !== key || e.ms.length !== t.sentences.length || !existsSync(`assets/audio/${v.id}/l/${t.id}.ogg`)) {

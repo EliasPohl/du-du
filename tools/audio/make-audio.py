@@ -7,6 +7,7 @@ Aufruf (aus dem Repo-Ordner):
   python3 tools/audio/make-timing.py           # danach: Zeitmarken fürs Mitlesen
   python3 tools/audio/make-slow.py             # danach: vorab gedehnte Dateien für „Langsam“
   python3 tools/audio/make-audio.py --verify --only h5-   # nur neue Texte gegenprüfen
+  python3 tools/audio/make-audio.py --recode-from opus,16k  # nur Format geändert: umkodieren statt neu sprechen
 
 Ergebnis: assets/audio/<stimme>/**.ogg (Opus), assets/audio/<stimme>/manifest.json und src/lib/audio-index.ts.
 Wort-Aufnahmen werden zusätzlich zu einer Sammeldatei words.ogg je Stimme zusammengefügt (sprite.json:
@@ -43,8 +44,12 @@ WORDS = os.path.join(os.path.dirname(__file__), 'words.json')
 SPRITE_GAP_MS = 250  # Stille vor und nach jedem Wort: Platz für die Abfrage der Abspielposition (80 ms)
 
 
-def item_hash(sid, words, speed, bitrate):
-    s = json.dumps([CONF['version'], CONF['codec'], bitrate, sid, speed, words], ensure_ascii=False,
+# Opus-Paketlänge je Format: Sätze seit 19.12. mit 60 ms (spart bei kleiner Bitrate Platz), Wörter unverändert 20 ms.
+FRAME_MS = {'opus': 20, 'opus-60ms': 60}
+
+
+def item_hash(sid, words, speed, bitrate, codec):
+    s = json.dumps([CONF['version'], codec, bitrate, sid, speed, words], ensure_ascii=False,
                    separators=(',', ':'))
     return hashlib.sha1(s.encode('utf8')).hexdigest()
 
@@ -57,14 +62,14 @@ def items(voice):
             words = [[w['w'], w.get('p', '')] for w in s['words']]
             # Nur normales Tempo: „langsam“ spielt dieselbe Aufnahme langsamer ab (ADR 0005, Nachtrag 16.12.).
             out.append({'key': f"{t['id']}/{i}/n", 'file': f"s/{t['id']}-{i}.ogg", 'words': words, 'speed': CONF['speed'],
-                        'bitrate': CONF['bitrate']})
+                        'bitrate': CONF['bitrate'], 'codec': CONF['codec']})
     # Jedes Wort der Texte und der HSK-Liste, Liste aus tools/build-texts.mjs (ADR 0005, Nachtrag 16.12. abends).
     for w, p in json.load(open(WORDS, encoding='utf8')):
         h = hashlib.sha1(w.encode('utf8')).hexdigest()[:10]
         out.append({'key': f'w/{w}', 'file': f'w/{h}.ogg', 'words': [[w, p]], 'speed': CONF['wordSpeed'],
-                    'bitrate': CONF['wordBitrate']})
+                    'bitrate': CONF['wordBitrate'], 'codec': CONF['wordCodec']})
     for it in out:
-        it['hash'] = item_hash(voice['sid'], it['words'], it['speed'], it['bitrate'])
+        it['hash'] = item_hash(voice['sid'], it['words'], it['speed'], it['bitrate'], it['codec'])
     return out
 
 
@@ -97,7 +102,7 @@ class Engine:
             self.cache[key] = sherpa_onnx.OfflineTts(cfg)
         return self.cache[key]
 
-    def render(self, sid, words, speed, bitrate, path):
+    def render(self, sid, words, speed, bitrate, codec, path):
         txt, ov = overrides(words, self.lex, self.pmap)
         a = self.tts(ov).generate(txt, sid=sid, speed=float(speed))
         x = np.asarray(a.samples, dtype=np.float32)
@@ -111,7 +116,7 @@ class Engine:
         with tempfile.NamedTemporaryFile(suffix='.wav') as w:
             sf.write(w.name, x, a.sample_rate)
             subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', w.name, '-ac', '1', '-c:a', 'libopus',
-                            '-b:a', bitrate, '-application', 'voip', '-map_metadata', '-1',
+                            '-b:a', bitrate, '-application', 'voip', '-frame_duration', str(FRAME_MS[codec]), '-map_metadata', '-1',
                             '-fflags', '+bitexact', '-flags:a', '+bitexact', path], check=True)
         return txt, ov
 
@@ -225,6 +230,48 @@ def write_index():
     open(INDEX, 'w', encoding='utf8').write('\n'.join(lines))
 
 
+def recode(v, vdir, todo, old, args):
+    """Nur das Format hat sich geändert (--recode-from codec,bitrate): vorhandene Aufnahme umkodieren statt neu sprechen.
+
+    Sicher, weil der alte Hash mit dem alten Format nachgerechnet wird: Hat sich der Text geändert, passt er nicht, und das
+    Stück wird normal neu erzeugt. Zeitmarken (Positionen in der Datei) bleiben gültig und ziehen mit (ADR 0005, 19.12.).
+    """
+    codec, bitrate = args.recode_from.split(',')
+    tpath = os.path.join(vdir, 'timing.json')
+    timing = json.load(open(tpath, encoding='utf8')) if os.path.exists(tpath) else {}
+    rest, jobs = [], []
+    for it in todo:
+        o = old.get(it['key'], {})
+        path = os.path.join(vdir, it['file'])
+        if (o.get('file') == it['file'] and os.path.exists(path)
+                and o.get('hash') == item_hash(v['sid'], it['words'], it['speed'], bitrate, codec)):
+            jobs.append((it, path))
+        else:
+            rest.append(it)
+
+    def one(job):
+        it, path = job
+        tmp = path + '.tmp.ogg'
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', path, '-ac', '1', '-c:a', 'libopus', '-b:a', it['bitrate'],
+                        '-application', 'voip', '-frame_duration', str(FRAME_MS[it['codec']]), '-map_metadata', '-1',
+                        '-fflags', '+bitexact', '-flags:a', '+bitexact', tmp], check=True)
+        os.replace(tmp, path)
+
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(THREADS) as ex:
+        list(ex.map(one, jobs))
+    for it, _ in jobs:
+        t = timing.get(it['key'])
+        if t and t['hash'] == old[it['key']]['hash']:
+            t['hash'] = it['hash']
+    if jobs and timing:
+        with open(tpath, 'w', encoding='utf8') as f:
+            json.dump(timing, f, ensure_ascii=False, indent=0, sort_keys=True)
+            f.write('\n')
+    print(f"Stimme {v['id']}: {len(jobs)} Aufnahmen umkodiert", flush=True)
+    return rest
+
+
 def run_voice(v, args):
     vdir = os.path.join(OUT, v['id'])
     mpath = os.path.join(vdir, 'manifest.json')
@@ -232,11 +279,13 @@ def run_voice(v, args):
     entries = items(v)
     todo = [it for it in entries if args.all or old.get(it['key'], {}).get('hash') != it['hash']
             or not os.path.exists(os.path.join(vdir, it['file']))]
+    if args.recode_from:
+        todo = recode(v, vdir, todo, old, args)
     print(f"Stimme {v['id']} ({v['label']}): {len(entries)} Aufnahmen, {len(todo)} neu zu erzeugen", flush=True)
     eng = Engine() if todo else None
     forced = {}
     for n, it in enumerate(todo, 1):
-        _, ov = eng.render(v['sid'], it['words'], it['speed'], it['bitrate'], os.path.join(vdir, it['file']))
+        _, ov = eng.render(v['sid'], it['words'], it['speed'], it['bitrate'], it['codec'], os.path.join(vdir, it['file']))
         if ov:
             forced[it['key']] = ov
         if n % 50 == 0:
@@ -266,6 +315,7 @@ def main():
     ap.add_argument('--only', help='Gegenprüfung nur für Texte, deren id so beginnt (z. B. h5-)')
     ap.add_argument('--all', action='store_true', help='alles neu erzeugen')
     ap.add_argument('--voice', help='nur diese Stimme (id aus voice.json)')
+    ap.add_argument('--recode-from', help='altes Format „codec,bitrate“: nur umkodieren, was sich sonst nicht geändert hat')
     ap.add_argument('--threads', type=int, default=4)
     args = ap.parse_args()
     THREADS = args.threads

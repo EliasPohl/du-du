@@ -37,8 +37,8 @@ FILTER = f'rubberband=tempo={TEMPO}:transients=smooth:detector=soft:formant=pres
 
 
 def text_key(text_id, hashes):
-    """Gleiche Regel in tools/check-audio.mjs: Tempo, Bitrate, Abstand und Hash jeder normalen Aufnahme."""
-    s = json.dumps([TEMPO, BITRATE, GAP_MS, text_id, hashes], separators=(',', ':'))
+    """Gleiche Regel in tools/check-audio.mjs: Format, Tempo, Bitrate, Abstand und Hash jeder normalen Aufnahme."""
+    s = json.dumps([CONF['codec'], TEMPO, BITRATE, GAP_MS, text_id, hashes], separators=(',', ':'))
     return hashlib.sha1(s.encode('utf8')).hexdigest()
 
 
@@ -60,7 +60,7 @@ def build_text(vdir, text_id, files):
     with tempfile.NamedTemporaryFile(suffix='.wav') as w:
         sf.write(w.name, np.concatenate(parts), SR)
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', w.name, '-ac', '1', '-c:a', 'libopus',
-                        '-b:a', BITRATE, '-application', 'voip', '-map_metadata', '-1', '-fflags', '+bitexact',
+                        '-b:a', BITRATE, '-application', 'voip', '-frame_duration', '60' if CONF['codec'] == 'opus-60ms' else '20', '-map_metadata', '-1', '-fflags', '+bitexact',
                         '-flags:a', '+bitexact', os.path.join(vdir, 'l', f'{text_id}.ogg')], check=True)
     return ms
 

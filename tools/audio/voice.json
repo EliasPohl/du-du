@@ -1,13 +1,14 @@
 {
   "version": 2,
   "engine": "Kokoro v1.1-zh (Apache 2.0) über sherpa-onnx",
-  "codec": "opus",
-  "bitrate": "16k",
+  "codec": "opus-60ms",
+  "wordCodec": "opus",
+  "bitrate": "12k",
   "wordBitrate": "12k",
   "speed": "1.0",
   "wordSpeed": "0.85",
   "slowTempo": 0.7,
-  "slowBitrate": "12k",
+  "slowBitrate": "10k",
   "voices": [
     { "id": "f", "label": "Frau", "sid": 57 },
     { "id": "m", "label": "Mann", "sid": 60 }
