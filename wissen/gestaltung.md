@@ -35,7 +35,7 @@ Gilt für jede sichtbare Änderung. Quellen: [Material Design 3](https://m3.mate
 5. **Ermutigen, nicht werten:** Keine roten Fehler, kein „0 Tage“. Zahlen nur, wenn sie freuen.
 6. **Deutsch, kurz, du-Form.** Knöpfe sagen, was passiert („Vorlesen“, nicht „Play“).
 7. **Abstände im 4-dp-Raster** mit Rhythmus: innerhalb einer Gruppe 6–12 dp, zwischen Gruppen 24 dp, Seitenrand 20 dp. Radien: Fläche 24, Knopf 18, Chip 16.
-8. **Dunkelmodus** mit denselben Regeln; Farben nur aus `useTheme().c`. Unter „Ich“ wählbar: Wie Handy, Hell, Dunkel.
+8. **Dunkelmodus** mit denselben Regeln; Farben nur aus `useTheme().c`. Unter „Ich“ wählbar: Automatisch (wie das Handy), Hell, Dunkel.
 9. **Charakter aus der Sache: Lesepult und Siegel.** Papier, Tusche, Zinnoberrot. Schriftzeichen in Song-Schrift
    tragen die Optik. Das Siegel (印章) ist das Erkennungszeichen: jeder fertige Text bekommt eins (`Seal`), der
    Abschluss ist ein Stempel-Moment (`Stamp`, Feder plus kräftige Haptik). Mutig ist nur dieser eine Moment, der

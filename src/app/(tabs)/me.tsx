@@ -19,7 +19,7 @@ import { useTheme } from '@/ui/theme';
 const PINYIN: { value: PinyinMode; label: string }[] = [{ value: 'all', label: 'Immer' }, { value: 'new', label: 'Neue' }, { value: 'off', label: 'Aus' }];
 const SIZES = [{ value: 1, label: 'Normal' }, { value: 1.2, label: 'Groß' }, { value: 1.4, label: 'Sehr groß' }];
 const SPEEDS = [{ value: 0.5, label: 'Sehr' }, { value: 0.7, label: 'Mittel' }, { value: 0.85, label: 'Etwas' }];
-const LOOKS: { value: Appearance; label: string }[] = [{ value: 'system', label: 'Wie Handy' }, { value: 'light', label: 'Hell' }, { value: 'dark', label: 'Dunkel' }];
+const LOOKS: { value: Appearance; label: string }[] = [{ value: 'system', label: 'Automatisch' }, { value: 'light', label: 'Hell' }, { value: 'dark', label: 'Dunkel' }];
 const GOALS = [5, 10, 15, 20].map((g) => ({ value: g, label: `${g} Min.` }));
 const HOURS = REMINDER_HOURS.map((h) => ({ value: h as number, label: `${h} Uhr` }));
 
@@ -184,7 +184,7 @@ export default function Me() {
       </Section>
 
       <Section title="Aussehen">
-        <Setting title="Hell oder dunkel" hint="„Wie Handy“ folgt der Einstellung deines Handys.">
+        <Setting title="Hell oder dunkel" hint="„Automatisch“ folgt der Einstellung deines Handys.">
           <Segmented options={LOOKS} value={s.appearance} onChange={(v) => actions.updateSettings({ appearance: v })} />
         </Setting>
         <Setting title="Schriftgröße">
