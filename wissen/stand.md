@@ -25,6 +25,7 @@ sicherheit: belegt
 - Feinschliff nach Vorbild der Marktführer (#93): Bildschirm bleibt beim Vorlesen und Zuhören an (expo-keep-awake), Lautsprecher auf der Wiederholungs-Karte, Übersetzung je Satz per Symbol auf- und zuklappbar, keine Null-Zahlen unter „Ich“.
 - Tägliche Erinnerung unter „Ich“ (lokal, aus bis eingeschaltet, 8/12/18/20 Uhr, keine nach dem Lernen); `expo-notifications` ist nativ, braucht neue APK.
 - Fehlerseite statt leerem Bildschirm, wenn ein Bildschirm hakt (#97). Wortreihenfolge nach Pinyin wird beim Bauen berechnet (`assets/data/abc.json`).
+- „Zufällig“ auf der Startseite bringt bei jedem Antippen eine andere Geschichte (23.12.).
 - Ich-Bereich ruhiger (Feedback 18.12. abends): Auswahl springt sofort und ohne Nachfedern, keine Vibration beim Antippen, ganzer Verlauf als eigene Seite, Hell/Dunkel/Automatisch wählbar.
 - Kurze Einführung (5 Seiten, mit Schreiben) nach der Stufenwahl, unter „Ich“ wieder aufrufbar.
 - Mitlesen beim Vorlesen: Zeitmarken je Wort aus den Aufnahmen (ADR 0005, Nachtrag).

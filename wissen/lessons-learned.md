@@ -18,6 +18,12 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Jetzt bekannt:** Zusammensetzungen aus bekannten Teilen zählten als bekannt, darum meldete der Bau nichts. (Belegt)
 - **Worauf achten:** Fehlt eine Bedeutung, bricht `tools/build-texts.mjs` ab und nennt die Wörter. Dann `tools/gloss-extra.txt` ergänzen.
 
+### „Zufällig“ war nie zufällig (23.12.2026)
+- **Unklar:** warum erneutes Wählen von „Zufällig“ keine neue Geschichte brachte.
+- **Jetzt bekannt:** Zwei Gründe. Gleiches Thema noch einmal wählen änderte keinen Zustand, und `pickNextText` nahm zuerst die erste ungelesene Serien-Geschichte; da alle Texte zur Serie gehören, wurde der Zufall nie benutzt. Die Tests prüften nur Stufe und Thema. (Belegt, `assets/data/texts.json`)
+- **Worauf achten:** Bei Zufall auch testen, dass wirklich Verschiedenes herauskommt, und im E2E-Test dasselbe zweimal antippen.
+- Verweis: `src/lib/textbank.ts` (`shuffleText`), Issue #112
+
 ### Auswahl wirkt träge, wenn die ganze App neu zeichnet (18.12.2026)
 - **Unklar:** warum die Wahl der HSK-Stufe unter „Ich“ verzögert wirkte.
 - **Jetzt bekannt:** Jede Einstellung schreibt den ganzen Speicher synchron und zeichnet alle geladenen Tabs neu (Wörter- und Schreibliste der neuen Stufe). Erst danach startete die Gleit-Bewegung. Jetzt merkt sich `Segmented` die Wahl sofort selbst und ruft `onChange` 40 ms später; die Bewegung läuft auf dem UI-Thread weiter. (Vermutung für das Handy, im Browser geprüft; auf dem Gerät mit der nächsten APK prüfen)

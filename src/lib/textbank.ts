@@ -62,8 +62,7 @@ export function textThemes(texts: readonly ReadingText[], level: number, read: R
 /**
  * Wählt den nächsten Lesetext:
  * 1. ungelesene Texte der eigenen Stufe (optional nur ein Thema),
- * 2. Fortsetzungsgeschichten in ihrer Reihenfolge zuerst,
- * 3. sonst zufällig; ist alles gelesen, der am längsten nicht gelesene.
+ * 2. davon ein zufälliger, egal ob „Familie Wang“ oder andere Geschichte; ist alles gelesen, der am längsten nicht gelesene.
  * Gibt es auf der Stufe keine Texte, wird die nächstniedrigere Stufe genutzt.
  */
 export function pickNextText(texts: readonly ReadingText[], opts: PickOptions): ReadingText | null {
@@ -77,8 +76,6 @@ export function pickNextText(texts: readonly ReadingText[], opts: PickOptions): 
     if (!pool.length) continue;
     const unread = pool.filter((t) => !opts.read.has(t.id));
     if (unread.length) {
-      const series = unread.find((t) => t.series);
-      if (series) return series;
       return unread[Math.floor(random() * unread.length)];
     }
     // Alles gelesen: nach Lese-Reihenfolge den ältesten wiederholen.
@@ -86,6 +83,23 @@ export function pickNextText(texts: readonly ReadingText[], opts: PickOptions): 
     return [...pool].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id))[0];
   }
   return null;
+}
+
+/**
+ * „Zufällig“ angetippt: immer eine andere Geschichte als die gerade gezeigte (letzte in `shown`).
+ * Ungelesene zuerst, und erst wenn alle dran waren, kommt die am längsten nicht gezeigte wieder.
+ * Ist nur noch die gezeigte ungelesen, kommt eine schon gelesene. Nur bei einer einzigen Geschichte bleibt sie stehen.
+ */
+export function shuffleText(texts: readonly ReadingText[], opts: PickOptions & { shown: readonly string[] }): ReadingText | null {
+  const { level, read, theme, shown, random = Math.random } = opts;
+  const current = shown[shown.length - 1];
+  const others = texts.filter((t) => t.level === level && (!theme || t.theme === theme) && t.id !== current);
+  if (!others.length) return pickNextText(texts, opts);
+  const unread = others.filter((t) => !read.has(t.id));
+  const pool = unread.length ? unread : others;
+  const fresh = pool.filter((t) => !shown.includes(t.id));
+  if (fresh.length) return fresh[Math.floor(random() * fresh.length)];
+  return [...pool].sort((a, b) => shown.lastIndexOf(a.id) - shown.lastIndexOf(b.id))[0];
 }
 
 /**

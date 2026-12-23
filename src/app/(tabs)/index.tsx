@@ -6,7 +6,7 @@ import { sealChar, TEXTS, themeById } from '@/lib/data';
 import { currentStreak, dayKey } from '@/lib/days';
 import { dueCount } from '@/lib/srs';
 import { useApp } from '@/lib/store';
-import { pickNextText, seededRandom, textThemes } from '@/lib/textbank';
+import { pickNextText, seededRandom, shuffleText, textThemes } from '@/lib/textbank';
 import type { ReadingText } from '@/lib/types';
 import { Button, headerGap, Hz, Icon, ListItem, PressableScale, ProgressBar, Row, Screen, Seal, T } from '@/ui/kit';
 import { radius, useTheme } from '@/ui/theme';
@@ -31,6 +31,9 @@ export default function Home() {
   const progress = useApp((s) => s.progress);
   const cards = useApp((s) => s.cards);
   const [chosenTheme, setTheme] = useState<string | null>(null);
+  // Mit „Zufällig“ gezogene Geschichte. Gilt, bis Stufe oder Lesestand sich ändern.
+  const [drawn, setDrawn] = useState<{ text: ReadingText; level: number; read: ReadonlySet<string> } | null>(null);
+  const [shown, setShown] = useState<string[]>([]);
   const [themeSheet, setThemeSheet] = useState(false);
 
   const read = useMemo(() => new Set(progress.readTexts), [progress.readTexts]);
@@ -38,10 +41,19 @@ export default function Home() {
   const themes = useMemo(() => textThemes(TEXTS, level, read), [level, read]);
   const theme = chosenTheme && themes.some((t) => t.id === chosenTheme) ? chosenTheme : null;
   // Fester Zufall je Tag, Stufe, Thema und Lesestand: Die Lektion wechselt nicht bei jedem Neuzeichnen.
-  const next = useMemo(
+  const suggested = useMemo(
     () => pickNextText(TEXTS, { level, read, theme, random: seededRandom(`${today}|${level}|${theme ?? '-'}|${read.size}`) }),
     [level, read, theme, today],
   );
+  const next = drawn && drawn.level === level && drawn.read === read ? drawn.text : suggested;
+  // Jedes Antippen von „Zufällig“ (aus allen oder aus einem Thema) bringt eine andere Geschichte.
+  const shuffle = (id: string | null) => {
+    const seen = next ? [...shown.filter((x) => x !== next.id), next.id] : shown;
+    const text = shuffleText(TEXTS, { level, read, theme: id, shown: seen });
+    setTheme(id);
+    setShown(seen);
+    setDrawn(text && { text, level, read });
+  };
   const due = dueCount(cards, now);
   const minutes = Math.floor(progress.minutesByDay[today] ?? 0);
   const streak = currentStreak(progress.streak, progress.lastDay, today);
@@ -101,7 +113,7 @@ export default function Home() {
           subtitle="Thema oder Geschichte wählen"
           onPress={() => setThemeSheet(true)} />
       </View>
-      <StorySheet visible={themeSheet} level={level} texts={TEXTS} read={read} value={theme} onTheme={setTheme}
+      <StorySheet visible={themeSheet} level={level} texts={TEXTS} read={read} value={theme} onShuffle={shuffle}
         onOpen={(id) => router.push(`/lesson/${id}`)} onClose={() => setThemeSheet(false)} />
 
       {due > 0 && (

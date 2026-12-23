@@ -30,7 +30,7 @@ test('Onboarding führt zur heutigen Lektion', async ({ page }) => {
 test('Lesen: Pinyin, Übersetzung, Wort-Popup mit deutscher Bedeutung', async ({ page }) => {
   const errors = watchErrors(page);
   await onboard(page);
-  await page.getByText('Lektion starten').click();
+  await page.goto('/lesson/h1-wang-jia'); // feste Geschichte, der Vorschlag auf der Startseite ist zufällig
   await expect(page.getByText('王明的家').filter({ visible: true })).toBeVisible();
   await expect(page.getByText('jiào').first()).toBeVisible();
   await page.getByRole('button', { name: 'Übersetzung von Satz 1 zeigen' }).click();
@@ -48,7 +48,7 @@ test('Lesen: Pinyin, Übersetzung, Wort-Popup mit deutscher Bedeutung', async ({
 test('Wort-Fenster zeichnet die Strichfolge', async ({ page }) => {
   const errors = watchErrors(page);
   await onboard(page);
-  await page.getByText('Lektion starten').click();
+  await page.goto('/lesson/h1-wang-jia'); // feste Geschichte, der Vorschlag auf der Startseite ist zufällig
   await expect(page.getByText('王明的家').filter({ visible: true })).toBeVisible();
   await page.getByRole('button', { name: '猫, māo', exact: true }).click();
   const so = page.getByTestId('strichfolge');
@@ -85,7 +85,7 @@ test('Einführung nach der Stufenwahl, später unter Ich wieder aufrufbar', asyn
 
 test('Pinyin lässt sich in drei Stufen umschalten', async ({ page }) => {
   await onboard(page);
-  await page.getByText('Lektion starten').click();
+  await page.goto('/lesson/h1-wang-jia');
   await page.getByText('Pinyin', { exact: true }).click();
   await expect(page.getByText('Pinyin: neu')).toBeVisible();
   await page.getByText('Pinyin: neu').click();
@@ -480,6 +480,41 @@ test('Startseite: Thema wählen im Blatt, Lektion bleibt stehen', async ({ page 
   await page.getByRole('radio', { name: /^Freizeit & Hobbys/ }).click();
   await page.getByTestId('story').first().click();
   await expect(page.getByRole('button', { name: 'Vorlesen' })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('Startseite: „Zufällig“ bringt bei jedem Antippen eine neue Geschichte', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page, 'HSK 3');
+  const lesson = page.getByTestId('start-lesson').locator('xpath=..');
+  const seen = [await lesson.innerText()];
+  // „Zufällig“ ist von Anfang an gewählt. Früher passierte beim erneuten Antippen nichts.
+  for (let i = 0; i < 5; i++) {
+    await page.getByRole('button', { name: /^Thema: zufällig/ }).click();
+    await page.getByRole('radio', { name: /^Zufällig/ }).click();
+    await expect(page.getByText('Geschichte wählen', { exact: true })).toHaveCount(0);
+    seen.push(await lesson.innerText());
+  }
+  expect(new Set(seen).size).toBe(6);
+  // Auch „Zufällig aus diesem Thema“ wechselt jedes Mal.
+  let before = seen[5];
+  for (let i = 0; i < 3; i++) {
+    await page.getByRole('button', { name: /^Thema: / }).click();
+    await page.getByRole('radio', { name: /^Essen & Trinken/ }).click();
+    await page.getByRole('button', { name: 'Zufällig aus diesem Thema' }).click();
+    await expect(page.getByText('Thema: Essen & Trinken')).toBeVisible();
+    const now = await lesson.innerText();
+    expect(now).not.toBe(before);
+    before = now;
+  }
+  // Die gezogene Geschichte bleibt beim Tab-Wechsel stehen, und „Lektion starten“ öffnet genau sie.
+  await page.getByRole('tab', { name: 'Wörter' }).click();
+  await page.getByRole('tab', { name: 'Lesen' }).click();
+  expect(await lesson.innerText()).toBe(before);
+  await page.getByTestId('start-lesson').click();
+  await expect(page.getByRole('button', { name: 'Vorlesen' })).toBeVisible();
+  const title = before.split('\n').find((x) => /^\p{Script=Han}+$/u.test(x.trim()))!;
+  await expect(page.getByText(title.trim()).filter({ visible: true }).first()).toBeVisible();
   expect(errors).toEqual([]);
 });
 
