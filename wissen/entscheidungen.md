@@ -9,6 +9,7 @@ Neueste oben. Format: Datum · Entscheidung · Warum · Status · Verweis.
 
 | Datum | Entscheidung | Warum | Status | Verweis |
 |---|---|---|---|---|
+| 23.12.2026 | „Langsam“: Kokoro spricht selbst langsam (0,6, Satzanfang per Praat sanft verlangsamt), eigene Zeitmarken; „Sehr“ dehnt auf dem Handy höchstens auf 0,85 | Elias wählte nach Hörproben „sehr sauber“; Dehnen klang nie ganz sauber | angenommen | ADR 0005 (Nachtrag 23.12.) |
 | 23.12.2026 | APK nur noch für 64-Bit-Handys (arm64-v8a), JS-Bundle in der APK gepackt; jede APK läuft vor dem Release im Emulator | Elias möchte die App kleiner, die Aufnahmen sollen dabei nicht schlechter klingen; ersetzt „32-Bit bleibt drin“ vom 16.12. | angenommen | ADR 0001 (Nachtrag 23.12.), Issue #120 |
 | 23.12.2026 | Eigenes Thema „Sagen & Fabeln“ nur für Geschichten (`STORY_THEMES` in `src/lib/data.ts`), Texte ohne Serie (`series` leer), Titel ist die bekannte Redewendung (z. B. 井底之蛙). Alte Stoffe selbst nacherzählt, keine modernen Fassungen übernommen | Vater liest solche Geschichten bei seiner Lehrerin; die Stoffe sind gemeinfrei, Nacherzählungen anderer nicht; Wortliste und Schreiben bleiben ohne leeres Thema | angenommen | Issue #118 |
 | 23.12.2026 | Lerntag zählt ab einer Minute Übungszeit oder einer Übung (Karte, Satz, Zeichen); Stern weg entfernt nur Karten, die der Stern angelegt hat; Suche in „Wörter“ über alle Stufen | Gesamt-Review: Nachsehen für zwei Sekunden war ein Lerntag, Stern weg löschte Fortschritt | angenommen | Issue #115 |
