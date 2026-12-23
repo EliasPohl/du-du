@@ -2066,5 +2066,364 @@
         "answer": 0
       }
     ]
+  },
+  {
+    "id": "h4-sai-weng-shi-ma",
+    "level": 4,
+    "theme": "sagen",
+    "title": {
+      "zh": "塞翁失马",
+      "de": "Glück oder Unglück?"
+    },
+    "glossary": {
+      "从前": "früher, es war einmal",
+      "边境": "Grenze",
+      "匹": "Zählwort für Pferde",
+      "打仗": "Krieg führen, kämpfen",
+      "坏事": "etwas Schlechtes",
+      "塞翁失马": "Glück im Unglück (wörtlich: der Alte an der Grenze verliert sein Pferd)"
+    },
+    "sentences": [
+      {
+        "zh": "从前 ， 有 一 位 老人 住 在 边境 附近 。",
+        "de": "Es war einmal ein alter Mann, der nahe der Grenze lebte."
+      },
+      {
+        "zh": "有 一 天 ， 他 的 马 跑 丢 了 ， 邻居 们 都 来 安慰 他 。",
+        "de": "Eines Tages lief ihm sein Pferd davon, und die Nachbarn kamen, um ihn zu trösten."
+      },
+      {
+        "zh": "老人 却 说 ： “ 谁 知道 呢 ？ 这 也许 是 件 好事 。 ”",
+        "de": "Doch der Alte sagte: „Wer weiß? Vielleicht ist das etwas Gutes.“"
+      },
+      {
+        "zh": "几 个 月 以后 ， 那 匹 马 不但 回来 了 ， 还 带 回 了 一 匹 更 好 的 马 。",
+        "de": "Einige Monate später kam das Pferd zurück und brachte sogar ein noch besseres mit."
+      },
+      {
+        "zh": "大家 都 来 祝贺 他 ， 老人 却 说 ： “ 这 也许 会 变成 坏事 。 ”",
+        "de": "Alle gratulierten ihm, doch der Alte sagte: „Vielleicht wird daraus noch etwas Schlechtes.“"
+      },
+      {
+        "zh": "果然 ， 他 的 儿子 骑 那 匹 马 的 时候 ， 把 腿 摔 断 了 。",
+        "de": "Und wirklich: Sein Sohn stürzte beim Reiten und brach sich das Bein."
+      },
+      {
+        "zh": "后来 发生 了 战争 ， 年轻人 都 要 去 打仗 ， 他 的 儿子 因为 腿 受伤 ， 留 在 了 家 里 。",
+        "de": "Dann brach Krieg aus, und die jungen Männer mussten kämpfen. Sein Sohn durfte wegen des Beins zu Hause bleiben."
+      },
+      {
+        "zh": "“ 塞翁失马 ” 告诉|gào~su 我们 ： 坏事 有时候 也 会 变成 好事 。",
+        "de": "Die Geschichte lehrt uns: Aus Unglück kann manchmal Glück werden."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was bringt das Pferd mit, als es zurückkommt?",
+        "options": [
+          "einen Reiter",
+          "ein besseres Pferd",
+          "nichts"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Warum muss der Sohn nicht in den Krieg?",
+        "options": [
+          "Er ist zu jung.",
+          "Er ist weggelaufen.",
+          "Sein Bein ist verletzt."
+        ],
+        "answer": 2
+      }
+    ]
+  },
+  {
+    "id": "h4-yu-gong-yi-shan",
+    "level": 4,
+    "theme": "sagen",
+    "title": {
+      "zh": "愚公移山",
+      "de": "Der Alte, der Berge versetzte"
+    },
+    "names": [
+      "愚公"
+    ],
+    "glossary": {
+      "从前": "früher, es war einmal",
+      "挖": "graben",
+      "神仙": "Götter, Unsterbliche",
+      "死": "sterben, tot",
+      "座": "Zählwort für Berge und Gebäude"
+    },
+    "sentences": [
+      {
+        "zh": "从前 ， 有 一 位 九十 岁 的 老人 ， 大家 叫 他 愚公 。",
+        "de": "Es war einmal ein neunzigjähriger Mann, den alle Yugong nannten."
+      },
+      {
+        "zh": "他 家 门口 有 两 座 大山 ， 出门 要 走 很 远 的 路 。",
+        "de": "Vor seinem Haus standen zwei große Berge, darum war jeder Weg sehr weit."
+      },
+      {
+        "zh": "愚公 决定 带 着 全家 人 把 山 搬 走 。",
+        "de": "Yugong beschloss, mit der ganzen Familie die Berge abzutragen."
+      },
+      {
+        "zh": "有 人 笑 他 ： “ 你 年纪 这么 大 ， 怎么 可能 搬 走 两 座 山 ？ ”",
+        "de": "Jemand lachte ihn aus: „In deinem Alter willst du zwei Berge versetzen?“"
+      },
+      {
+        "zh": "愚公 回答 ： “ 我 死 了 还 有 儿子 ， 儿子 死 了 还 有 孙子 。 ”",
+        "de": "Yugong antwortete: „Wenn ich sterbe, ist mein Sohn da, und nach ihm mein Enkel.“"
+      },
+      {
+        "zh": "“ 山 不 会 再 长|zhǎng 高 ， 我们 每天 都 挖 ， 总 有 一 天 能 成功 。 ”",
+        "de": "„Die Berge wachsen nicht mehr. Wenn wir jeden Tag graben, schaffen wir es irgendwann.“"
+      },
+      {
+        "zh": "不管 天气 多么 冷 或者 多么 热 ， 他们 每天 都 坚持 挖 山 。",
+        "de": "Ob es kalt war oder heiß, sie gruben jeden Tag weiter."
+      },
+      {
+        "zh": "最后 ， 神仙 被 愚公 感动 了 ， 帮 他 把 两 座 山 搬 走 了 。",
+        "de": "Am Ende waren die Götter so gerührt, dass sie die beiden Berge für ihn wegtrugen."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum will Yugong die Berge versetzen?",
+        "options": [
+          "Er sucht Gold.",
+          "Sie versperren den Weg.",
+          "Er möchte dort ein Haus bauen."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wer hilft ihm am Ende?",
+        "options": [
+          "die Götter",
+          "die Nachbarn",
+          "der Kaiser"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-yan-er-dao-ling",
+    "level": 4,
+    "theme": "sagen",
+    "title": {
+      "zh": "掩耳盗铃",
+      "de": "Der Dieb und die Glocke"
+    },
+    "glossary": {
+      "从前": "früher, es war einmal",
+      "偷": "stehlen",
+      "铃铛": "Glocke, Klingel",
+      "抓": "fangen, fassen",
+      "主人": "Hausherr, Besitzer",
+      "掩耳盗铃": "sich selbst etwas vormachen (wörtlich: sich beim Glockenstehlen die Ohren zuhalten)"
+    },
+    "sentences": [
+      {
+        "zh": "从前 ， 有 一 个 人 想 偷 别人 家 门口 的 铃铛 。",
+        "de": "Es war einmal ein Mann, der die Glocke vor einem fremden Haus stehlen wollte."
+      },
+      {
+        "zh": "他 知道 ， 只要 用 手 一 拿 ， 铃铛 就 会 响 。",
+        "de": "Er wusste: Sobald er sie anfasste, würde sie läuten."
+      },
+      {
+        "zh": "他 想 了 很 久 ， 终于 想到 了 一 个 “ 好 办法 ” 。",
+        "de": "Er überlegte lange, und endlich fiel ihm eine „gute Lösung“ ein."
+      },
+      {
+        "zh": "“ 如果 我 把 自己 的 耳朵 堵 上 ， 就 听 不 到 声音 了 。 ”",
+        "de": "„Wenn ich mir die Ohren zustopfe, hört man nichts mehr.“"
+      },
+      {
+        "zh": "于是 ， 他 堵 上 耳朵 ， 放心 地 去 拿 铃铛 。",
+        "de": "Also stopfte er sich die Ohren zu und griff unbesorgt nach der Glocke."
+      },
+      {
+        "zh": "没 想到 ， 铃铛 的 声音 非常 大 ， 主人 马上 就 醒 了 。",
+        "de": "Doch die Glocke läutete sehr laut, und der Hausherr wachte sofort auf."
+      },
+      {
+        "zh": "大家 都 跑 了 出来 ， 很 快 就 抓 住 了 他 。",
+        "de": "Alle kamen herausgelaufen und hatten ihn schnell gefasst."
+      },
+      {
+        "zh": "“ 掩耳盗铃 ” 的 意思 是 ： 只能 骗 自己 ， 骗 不 了|liǎo 别人 。",
+        "de": "Die Redewendung bedeutet: Man betrügt nur sich selbst, nicht die anderen."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was ist die „gute Lösung“ des Diebs?",
+        "options": [
+          "Er kommt nachts.",
+          "Er stopft sich die Ohren zu.",
+          "Er wickelt die Glocke ein."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Was passiert am Ende?",
+        "options": [
+          "Er wird gefasst.",
+          "Er entkommt mit der Glocke.",
+          "Die Glocke bleibt still."
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h4-zi-xiang-mao-dun",
+    "level": 4,
+    "theme": "sagen",
+    "title": {
+      "zh": "自相矛盾",
+      "de": "Speer und Schild"
+    },
+    "glossary": {
+      "从前": "früher, es war einmal",
+      "矛": "Speer",
+      "盾": "Schild",
+      "自相矛盾": "sich selbst widersprechen (wörtlich: Speer und Schild gegeneinander)"
+    },
+    "sentences": [
+      {
+        "zh": "从前 ， 有 一 个 人 在 市场 上 卖 矛 和 盾 。",
+        "de": "Es war einmal ein Mann, der auf dem Markt Speere und Schilde verkaufte."
+      },
+      {
+        "zh": "他 先 拿 起 盾 ， 大声 说 ： “ 我 的 盾 最 好 ， 什么 东西|dōng~xi 都 刺 不 破 它 ！ ”",
+        "de": "Zuerst hob er den Schild und rief: „Mein Schild ist der beste, nichts kann ihn durchstechen!“"
+      },
+      {
+        "zh": "然后 他 又 拿 起 矛 说 ： “ 我 的 矛 也 最 好 ， 什么 东西|dōng~xi 都 能 刺 破 ！ ”",
+        "de": "Dann hob er den Speer: „Auch mein Speer ist der beste, er durchsticht einfach alles!“"
+      },
+      {
+        "zh": "旁边 的 人 听 了 ， 都 觉得 很 奇怪 。",
+        "de": "Die Leute ringsum fanden das alle seltsam."
+      },
+      {
+        "zh": "有 人 问 他 ： “ 那么 ， 用 你 的 矛 刺 你 的 盾 ， 结果 会 怎么样 呢 ？ ”",
+        "de": "Jemand fragte: „Und was passiert, wenn man mit deinem Speer auf deinen Schild sticht?“"
+      },
+      {
+        "zh": "他 的 脸 一下子|yí~xià~zi 红 了 ， 不 知道 应该 怎么 回答 。",
+        "de": "Da wurde er auf einmal rot und wusste keine Antwort."
+      },
+      {
+        "zh": "最后 ， 他 只好 带 着 他 的 东西|dōng~xi 离开 了 。",
+        "de": "Schließlich blieb ihm nichts übrig, als mit seinen Sachen zu gehen."
+      },
+      {
+        "zh": "现在 ， 如果 一 个 人 前面 说 的 和 后面 说 的 不 一样 ， 就 叫 “ 自相矛盾 ” 。",
+        "de": "Wenn jemand sich selbst widerspricht, sagt man dazu in China bis heute „Speer und Schild“."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was verkauft der Mann?",
+        "options": [
+          "Speere und Schilde",
+          "Obst und Gemüse",
+          "Pferde"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Warum wird er rot?",
+        "options": [
+          "Ihm ist zu heiß.",
+          "Er hat sich selbst widersprochen.",
+          "Jemand hat ihn bestohlen."
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h4-chang-e-ben-yue",
+    "level": 4,
+    "theme": "sagen",
+    "title": {
+      "zh": "嫦娥 奔月",
+      "de": "Die Frau im Mond"
+    },
+    "names": [
+      "后羿",
+      "嫦娥"
+    ],
+    "glossary": {
+      "英雄": "Held",
+      "射": "schießen (mit dem Bogen)",
+      "神仙": "Götter, Unsterbliche",
+      "抢": "rauben",
+      "天上": "am Himmel",
+      "中秋节": "Mondfest"
+    },
+    "sentences": [
+      {
+        "zh": "很久 以前 ， 天上 有 十 个 太阳 ， 天气 热 得 让 人 受不了 。",
+        "de": "Vor langer Zeit standen zehn Sonnen am Himmel, und die Hitze war unerträglich."
+      },
+      {
+        "zh": "英雄 后羿 射 下 了 九 个 太阳 ， 救 了 大家 。",
+        "de": "Der Held Hou Yi schoss neun Sonnen herunter und rettete alle."
+      },
+      {
+        "zh": "为了 感谢 他 ， 神仙 送 给 他 一 种 药 ， 吃 了 就 能 飞 到 天上 。",
+        "de": "Zum Dank schenkte ihm eine Göttin eine Arznei, mit der man zum Himmel fliegen konnte."
+      },
+      {
+        "zh": "可是 后羿 不 想 离开 妻子|qī~zi 嫦娥 ， 就 请 她 把 药 放 好 。",
+        "de": "Doch Hou Yi wollte seine Frau Chang’e nicht verlassen und bat sie, die Arznei aufzubewahren."
+      },
+      {
+        "zh": "有 一 天 ， 后羿 不 在 家 ， 一 个 坏人 来 抢 药 。",
+        "de": "Eines Tages, als Hou Yi fort war, kam ein böser Mann, um die Arznei zu rauben."
+      },
+      {
+        "zh": "嫦娥 没有 别的 办法 ， 只好 自己 把 药 吃 了 。",
+        "de": "Chang’e blieb nichts anderes übrig, als sie selbst zu schlucken."
+      },
+      {
+        "zh": "她 越 飞 越 高 ， 最后 飞 到 了 月亮 上 。",
+        "de": "Sie flog höher und höher, bis hinauf zum Mond."
+      },
+      {
+        "zh": "后羿 非常 想 她 ， 所以 每年 中秋节 ， 人们 都 会 和 家人 一起 看 月亮 。",
+        "de": "Hou Yi vermisste sie sehr. Darum schauen die Menschen jedes Jahr zum Mondfest mit der Familie den Mond an."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was hat Hou Yi mit den Sonnen gemacht?",
+        "options": [
+          "Er hat neun heruntergeschossen.",
+          "Er hat alle zehn gerettet.",
+          "Er ist zu ihnen geflogen."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Warum schluckt Chang’e die Arznei?",
+        "options": [
+          "Sie ist krank.",
+          "Ein böser Mann will sie rauben.",
+          "Hou Yi bittet sie darum."
+        ],
+        "answer": 1
+      }
+    ]
   }
 ]

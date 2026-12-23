@@ -2027,5 +2027,355 @@
         "answer": 1
       }
     ]
+  },
+  {
+    "id": "h3-jing-di-zhi-wa",
+    "level": 3,
+    "theme": "sagen",
+    "title": {
+      "zh": "井底之蛙",
+      "de": "Der Frosch im Brunnen"
+    },
+    "glossary": {
+      "从前": "früher, es war einmal",
+      "青蛙": "Frosch",
+      "井": "Brunnen",
+      "井口": "Brunnenöffnung",
+      "海龟": "Meeresschildkröte",
+      "井底之蛙": "jemand mit engem Horizont (wörtlich: der Frosch auf dem Grund des Brunnens)"
+    },
+    "sentences": [
+      {
+        "zh": "从前 ， 一 只 青蛙 住 在 一 口 井 里 。",
+        "de": "Es war einmal ein Frosch, der lebte in einem Brunnen."
+      },
+      {
+        "zh": "它 每天 在 水 里 玩 ， 觉得 自己 的 家 最 好 。",
+        "de": "Jeden Tag spielte er im Wasser und fand, sein Zuhause sei das allerbeste."
+      },
+      {
+        "zh": "有 一 天 ， 一 只 海龟 从 大海 来 到 井 边 。",
+        "de": "Eines Tages kam eine Meeresschildkröte vom Meer an den Brunnen."
+      },
+      {
+        "zh": "青蛙 说 ： “ 你 看 ， 我 的 家 多 大 ！ 天 也 只有 井口 那么 大 。 ”",
+        "de": "Der Frosch sagte: „Schau, wie groß mein Zuhause ist! Sogar der Himmel ist nur so groß wie die Brunnenöffnung.“"
+      },
+      {
+        "zh": "海龟 笑 着 说 ： “ 朋友 ， 天 比 你 看到 的 大 多 了 。 ”",
+        "de": "Die Schildkröte lachte: „Mein Freund, der Himmel ist viel größer als das, was du siehst.“"
+      },
+      {
+        "zh": "“ 大海 也 特别 大 ， 游 一 年 也 游 不 完 。 ”",
+        "de": "„Auch das Meer ist riesig. Selbst in einem Jahr hat man es nicht durchschwommen.“"
+      },
+      {
+        "zh": "青蛙 听 了 很 不好意思 ， 一 句 话 也 说 不 出来 。",
+        "de": "Da schämte sich der Frosch und brachte kein Wort mehr heraus."
+      },
+      {
+        "zh": "现在 ， 如果 一 个 人 知道 得 很 少 ， 却 觉得 自己 什么 都 懂 ， 我们 就 说 他 是 “ 井底之蛙 ” 。",
+        "de": "Wer wenig weiß und trotzdem glaubt, alles zu verstehen, den nennt man in China einen „Frosch im Brunnen“."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was glaubt der Frosch vom Himmel?",
+        "options": [
+          "Er ist so groß wie die Brunnenöffnung.",
+          "Er ist größer als das Meer.",
+          "Es gibt ihn gar nicht."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Woher kommt die Schildkröte?",
+        "options": [
+          "aus einem Fluss",
+          "aus dem Meer",
+          "aus einem anderen Brunnen"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h3-ba-miao-zhu-zhang",
+    "level": 3,
+    "theme": "sagen",
+    "title": {
+      "zh": "拔苗助长",
+      "de": "Der ungeduldige Bauer"
+    },
+    "glossary": {
+      "从前": "früher, es war einmal",
+      "禾苗": "Setzling, junge Getreidepflanze",
+      "拔": "herausziehen",
+      "棵": "Zählwort für Pflanzen",
+      "死": "sterben, tot",
+      "拔苗助长": "etwas mit Ungeduld verderben (wörtlich: an den Setzlingen ziehen, damit sie wachsen)"
+    },
+    "sentences": [
+      {
+        "zh": "从前 ， 有 一 个 农民 在 地|dì 里 种|zhòng 了 很 多 禾苗 。",
+        "de": "Es war einmal ein Bauer, der viele Setzlinge auf sein Feld pflanzte."
+      },
+      {
+        "zh": "他 每天 都 去 看 ， 可是 觉得 它们 长|zhǎng 得 太 慢 了 。",
+        "de": "Jeden Tag sah er nach ihnen, doch sie wuchsen ihm viel zu langsam."
+      },
+      {
+        "zh": "他 很 着急 ， 就 想 了 一 个 办法 。",
+        "de": "Er wurde ungeduldig und dachte sich etwas aus."
+      },
+      {
+        "zh": "他 把 禾苗 一 棵 一 棵 地 往 上 拔 。",
+        "de": "Er zog die Setzlinge einen nach dem anderen ein Stück nach oben."
+      },
+      {
+        "zh": "晚上 他 回家 说 ： “ 今天 累 死 我 了 ， 可是 禾苗 都 长|zhǎng 高 了 ！ ”",
+        "de": "Abends kam er heim und sagte: „Heute bin ich todmüde, aber die Setzlinge sind alle gewachsen!“"
+      },
+      {
+        "zh": "他 的 儿子 听 了 ， 马上 跑 去 看 。",
+        "de": "Als sein Sohn das hörte, lief er sofort hin, um nachzusehen."
+      },
+      {
+        "zh": "地|dì 里 的 禾苗 都 已经 死 了 。",
+        "de": "Die Setzlinge auf dem Feld waren alle schon eingegangen."
+      },
+      {
+        "zh": "“ 拔苗助长 ” 这 个 故事|gù~shi 告诉|gào~su 我们 ， 做 事情 不 能 太 着急 。",
+        "de": "Die Geschichte lehrt uns: Man darf nichts mit Ungeduld erzwingen."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was macht der Bauer mit den Setzlingen?",
+        "options": [
+          "Er gießt sie jeden Tag.",
+          "Er zieht sie nach oben.",
+          "Er verkauft sie."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Was findet der Sohn auf dem Feld?",
+        "options": [
+          "hohe Pflanzen",
+          "gar nichts",
+          "tote Pflanzen"
+        ],
+        "answer": 2
+      }
+    ]
+  },
+  {
+    "id": "h3-hua-she-tian-zu",
+    "level": 3,
+    "theme": "sagen",
+    "title": {
+      "zh": "画蛇添足",
+      "de": "Der Schlange Füße malen"
+    },
+    "glossary": {
+      "从前": "früher, es war einmal",
+      "蛇": "Schlange",
+      "画蛇添足": "etwas Überflüssiges tun und es damit verderben (wörtlich: einer Schlange Füße dazumalen)"
+    },
+    "sentences": [
+      {
+        "zh": "从前 ， 几 个 朋友 得到 了 一 瓶 好 酒 。",
+        "de": "Es waren einmal ein paar Freunde, die eine Flasche guten Wein bekamen."
+      },
+      {
+        "zh": "可是 酒 太 少 ， 不 够 大家 喝 。",
+        "de": "Doch es war zu wenig für alle."
+      },
+      {
+        "zh": "一 个 人 说 ： “ 我们 比赛 画 蛇 吧 ， 谁 先 画 完 ， 谁 就 喝 酒 。 ”",
+        "de": "Einer sagte: „Lasst uns um die Wette eine Schlange malen. Wer zuerst fertig ist, trinkt den Wein.“"
+      },
+      {
+        "zh": "有 一 个 人 画 得 最 快 ， 他 高兴 地 拿 起 了 酒 。",
+        "de": "Einer war am schnellsten und griff fröhlich nach dem Wein."
+      },
+      {
+        "zh": "他 说 ： “ 你们 太 慢 了 ， 我 还 能 给 蛇 画 几 只 脚 呢 ！ ”",
+        "de": "Er sagte: „Ihr seid so langsam, ich kann der Schlange sogar noch Füße malen!“"
+      },
+      {
+        "zh": "这时候 ， 另 一 个 人 也 画 完 了 ， 拿 走 了 他 的 酒 。",
+        "de": "Da wurde ein anderer fertig und nahm ihm den Wein weg."
+      },
+      {
+        "zh": "那 个 人 说 ： “ 蛇 没有 脚 ， 所以 你 画 的 不 是 蛇 。 ”",
+        "de": "Der sagte: „Schlangen haben keine Füße, also hast du keine Schlange gemalt.“"
+      },
+      {
+        "zh": "“ 画蛇添足 ” 的 意思 是 ： 多 做 了 不 需要 的 事 ， 结果 更 不 好 。",
+        "de": "„Der Schlange Füße malen“ heißt: Man tut etwas Überflüssiges und macht es dadurch schlechter."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Worum geht der Wettbewerb?",
+        "options": [
+          "Wer zuerst eine Schlange malt",
+          "Wer am meisten trinkt",
+          "Wer am schnellsten läuft"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Warum verliert der Schnellste den Wein?",
+        "options": [
+          "Er war zu langsam.",
+          "Er malte der Schlange Füße.",
+          "Er hatte keinen Durst."
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "h3-hu-jia-hu-wei",
+    "level": 3,
+    "theme": "sagen",
+    "title": {
+      "zh": "狐假虎威",
+      "de": "Der Fuchs und der Tiger"
+    },
+    "glossary": {
+      "老虎": "Tiger",
+      "狐狸": "Fuchs",
+      "大王": "König",
+      "抓": "fangen",
+      "狐假虎威": "mit fremder Macht andere einschüchtern (wörtlich: der Fuchs leiht sich die Macht des Tigers)"
+    },
+    "sentences": [
+      {
+        "zh": "一 天 ， 老虎 饿 了 ， 抓 到 了 一 只 狐狸 。",
+        "de": "Eines Tages hatte der Tiger Hunger und fing einen Fuchs."
+      },
+      {
+        "zh": "聪明 的 狐狸 说 ： “ 你 不 能 吃 我 ， 我 是 动物 的 大王 ！ ”",
+        "de": "Der schlaue Fuchs sagte: „Du darfst mich nicht fressen, ich bin der König der Tiere!“"
+      },
+      {
+        "zh": "“ 你 不 相信 ？ 那 就 跟 我 走 ， 看看 大家 怕 不 怕 我 。 ”",
+        "de": "„Du glaubst mir nicht? Dann komm mit und sieh, ob die anderen Angst vor mir haben.“"
+      },
+      {
+        "zh": "狐狸 走 在 前面 ， 老虎 走 在 后面 。",
+        "de": "Der Fuchs ging voran, und der Tiger ging hinterher."
+      },
+      {
+        "zh": "小 动物 们 看见 它们 ， 都 害怕 地 跑 了 。",
+        "de": "Als die kleinen Tiere die beiden sahen, liefen alle ängstlich davon."
+      },
+      {
+        "zh": "老虎 以为 大家 怕 的 是 狐狸 ， 就 让 它 走 了 。",
+        "de": "Der Tiger dachte, alle hätten Angst vor dem Fuchs, und ließ ihn gehen."
+      },
+      {
+        "zh": "其实 ， 大家 怕 的 是 后面 的 老虎 。",
+        "de": "In Wahrheit hatten alle Angst vor dem Tiger dahinter."
+      },
+      {
+        "zh": "“ 狐假虎威 ” 说 的 是 ： 自己 没有 能力 ， 用 别人 的 力量 让 大家 害怕 。",
+        "de": "Die Redewendung sagt: Jemand ist selbst schwach und macht anderen mit fremder Macht Angst."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was behauptet der Fuchs?",
+        "options": [
+          "Er sei krank.",
+          "Er sei der König der Tiere.",
+          "Er sei ein Freund des Tigers."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Vor wem haben die Tiere wirklich Angst?",
+        "options": [
+          "vor dem Tiger",
+          "vor dem Fuchs",
+          "vor den Menschen"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h3-wang-yang-bu-lao",
+    "level": 3,
+    "theme": "sagen",
+    "title": {
+      "zh": "亡羊补牢",
+      "de": "Das Loch im Schafstall"
+    },
+    "glossary": {
+      "从前": "früher, es war einmal",
+      "羊圈": "Schafstall",
+      "洞": "Loch",
+      "狼": "Wolf",
+      "亡羊补牢": "besser spät als nie (wörtlich: den Stall ausbessern, nachdem ein Schaf verloren ging)"
+    },
+    "sentences": [
+      {
+        "zh": "从前 ， 有 一 个 人 养 了 很 多 羊 。",
+        "de": "Es war einmal ein Mann, der viele Schafe hielt."
+      },
+      {
+        "zh": "一 天 早上 ， 他 发现 少 了 一 只 羊 。",
+        "de": "Eines Morgens merkte er, dass ein Schaf fehlte."
+      },
+      {
+        "zh": "原来 羊圈|yáng~juàn 坏 了 ， 有 一 个 洞 ， 狼 晚上 进来 了 。",
+        "de": "Der Stall war kaputt und hatte ein Loch, durch das nachts der Wolf gekommen war."
+      },
+      {
+        "zh": "邻居 说 ： “ 你 快 把 洞 修 好 吧 ！ ”",
+        "de": "Der Nachbar sagte: „Reparier schnell das Loch!“"
+      },
+      {
+        "zh": "他 说 ： “ 羊 已经 没有 了 ， 现在 修 还 有 什么 用 ？ ”",
+        "de": "Er sagte: „Das Schaf ist schon weg, was nützt es jetzt noch?“"
+      },
+      {
+        "zh": "第二 天 早上 ， 羊 又 少 了 一 只 。",
+        "de": "Am nächsten Morgen fehlte wieder ein Schaf."
+      },
+      {
+        "zh": "他 马上 把 洞 修 好 了 ， 以后 羊 再 也 没有 少 过 。",
+        "de": "Da reparierte er das Loch sofort, und von da an fehlte nie wieder ein Schaf."
+      },
+      {
+        "zh": "“ 亡羊补牢 ” 告诉|gào~su 我们 ： 发现 问题 就 解决 ， 还 不 晚 。",
+        "de": "Die Geschichte lehrt uns: Wer ein Problem löst, sobald er es bemerkt, kommt nicht zu spät."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum fehlt ein Schaf?",
+        "options": [
+          "Es ist verkauft worden.",
+          "Der Wolf kam durch ein Loch.",
+          "Der Nachbar hat es genommen."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wann repariert der Mann das Loch?",
+        "options": [
+          "gleich am ersten Morgen",
+          "nie",
+          "nachdem ein zweites Schaf fehlt"
+        ],
+        "answer": 2
+      }
+    ]
   }
 ]
