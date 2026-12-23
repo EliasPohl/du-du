@@ -77,9 +77,10 @@ const textsNote = (total: number, read: number) =>
  * Schritt 2 die Geschichten des Themas zum direkten Öffnen, dazu „Zufällig aus diesem Thema“.
  * Früher eine seitliche Chip-Leiste: kollidierte mit dem Tab-Wischen und zeigte Themen anderer Stufen.
  */
-export function StorySheet({ visible, level, texts, read, value, onTheme, onOpen, onClose }: {
+export function StorySheet({ visible, level, texts, read, value, onShuffle, onOpen, onClose }: {
   visible: boolean; level: number; texts: readonly ReadingText[]; read: ReadonlySet<string>; value: string | null;
-  onTheme: (id: string | null) => void; onOpen: (textId: string) => void; onClose: () => void;
+  /** „Zufällig“ angetippt, auch wenn es schon gewählt war: aus allen (null) oder aus einem Thema */
+  onShuffle: (id: string | null) => void; onOpen: (textId: string) => void; onClose: () => void;
 }) {
   const { c } = useTheme();
   const [open, setOpen] = useState<string | null>(null);
@@ -92,7 +93,7 @@ export function StorySheet({ visible, level, texts, read, value, onTheme, onOpen
     return (
       <Sheet title={themeById(open)?.label ?? open} subtitle={`HSK ${level}, ${textsNote(list.length, list.filter((t) => read.has(t.id)).length)}`}
         onClose={close} onBack={() => setOpen(null)}>
-        <Button title="Zufällig aus diesem Thema" icon="shuffle-variant" kind="secondary" onPress={() => { onTheme(open); close(); }} />
+        <Button title="Zufällig aus diesem Thema" icon="shuffle-variant" kind="secondary" onPress={() => { onShuffle(open); close(); }} />
         {list.map((t) => {
           const done = read.has(t.id);
           return (
@@ -120,7 +121,7 @@ export function StorySheet({ visible, level, texts, read, value, onTheme, onOpen
   ];
   return (
     <Sheet title="Geschichte wählen" subtitle={`HSK ${level}. Thema antippen zeigt seine Geschichten.`} onClose={close}>
-      <TileGrid tiles={tiles} value={value} onPick={(id) => { if (id) setOpen(id); else { onTheme(null); close(); } }} />
+      <TileGrid tiles={tiles} value={value} onPick={(id) => { if (id) setOpen(id); else { onShuffle(null); close(); } }} />
     </Sheet>
   );
 }

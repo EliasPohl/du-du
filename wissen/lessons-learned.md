@@ -1,11 +1,17 @@
 ---
-stand: 2026-12-18
+stand: 2026-12-23
 sicherheit: belegt
 ---
 
 # Lessons Learned
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
+
+### „Zufällig“ war nie zufällig (23.12.2026)
+- **Unklar:** warum erneutes Wählen von „Zufällig“ keine neue Geschichte brachte.
+- **Jetzt bekannt:** Zwei Gründe. Gleiches Thema noch einmal wählen änderte keinen Zustand, und `pickNextText` nahm zuerst die erste ungelesene Serien-Geschichte; da alle Texte zur Serie gehören, wurde der Zufall nie benutzt. Die Tests prüften nur Stufe und Thema. (Belegt, `assets/data/texts.json`)
+- **Worauf achten:** Bei Zufall auch testen, dass wirklich Verschiedenes herauskommt, und im E2E-Test dasselbe zweimal antippen.
+- Verweis: `src/lib/textbank.ts` (`shuffleText`), Issue #112
 
 ### Auswahl wirkt träge, wenn die ganze App neu zeichnet (18.12.2026)
 - **Unklar:** warum die Wahl der HSK-Stufe unter „Ich“ verzögert wirkte.

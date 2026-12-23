@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-19
+stand: 2026-12-23
 sicherheit: belegt
 ---
 
@@ -26,6 +26,7 @@ sicherheit: belegt
 - Tägliche Erinnerung unter „Ich“ (lokal, aus bis eingeschaltet, 8/12/18/20 Uhr, keine nach dem Lernen); `expo-notifications` ist nativ, braucht neue APK.
 - Fehlerseite statt leerem Bildschirm, wenn ein Bildschirm hakt (#97). Wortreihenfolge nach Pinyin wird beim Bauen berechnet (`assets/data/abc.json`).
 - Ich-Bereich ruhiger (Feedback 18.12. abends): Auswahl springt sofort und ohne Nachfedern, keine Vibration beim Antippen, ganzer Verlauf als eigene Seite, Hell/Dunkel/Wie Handy wählbar.
+- „Zufällig“ auf der Startseite bringt bei jedem Antippen eine andere Geschichte (23.12.).
 - Kurze Einführung (5 Seiten, mit Schreiben) nach der Stufenwahl, unter „Ich“ wieder aufrufbar.
 - Mitlesen beim Vorlesen: Zeitmarken je Wort aus den Aufnahmen (ADR 0005, Nachtrag).
 - Icon „rotes Siegel 读“, Startbildschirm.
