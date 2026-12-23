@@ -9,7 +9,7 @@ describe('Pinyin der Lesetexte', () => {
     const NOUN_DI = new Set(['玉米']);
     const bad = texts.flatMap((t) => t.sentences.flatMap((s) => s.words.filter((w, i) =>
       w.p && ['了', '的', '得', '地', '着', '吗', '呢', '吧'].includes(w.w) && /[āáǎàēéěèīíǐìōóǒòūúǔù]/.test(w.p)
-      && !(w.w === '地' && NOUN_DI.has(s.words[i - 1]?.w))
+      && !(w.w === '地' && (NOUN_DI.has(s.words[i - 1]?.w) || s.words[i + 1]?.w === '里'))
       && !(w.w === '了' && w.p === 'liǎo' && s.words[i - 1]?.w === '不')
       && !(w.w === '得' && w.p === 'dé' && s.words[i + 1]?.w === '了'))));
     expect(bad.map((w) => `${w.w}/${w.p}`)).toEqual([]);
