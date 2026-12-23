@@ -1,0 +1,21 @@
+name: tmp Starttest
+on:
+  push:
+    branches: [claude/project-thread-uxl56f]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: tools/emulator-start.sh
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release download apk-20261219-1713-e823f56 -O alt.apk
+          gh release download apk-20261223-1100-a95e3ec -O neu.apk
+          python3 tools/apk-starttest.py neu.apk --vorher alt.apk
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: { name: starttest, path: starttest }
