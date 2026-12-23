@@ -39,6 +39,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Icon und Startbildschirm:** rotes Siegel mit 读. (ADR 0004)
 
 ### Geändert
+- **Aussprache in Prozent:** Beim Nachsprechen steht jetzt unter jedem Zeichen, wie gut es getroffen wurde, in Grün, Gelb oder Rot. Die Legende mit den farbigen Punkten ist weg. (ADR 0003)
 - **Ruhiger und schneller unter „Ich“:** Beim Wählen von HSK-Stufe, Tagesziel und anderen Einstellungen springt die Markierung sofort und gleitet kurz ohne Nachfedern. Knöpfe vibrieren beim Antippen nicht mehr und tönen nur noch leicht, ohne zu schrumpfen; Vibration gibt es nur noch bei Erfolgen. Der Verlauf zeigt die letzten zwei Tage, alles Weitere steht unter „Ganzer Verlauf“ auf einer eigenen Seite, statt dass die Seite auf- und zuspringt.
 - **Langsames Vorlesen klingt flüssiger:** Die langsamen Sätze sind jetzt vorab sauber verlangsamt aufgenommen, statt dass das Handy sie beim Abspielen dehnt. Das leichte Stocken ist weg, das Mitlesen läuft weiter mit. (ADR 0005)
 - **Kleinere App:** Alle Satzaufnahmen sind platzsparender gespeichert, bei gleicher Verständlichkeit. Die App ist dadurch rund 13 MB kleiner als die Version mit den neuen langsamen Aufnahmen. (ADR 0005)

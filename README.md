@@ -10,8 +10,8 @@ Kostenlos, ohne Konto, offline, Open Source (MIT).
 - **Wort antippen:** Pinyin, Bedeutung, HSK-Stufe, Themenfeld, Vorlesen, Merken. Angetippte Wörter wandern
   automatisch in die Wiederholung.
 - **Vorlesen:** Satz für Satz mit Hervorhebung, langsam oder normal (Sprachausgabe des Handys, zh-CN).
-- **Nachsprechen:** Gedrückt halten und sprechen. Bewertung Silbe für Silbe (richtig, Ton prüfen, andere Silbe,
-  nicht gehört), dazu „Mich anhören“ zum Vergleich mit dem Original.
+- **Nachsprechen:** Mikrofon antippen und sprechen. Unter jedem Zeichen steht in Prozent, wie gut es getroffen wurde
+  (grün, gelb, rot), dazu „Mich anhören“ zum Vergleich mit dem Original.
 - **Verstehen:** Zwei kurze Fragen zu jedem Text.
 - **Wiederholen:** FSRS-6 (ts-fsrs) mit zwei Knöpfen „Gewusst“ und „Nochmal“, mit Beispielsatz aus dem Text.
 - **Wörter:** Alle 5.363 Wörter von HSK 1–6, filterbar nach Stufe und Themenfeld, Suche nach Zeichen, Pinyin

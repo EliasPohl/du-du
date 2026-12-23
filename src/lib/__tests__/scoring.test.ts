@@ -21,7 +21,8 @@ describe('scoreAttempt', () => {
     // 是 (shì) statt 四 (sì) ist kein Tonfehler, 十 (shí) auch nicht; 死 (sǐ) ist sì mit falschem Ton.
     const r = scoreAttempt(s, '我家有死个人');
     expect(r.syllables[3].status).toBe('tone');
-    expect(r.percent).toBeLessThan(100);
+    expect(r.syllables[3].percent).toBe(50);
+    expect(r.percent).toBe(92); // (5 × 100 + 50) / 6
   });
 
   it('meldet falsche und fehlende Silben', () => {
@@ -29,6 +30,20 @@ describe('scoreAttempt', () => {
     expect(r.syllables[1].status).toBe('missing');
     expect(r.syllables[5].status).toBe('missing');
     expect(r.ok).toBe(4);
+  });
+
+  it('gibt einer anderen Silbe 25 %, wenn Anlaut oder Auslaut stimmt, sonst 0 %', () => {
+    const of = (heard: string, i: number) => scoreAttempt(s, heard).syllables[i];
+    expect(of('我家有是个人', 3)).toMatchObject({ status: 'wrong', percent: 25 }); // sì → shì: Auslaut stimmt
+    expect(of('我见有四个人', 1)).toMatchObject({ status: 'wrong', percent: 25 }); // jiā → jiàn: Anlaut stimmt
+    expect(of('我家有七个人', 3)).toMatchObject({ status: 'wrong', percent: 0 }); // sì → qī: nur gleich geschrieben
+    expect(of('我家有大个人', 3)).toMatchObject({ status: 'wrong', percent: 0 });
+  });
+
+  it('Gesamtwert ist der Durchschnitt der Zeichen', () => {
+    const r = scoreAttempt(s, '我有死大');
+    expect(r.syllables.filter((x) => x.status === 'missing').every((x) => x.percent === 0)).toBe(true);
+    expect(r.percent).toBe(Math.round(r.syllables.reduce((a, x) => a + x.percent, 0) / 6));
   });
 
   it('ignoriert Satzzeichen und zusätzliche Silben', () => {
