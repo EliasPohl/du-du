@@ -57,6 +57,45 @@ export function targetSyllables(sentence: Sentence): Syl[] {
 const toneOk = (expected: Syl, heard: Syl) =>
   expected.tone === heard.tone || expected.tone === 0 || expected.tone === 5;
 
+const DIGITS = '零一二三四五六七八九';
+/** Zahl als chinesische Zahlwörter (bis 99 999 999): 25 → 二十五, 105 → 一百零五, 10 → 十. */
+export function hanNumber(n: number): string {
+  if (n === 0) return DIGITS[0];
+  if (n >= 10000) {
+    const rest = n % 10000;
+    return `${hanNumber(Math.floor(n / 10000))}万${rest ? (rest < 1000 ? '零' : '') + hanNumber(rest) : ''}`;
+  }
+  const units = ['', '十', '百', '千'];
+  const ds = String(n);
+  let out = '';
+  let gap = false;
+  [...ds].forEach((d, i) => {
+    if (d === '0') { gap = true; return; }
+    if (gap && out) out += DIGITS[0];
+    gap = false;
+    out += DIGITS[Number(d)] + units[ds.length - 1 - i];
+  });
+  return out.replace(/^一十/, '十');
+}
+
+/**
+ * Die Erkennung schreibt Zahlen oft als Ziffern („3只猫“, „2008年“). Mögliche gesprochene Formen: als Zahl,
+ * Ziffer für Ziffer und mit 两 statt 二. Ohne Ziffern bleibt der Text, wie er ist.
+ */
+export function spokenForms(text: string): string[] {
+  if (!/\d/.test(text)) return [text];
+  const t = text.replace(/(\d+(?:\.\d+)?)\s*%/g, '百分之$1').replace(/(\d)[:：](\d)/g, '$1点$2');
+  const number = t.replace(/\d+/g, (d) => (d.length > 8 ? [...d].map((x) => DIGITS[Number(x)]).join('') : hanNumber(Number(d))));
+  const single = t.replace(/\d/g, (d) => DIGITS[Number(d)]);
+  const pair = number.replace(/二(?=[百千万])/g, '两').replace(/(^|[^十百千万零一二三四五六七八九])二(?![十一二三四五六七八九零])/g, '$1两');
+  return [...new Set([number, single, pair])];
+}
+
+/** Bewertet einen Versuch; bei Ziffern zählt die Lesart, die am besten zum Satz passt. */
+export function scoreAttempt(sentence: Sentence, recognized: string): Score {
+  return spokenForms(recognized).map((f) => scoreForm(sentence, f)).reduce((a, b) => (b.percent > a.percent ? b : a));
+}
+
 /** 'zhong' → ['zh', 'ong']; gleich geschriebene, aber anders klingende Auslaute werden unterschieden. */
 function split(base: string): [string, string] {
   const m = /^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(.*)$/.exec(base);
@@ -78,7 +117,7 @@ function nearPercent(expected: string, heard: string): number {
  * Ausrichtung per Levenshtein über die Silben ohne Ton; danach wird der Ton verglichen.
  * Gleiches Schriftzeichen gilt immer als richtig (die Erkennung hat es so verstanden).
  */
-export function scoreAttempt(sentence: Sentence, recognized: string): Score {
+function scoreForm(sentence: Sentence, recognized: string): Score {
   const target = targetSyllables(sentence);
   const heard = analyse(recognized);
   const n = target.length, m = heard.length;

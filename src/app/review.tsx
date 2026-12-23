@@ -3,34 +3,44 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { lookupWord, meaningOf, textById } from '@/lib/data';
 import { speakWord } from '@/lib/speech';
-import { dueCards } from '@/lib/srs';
+import { dueCards, type WordCard } from '@/lib/srs';
 import { actions, getState } from '@/lib/store';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 import { Button, Card, EmptyState, Hz, IconButton, ProgressBar, Row, Screen, T } from '@/ui/kit';
+import { useStudyTime } from '@/ui/study-time';
 import { useTheme } from '@/ui/theme';
+
+/** Zurück zu den Tabs. Nach einem Siegel läge sonst die gerade fertige Geschichte darunter. */
+const goHome = () => (router.canDismiss() ? router.dismissAll() : router.replace('/'));
 
 export default function Review() {
   const { c, hz } = useTheme();
+  useStudyTime();
   // Die Reihenfolge wird beim Öffnen festgelegt, damit Karten nicht springen.
-  const [queue] = useState(() => dueCards(Object.values(getState().cards)));
+  const [queue, setQueue] = useState(() => dueCards(Object.values(getState().cards)));
   const [i, setI] = useState(0);
   const [shown, setShown] = useState(false);
   /** Bewertung je Karte; übersprungene Karten bleiben fällig. */
   const [rated, setRated] = useState<Record<number, boolean>>({});
+  /** Am Ende der Runde: fällige Karten, die noch nicht dran waren. */
+  const [rest, setRest] = useState<WordCard[]>([]);
   const knewCount = Object.values(rated).filter(Boolean).length;
   const ratedCount = Object.keys(rated).length;
 
   if (i >= queue.length) {
+    // Eine Runde hat höchstens 20 Karten. Warten noch mehr, steht hier nicht „Alles wiederholt“.
+    const again = () => { setQueue(rest); setRest([]); setRated({}); setShown(false); setI(0); };
     return (
       <Screen edges={['bottom', 'left', 'right']}>
         <Animated.View entering={FadeIn.duration(300)}>
           {queue.length ? (
-            <EmptyState icon="check-decagram" title="Alles wiederholt!" text={`${knewCount} von ${ratedCount} gewusst.${ratedCount < queue.length ? ` ${queue.length - ratedCount} übersprungen, die kommen beim nächsten Mal wieder.` : ''} Die nächsten Wörter kommen, wenn sie dran sind.`}
-              action={{ title: 'Fertig', icon: 'check', onPress: () => router.back() }} />
+            <EmptyState icon="check-decagram" title={rest.length ? 'Runde geschafft!' : 'Alles wiederholt!'} text={`${knewCount} von ${ratedCount} gewusst.${ratedCount < queue.length ? ` ${queue.length - ratedCount} übersprungen, die kommen beim nächsten Mal wieder.` : ''} ${rest.length ? 'Es warten noch weitere Wörter. Du kannst auch später weitermachen.' : 'Die nächsten Wörter kommen, wenn sie dran sind.'}`}
+              action={{ title: 'Fertig', icon: 'check', onPress: goHome }} />
           ) : (
             <EmptyState icon="coffee-outline" title="Gerade ist nichts fällig" text="Merke dir Wörter mit dem Stern, und nach jedem Siegel kommen die neuen Wörter der Geschichte dazu. Sie tauchen hier zur richtigen Zeit wieder auf."
-              action={{ title: 'Zurück', onPress: () => router.back() }} />
+              action={{ title: 'Zurück', onPress: goHome }} />
           )}
+          {rest.length > 0 && <Button title="Noch eine Runde" icon="cards-outline" kind="secondary" onPress={again} />}
         </Animated.View>
       </Screen>
     );
@@ -40,10 +50,17 @@ export default function Review() {
   const w = lookupWord(card.hanzi);
   const src = card.fromText ? textById(card.fromText) : undefined;
   const example = src?.sentences.find((s) => s.words.some((t) => t.w === card.hanzi));
-  const gloss = src?.sentences.flatMap((s) => s.words).find((t) => t.w === card.hanzi)?.g;
+  const token = src?.sentences.flatMap((s) => s.words).find((t) => t.w === card.hanzi);
+  const gloss = token?.g;
 
   const done = rated[i];
-  const goTo = (n: number) => { setShown(rated[n] !== undefined); setI(n); };
+  const goTo = (n: number) => {
+    if (n >= queue.length) {
+      const seen = new Set(queue.map((k) => k.hanzi));
+      setRest(dueCards(Object.values(getState().cards), new Date(), Infinity).filter((k) => !seen.has(k.hanzi)).slice(0, 20));
+    }
+    setShown(rated[n] !== undefined); setI(n);
+  };
   const answer = (knew: boolean) => {
     actions.reviewWord(card.hanzi, knew);
     setRated({ ...rated, [i]: knew });
@@ -65,7 +82,7 @@ export default function Review() {
           <View style={{ alignItems: 'center', gap: 6 }}>
             {/* Noch einmal anhören, wie bei Pleco und Anki: ohne die Karte neu aufzudecken. */}
             <Row gap={4}>
-              <T size={24} weight="600" color={c.red}>{w?.pinyin ?? ''}</T>
+              <T size={24} weight="600" color={c.red}>{token?.p ?? w?.pinyin ?? ''}</T>
               <IconButton icon="volume-high" label="Noch einmal anhören" color={c.red} onPress={() => speakWord(card.hanzi)} />
             </Row>
             <T size={18} center>{gloss ?? (w ? meaningOf(w, 3) : '')}</T>
@@ -76,7 +93,7 @@ export default function Review() {
               </View>
             )}
           </View>
-        ) : <T color={c.soft}>Weißt du es? Dann tippe zum Aufdecken.</T>}
+        ) : <T center color={c.soft}>Weißt du es? Dann tippe zum Aufdecken.</T>}
       </Card>
       </Animated.View>
       {done !== undefined ? (

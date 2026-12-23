@@ -4,18 +4,19 @@ import { View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { sealChar, TEXTS, themeById } from '@/lib/data';
 import { currentStreak, dayKey } from '@/lib/days';
-import { dueCards } from '@/lib/srs';
+import { dueCount } from '@/lib/srs';
 import { useApp } from '@/lib/store';
 import { pickNextText, seededRandom, shuffleText, textThemes } from '@/lib/textbank';
 import type { ReadingText } from '@/lib/types';
-import { Button, Hz, Icon, ListItem, PressableScale, ProgressBar, Row, Screen, Seal, T } from '@/ui/kit';
+import { Button, headerGap, Hz, Icon, ListItem, PressableScale, ProgressBar, Row, Screen, Seal, T } from '@/ui/kit';
 import { radius, useTheme } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
+import { useNow } from '@/ui/use-now';
 import { StorySheet } from '@/ui/theme-sheet';
 
-function greeting() {
-  const h = new Date().getHours();
-  return h < 11 ? { zh: '早上好', de: 'Guten Morgen' } : h < 18 ? { zh: '你好', de: 'Schön, dass du da bist' } : { zh: '晚上好', de: 'Guten Abend' };
+function greeting(now: Date) {
+  const h = now.getHours();
+  return h >= 4 && h < 11 ? { zh: '早上好', de: 'Guten Morgen' } : h >= 11 && h < 18 ? { zh: '你好', de: 'Schön, dass du da bist' } : { zh: '晚上好', de: 'Guten Abend' };
 }
 
 const minutesFor = (t: ReadingText) => Math.max(2, Math.round(t.sentences.length * 0.6));
@@ -23,6 +24,8 @@ const preview = (t: ReadingText) => t.sentences.slice(0, 2).map((s) => s.words.m
 
 export default function Home() {
   const { c } = useTheme();
+  const now = useNow();
+  const today = dayKey(now);
   const level = useApp((s) => s.settings.level) ?? 1;
   const goal = useApp((s) => s.settings.dailyGoalMin);
   const progress = useApp((s) => s.progress);
@@ -39,8 +42,8 @@ export default function Home() {
   const theme = chosenTheme && themes.some((t) => t.id === chosenTheme) ? chosenTheme : null;
   // Fester Zufall je Tag, Stufe, Thema und Lesestand: Die Lektion wechselt nicht bei jedem Neuzeichnen.
   const suggested = useMemo(
-    () => pickNextText(TEXTS, { level, read, theme, random: seededRandom(`${dayKey()}|${level}|${theme ?? '-'}|${read.size}`) }),
-    [level, read, theme],
+    () => pickNextText(TEXTS, { level, read, theme, random: seededRandom(`${today}|${level}|${theme ?? '-'}|${read.size}`) }),
+    [level, read, theme, today],
   );
   const next = drawn && drawn.level === level && drawn.read === read ? drawn.text : suggested;
   // Jedes Antippen von „Zufällig“ (aus allen oder aus einem Thema) bringt eine andere Geschichte.
@@ -51,19 +54,20 @@ export default function Home() {
     setShown(seen);
     setDrawn(text && { text, level, read });
   };
-  const due = dueCards(Object.values(cards)).length;
-  const minutes = progress.minutesByDay[dayKey()] ?? 0;
-  const streak = currentStreak(progress.streak, progress.lastDay);
+  const due = dueCount(cards, now);
+  const minutes = Math.floor(progress.minutesByDay[today] ?? 0);
+  const streak = currentStreak(progress.streak, progress.lastDay, today);
   const atLevel = TEXTS.filter((t) => t.level === level);
   const readAtLevel = atLevel.filter((t) => read.has(t.id)).length;
-  const g = greeting();
+  const g = greeting(now);
+  const reviewMin = Math.max(1, Math.round(due / 6));
   const goalDone = minutes >= goal;
 
   return (
     <Screen>
       {/* Kopf: Gruß in Schriftzeichen, darunter Tagesziel als feine Linie */}
       <Animated.View entering={FadeIn.duration(400)} style={{ gap: 14 }}>
-        <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start', paddingRight: headerGap }}>
           <View style={{ flex: 1 }}>
             <Hz size={40} bold>{g.zh}</Hz>
             <T color={c.soft}>{g.de}</T>
@@ -116,7 +120,7 @@ export default function Home() {
         <View style={{ backgroundColor: c.jadeBg, borderRadius: radius.m, paddingHorizontal: 16 }}>
           <ListItem icon="cards-outline" iconBg={c.card} iconColor={c.jade}
             title={`${due} ${due === 1 ? 'Wort' : 'Wörter'} wiederholen`}
-            subtitle={`Dauert etwa ${Math.max(1, Math.round(due / 6))} Minuten`} onPress={() => router.push('/review')} />
+            subtitle={`Dauert etwa ${reviewMin} ${reviewMin === 1 ? 'Minute' : 'Minuten'}`} onPress={() => router.push('/review')} />
         </View>
       )}
 

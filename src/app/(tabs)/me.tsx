@@ -7,7 +7,7 @@ import { Switch, View } from 'react-native';
 import { LEVELS, levelsWithTexts, WORDS } from '@/lib/data';
 import { recentDays, tally } from '@/lib/progress';
 import { REMINDER_HOURS, reminderLabel } from '@/lib/reminder';
-import { currentStreak } from '@/lib/days';
+import { currentStreak, dayKey } from '@/lib/days';
 import { wordStatus } from '@/lib/srs';
 import { actions, useApp, type Appearance, type PinyinMode } from '@/lib/store';
 import { HistoryDays } from '@/ui/history';
@@ -15,6 +15,7 @@ import { Card, Icon, ListItem, Row, Screen, Section, Segmented, T, type IconName
 import { TallyBar, TallyLegend, tallyText } from '@/ui/progress';
 import { askReminderPermission, confirmReminder, openNotificationSettings, reminderSupported } from '@/ui/reminder';
 import { useTheme } from '@/ui/theme';
+import { useNow } from '@/ui/use-now';
 
 const PINYIN: { value: PinyinMode; label: string }[] = [{ value: 'all', label: 'Immer' }, { value: 'new', label: 'Neue' }, { value: 'off', label: 'Aus' }];
 const SIZES = [{ value: 1, label: 'Normal' }, { value: 1.2, label: 'Groß' }, { value: 1.4, label: 'Sehr groß' }];
@@ -27,8 +28,9 @@ const HOURS = REMINDER_HOURS.map((h) => ({ value: h as number, label: `${h} Uhr`
  * Kennzahl unter „Ich“. Bei 0 steht statt der Zahl ein kurzer Satz, der Lust macht (gestaltung.md, Grundsatz 5:
  * kein „0 Tage“, Zahlen nur, wenn sie freuen).
  */
-function Stat({ value, label, empty, icon, color }: { value: number; label: string; empty: string; icon: IconName; color: string }) {
+function Stat({ value, label: many, one = many, empty, icon, color }: { value: number; label: string; one?: string; empty: string; icon: IconName; color: string }) {
   const { c } = useTheme();
+  const label = value === 1 ? one : many;
   return (
     <View accessible accessibilityLabel={value ? `${value} ${label}` : empty} style={{ flex: 1, alignItems: 'center', paddingVertical: 6, gap: 2 }}>
       <Icon name={icon} size={22} color={value ? color : c.soft} />
@@ -134,6 +136,7 @@ function Reminder() {
 }
 
 export default function Me() {
+  const now = useNow();
   const { c } = useTheme();
   const s = useApp((x) => x.settings);
   const p = useApp((x) => x.progress);
@@ -147,11 +150,11 @@ export default function Me() {
     <Screen>
       <T variant="display">Mein Fortschritt</T>
       <Card style={{ flexDirection: 'row', paddingHorizontal: 8, paddingVertical: 12 }}>
-        <Stat value={currentStreak(p.streak, p.lastDay)} label="Tage in Folge" empty="Serie beginnt heute" icon="fire" color={c.gold} />
+        <Stat value={currentStreak(p.streak, p.lastDay, dayKey(now))} label="Tage in Folge" one="Tag in Folge" empty="Serie beginnt heute" icon="fire" color={c.gold} />
         <View style={{ width: 1, backgroundColor: c.line }} />
         <Stat value={p.readTexts.length} label="Siegel" empty="Dein erstes Siegel wartet" icon="seal-variant" color={c.red} />
         <View style={{ width: 1, backgroundColor: c.line }} />
-        <Stat value={known} label="Wörter sicher" empty="Sichere Wörter folgen bald" icon="check-decagram" color={c.jade} />
+        <Stat value={known} label="Wörter sicher" one="Wort sicher" empty="Sichere Wörter folgen bald" icon="check-decagram" color={c.jade} />
       </Card>
 
       <Vocabulary />

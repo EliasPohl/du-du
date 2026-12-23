@@ -64,11 +64,14 @@ export function scoreWord(w: Word, query: string): number {
   return 0;
 }
 
+/** Wörter außerhalb der HSK-Liste (Stufe 0) stehen hinter allen Stufen. */
+const rank = (w: Word) => w.level || 99;
+
 /** Treffer, bester zuerst; bei gleicher Güte niedrigere HSK-Stufe und Liste-Reihenfolge (häufige Wörter zuerst). */
 export function searchWords<W extends Word>(words: readonly W[], query: string): W[] {
   if (!query.trim()) return [...words];
   return words.map((w, i) => ({ w, i, s: scoreWord(w, query) }))
     .filter((x) => x.s > 0)
-    .sort((a, b) => b.s - a.s || a.w.level - b.w.level || a.i - b.i)
+    .sort((a, b) => b.s - a.s || rank(a.w) - rank(b.w) || a.i - b.i)
     .map((x) => x.w);
 }

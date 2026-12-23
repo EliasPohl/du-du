@@ -14,6 +14,7 @@ export interface Word {
   de: string;
   /** Englische Bedeutung (CC-CEDICT) */
   meaning: string;
+  /** HSK-Stufe, 0 = nicht in der HSK-Liste (kommt nur in den Geschichten vor) */
   level: number;
   themes: ThemeId[];
 }
@@ -22,7 +23,10 @@ export interface Word {
 export interface TextToken {
   w: string;
   p?: string;
-  /** HSK-Stufe des Wortes, null = nicht in der Liste */
+  /**
+   * HSK-Stufe des Wortes, null = nicht in der Liste. Bei durchsichtigen Zusammensetzungen (五十, 每天) die Stufe,
+   * ab der alle Teile bekannt sind (tools/gloss-extra.txt).
+   */
   l?: number | null;
   /** Eigenname */
   name?: boolean;

@@ -1,7 +1,7 @@
 import { kv } from './kv';
 import { useSyncExternalStore } from 'react';
 import { dayKey, nextStreak } from './days';
-import { newCard, reviveCard, review, type WordCard } from './srs';
+import { newCard, reviveCard, review, starCard, unstarCard, type WordCard } from './srs';
 
 export type PinyinMode = 'all' | 'new' | 'off';
 /** Hell, dunkel oder wie das Handy eingestellt ist. */
@@ -98,26 +98,35 @@ export const actions = {
   updateSettings(patch: Partial<Settings>) {
     set({ ...state, settings: { ...state.settings, ...patch } });
   },
+  /** Lernzeit in Minuten (auch Bruchteile). Als Lerntag zählt sie erst ab einer Minute, kurzes Nachsehen nicht. */
   addMinutes(min: number) {
-    set({ ...state, progress: touch(state, min) });
+    const today = dayKey();
+    const total = (state.progress.minutesByDay[today] ?? 0) + min;
+    set({ ...state, progress: total >= 1 ? touch(state, min)
+      : { ...state.progress, minutesByDay: { ...state.progress.minutesByDay, [today]: total } } });
   },
   /** Siegel: Text gilt als gelesen, seine neuen Wörter kommen sofort in die Wiederholung. Gibt die Zahl neuer Wörter zurück. */
   finishText(id: string, words: string[] = []) {
     const readTexts = [...state.progress.readTexts.filter((t) => t !== id), id];
     const cards = { ...state.cards };
     let added = 0;
-    for (const w of words) if (!cards[w]) { cards[w] = newCard(w, id); added++; }
+    for (const w of words) {
+      if (!cards[w]) { cards[w] = newCard(w, id); added++; }
+      else if (cards[w].star) cards[w] = { ...cards[w], star: undefined }; // gehört jetzt zur Geschichte
+    }
     set({ ...state, cards, progress: { ...touch(state), readTexts } });
     return added;
   },
-  /** Stern: Wort merken (kommt in „Meine“ und in die Wiederholung) oder wieder ganz entfernen. */
+  /** Stern: Wort merken (kommt in „Meine“ und in die Wiederholung) oder wieder entfernen. Lernstand aus Geschichten bleibt. */
   toggleStar(hanzi: string, fromText?: string) {
     if (state.starred.includes(hanzi)) {
-      const { [hanzi]: _removed, ...cards } = state.cards;
+      const { [hanzi]: old, ...cards } = state.cards;
+      const keep = unstarCard(old);
+      if (keep) cards[hanzi] = keep;
       set({ ...state, starred: state.starred.filter((h) => h !== hanzi), cards });
       return;
     }
-    const cards = state.cards[hanzi] ? state.cards : { ...state.cards, [hanzi]: newCard(hanzi, fromText) };
+    const cards = { ...state.cards, [hanzi]: starCard(state.cards[hanzi], hanzi, fromText) };
     set({ ...state, starred: [...state.starred, hanzi], cards });
   },
   reviewWord(hanzi: string, knew: boolean) {

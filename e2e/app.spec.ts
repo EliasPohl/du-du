@@ -328,10 +328,10 @@ test('Vorlesen nutzt die mitgelieferte Aufnahme', async ({ page }) => {
   const slow = page.waitForRequest((r) => /\.ogg(\?|$)/.test(r.url()));
   await page.getByRole('button', { name: 'Satz 1 anhören' }).click();
   expect((await slow).url()).toMatch(/audio\/f\/l\/h1-wang-jia\./);
-  // Langsam aus: die normale Satzaufnahme.
-  await page.getByRole('checkbox', { name: 'Langsam' }).click();
+  // Langsam aus, während der Satz läuft: er beginnt gleich mit der normalen Aufnahme neu.
+  await expect(page.getByRole('button', { name: 'Satz 1 stoppen' })).toBeVisible();
   const normal = page.waitForRequest((r) => /\.ogg(\?|$)/.test(r.url()));
-  await page.getByRole('button', { name: 'Satz 1 anhören' }).click();
+  await page.getByRole('checkbox', { name: 'Langsam' }).click();
   expect((await normal).url()).toMatch(/audio\/f\/.*h1-wang-jia-0/);
   expect(errors).toEqual([]);
 });

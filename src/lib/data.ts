@@ -1,3 +1,4 @@
+import { byPinyin } from './order';
 import type { ReadingText, Theme, Word } from './types';
 
 // Die Daten werden beim Bauen der App eingebettet (tools/build-vocab.mjs, tools/build-texts.mjs).
@@ -5,7 +6,7 @@ const vocabJson = require('../../assets/data/vocab.json') as {
   themes: Theme[];
   words: [string, string, string, number, string[], string][];
 };
-const textsJson = require('../../assets/data/texts.json') as { texts: ReadingText[] };
+const textsJson = require('../../assets/data/texts.json') as { texts: ReadingText[]; extra: [string, string, string][] };
 // Reihenfolge nach Pinyin, beim Bauen berechnet (tools/build-order.mjs), damit der Start nicht 5.000 Wörter sortiert.
 const abcJson = require('../../assets/data/abc.json') as number[];
 
@@ -19,12 +20,17 @@ export const WORDS_ABC: Word[] = abcJson.map((i) => WORDS[i]);
 /** Bedeutung zum Anzeigen: Deutsch, sonst Englisch gekürzt. */
 export const meaningOf = (w: Word, n = 2): string => w.de || shortMeaning(w.meaning, n);
 export const TEXTS: ReadingText[] = textsJson.texts;
+/** Wörter der Geschichten, die nicht in der HSK-Liste stehen (Stufe 0), mit deutscher Bedeutung. */
+export const EXTRA_WORDS: Word[] = textsJson.extra.map(([hanzi, pinyin, de]) => ({ hanzi, pinyin, de, meaning: '', level: 0, themes: [] }));
 export const LEVELS = [1, 2, 3, 4, 5, 6] as const;
 
 const byHanzi = new Map<string, Word>();
-for (const w of WORDS) if (!byHanzi.has(w.hanzi)) byHanzi.set(w.hanzi, w);
+for (const w of [...WORDS, ...EXTRA_WORDS]) if (!byHanzi.has(w.hanzi)) byHanzi.set(w.hanzi, w);
 
 export const lookupWord = (hanzi: string): Word | undefined => byHanzi.get(hanzi);
+/** Eigene Wörter (alles in der Wiederholung), alphabetisch nach Pinyin, auch solche außerhalb der HSK-Liste. */
+export const myWords = (cards: Record<string, unknown>): Word[] =>
+  byPinyin(Object.keys(cards).map((h) => byHanzi.get(h)).filter((w): w is Word => !!w));
 export const themeById = (id: string): Theme | undefined => THEMES.find((t) => t.id === id);
 export const textById = (id: string): ReadingText | undefined => TEXTS.find((t) => t.id === id);
 

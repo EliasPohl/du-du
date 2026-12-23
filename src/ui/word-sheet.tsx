@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Modal, Pressable, View } from 'react-native';
+import { Modal, Pressable, ScrollView, View } from 'react-native';
 import { lookupWord, meaningOf, themeById } from '@/lib/data';
 import { speakWord } from '@/lib/speech';
 import { actions, useApp } from '@/lib/store';
@@ -20,24 +20,29 @@ export function WordSheet({ token, onClose, textId }: { token: TextToken | null;
   if (!token) return null;
   const entry = lookupWord(token.w);
   const meaning = token.g ?? (entry ? meaningOf(entry, 3) : token.name ? 'Name' : '—');
+  const count = [...token.w].length;
+  const long = count > 2;
   return (
     <Modal transparent animationType="slide" visible onRequestClose={onClose}>
       <Pressable accessibilityLabel="Schließen" style={{ flex: 1, backgroundColor: c.scrim }} onPress={onClose} />
-      <View style={{ width: '100%', maxWidth: maxContentWidth, alignSelf: 'center', backgroundColor: c.paper, borderTopLeftRadius: 28, borderTopRightRadius: 28, padding: 24, paddingTop: 12, gap: 14, paddingBottom: 40 }}>
+      <View style={{ width: '100%', maxWidth: maxContentWidth, alignSelf: 'center', backgroundColor: c.paper, borderTopLeftRadius: 28, borderTopRightRadius: 28, maxHeight: '90%', flexShrink: 1 }}>
+      <ScrollView testID="word-sheet" contentContainerStyle={{ padding: 24, paddingTop: 12, gap: 14, paddingBottom: 40 }}>
         <View style={{ alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: c.line }} />
-        <Row gap={16}>
-          <Hz size={hz(52)} bold>{token.w}</Hz>
+        {/* Kurze Wörter: Pinyin daneben. Ab drei Zeichen darunter, sonst bleibt bei großer Schrift kein Platz dafür. */}
+        <Row gap={16} style={{ alignItems: long ? 'flex-start' : 'center' }}>
+          {!long && <Hz size={hz(52)} bold>{token.w}</Hz>}
           <View style={{ flex: 1 }}>
+            {long && <Hz size={Math.min(hz(52), Math.floor(250 / count))} bold>{token.w}</Hz>}
             <T variant="title" color={c.red}>{token.p}</T>
             <T variant="small" color={c.soft}>
-              {entry ? `HSK ${entry.level}` : token.name ? 'Eigenname' : 'Nicht in der HSK-Liste'}, {STATUS[wordStatus(card)]}
+              {entry?.level ? `HSK ${entry.level}` : token.name ? 'Eigenname' : 'Nicht in der HSK-Liste'}, {STATUS[wordStatus(card)]}
             </T>
           </View>
           <IconButton icon="close" label="Schließen" color={c.soft} onPress={onClose} />
         </Row>
         <T>{meaning}</T>
         <StrokeOrder word={token.w} />
-        {entry && (
+        {!!entry?.themes.length && (
           <Row gap={8} style={{ flexWrap: 'wrap' }}>
             {entry.themes.map((t) => <Chip key={t} icon={themeIcon(t)} label={themeById(t)?.label ?? t} />)}
           </Row>
@@ -53,6 +58,7 @@ export function WordSheet({ token, onClose, textId }: { token: TextToken | null;
           <Button title="Schreiben üben" icon="draw" kind="secondary"
             onPress={() => { onClose(); router.push({ pathname: '/write', params: { w: token.w } }); }} />
         )}
+      </ScrollView>
       </View>
     </Modal>
   );

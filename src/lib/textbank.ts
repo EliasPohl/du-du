@@ -1,4 +1,4 @@
-import type { ReadingText } from './types';
+import type { Question, ReadingText } from './types';
 
 export interface PickOptions {
   level: number;
@@ -23,6 +23,27 @@ export function seededRandom(key: string): () => number {
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
+}
+
+/** Frage mit gemischten Antworten, je Frage immer gleich. Im Quelltext steht die richtige meist oben, das verriete sie. */
+export function mixQuestion(q: Question, key: string): Question {
+  const random = seededRandom(key);
+  const order = q.options.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return { ...q, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) };
+}
+
+/** Satzzeichen hängen am Wort davor, damit sie nie allein eine Zeile beginnen. */
+export function groupTokens<W extends { p?: string }>(words: readonly W[]): W[][] {
+  const groups: W[][] = [];
+  for (const t of words) {
+    if (typeof t.p !== 'string' && groups.length) groups[groups.length - 1].push(t);
+    else groups.push([t]);
+  }
+  return groups;
 }
 
 /** Themen der Texte einer Stufe, mit Zahl der Texte und der noch ungelesenen, häufigste zuerst. */

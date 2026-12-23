@@ -7,27 +7,18 @@ import { textById, themeById } from '@/lib/data';
 import { speakSentence, speakWord, stopSpeaking } from '@/lib/speech';
 import { actions, useApp, type PinyinMode } from '@/lib/store';
 import { wordStatus } from '@/lib/srs';
+import { groupTokens } from '@/lib/textbank';
 import { isWord, type Sentence, type TextToken } from '@/lib/types';
-import { Button, Hz, Icon, IconButton, Row, T, ToggleBar } from '@/ui/kit';
+import { Button, EmptyState, Hz, Icon, IconButton, Row, T, ToggleBar } from '@/ui/kit';
 import { font, radius, useTheme, zh } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
 import { useKeepAwakeWhile } from '@/ui/keep-awake';
+import { useStudyTime } from '@/ui/study-time';
 import { WordSheet } from '@/ui/word-sheet';
 
 const sentenceText = (s: Sentence) => s.words.map((w) => w.w).join('');
 const PINYIN_LABEL: Record<PinyinMode, string> = { all: 'Pinyin', new: 'Pinyin: neu', off: 'Ohne Pinyin' };
 const NEXT_MODE: Record<PinyinMode, PinyinMode> = { all: 'new', new: 'off', off: 'all' };
-
-/** Satzzeichen hängen am Wort davor, damit sie nie allein eine Zeile beginnen. */
-function groupTokens<W extends { p?: string }>(words: W[]): W[][] {
-  const groups: W[][] = [];
-  for (const t of words) {
-    const punct = typeof t.p !== 'string';
-    if (punct && groups.length) groups[groups.length - 1].push(t);
-    else groups.push([t]);
-  }
-  return groups;
-}
 
 /**
  * Ein Wort im Text. Mitlesen: Das gesprochene Wort hebt sich wie unter einer Leselampe ab
@@ -71,23 +62,20 @@ export default function Lesson() {
   const [slow, setSlow] = useState(true);
   const [open, setOpen] = useState<Set<number>>(new Set());
   const [sheet, setSheet] = useState<TextToken | null>(null);
-  const started = useRef(0);
+  /** Tempo für den nächsten Satz: Das Vorlesen läuft über mehrere Sätze und soll ein Umschalten mitbekommen. */
+  const slowNow = useRef(true);
   const playRef = useRef(false);
   const gap = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Beim Vorlesen bleibt der Bildschirm an, sonst geht er mitten in der Geschichte aus.
   useKeepAwakeWhile(audio !== null, 'vorlesen');
 
-  useEffect(() => {
-    started.current = Date.now();
-    return () => {
+  useStudyTime();
+  useEffect(() => () => {
     if (gap.current) clearTimeout(gap.current);
     stopSpeaking();
-    const min = Math.max(1, Math.round((Date.now() - started.current) / 60000));
-    actions.addMinutes(min);
-    };
   }, []);
 
-  if (!text) return <T>Text nicht gefunden.</T>;
+  if (!text) return <EmptyState icon="book-off-outline" title="Geschichte nicht gefunden" text="Wähle auf der Startseite eine andere." action={{ title: 'Zur Startseite', onPress: () => router.replace('/') }} />;
 
   // Alles anhalten: auch die kurze Pause zwischen zwei Sätzen, sonst startete danach der nächste Satz
   // ohne Stopp-Knopf (früherer Fehler).
@@ -103,7 +91,7 @@ export default function Lesson() {
     setCurrent(i);
     scroll.current?.scrollTo({ y: Math.max(0, cardY.current + (rowY.current[i] ?? 0) - 16), animated: true });
     speakSentence(text.id, i, sentenceText(text.sentences[i]), {
-      slow, slowRate: settings.slowRate, onWord: (w) => setSpoken(w == null ? null : { s: i, w }),
+      slow: slowNow.current, slowRate: settings.slowRate, onWord: (w) => setSpoken(w == null ? null : { s: i, w }),
       onDone: () => {
         if (!playRef.current) return;
         gap.current = setTimeout(() => { gap.current = null; if (playRef.current) playFrom(i + 1); }, 450);
@@ -117,11 +105,24 @@ export default function Lesson() {
   const playOne = (i: number) => {
     if (audio === i) { stopAll(); return; }
     stopAll();
+    playSentence(i);
+  };
+  const playSentence = (i: number) => {
     setCurrent(i); setAudio(i);
     speakSentence(text.id, i, sentenceText(text.sentences[i]), {
-      slow, slowRate: settings.slowRate, onWord: (w) => setSpoken(w == null ? null : { s: i, w }),
+      slow: slowNow.current, slowRate: settings.slowRate, onWord: (w) => setSpoken(w == null ? null : { s: i, w }),
       onDone: () => setAudio((a) => (a === i ? null : a)),
     });
+  };
+
+  // Umschalten beim Vorlesen: der laufende Satz beginnt gleich im neuen Tempo.
+  const toggleSlow = () => {
+    slowNow.current = !slow;
+    setSlow(!slow);
+    if (audio === null) return;
+    if (gap.current) { clearTimeout(gap.current); gap.current = null; }
+    if (audio === 'all') playFrom(current ?? 0);
+    else playSentence(audio);
   };
 
   const toggleOpen = (i: number) => {
@@ -146,7 +147,7 @@ export default function Lesson() {
           <ToggleBar items={[
             { label: PINYIN_LABEL[settings.pinyin], on: settings.pinyin !== 'off', onPress: () => actions.updateSettings({ pinyin: NEXT_MODE[settings.pinyin] }) },
             { label: 'Deutsch', on: settings.showTranslation, onPress: () => actions.updateSettings({ showTranslation: !settings.showTranslation }) },
-            { label: 'Langsam', on: slow, onPress: () => setSlow(!slow) },
+            { label: 'Langsam', on: slow, onPress: toggleSlow },
           ]} />
         </View>
       </Row>

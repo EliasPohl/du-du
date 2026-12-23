@@ -6,6 +6,8 @@ export interface WordCard {
   /** Text, aus dem das Wort stammt (für den Beispielsatz) */
   fromText?: string;
   card: Card;
+  /** Nur durch den Stern angelegt: Stern weg nimmt auch die Karte weg. Karten aus Geschichten behalten ihren Lernstand. */
+  star?: boolean;
 }
 
 // Ziel: 90 % Erinnerung. Fuzz verteilt fällige Karten etwas, damit keine Lawinen entstehen.
@@ -32,6 +34,21 @@ export function dueCards(cards: readonly WordCard[], now = new Date(), limit = 2
     .sort((a, b) => new Date(a.card.due).getTime() - new Date(b.card.due).getTime())
     .slice(0, limit);
 }
+
+/**
+ * Zahl fälliger Karten (höchstens eine Runde). `tick` stößt nur das Neuberechnen an; gezählt wird bis jetzt,
+ * damit gerade gemerkte Wörter sofort dabei sind.
+ */
+export const dueCount = (cards: Record<string, WordCard>, tick: Date): number =>
+  dueCards(Object.values(cards), new Date(Math.max(tick.getTime(), Date.now()))).length;
+
+/** Stern gesetzt: vorhandene Karte bleibt, wie sie ist; sonst entsteht eine neue. */
+export function starCard(wc: WordCard | undefined, hanzi: string, fromText?: string, now = new Date()): WordCard {
+  return wc ?? { ...newCard(hanzi, fromText, now), star: true };
+}
+
+/** Stern weggenommen: undefined = Karte entfernen. Wörter aus einer Geschichte behalten Karte und Lernstand. */
+export const unstarCard = (wc: WordCard | undefined): WordCard | undefined => (wc?.star ? undefined : wc);
 
 /** Wortstatus wie bei LingQ: neu → lernend → bekannt (ab 21 Tagen Stabilität). */
 export function wordStatus(wc: WordCard | undefined): 'new' | 'learning' | 'known' {
