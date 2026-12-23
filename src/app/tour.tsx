@@ -63,18 +63,18 @@ function ListenPicture() {
 
 function SpeakPicture() {
   const { c } = useTheme();
-  const syl: [string, string, string][] = [['我', 'wǒ', c.jade], ['叫', 'jiào', c.jade], ['王', 'wáng', c.gold], ['明', 'míng', c.jade]];
+  const syl: [string, string, string, number][] = [['我', 'wǒ', c.jade, 100], ['叫', 'jiào', c.jade, 100], ['王', 'wáng', c.gold, 50], ['明', 'míng', c.jade, 100]];
   return (
     <View style={{ gap: 18, alignItems: 'center' }}>
       <View style={{ width: 104, height: 104, borderRadius: 52, backgroundColor: c.red, alignItems: 'center', justifyContent: 'center' }}>
         <Icon name="microphone" size={46} color={c.onRed} />
       </View>
       <Row gap={14}>
-        {syl.map(([h, p, col]) => (
+        {syl.map(([h, p, col, percent]) => (
           <View key={h} style={{ alignItems: 'center', gap: 4 }}>
             <Hz size={34}>{h}</Hz>
             <T size={15} weight="700" color={col}>{p}</T>
-            <View style={{ width: 28, height: 5, borderRadius: 3, backgroundColor: col }} />
+            <T size={15} weight="700" color={col}>{percent} %</T>
           </View>
         ))}
       </Row>
@@ -115,7 +115,7 @@ const PAGES: { title: string; text: string; picture: () => ReactNode }[] = [
   { title: 'Hören', picture: ListenPicture,
     text: 'Jeder Satz wird dir vorgelesen, normal oder langsam. Oben blendest du Pinyin und die deutsche Übersetzung ein oder aus.' },
   { title: 'Nachsprechen', picture: SpeakPicture,
-    text: 'Tippe auf das Mikrofon und sprich den Satz nach. Die App zeigt dir für jede Silbe, was schon gut klingt. Du kannst dich auch selbst anhören.' },
+    text: 'Tippe auf das Mikrofon und sprich den Satz nach. Die App zeigt dir unter jedem Zeichen in Prozent, wie gut es klang. Du kannst dich auch selbst anhören.' },
   { title: 'Schreiben', picture: WritePicture,
     text: 'Schreib die Zeichen selbst, mit Stift oder Finger. Die App prüft jeden Strich und hilft dir, wenn er nicht passt. Du findest die Übung unten im Tab „Schreiben“ und im Wort-Fenster.' },
   { title: 'Dranbleiben', picture: KeepPicture,

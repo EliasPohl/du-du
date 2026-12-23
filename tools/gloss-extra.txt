@@ -323,4 +323,4 @@
 下乡 = aufs Land gehen
 往事 = Vergangenes, alte Geschichten
 满天 = am ganzen Himmel
-脑后 = Hinterkopf; aus dem Sinn (抛到脑后)
+脑后 = Hinterkopf; aus dem Sinn
