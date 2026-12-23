@@ -16,6 +16,9 @@ import { Button, Card, Icon, PressableScale, ProgressBar, Row, Stamp, success, T
 import { useKeepAwakeWhile } from '@/ui/keep-awake';
 import { font, useTheme, zh } from '@/ui/theme';
 
+/** Befund je Zeichen für TalkBack; sichtbar sagen es Farbe und Prozentzahl. */
+const SPOKEN: Record<SyllableStatus, string> = { ok: 'richtig', tone: 'Ton prüfen', wrong: 'andere Silbe', missing: 'nicht gehört' };
+
 type Phase = 'idle' | 'listening' | 'result' | 'missing' | 'quiz' | 'done';
 
 export default function Speak() {
@@ -49,7 +52,7 @@ export default function Speak() {
 
   const sentence = text.sentences[i];
   const plain = sentence.words.map((w) => w.w).join('');
-  const colors: Record<SyllableStatus, string> = { ok: c.jade, tone: c.gold, wrong: c.red2, missing: c.soft };
+  const colors: Record<SyllableStatus, string> = { ok: c.jade, tone: c.gold, wrong: c.red, missing: c.soft };
 
   useEffect(() => () => { stopSpeaking(); player.current?.remove(); ExpoSpeechRecognitionModule.abort(); }, []);
 
@@ -216,18 +219,15 @@ export default function Speak() {
             </Row>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
               {score.syllables.map((s, k) => (
-                <View key={k} style={{ alignItems: 'center', minWidth: 40 }}>
+                <View key={k} accessible role="img" aria-label={`${s.char}, ${s.percent} Prozent, ${SPOKEN[s.status]}`} testID="syllable"
+                  style={{ alignItems: 'center', minWidth: 48 }}>
                   <Text style={{ fontSize: hz(28), lineHeight: hz(38), color: colors[s.status], fontFamily: zh[700] }}>{s.char}</Text>
                   <Text style={{ fontSize: 13, color: colors[s.status] }}>{s.status === 'tone' ? `${s.heard}→${s.expected}` : s.expected}</Text>
+                  <T size={15} weight="700" color={colors[s.status]}>{s.percent} %</T>
                 </View>
               ))}
             </View>
             <T size={16} color={c.soft}>{fb.hint}</T>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
-              {([['ok', 'richtig'], ['tone', 'Ton prüfen'], ['wrong', 'andere Silbe'], ['missing', 'nicht gehört']] as const).map(([k, l]) => (
-                <Row key={k} gap={6}><View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: colors[k] }} /><T variant="small" color={c.soft}>{l}</T></Row>
-              ))}
-            </View>
             <Row>
               <Button title="Mich anhören" icon="account-voice" kind="secondary" style={{ flex: 1 }} disabled={!recording} onPress={playMine} />
               <Button title="Original" icon="volume-high" kind="secondary" style={{ flex: 1 }} onPress={() => speakSentence(text.id, i, plain, { slow: true, slowRate })} />

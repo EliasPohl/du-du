@@ -8,11 +8,13 @@ export interface SyllableResult {
   expected: string; // Pinyin mit Tonzeichen
   heard: string | null; // erkannte Silbe, Pinyin mit Tonzeichen
   status: SyllableStatus;
+  /** 0, 25, 50 oder 100: bewusst grobe Stufen, feiner misst die Spracherkennung nicht (ADR 0003). */
+  percent: number;
 }
 
 export interface Score {
   syllables: SyllableResult[];
-  /** 0 … 100, Tonfehler zählen halb */
+  /** 0 … 100, Durchschnitt der Silben */
   percent: number;
   ok: number;
   tone: number;
@@ -55,6 +57,22 @@ export function targetSyllables(sentence: Sentence): Syl[] {
 const toneOk = (expected: Syl, heard: Syl) =>
   expected.tone === heard.tone || expected.tone === 0 || expected.tone === 5;
 
+/** 'zhong' → ['zh', 'ong']; gleich geschriebene, aber anders klingende Auslaute werden unterschieden. */
+function split(base: string): [string, string] {
+  const m = /^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(.*)$/.exec(base);
+  const initial = m?.[1] ?? '';
+  let final = m?.[2] ?? base;
+  if (/^[jqxy]$/.test(initial)) final = final.replace(/^u/, 'ü'); // ju klingt wie jü, nicht wie zhu
+  if (/^(zh|ch|sh|[rzcs])$/.test(initial) && final === 'i') final = 'ï'; // shi klingt anders als xi
+  return [initial, final];
+}
+
+/** Bei anderer Silbe: 25, wenn wenigstens Anlaut oder Auslaut stimmt, sonst 0. */
+function nearPercent(expected: string, heard: string): number {
+  const [ei, ef] = split(expected), [hi, hf] = split(heard);
+  return (ei !== '' && ei === hi) || ef === hf ? 25 : 0;
+}
+
 /**
  * Vergleicht den erkannten Text mit dem Zielsatz Silbe für Silbe.
  * Ausrichtung per Levenshtein über die Silben ohne Ton; danach wird der Ton verglichen.
@@ -85,22 +103,22 @@ export function scoreAttempt(sentence: Sentence, recognized: string): Score {
       if (t.char === h.char) status = 'ok';
       else if (t.base === h.base) status = toneOk(t, h) ? 'ok' : 'tone';
       else status = 'wrong';
-      res[i - 1] = { char: t.char, expected: t.mark, heard: h.mark, status };
+      const percent = status === 'ok' ? 100 : status === 'tone' ? 50 : nearPercent(t.base, h.base);
+      res[i - 1] = { char: t.char, expected: t.mark, heard: h.mark, status, percent };
       i--; j--;
     } else if (j > 0 && d[i][j] === d[i][j - 1] + 1) {
       j--; // zusätzlich gesprochene Silbe, ignorieren
     } else {
-      res[i - 1] = { char: t.char, expected: t.mark, heard: null, status: 'missing' };
+      res[i - 1] = { char: t.char, expected: t.mark, heard: null, status: 'missing', percent: 0 };
       i--;
     }
   }
 
   const count = (s: SyllableStatus) => res.filter((r) => r.status === s).length;
-  const ok = count('ok'), tone = count('tone');
   return {
     syllables: res,
-    percent: n ? Math.round(((ok + tone * 0.5) / n) * 100) : 0,
-    ok, tone, wrong: count('wrong'), missing: count('missing'),
+    percent: n ? Math.round(res.reduce((sum, r) => sum + r.percent, 0) / n) : 0,
+    ok: count('ok'), tone: count('tone'), wrong: count('wrong'), missing: count('missing'),
   };
 }
 

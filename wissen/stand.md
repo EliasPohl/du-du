@@ -9,7 +9,7 @@ sicherheit: belegt
 
 ## Fertig
 - Alle Bildschirme: Einstieg mit HSK-Stufe, Lesen (Pinyin in drei Stufen, Vorlesen langsam und normal, Wortkarte),
-  Nachsprechen mit Bewertung pro Silbe, Quiz, Wörterliste nach Stufe und Thema, Wiederholen (FSRS, zwei Knöpfe),
+  Nachsprechen mit Prozentzahl unter jedem Zeichen (vier Stufen, ADR 0003), Quiz, Wörterliste nach Stufe und Thema, Wiederholen (FSRS, zwei Knöpfe),
   Stand und Einstellungen.
 - 5.363 HSK-Wörter (HSK 3.0, Stufe 1–6), 5.163 davon mit deutscher Bedeutung, 14 Themenfelder.
 - 180 Lesetexte „Familie Wang“: HSK 1 bis 6 je 30. Jedes Siegel-Zeichen nur einmal. Mehrdeutige Zeichen mit fester Lesart (`种|zhòng`, `过|guò`). Pinyin je Wort aus dem Wörterbuch, Sandhi für 一 und 不, Partikeln neutral.
