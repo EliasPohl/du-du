@@ -18,6 +18,7 @@ sicherheit: belegt
 - Größe: APK 96,7 MB (23.12. vormittags), danach nur noch 64-Bit und gepacktes JS-Bundle, gemessen 84,4 MB (ADR 0001). Jede APK läuft vor dem Release im Emulator (`tools/apk-starttest.py`). Messen: Workflow „APK-Größe messen“. Seit #51 nur noch normale Aufnahmen (langsam = Abspieltempo), jeder neue Text kostet etwa 0,15 MB Audio für beide Stimmen.
 - Strichfolge für alle 1.812 Zeichen der App im Wort-Fenster (Lektion und Wortliste), offline. (ADR 0006)
 - Web-Vorschau für iPhone-Tester auf GitHub Pages (https://eliaspohl.github.io/du-du/, Workflow „Web-Vorschau“) mit Feedback-Bildschirm (Text, Diktat, Teilen oder GitHub-Issue), auch unter „Ich“.
+- Download-Seite für den QR-Code: https://eliaspohl.github.io/du-du/app/ führt immer zur neuesten APK (`tools/download-page.mjs`).
 - Wortlisten in „Wörter“ und „Schreiben“ alphabetisch nach Pinyin (Feedback #95, `src/lib/order.ts`); lange Listen laden beim Scrollen nach, Pfeil und Tab-Antippen bringen nach oben (#101).
 - Wortliste: Übersicht mit „Dein Stand“ (sicher, am Lernen, offen, antippbar als Filter) und Themen-Kacheln mit Fortschritt. Unter „Ich“ (früher „Stand“) Wortschatz je HSK-Stufe und Verlauf der letzten Tage.
 - Wischen zwischen den vier Tabs Lesen, Wörter, Schreiben, Ich (Android und Web auf Touch-Geräten), dezente Rückmeldung beim Drücken (ADR 0007).

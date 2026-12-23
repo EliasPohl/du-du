@@ -6,6 +6,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 ## Unveröffentlicht
 
 ### Neu
+- **Download-Seite mit QR-Code:** Unter eliaspohl.github.io/du-du/app/ gibt es einen Knopf, der immer die neueste Android-App lädt, mit kurzer Anleitung zum Installieren. Die Adresse bleibt gleich und eignet sich darum für einen gedruckten QR-Code.
 - **Sagen & Fabeln:** Neues Thema beim Lesen mit 15 kurzen chinesischen Geschichten für HSK 2 bis 5, darunter der Frosch im Brunnen, der Alte, der Berge versetzte, die Frau im Mond und Mulan. Alle selbst nacherzählt, mit Quiz, Aufnahmen in beiden Stimmen und Mitlesen; bei Redewendungen erklärt die Geschichte, was man damit heute meint.
 - **Hell oder dunkel wählen:** Unter „Ich“ → „Aussehen“ stellst du ein, ob Dúdu hell, dunkel oder automatisch wie das Handy aussieht. Die Schriftgröße steht jetzt auch dort.
 - **Lange Listen wie in großen Apps:** In „Schreiben“ kommen beim Scrollen von selbst weitere Wörter dazu, „Mehr zeigen“ ist weg. In langen Listen erscheint unten rechts ein Pfeil nach oben, und ein zweites Antippen des Tabs „Wörter“ oder „Schreiben“ springt ebenfalls nach oben. „Deine Wörter“ lässt sich auf- und wieder zuklappen.
