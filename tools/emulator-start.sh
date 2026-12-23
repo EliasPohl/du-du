@@ -5,13 +5,20 @@ set -euo pipefail
 abbild="system-images;android-${1:-34};google_apis;x86_64"
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
 sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+sudo chmod 666 /dev/kvm
 werkzeuge="$ANDROID_HOME/cmdline-tools/latest/bin"
 yes | "$werkzeuge/sdkmanager" --install emulator platform-tools "$abbild" > /dev/null || true
 echo no | "$werkzeuge/avdmanager" create avd --force -n test -k "$abbild" -d pixel_6
+echo "disk.dataPartition.size=6G" >> "${ANDROID_AVD_HOME:-$HOME/.android/avd}/test.avd/config.ini"
 echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
 export PATH="$ANDROID_HOME/platform-tools:$PATH"
 nohup "$ANDROID_HOME/emulator/emulator" -avd test -no-window -no-audio -no-boot-anim -no-snapshot \
-  -gpu swiftshader_indirect -memory 4096 -cores 4 -partition-size 6000 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+  -gpu swiftshader_indirect -memory 4096 -cores 4 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+emulator=$!
+# Bei einem Fehler zeigen, woran der Emulator gescheitert ist.
+trap 'tail -40 "$RUNNER_TEMP/emulator.log"' ERR
+sleep 10
+kill -0 "$emulator"
 timeout 300 adb wait-for-device
 timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 2; done'
 adb shell input keyevent 82
