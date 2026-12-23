@@ -205,7 +205,7 @@ test('Ich: Hell oder dunkel wählen, ganzer Verlauf auf eigener Seite', async ({
   await page.waitForTimeout(200);
   await page.reload();
   await expect.poll(bg).toBe('rgb(23, 18, 15)');
-  await page.getByRole('radio', { name: 'Wie Handy' }).click();
+  await page.getByRole('radio', { name: 'Automatisch' }).click();
   await page.goto('/verlauf');
   await expect(page.getByText('Heute', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: /^茶, chá, am Lernen/ })).toBeVisible();
