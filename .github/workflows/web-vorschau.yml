@@ -33,6 +33,8 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Web-Export mit Pfad /du-du bauen
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: node tools/web-pages.mjs dist-pages /du-du
       - uses: actions/configure-pages@v5
         with:

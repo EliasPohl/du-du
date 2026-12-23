@@ -2,11 +2,13 @@
 // Aufruf: node tools/web-pages.mjs [ausgabe=dist-pages] [basis=/du-du]
 // 1. Export mit experiments.baseUrl (app.json wird nur für den Bau geändert und danach zurückgesetzt)
 // 2. Manifest, Apple-Touch-Icon und Meta-Tags für „Zum Home-Bildschirm“ (iPhone)
-// 3. 404.html als Rückfall, damit Unterseiten nach dem Neuladen gehen; .nojekyll für den Ordner _expo
+// 3. Download-Seite unter /app/ für den QR-Code (tools/download-page.mjs)
+// 4. 404.html als Rückfall, damit Unterseiten nach dem Neuladen gehen; .nojekyll für den Ordner _expo
 import { Resvg } from '@resvg/resvg-js';
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { buildDownloadPage } from './download-page.mjs';
 
 const out = process.argv[2] ?? 'dist-pages';
 const base = (process.argv[3] ?? '/du-du').replace(/\/$/, '');
@@ -52,7 +54,7 @@ function iconPng(size) {
   return new Resvg(svg, { fitTo: { mode: 'width', value: size } }).render().asPng();
 }
 
-function build() {
+async function build() {
   const appJson = readFileSync('app.json', 'utf8');
   const cfg = JSON.parse(appJson);
   cfg.expo.experiments = { ...cfg.expo.experiments, baseUrl: base };
@@ -69,7 +71,8 @@ function build() {
   writeFileSync(join(out, 'manifest.webmanifest'), JSON.stringify(manifest(base), null, 2));
   writeFileSync(join(out, 'apple-touch-icon.png'), iconPng(180));
   for (const s of [192, 512]) writeFileSync(join(out, `icon-${s}.png`), iconPng(s));
+  await buildDownloadPage(out, base);
   console.log(`Web-Vorschau fertig in ${out}/ (Basis ${base}/)`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) build();
+if (import.meta.url === `file://${process.argv[1]}`) await build();
