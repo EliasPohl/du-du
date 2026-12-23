@@ -40,6 +40,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Icon und Startbildschirm:** rotes Siegel mit 读. (ADR 0004)
 
 ### Geändert
+- **Kleinere App:** Der Download ist rund 12 MB kleiner, die Aufnahmen klingen unverändert. Dafür läuft die App nur noch auf Handys mit 64-Bit, das sind praktisch alle der letzten Jahre. (ADR 0001)
 - **Suche in allen Stufen:** Die Suche in „Wörter“ findet jetzt Wörter jeder HSK-Stufe, wie schon in „Schreiben“.
 - **Wiederholen in Runden:** Warten nach 20 Karten noch weitere Wörter, bietet die App „Noch eine Runde“ an.
 - **Aussprache in Prozent:** Beim Nachsprechen steht jetzt unter jedem Zeichen, wie gut es getroffen wurde, in Grün, Gelb oder Rot. Die Legende mit den farbigen Punkten ist weg. (ADR 0003)
@@ -107,6 +108,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- **Probelauf vor jeder APK:** Jede neue APK wird vor dem Ablegen im Android-Emulator installiert, über die vorige aktualisiert und ausprobiert (`tools/apk-starttest.py`). (ADR 0001)
 - **Werkzeug für langsame Aufnahmen:** `tools/audio/make-slow.py` dehnt die normalen Satzaufnahmen vorab, `check-audio.mjs` prüft, dass sie aktuell sind. APK-Budget 110 MB. (ADR 0005)
 - **Best-Practice-Recherche:** Abgleich mit Empfehlungen von Google, Expo und Duolingo und Studien zu älteren Nutzern, mit neun Vorschlägen (wissen/recherchen/2026-12-18-best-practices.md). Die alphabetische Wortreihenfolge wird jetzt beim Bauen berechnet statt bei jedem Start.
 - **Lint ohne Warnungen:** `npm run lint` scheitert jetzt schon bei einer Warnung (`--max-warnings 0`). Eine übersehene Warnung „nicht benutzt“ hatte den Safari-Fehler versteckt.

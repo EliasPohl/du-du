@@ -69,11 +69,11 @@ sofort repariert, nie abgeschaltet. (Allgemein)
   sichtbaren Ruckler, App-Größe. Messen mit Android-Studio-Profiler bzw. Perfetto. (Allgemein)
 - **Schwache und ältere Handys sind der Maßstab (Elias, 16.12.2026):** Die App soll später jeder laden können und
   auf jedem üblichen Android-Handy flüssig laufen, ohne es auszulasten. Zielgerät: einfaches Handy mit 2 GB RAM,
-  etwa fünf Jahre alt, 32- oder 64-Bit-ARM. Daraus folgt: keine Rechenmodelle auf dem Gerät (Stimme vorab
+  etwa fünf Jahre alt, 64-Bit-ARM (32-Bit seit 23.12.2026 nicht mehr, ADR 0001). Daraus folgt: keine Rechenmodelle auf dem Gerät (Stimme vorab
   aufgenommen, Spracherkennung vom System), Listen virtualisiert, Daten vorab gebaut statt zur Laufzeit berechnet,
   Animationen nur über Reanimated auf dem UI-Thread. (Vermutung, bis auf echtem Gerät gemessen)
 - **Budgets, automatisch geprüft:** APK-Download höchstens 100 MB (Workflow „APK-Größe messen“; am 16.12.2026 von 60 auf 70 MB angehoben, damit jedes Wort der HSK-Liste eine Aufnahme hat, am 17.12.2026 auf 80 MB für 30 Texte je Stufe, am 18.12.2026 auf 110 MB für vorab gedehnte langsame Aufnahmen, am 19.12.2026 nach kleinerer Kodierung zurück auf 100 MB, ADR 0005), JS-Bundle (Hermes-Bytecode) höchstens
-  8 MB (17.12.2026 von 7 auf 8 MB angehoben, Stand 7,3 MB mit 180 Texten und Schreib-Übung; Bytecode wird vom Handy direkt eingeblendet, nicht geparst), Startseite und Wortliste mit sechsfach gedrosselter CPU in höchstens 3 s bedienbar (Playwright-Test
+  8 MB (17.12.2026 von 7 auf 8 MB angehoben, Stand 7,3 MB mit 180 Texten und Schreib-Übung; Bytecode wird nicht geparst, seit 23.12.2026 beim Start entpackt, ADR 0001), Startseite und Wortliste mit sechsfach gedrosselter CPU in höchstens 3 s bedienbar (Playwright-Test
   `e2e/leistung.spec.ts`). Ein Budget wird nur mit Begründung im PR angehoben. (Allgemein)
 - **Qualitätsgrenzen von Google Play (Android vitals):** Absturzrate höchstens 1,09 %, ANR-Rate (App reagiert
   nicht) höchstens 0,47 % der täglichen Nutzer, je Gerätemodell 8 %. Darüber sinkt die Sichtbarkeit im Store.
