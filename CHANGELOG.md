@@ -6,7 +6,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 ## Unveröffentlicht
 
 ### Neu
-- **Hell oder dunkel wählen:** Unter „Ich“ → „Aussehen“ stellst du ein, ob Dúdu hell, dunkel oder wie das Handy aussieht. Die Schriftgröße steht jetzt auch dort.
+- **Hell oder dunkel wählen:** Unter „Ich“ → „Aussehen“ stellst du ein, ob Dúdu hell, dunkel oder automatisch wie das Handy aussieht. Die Schriftgröße steht jetzt auch dort.
 - **Lange Listen wie in großen Apps:** In „Schreiben“ kommen beim Scrollen von selbst weitere Wörter dazu, „Mehr zeigen“ ist weg. In langen Listen erscheint unten rechts ein Pfeil nach oben, und ein zweites Antippen des Tabs „Wörter“ oder „Schreiben“ springt ebenfalls nach oben. „Deine Wörter“ lässt sich auf- und wieder zuklappen.
 - **Tägliche Erinnerung:** Unter „Ich“ lässt sich eine Erinnerung einschalten, um 8, 12, 18 oder 20 Uhr. Höchstens eine am Tag, und keine, wenn du an dem Tag schon gelernt hast. Alles bleibt auf dem Handy. Braucht die neue APK.
 - **Freundliche Fehlerseite:** Hakt ein Bildschirm, erscheint statt eines leeren Bildschirms eine Seite mit „Neu starten“, die zur Startseite zurückführt. Der Fortschritt bleibt erhalten, und „Fehler weitergeben“ schickt den Fehler auf Wunsch per Nachricht.
@@ -39,6 +39,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Icon und Startbildschirm:** rotes Siegel mit 读. (ADR 0004)
 
 ### Geändert
+- **Aussprache in Prozent:** Beim Nachsprechen steht jetzt unter jedem Zeichen, wie gut es getroffen wurde, in Grün, Gelb oder Rot. Die Legende mit den farbigen Punkten ist weg. (ADR 0003)
 - **Ruhiger und schneller unter „Ich“:** Beim Wählen von HSK-Stufe, Tagesziel und anderen Einstellungen springt die Markierung sofort und gleitet kurz ohne Nachfedern. Knöpfe vibrieren beim Antippen nicht mehr und tönen nur noch leicht, ohne zu schrumpfen; Vibration gibt es nur noch bei Erfolgen. Der Verlauf zeigt die letzten zwei Tage, alles Weitere steht unter „Ganzer Verlauf“ auf einer eigenen Seite, statt dass die Seite auf- und zuspringt.
 - **Langsames Vorlesen klingt flüssiger:** Die langsamen Sätze sind jetzt vorab sauber verlangsamt aufgenommen, statt dass das Handy sie beim Abspielen dehnt. Das leichte Stocken ist weg, das Mitlesen läuft weiter mit. (ADR 0005)
 - **Kleinere App:** Alle Satzaufnahmen sind platzsparender gespeichert, bei gleicher Verständlichkeit. Die App ist dadurch rund 13 MB kleiner als die Version mit den neuen langsamen Aufnahmen. (ADR 0005)
@@ -73,6 +74,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **„Zufällig“ bringt immer eine neue Geschichte:** Jedes Antippen von „Zufällig“ zeigt auf der Startseite eine andere Geschichte, auch wenn es schon gewählt war. Erst wenn alle dran waren, wiederholt sich eine. Gilt auch für „Zufällig aus diesem Thema“. Auch der Vorschlag des Tages ist jetzt wirklich zufällig statt immer die erste ungelesene Geschichte.
 - **Erinnerung zuverlässiger:** Beim Einschalten der täglichen Erinnerung kommt sofort eine Bestätigung aufs Handy. So siehst du gleich, ob Benachrichtigungen ankommen. Außerdem legt die App den Benachrichtigungs-Kanal jetzt vor jeder Planung an, damit Android keine Erinnerung still verwirft.
 - **Vorlesen in älterem Safari:** Kann der Browser die Aufnahmen nicht abspielen, liest wieder die Gerätestimme vor, statt still zu bleiben. Die Prüfung war bei der Wort-Sammeldatei verloren gegangen.
 - **Vorlesen stoppen:** Wer in der kurzen Pause zwischen zwei Sätzen auf „Pause“ tippte, bekam danach trotzdem den nächsten Satz, ohne ihn anhalten zu können. Jetzt stoppt „Pause“ immer. Auch ein einzeln angehörter Satz lässt sich anhalten: unten mit „Stopp“ oder am Satz selbst.

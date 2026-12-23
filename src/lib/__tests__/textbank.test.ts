@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { shortMeaning, TEXTS } from '../data';
-import { pickNextText, seededRandom, textThemes, wordsToReview } from '../textbank';
+import { pickNextText, seededRandom, shuffleText, textThemes, wordsToReview } from '../textbank';
 import { currentStreak, nextStreak } from '../days';
 
 describe('pickNextText', () => {
@@ -73,6 +73,45 @@ describe('wordsToReview', () => {
   });
 });
 
+describe('shuffleText („Zufällig“)', () => {
+  const level3 = TEXTS.filter((t) => t.level === 3);
+  /** Tippt n-mal auf „Zufällig“ und gibt die gezeigten Geschichten zurück. */
+  const tap = (n: number, read: Set<string>, start: string, theme: string | null = null) => {
+    const shown = [start];
+    for (let i = 0; i < n; i++) shown.push(shuffleText(TEXTS, { level: 3, read, theme, shown, random: seededRandom(`${i}`) })!.id);
+    return shown;
+  };
+
+  it('zeigt jede Geschichte der Stufe einmal, bevor sich eine wiederholt', () => {
+    const ids = tap(level3.length - 1, new Set(), level3[0].id);
+    expect(new Set(ids).size).toBe(level3.length);
+  });
+  it('zeigt nie zweimal hintereinander dieselbe, auch nach einer ganzen Runde', () => {
+    const ids = tap(level3.length * 3, new Set(), level3[0].id);
+    for (let i = 1; i < ids.length; i++) expect(ids[i]).not.toBe(ids[i - 1]);
+  });
+  it('nimmt Ungelesene zuerst, bleibt aber nie auf der letzten Ungelesenen stehen', () => {
+    const [a, b, ...rest] = level3.map((t) => t.id);
+    const read = new Set(rest);
+    expect(tap(1, read, a)[1]).toBe(b);
+    expect(rest).toContain(tap(1, new Set([b, ...rest]), a)[1]);
+  });
+  it('wechselt auch, wenn alles gelesen ist, und bleibt im Thema', () => {
+    const theme = textThemes(TEXTS, 3, new Set()).find((t) => t.total > 1)!.id;
+    const start = level3.find((t) => t.theme === theme)!.id;
+    const ids = tap(6, new Set(level3.map((t) => t.id)), start, theme);
+    for (let i = 1; i < ids.length; i++) {
+      expect(ids[i]).not.toBe(ids[i - 1]);
+      expect(level3.find((t) => t.id === ids[i])!.theme).toBe(theme);
+    }
+  });
+  it('bleibt bei der einzigen Geschichte und kommt ohne Texte mit null zurück', () => {
+    const only = level3.slice(0, 1);
+    expect(shuffleText(only, { level: 3, read: new Set(), shown: [only[0].id] })?.id).toBe(only[0].id);
+    expect(shuffleText([], { level: 3, read: new Set(), shown: [] })).toBeNull();
+  });
+});
+
 describe('Startseite: Lektion und Themen', () => {
   it('gleicher Schlüssel, gleiche Lektion (springt nicht beim Neuzeichnen)', () => {
     const pick = (key: string) => pickNextText(TEXTS, { level: 3, read: new Set(), random: seededRandom(key) })?.id;
@@ -90,6 +129,16 @@ describe('Startseite: Lektion und Themen', () => {
     const first = TEXTS.find((x) => x.level === 2)!;
     const after = textThemes(TEXTS, 2, new Set([first.id])).find((t) => t.id === first.theme)!;
     expect(after.unread).toBe(after.total - 1);
+  });
+
+  it('schlägt wirklich zufällig vor, nicht immer die erste Geschichte der Serie', () => {
+    const picks = Array.from({ length: 30 }, (_, i) =>
+      pickNextText(TEXTS, { level: 3, read: new Set(), random: seededRandom(`Tag ${i}`) })?.id);
+    expect(new Set(picks).size).toBeGreaterThan(5);
+    // Auch Geschichten ohne Serie kommen dran.
+    const mixed = TEXTS.filter((t) => t.level === 3).map((t, i) => (i ? t : { ...t, series: null }));
+    expect(pickNextText(mixed, { level: 3, read: new Set(), random: () => 0 })?.id).toBe(mixed[0].id);
+    expect(pickNextText(mixed, { level: 3, read: new Set(), random: () => 0.999 })?.id).toBe(mixed[mixed.length - 1].id);
   });
 
   it('mit Thema kommt ein Text genau dieses Themas', () => {
