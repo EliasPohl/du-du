@@ -29,6 +29,24 @@ describe('Datenzugriff', () => {
   });
 });
 
+describe('Sagen & Fabeln', () => {
+  const sagen = TEXTS.filter((t) => t.theme === 'sagen');
+  it('gibt es als Thema für Geschichten, aber nicht für Wörter', () => {
+    expect(themeById('sagen')?.label).toBe('Sagen & Fabeln');
+    expect(THEMES.some((t) => t.id === 'sagen')).toBe(false);
+    expect([2, 3, 4, 5].every((level) => sagen.some((t) => t.level === level))).toBe(true);
+  });
+  it('erklärt jede Redewendung, die im Titel steht und im Text vorkommt', () => {
+    for (const t of sagen) {
+      const idiom = t.sentences.flatMap((s) => s.words).find((w) => w.w === t.title.zh);
+      if (idiom) expect(idiom.g, t.id).toContain('wörtlich');
+    }
+  });
+  it('jeder Text hat ein bekanntes Thema', () => {
+    for (const t of TEXTS) expect(themeById(t.theme), t.id).toBeDefined();
+  });
+});
+
 describe('Tage', () => {
   it('formatiert den Tag lokal mit führenden Nullen', () => {
     expect(dayKey(new Date(2026, 0, 5))).toBe('2026-01-05');

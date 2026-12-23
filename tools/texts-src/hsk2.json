@@ -1925,5 +1925,143 @@
         "answer": 1
       }
     ]
+  },
+  {
+    "id": "h2-shou-zhu-dai-tu",
+    "level": 2,
+    "theme": "sagen",
+    "title": {
+      "zh": "守株待兔",
+      "de": "Warten auf den Hasen"
+    },
+    "glossary": {
+      "农民": "Bauer",
+      "兔子": "Hase, Kaninchen",
+      "撞": "gegen etwas prallen",
+      "死": "sterben, tot",
+      "守株待兔": "auf einen Glücksfall warten, statt etwas zu tun (wörtlich: am Baumstumpf auf Hasen warten)"
+    },
+    "sentences": [
+      {
+        "zh": "很久 以前 ， 有 一 个 农民 。",
+        "de": "Vor langer Zeit lebte einmal ein Bauer."
+      },
+      {
+        "zh": "有 一 天 ， 他 在 地|dì 里 工作 。",
+        "de": "Eines Tages arbeitete er auf seinem Feld."
+      },
+      {
+        "zh": "一 只 兔子 跑 得 太 快 ， 撞 到 树 上 ， 死 了 。",
+        "de": "Ein Hase rannte zu schnell, prallte gegen einen Baum und war tot."
+      },
+      {
+        "zh": "农民 很 高兴 ， 晚上 吃 了 兔子 肉 。",
+        "de": "Der Bauer freute sich und aß am Abend Hasenbraten."
+      },
+      {
+        "zh": "第二 天 ， 他 不 工作 了 ， 坐 在 树 下 等 兔子 。",
+        "de": "Am nächsten Tag arbeitete er nicht mehr, sondern setzte sich unter den Baum und wartete auf Hasen."
+      },
+      {
+        "zh": "他 等 了 很 多 天 ， 可是 没有 兔子 再 来 。",
+        "de": "Er wartete viele Tage, aber es kam kein Hase mehr."
+      },
+      {
+        "zh": "地|dì 里 的 菜 都 死 了 ， 大家 都 笑 他 。",
+        "de": "Das Gemüse auf dem Feld ging ein, und alle lachten über ihn."
+      },
+      {
+        "zh": "这 就 是 “ 守株待兔 ” 的 故事|gù~shi 。",
+        "de": "Das ist die Geschichte vom „Warten auf den Hasen“."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum isst der Bauer Hasenfleisch?",
+        "options": [
+          "Er hat den Hasen gekauft.",
+          "Ein Hase ist gegen einen Baum gerannt.",
+          "Ein Freund hat ihn eingeladen."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Was macht er am nächsten Tag?",
+        "options": [
+          "Er wartet unter dem Baum.",
+          "Er arbeitet noch mehr.",
+          "Er geht auf den Markt."
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h2-hou-zi-lao-yue",
+    "level": 2,
+    "theme": "sagen",
+    "title": {
+      "zh": "猴子 捞 月",
+      "de": "Die Affen und der Mond"
+    },
+    "glossary": {
+      "猴子": "Affe",
+      "捞": "aus dem Wasser fischen",
+      "天上": "am Himmel"
+    },
+    "sentences": [
+      {
+        "zh": "山 上 住 着 很 多 猴子 。",
+        "de": "Auf einem Berg lebten viele Affen."
+      },
+      {
+        "zh": "一 天 晚上 ， 一 只 小 猴子 去 河 边 喝 水 。",
+        "de": "Eines Abends ging ein kleiner Affe zum Fluss, um zu trinken."
+      },
+      {
+        "zh": "它 看到 水 里 有 一 个 月亮 。",
+        "de": "Da sah er im Wasser einen Mond."
+      },
+      {
+        "zh": "小 猴子 大 叫 ： “ 不 好 了 ！ 月亮 掉 到 水 里 了 ！ ”",
+        "de": "Der kleine Affe rief: „O nein! Der Mond ist ins Wasser gefallen!“"
+      },
+      {
+        "zh": "猴子 们 都 来 了 ， 想 把 月亮 捞 出来 。",
+        "de": "Alle Affen kamen und wollten den Mond herausfischen."
+      },
+      {
+        "zh": "可是 手 一 到 水 里 ， 月亮 就 不见 了 。",
+        "de": "Doch sobald eine Hand ins Wasser kam, war der Mond verschwunden."
+      },
+      {
+        "zh": "一 只 老 猴子 说 ： “ 你们 看 ， 月亮 还 在 天上 呢 ！ ”",
+        "de": "Ein alter Affe sagte: „Seht mal, der Mond ist doch noch am Himmel!“"
+      },
+      {
+        "zh": "猴子 们 看 着 月亮 ， 都 笑 了 。",
+        "de": "Die Affen schauten zum Mond und mussten alle lachen."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was sieht der kleine Affe im Wasser?",
+        "options": [
+          "einen Fisch",
+          "den Mond",
+          "einen anderen Affen"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wo ist der Mond wirklich?",
+        "options": [
+          "im Fluss",
+          "auf dem Berg",
+          "am Himmel"
+        ],
+        "answer": 2
+      }
+    ]
   }
 ]

@@ -13,6 +13,7 @@ sicherheit: belegt
   Stand und Einstellungen.
 - 5.363 HSK-Wörter (HSK 3.0, Stufe 1–6), 5.163 davon mit deutscher Bedeutung, 14 Themenfelder.
 - 180 Lesetexte „Familie Wang“: HSK 1 bis 6 je 30. Jedes Siegel-Zeichen nur einmal. Mehrdeutige Zeichen mit fester Lesart (`种|zhòng`, `过|guò`). Pinyin je Wort aus dem Wörterbuch, Sandhi für 一 und 不, Partikeln neutral.
+- 15 Sagen und Fabeln als eigenes Thema (HSK 2: 2, HSK 3: 5, HSK 4: 5, HSK 5: 3), z. B. 井底之蛙 und 愚公移山, zusammen 195 Texte. HSK 1 und 6 haben noch keine.
 - Vorlese-Stimme: alle Sätze und rund 1.400 Wörter der Texte als Aufnahme (Wörter in einer Sammeldatei je Stimme, „langsam“ = Abspieltempo), Frau (57) oder Mann (60) wählbar, Opus (Kokoro, `tools/audio/`), Handy-Stimme nur als Rückfall. „Langsam“ seit 18.12. vorab gedehnt (Rubber Band, je Text eine Datei, `make-slow.py`), weil Android live stockend dehnte. (ADR 0005)
 - Größe: APK vorher 112 MB, jetzt 51,0 MB (Build 43dca45a, 16.12., mit Strichfolge und HSK 5); nur ARM-Bibliotheken, gepackt (ADR 0001). Messen: Workflow „APK-Größe messen“. Seit #51 nur noch normale Aufnahmen (langsam = Abspieltempo), jeder neue Text kostet etwa 0,15 MB Audio für beide Stimmen.
 - Strichfolge für alle 1.812 Zeichen der App im Wort-Fenster (Lektion und Wortliste), offline. (ADR 0006)
@@ -39,7 +40,7 @@ sicherheit: belegt
 
 ## Nächste Schritte
 1. Neue APK (Budget 100 MB, geschätzt rund 93 MB nach kleinerer Kodierung am 19.12.): auf echtem Handy prüfen: „Langsam“ (flüssig? Sprung zum Satz in der Textdatei, Mitlesen), Erinnerung (Erlaubnis, kommt sie zur Uhrzeit, nach Neustart), Wischen, Wort-Sammeldatei (Springen), Strichfolge.
-2. Weitere HSK-6-Texte (Ziel 20), danach per Update 30 bis 40 Texte je Stufe. Hermes-Bundle 7,3 MB von 8 MB (180 Texte, Schreib-Übung), jeder Text kostet rund 0,007 MB Bundle und 0,13 MB Audio. Ab 40 Texten je Stufe Sätze in Dateien auslagern (ADR 0005).
+2. Weitere HSK-6-Texte (Ziel 20), danach per Update 30 bis 40 Texte je Stufe. Hermes-Bundle 7,74 MB von 8 MB (195 Texte), jeder Text kostet rund 0,007 MB Bundle und 0,13 MB Audio. Ab 40 Texten je Stufe Sätze in Dateien auslagern (ADR 0005).
 3. Bestätigte Gestaltung in `wissen/guidelines/app-design-referenzen.md` und im Brain eintragen.
 4. Test auf Papas Handy, fertige APK bis 23.12.
 5. Vorschläge aus der [Best-Practice-Recherche](recherchen/2026-12-18-best-practices.md): Hinweis „Neue Version bereit“, Zurückrollen von Updates dokumentieren, eingebettete Schriften.

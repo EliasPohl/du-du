@@ -324,3 +324,11 @@
 往事 = Vergangenes, alte Geschichten
 满天 = am ganzen Himmel
 脑后 = Hinterkopf; aus dem Sinn
+~很久 = sehr lange
+~大山 = großer Berg
+~每年 = jedes Jahr
+婚 = Ehe (结婚 = heiraten)
+~远远 = weit weg, von ferne
+~七月 = Juli, siebter Monat
+~七日 = der siebte Tag
+~大风 = starker Wind

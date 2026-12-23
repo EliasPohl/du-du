@@ -11,6 +11,8 @@ const textsJson = require('../../assets/data/texts.json') as { texts: ReadingTex
 const abcJson = require('../../assets/data/abc.json') as number[];
 
 export const THEMES: Theme[] = vocabJson.themes;
+/** Themen nur für Geschichten. Sie ordnen keine Wörter und fehlen darum in THEMES (Wortliste, Schreiben). */
+export const STORY_THEMES: Theme[] = [{ id: 'sagen', label: 'Sagen & Fabeln', icon: '龙' }];
 export const WORDS: Word[] = vocabJson.words.map(([hanzi, pinyin, meaning, level, themes, de]) => ({
   hanzi, pinyin, meaning, level, themes, de: de ?? '',
 }));
@@ -31,7 +33,7 @@ export const lookupWord = (hanzi: string): Word | undefined => byHanzi.get(hanzi
 /** Eigene Wörter (alles in der Wiederholung), alphabetisch nach Pinyin, auch solche außerhalb der HSK-Liste. */
 export const myWords = (cards: Record<string, unknown>): Word[] =>
   byPinyin(Object.keys(cards).map((h) => byHanzi.get(h)).filter((w): w is Word => !!w));
-export const themeById = (id: string): Theme | undefined => THEMES.find((t) => t.id === id);
+export const themeById = (id: string): Theme | undefined => THEMES.find((t) => t.id === id) ?? STORY_THEMES.find((t) => t.id === id);
 export const textById = (id: string): ReadingText | undefined => TEXTS.find((t) => t.id === id);
 
 /** Stufen, für die es schon Lesetexte gibt. */
@@ -62,6 +64,11 @@ const SEAL_OVERRIDE: Record<string, string> = {
   'h4-wang-shang-gou-wu': '购', 'h4-dang-dao-you': '导', 'h4-shu-jia-da-gong': '暑', 'h4-du-che': '堵', 'h4-ya-teng': '牙',
   'h4-jiao-nai-nai': '教', 'h5-tai-feng': '台', 'h5-nian-ye-fan': '夜', 'h5-bo-wu-guan': '博', 'h5-xue-she-ying': '摄',
   'h5-sheng-dan-jie': '诞', 'h5-yu-mao-qiu': '羽', 'h5-qiu-hun': '求', 'h5-pian-zi': '骗', 'h5-ka-fei-guan': '咖',
+  // Sagen: das Tier oder Ding, um das es geht.
+  'h2-shou-zhu-dai-tu': '兔', 'h2-hou-zi-lao-yue': '猴', 'h3-jing-di-zhi-wa': '蛙', 'h3-ba-miao-zhu-zhang': '苗',
+  'h3-hua-she-tian-zu': '蛇', 'h3-hu-jia-hu-wei': '虎', 'h3-wang-yang-bu-lao': '羊', 'h4-sai-weng-shi-ma': '马',
+  'h4-yu-gong-yi-shan': '愚', 'h4-yan-er-dao-ling': '铃', 'h4-zi-xiang-mao-dun': '矛', 'h4-chang-e-ben-yue': '嫦',
+  'h5-niu-lang-zhi-nv': '织', 'h5-hua-mu-lan': '兰', 'h5-ye-gong-hao-long': '龙',
 };
 const SEAL_SKIP = new Set(['了', '的', '吗', '呢', '吧']);
 const HAN = /^\p{Script=Han}$/u;

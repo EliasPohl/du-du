@@ -582,3 +582,15 @@ test('Lange Listen: Schreiben lädt beim Scrollen nach, Pfeil und Tab bringen na
   await expect(page.getByText('Alle Wörter HSK 1')).toBeInViewport();
   expect(errors).toEqual([]);
 });
+
+test('Sagen & Fabeln: Thema wählen und den Frosch im Brunnen öffnen', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page, 'HSK 3');
+  await page.getByRole('button', { name: /^Thema: zufällig/ }).click();
+  await page.getByRole('radio', { name: /^Sagen & Fabeln, 5 Geschichten/ }).click();
+  await expect(page.getByTestId('story')).toHaveCount(5);
+  await page.getByTestId('story').filter({ hasText: 'Der Frosch im Brunnen' }).click();
+  await expect(page).toHaveURL(/\/lesson\/h3-jing-di-zhi-wa$/);
+  await expect(page.getByText('Sagen & Fabeln').filter({ visible: true })).toBeVisible();
+  expect(errors).toEqual([]);
+});

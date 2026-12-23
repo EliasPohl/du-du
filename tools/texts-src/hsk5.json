@@ -2099,5 +2099,232 @@
         "answer": 0
       }
     ]
+  },
+  {
+    "id": "h5-niu-lang-zhi-nv",
+    "level": 5,
+    "theme": "sagen",
+    "title": {
+      "zh": "牛郎 织女",
+      "de": "Der Hirte und die Weberin"
+    },
+    "names": [
+      "牛郎",
+      "织女"
+    ],
+    "glossary": {
+      "从前": "früher, es war einmal",
+      "人间": "die Welt der Menschen, Erde",
+      "王母娘娘": "Himmelskönigin (Königinmutter des Westens)",
+      "银河": "Milchstraße",
+      "喜鹊": "Elster",
+      "搭": "aufbauen",
+      "农历": "traditioneller Mondkalender",
+      "划": "eine Linie ziehen",
+      "天上": "am Himmel"
+    },
+    "sentences": [
+      {
+        "zh": "从前 ， 有 一 个 善良 的 年轻人 ， 和 一 头 老 牛 一起 生活 ， 大家 叫 他 牛郎 。",
+        "de": "Es war einmal ein gutherziger junger Mann, der mit einem alten Ochsen lebte. Alle nannten ihn Niulang, den Hirten."
+      },
+      {
+        "zh": "有 一 天 ， 天上 的 织女 来到 人间 ， 两 个 人 很 快 就 爱 上 了 对方 。",
+        "de": "Eines Tages kam Zhinü, die Weberin des Himmels, auf die Erde, und die beiden verliebten sich bald ineinander."
+      },
+      {
+        "zh": "他们 结 了 婚 ， 有 了 一 个 儿子 和 一 个 女儿 ， 日子 过|guò 得 十分 幸福 。",
+        "de": "Sie heirateten, bekamen einen Sohn und eine Tochter und lebten sehr glücklich."
+      },
+      {
+        "zh": "可是 王母娘娘|wáng~mǔ~niáng~niang 知道 以后 非常 生气 ， 把 织女 带 回 了 天上 。",
+        "de": "Doch als die Himmelskönigin davon erfuhr, wurde sie zornig und holte Zhinü in den Himmel zurück."
+      },
+      {
+        "zh": "牛郎 带 着 两 个 孩子 去 追 ， 王母娘娘|wáng~mǔ~niáng~niang 就 在 他们 中间 划|huà 出 了 一 条 银河 。",
+        "de": "Niulang eilte ihr mit den beiden Kindern nach. Da zog die Himmelskönigin zwischen ihnen die Milchstraße."
+      },
+      {
+        "zh": "他们 只能 站 在 银河 的 两 边 ， 远远 地 看 着 对方 。",
+        "de": "Nun konnten sie nur an den beiden Ufern stehen und einander von ferne ansehen."
+      },
+      {
+        "zh": "喜鹊 们 被 他们 的 爱情 感动 了 ， 飞 过来 用 身体 搭 成 了 一 座 桥 。",
+        "de": "Die Elstern waren von ihrer Liebe gerührt, flogen herbei und bildeten mit ihren Körpern eine Brücke."
+      },
+      {
+        "zh": "从此 ， 每年 农历 七月 七日 ， 牛郎 和 织女 都 能 在 桥 上 见 一 次 面 。",
+        "de": "Seitdem dürfen sich die beiden jedes Jahr am siebten Tag des siebten Mondmonats auf der Brücke treffen."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was trennt die beiden?",
+        "options": [
+          "ein Gebirge",
+          "die Milchstraße",
+          "eine Mauer"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wer baut die Brücke?",
+        "options": [
+          "die Elstern",
+          "die Kinder",
+          "die Himmelskönigin"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h5-hua-mu-lan",
+    "level": 5,
+    "theme": "sagen",
+    "title": {
+      "zh": "花 木兰",
+      "de": "Mulan zieht für ihren Vater in den Krieg"
+    },
+    "names": [
+      "木兰",
+      "花"
+    ],
+    "glossary": {
+      "古时候": "in alter Zeit",
+      "织布": "Stoff weben",
+      "当兵": "Soldat werden",
+      "打仗": "Krieg führen, kämpfen",
+      "皇帝": "Kaiser",
+      "官": "Beamter, hohes Amt",
+      "战友": "Kamerad im Krieg",
+      "大吃一惊": "sehr erstaunt sein"
+    },
+    "sentences": [
+      {
+        "zh": "古时候|gǔ~shí~hou ， 有 一 个 姑娘 叫 木兰 ， 她 会 织布 ， 也 会 骑 马 。",
+        "de": "In alter Zeit gab es ein Mädchen namens Mulan. Sie konnte weben und auch reiten."
+      },
+      {
+        "zh": "有 一 年 发生 了 战争 ， 每 家 都 要 有 一 个 男人 去 当兵 。",
+        "de": "Eines Jahres kam der Krieg, und aus jeder Familie musste ein Mann Soldat werden."
+      },
+      {
+        "zh": "父亲 年纪 大 了 ， 身体 又 不 好 ， 弟弟 还 很 小 ， 木兰 非常 担心 。",
+        "de": "Der Vater war alt und schwach, der Bruder noch klein, und Mulan machte sich große Sorgen."
+      },
+      {
+        "zh": "她 决定 穿 上 男人 的 衣服 ， 代替 父亲 去 打仗 。",
+        "de": "Sie beschloss, Männerkleidung anzuziehen und an seiner Stelle in den Krieg zu ziehen."
+      },
+      {
+        "zh": "木兰 又 勇敢 又 聪明 ， 十二 年 里 没有 人 发现 她 是 女 的 。",
+        "de": "Mulan war mutig und klug, und zwölf Jahre lang merkte niemand, dass sie eine Frau war."
+      },
+      {
+        "zh": "战争 结束 以后 ， 皇帝 想 让 她 当 官 ， 可是 木兰 只|zhǐ 想 回家 照顾 父母 。",
+        "de": "Nach dem Krieg wollte der Kaiser ihr ein hohes Amt geben, doch Mulan wollte nur heim zu ihren Eltern."
+      },
+      {
+        "zh": "回到 家 ， 她 换 上 了 以前 的 裙子 ， 战友 们 看到 以后 都 大吃一惊 。",
+        "de": "Zu Hause zog sie wieder ihr altes Kleid an, und ihre Kameraden staunten nicht schlecht."
+      },
+      {
+        "zh": "直到 今天 ， 中国 人 还 在 讲 木兰 的 故事|gù~shi 。",
+        "de": "Bis heute erzählt man sich in China die Geschichte von Mulan."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Warum geht Mulan in den Krieg?",
+        "options": [
+          "Sie sucht ihren Bruder.",
+          "Sie will Kaiserin werden.",
+          "Sie will ihren Vater schützen."
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Was wünscht sie sich nach dem Krieg?",
+        "options": [
+          "nach Hause zu gehen",
+          "ein hohes Amt",
+          "ein neues Pferd"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "h5-ye-gong-hao-long",
+    "level": 5,
+    "theme": "sagen",
+    "title": {
+      "zh": "叶公好龙",
+      "de": "Herr Ye und der Drache"
+    },
+    "names": [
+      "叶",
+      "叶公"
+    ],
+    "glossary": {
+      "古时候": "in alter Zeit",
+      "发白": "bleich werden",
+      "叶公好龙": "etwas nur dem Schein nach lieben (wörtlich: Yegong liebt Drachen)"
+    },
+    "sentences": [
+      {
+        "zh": "古时候|gǔ~shí~hou ， 有 一 位 先生 姓 叶 ， 大家 都 叫 他 叶公 。",
+        "de": "In alter Zeit lebte ein Herr mit Namen Ye, den alle Yegong nannten."
+      },
+      {
+        "zh": "叶公 特别 喜欢 龙 ， 一 有 机会 就 跟 别人 谈 龙 。",
+        "de": "Er liebte Drachen über alles und sprach bei jeder Gelegenheit davon."
+      },
+      {
+        "zh": "他 家 的 墙 上 画 着 龙 ， 衣服 和 杯子 上 也 都 是 龙 。",
+        "de": "An seinen Wänden waren Drachen gemalt, und auch auf Kleidern und Bechern waren überall Drachen."
+      },
+      {
+        "zh": "天上 的 真 龙 听说 以后 非常 感动 ， 决定 亲自 去 拜访 他 。",
+        "de": "Als der echte Drache im Himmel davon hörte, war er gerührt und beschloss, ihn selbst zu besuchen."
+      },
+      {
+        "zh": "一 天 晚上 ， 外面 刮 着 大风 ， 龙 把 头 从 窗户 伸 了 进来 。",
+        "de": "Eines Abends, als draußen ein Sturm tobte, streckte der Drache den Kopf durchs Fenster."
+      },
+      {
+        "zh": "叶公 一 看见 真 龙 ， 就 吓 得 脸色 发白 ， 转身 就 跑 。",
+        "de": "Kaum sah Yegong den echten Drachen, wurde er bleich vor Schreck und rannte davon."
+      },
+      {
+        "zh": "原来 ， 他 喜欢 的 只|zhǐ 是 画 上 的 龙 ， 不 是 真正 的 龙 。",
+        "de": "Er liebte eben nur gemalte Drachen, keine echten."
+      },
+      {
+        "zh": "现在 ， 如果 一 个 人 嘴 上 说 喜欢 ， 心里 其实 害怕 ， 我们 就 说 他 是 “ 叶公好龙|yè~gōng~hào~lóng ” 。",
+        "de": "Wenn jemand behauptet, etwas zu lieben, es in Wahrheit aber fürchtet, sagt man in China: „Yegong liebt Drachen.“"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was macht der echte Drache?",
+        "options": [
+          "Er besucht Yegong.",
+          "Er zerstört das Haus.",
+          "Er malt ein Bild."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wie reagiert Yegong?",
+        "options": [
+          "Er lädt ihn zum Tee ein.",
+          "Er rennt weg.",
+          "Er freut sich sehr."
+        ],
+        "answer": 1
+      }
+    ]
   }
 ]
