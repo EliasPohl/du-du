@@ -24,11 +24,15 @@ export function wordAt(starts: (number | null)[], ms: number): number | null {
  */
 export const slowPlaybackRate = (slowRate: number) => Math.min(1, Math.max(0.5, slowRate));
 
+/** Einstellung, für die die langsamen Dateien gesprochen sind: „Mittel“. */
+export const SLOW_BASE = 0.7;
+
 /**
- * Abspieltempo der vorab gedehnten Datei (ADR 0005, Nachtrag 18.12.): Sie ist schon auf `tempo` gedehnt, die
- * Einstellung ändert nur noch leicht (0,5 / 0,7 / 0,85 → 0,71 / 1 / 1,21). Bei „Mittel“ dehnt das Handy gar nicht mehr.
+ * Abspieltempo der langsamen Datei (ADR 0005, Nachträge 18. und 23.12.): Sie ist schon langsam, die Einstellung
+ * ändert nur noch leicht (0,5 / 0,7 / 0,85 → 0,85 / 1 / 1,21). Bei „Mittel“ verändert das Handy nichts.
  */
-export const slowFileRate = (slowRate: number, tempo: number) => Math.min(1.25, Math.max(0.7, slowRate / tempo));
+// Langsamer als 0,85 nicht: stärkeres Dehnen auf dem Handy (Sonic) klingt unsauber, Beschleunigen dagegen nicht.
+export const slowFileRate = (slowRate: number, tempo: number) => Math.min(1.25, Math.max(0.85, slowRate / tempo));
 
 /** Bereich [Start, Ende] in ms von Satz `index` in der langsamen Datei; `ms` = Dauer je Satz, kommagetrennt. */
 export function slowRange(ms: string, index: number, gap: number): [number, number] | undefined {
