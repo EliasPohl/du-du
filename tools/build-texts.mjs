@@ -66,7 +66,30 @@ function knownAt(word, level, names) {
   return false;
 }
 
+// Bedeutungen für Wörter außerhalb der HSK-Liste (tools/gloss-extra.txt). „~“ = durchsichtig aus bekannten Teilen.
+const extraGloss = new Map();
+for (const line of readFileSync(join(root, 'tools/gloss-extra.txt'), 'utf8').split('\n')) {
+  if (!line.trim() || line.startsWith('#')) continue;
+  const m = /^(~?)(\S+) = (.+)$/.exec(line);
+  if (!m) throw new Error(`gloss-extra.txt: Zeile nicht lesbar: ${line}`);
+  extraGloss.set(m[2], { easy: !!m[1], de: m[3].trim() });
+}
+/** Niedrigste Stufe, auf der alle Teile eines durchsichtigen Worts bekannt sind; sonst null. */
+function partsLevel(w) {
+  if (!extraGloss.get(w)?.easy) return null;
+  for (let l = 1; l <= 6; l++) if (knownAt(w, l, [])) return l;
+  return null;
+}
+/** Wörter der Texte, die nicht in der HSK-Liste stehen: hanzi → [Pinyin, Deutsch]. */
+const extra = new Map();
+/** Erklärungen aus allen Texten: ein Wort, das nur in einem Text erklärt ist, hat so überall eine Bedeutung. */
+const anyGlossary = new Map();
+const noMeaning = new Set();
+
 const files = readdirSync(join(root, 'tools/texts-src')).filter((f) => f.endsWith('.json')).sort();
+for (const file of files) for (const src of JSON.parse(readFileSync(join(root, 'tools/texts-src', file), 'utf8'))) {
+  for (const [w, de] of Object.entries(src.glossary ?? {})) if (!anyGlossary.has(w)) anyGlossary.set(w, de);
+}
 const texts = [];
 let failed = false;
 
@@ -84,9 +107,14 @@ for (const file of files) {
         if (PUNCT.test(w)) return { w };
         const p = forced ? forced.replace(/~/g, ' ') : wordPinyin(w, tokens[k + 1]);
         total++;
-        const lvl = names.includes(w) ? 0 : levelOf.get(w) ?? null;
+        const lvl = names.includes(w) ? 0 : levelOf.get(w) ?? partsLevel(w);
         if (glossary[w] || knownAt(w, src.level, names)) known++; else unknown.add(w);
         if (lvl === 0) return { w, p, name: true };
+        if (!levelOf.has(w)) {
+          const de = glossary[w] ?? extraGloss.get(w)?.de ?? anyGlossary.get(w);
+          if (!de) noMeaning.add(w);
+          else if (!extra.has(w)) extra.set(w, [p, de]);
+        }
         return glossary[w] ? { w, p, l: lvl, g: glossary[w] } : { w, p, l: lvl };
       });
       return { de: s.de, words };
@@ -104,7 +132,7 @@ for (const file of files) {
   }
 }
 
-writeFileSync(join(root, 'assets/data/texts.json'), JSON.stringify({ texts }));
+writeFileSync(join(root, 'assets/data/texts.json'), JSON.stringify({ texts, extra: [...extra].map(([w, [p, de]]) => [w, p, de]) }));
 console.log(`${texts.length} Texte geschrieben.`);
 
 // Wörter mit eigener Aufnahme (tools/audio/make-audio.py): zuerst jedes Wort der Texte mit der Lesart aus dem Text,
@@ -118,4 +146,8 @@ for (const [h, py] of vocab.words) if (!spoken.has(h)) spoken.set(h, isolatedPin
 writeFileSync(join(root, 'tools/audio/words.json'),
   '[\n' + [...spoken].map((e) => JSON.stringify(e)).join(',\n') + '\n]\n');
 console.log(`${spoken.size} Wörter für Aufnahmen.`);
+if (noMeaning.size) {
+  console.error(`Ohne deutsche Bedeutung (in tools/gloss-extra.txt oder glossary ergänzen): ${[...noMeaning].join(' ')}`);
+  process.exit(1);
+}
 if (failed) { console.error(`Mindestens ein Text liegt unter ${MIN_COVERAGE * 100} %.`); process.exit(1); }

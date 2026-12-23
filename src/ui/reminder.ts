@@ -7,6 +7,7 @@ import { Linking, Platform } from 'react-native';
 import { dayKey } from '@/lib/days';
 import { reminderConfirmText, reminderContent, reminderTimes } from '@/lib/reminder';
 import { useApp } from '@/lib/store';
+import { useNow } from './use-now';
 
 export const reminderSupported = true;
 const CHANNEL = 'erinnerung';
@@ -67,6 +68,8 @@ export function useReminderSync() {
   const on = useApp((s) => s.settings.reminder);
   const hour = useApp((s) => s.settings.reminderHour);
   const lastDay = useApp((s) => s.progress.lastDay);
-  const learnedToday = lastDay === dayKey();
-  useEffect(() => { sync(on, hour, learnedToday).catch(() => {}); }, [on, hour, learnedToday]);
+  // Mit Tag im Schlüssel: Bleibt die App über Nacht offen, wird am neuen Tag und nach dem Lernen neu geplant.
+  const today = dayKey(useNow());
+  const learnedToday = lastDay === today;
+  useEffect(() => { sync(on, hour, learnedToday).catch(() => {}); }, [on, hour, learnedToday, today]);
 }

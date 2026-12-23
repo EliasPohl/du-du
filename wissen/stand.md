@@ -1,11 +1,11 @@
 ---
-stand: 2026-12-19
+stand: 2026-12-23
 sicherheit: belegt
 ---
 
 # Stand
 
-**Stand 19.12.2026, 10:30 Uhr** (Belegt, geprüft mit `npm run check` und `npm run e2e`)
+**Stand 23.12.2026, 11:15 Uhr** (Belegt, geprüft mit `npm run check` und `npm run e2e`)
 
 ## Fertig
 - Alle Bildschirme: Einstieg mit HSK-Stufe, Lesen (Pinyin in drei Stufen, Vorlesen langsam und normal, Wortkarte),
@@ -34,6 +34,7 @@ sicherheit: belegt
 - Ruhige Oberfläche nach Material 3: Flächen statt Ränder, flache Knöpfe, gleitende Auswahl, Werkzeugzeile in der Lektion.
 - Prüfungen: Lint, Typen, 64 Unit-Tests mit Mindestabdeckung, Inhaltsprüfung, Wissensprüfung, Android-Bundle,
   42 Playwright-Tests; Lint ohne Warnungen (`--max-warnings 0`). GitHub Actions, Pre-Push-Hook.
+- Gesamt-Review (#115): Bedeutungen für alle Wörter der Geschichten (`tools/gloss-extra.txt`), Quiz gemischt, Lernzeit und Tageswechsel richtig, Nachsprechen robuster.
 
 ## Nächste Schritte
 1. Neue APK (Budget 100 MB, geschätzt rund 93 MB nach kleinerer Kodierung am 19.12.): auf echtem Handy prüfen: „Langsam“ (flüssig? Sprung zum Satz in der Textdatei, Mitlesen), Erinnerung (Erlaubnis, kommt sie zur Uhrzeit, nach Neustart), Wischen, Wort-Sammeldatei (Springen), Strichfolge.

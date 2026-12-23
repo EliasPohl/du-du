@@ -9,25 +9,34 @@ import { sealChar, textById, TEXTS } from '@/lib/data';
 import { feedback, scoreAttempt, type Score, type SyllableStatus } from '@/lib/scoring';
 import { unspokenSentences } from '@/lib/progress';
 import { speakSentence, stopSpeaking } from '@/lib/speech';
-import { actions, useApp } from '@/lib/store';
-import { wordsToReview } from '@/lib/textbank';
-import { isWord } from '@/lib/types';
-import { Button, Card, Icon, PressableScale, ProgressBar, Row, Stamp, success, T } from '@/ui/kit';
+import { actions, getState, useApp } from '@/lib/store';
+import { groupTokens, mixQuestion, wordsToReview } from '@/lib/textbank';
+import { isWord, type ReadingText } from '@/lib/types';
+import { Button, Card, EmptyState, Icon, PressableScale, ProgressBar, Row, Stamp, success, T } from '@/ui/kit';
 import { useKeepAwakeWhile } from '@/ui/keep-awake';
+import { useStudyTime } from '@/ui/study-time';
 import { font, useTheme, zh } from '@/ui/theme';
 
 type Phase = 'idle' | 'listening' | 'result' | 'missing' | 'quiz' | 'done';
 
-export default function Speak() {
+export default function SpeakScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const text = textById(id)!;
+  const text = textById(id);
+  if (!text) return <EmptyState icon="book-off-outline" title="Geschichte nicht gefunden" text="Wähle auf der Startseite eine andere." action={{ title: 'Zur Startseite', onPress: () => router.replace('/') }} />;
+  return <Speak text={text} />;
+}
+
+function Speak({ text }: { text: ReadingText }) {
   const { c, hz } = useTheme();
   const slowRate = useApp((s) => s.settings.slowRate);
   const bestScores = useApp((s) => s.progress.bestScores);
   // Ohne Spracherkennung auf dem Gerät kann niemand nachsprechen: dann reicht das Lesen für das Siegel.
   const [canListen] = useState(() => ExpoSpeechRecognitionModule.isRecognitionAvailable());
   const missing = canListen ? unspokenSentences(text.id, text.sentences.length, bestScores) : [];
-  const [i, setI] = useState(0);
+  // Schon angefangen: beim ersten Satz weitermachen, der noch fehlt.
+  const [i, setI] = useState(() => (canListen ? unspokenSentences(text.id, text.sentences.length, getState().progress.bestScores)[0] : 0) ?? 0);
+  /** Nachholen: nur noch die fehlenden Sätze, nicht alles bis zum Ende. */
+  const [filling, setFilling] = useState(false);
   const [phase, setPhase] = useState<Phase>('idle');
   const [score, setScore] = useState<Score | null>(null);
   const [heard, setHeard] = useState('');
@@ -38,6 +47,9 @@ export default function Speak() {
   const [added, setAdded] = useState(0);
   const player = useRef<AudioPlayer | null>(null);
   const transcript = useRef('');
+  /** Satz, für den gerade zugehört wird; null = Ergebnis verwerfen (abgebrochen oder weitergeblättert). */
+  const listeningTo = useRef<number | null>(null);
+  useStudyTime();
   useKeepAwakeWhile(phase === 'listening', 'zuhoeren');
 
   const pulse = useSharedValue(0);
@@ -53,9 +65,11 @@ export default function Speak() {
 
   useEffect(() => () => { stopSpeaking(); player.current?.remove(); ExpoSpeechRecognitionModule.abort(); }, []);
 
-  useSpeechRecognitionEvent('result', (e) => { transcript.current = e.results[0]?.transcript ?? ''; setHeard(transcript.current); });
+  useSpeechRecognitionEvent('result', (e) => { if (listeningTo.current === null) return; transcript.current = e.results[0]?.transcript ?? ''; setHeard(transcript.current); });
   useSpeechRecognitionEvent('audioend', (e) => { if (e.uri) setRecording(e.uri); });
   useSpeechRecognitionEvent('error', (e) => {
+    if (listeningTo.current === null) return;
+    listeningTo.current = null;
     if (e.error === 'no-speech' || e.error === 'speech-timeout') setError('Ich habe nichts gehört. Tippe auf das Mikrofon und sprich den Satz.');
     else if (e.error === 'not-allowed') setError('Bitte erlaube den Zugriff aufs Mikrofon in den Einstellungen.');
     else if (e.error === 'language-not-supported') setError('Die Spracherkennung für Chinesisch fehlt. Installiere sie in den Google-Einstellungen unter „Spracheingabe“.');
@@ -63,18 +77,23 @@ export default function Speak() {
     setPhase('idle');
   });
   useSpeechRecognitionEvent('end', () => {
+    const at = listeningTo.current;
+    listeningTo.current = null;
+    if (at === null) return;
     if (!transcript.current) { setPhase((p) => (p === 'listening' ? 'idle' : p)); return; }
-    const s = scoreAttempt(sentence, transcript.current);
+    const s = scoreAttempt(text.sentences[at], transcript.current);
     setScore(s);
-    actions.recordSpeech(`${text.id}:${i}`, s.percent);
+    actions.recordSpeech(`${text.id}:${at}`, s.percent);
     setPhase('result');
   });
 
   const start = async () => {
     stopSpeaking();
+    stopMine();
     setError(null); setScore(null); setHeard(''); setRecording(null); transcript.current = '';
     const perm = await ExpoSpeechRecognitionModule.requestPermissionsAsync();
     if (!perm.granted) { setError('Ohne Mikrofon kann ich nicht zuhören. Bitte in den Einstellungen erlauben.'); return; }
+    listeningTo.current = i;
     setPhase('listening');
     ExpoSpeechRecognitionModule.start({
       lang: 'zh-CN', interimResults: true, maxAlternatives: 1,
@@ -85,22 +104,34 @@ export default function Speak() {
   const stop = () => { if (phase === 'listening') ExpoSpeechRecognitionModule.stop(); };
   const toggleMic = () => (phase === 'listening' ? stop() : start());
 
+  const stopMine = () => { player.current?.remove(); player.current = null; };
+  /** Vorbild und eigene Aufnahme nie gleichzeitig. */
+  const playModel = (slow: boolean) => { stopMine(); speakSentence(text.id, i, plain, { slow, slowRate }); };
   const playMine = () => {
     if (!recording) return;
-    player.current?.remove();
+    stopSpeaking();
+    stopMine();
     player.current = createAudioPlayer(recording);
     player.current.play();
   };
 
-  const prev = () => {
-    if (phase === 'listening') ExpoSpeechRecognitionModule.abort();
+  /** Vor jedem Satzwechsel: Aufnahme verwerfen, Ton aus, Anzeige leeren. */
+  const leaveSentence = () => {
+    if (listeningTo.current !== null) { listeningTo.current = null; ExpoSpeechRecognitionModule.abort(); }
+    transcript.current = '';
     stopSpeaking();
+    stopMine();
     setScore(null); setHeard(''); setRecording(null); setError(null);
+  };
+  const prev = () => {
+    leaveSentence();
     setI(Math.max(0, i - 1)); setPhase('idle');
   };
   const next = () => {
-    setScore(null); setHeard(''); setRecording(null); setError(null);
-    if (i + 1 < text.sentences.length) { setI(i + 1); setPhase('idle'); return; }
+    leaveSentence();
+    const later = filling ? missing.find((m) => m > i) : undefined;
+    if (later !== undefined) { setI(later); setPhase('idle'); return; }
+    if (!filling && i + 1 < text.sentences.length) { setI(i + 1); setPhase('idle'); return; }
     if (missing.length) { setPhase('missing'); return; }
     setPhase(text.questions.length ? 'quiz' : 'done');
     if (!text.questions.length) { setAdded(actions.finishText(text.id, wordsToReview(text))); success(); }
@@ -118,7 +149,7 @@ export default function Speak() {
             Das Siegel gibt es, wenn du jeden Satz einmal nachgesprochen hast. Wie gut, ist egal: Üben zählt.
           </T>
           <Button title={`Zu Satz ${first + 1}`} icon="microphone" style={{ marginTop: 12 }}
-            onPress={() => { setI(first); setPhase('idle'); }} />
+            onPress={() => { setFilling(true); setI(first); setPhase('idle'); }} />
           <Button title="Später weitermachen" kind="secondary"
             onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} />
         </ScrollView>
@@ -127,7 +158,7 @@ export default function Speak() {
   }
 
   if (phase === 'quiz' || phase === 'done') {
-    const question = text.questions[q];
+    const question = mixQuestion(text.questions[q] ?? { q: '', options: [], answer: 0 }, `${text.id}|${q}`);
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['bottom', 'left', 'right']}>
         <Stack.Screen options={{ title: phase === 'done' ? 'Geschafft' : 'Verstehen' }} />
@@ -175,19 +206,23 @@ export default function Speak() {
         <ProgressBar value={(i + (score ? 1 : 0)) / text.sentences.length} color={c.red} height={8} />
         <Card style={{ gap: 10, paddingVertical: 24 }}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>
-          {sentence.words.map((t, j) => isWord(t) ? (
+          {groupTokens(sentence.words).map((g, k) => (
+          <View key={k} style={{ flexDirection: 'row' }}>
+          {g.map((t, j) => isWord(t) ? (
             <View key={j} style={{ alignItems: 'center', paddingHorizontal: 2 }}>
               <Text style={{ fontSize: 15, color: c.soft, fontFamily: font[400] }}>{t.p.replace(/ /g, '')}</Text>
               <Text style={{ fontSize: hz(32), lineHeight: hz(44), color: c.ink, fontFamily: zh[500] }}>{t.w}</Text>
             </View>
           ) : <Text key={j} style={{ fontSize: hz(32), lineHeight: hz(44), color: c.ink, alignSelf: 'flex-end', fontFamily: zh[500] }}>{t.w}</Text>)}
+          </View>
+          ))}
         </View>
         <T color={c.soft} center>{sentence.de}</T>
         </Card>
         <Row>
           {/* Während der Aufnahme kein Vorlesen: sonst würde die App ihre eigene Stimme bewerten. */}
-          <Button title="Anhören" icon="volume-high" kind="secondary" style={{ flex: 1 }} disabled={phase === 'listening'} onPress={() => speakSentence(text.id, i, plain)} />
-          <Button title="Langsam" icon="tortoise" kind="secondary" style={{ flex: 1 }} disabled={phase === 'listening'} onPress={() => speakSentence(text.id, i, plain, { slow: true, slowRate })} />
+          <Button title="Anhören" icon="volume-high" kind="secondary" style={{ flex: 1 }} disabled={phase === 'listening'} onPress={() => playModel(false)} />
+          <Button title="Langsam" icon="tortoise" kind="secondary" style={{ flex: 1 }} disabled={phase === 'listening'} onPress={() => playModel(true)} />
         </Row>
 
         <View style={{ alignItems: 'center', justifyContent: 'center', height: 170 }}>
@@ -230,13 +265,13 @@ export default function Speak() {
             </View>
             <Row>
               <Button title="Mich anhören" icon="account-voice" kind="secondary" style={{ flex: 1 }} disabled={!recording} onPress={playMine} />
-              <Button title="Original" icon="volume-high" kind="secondary" style={{ flex: 1 }} onPress={() => speakSentence(text.id, i, plain, { slow: true, slowRate })} />
+              <Button title="Original" icon="volume-high" kind="secondary" style={{ flex: 1 }} onPress={() => playModel(true)} />
             </Row>
           </Card></Animated.View>
         )}
         <Row>
           {i > 0 && <Button title="Zurück" kind="secondary" onPress={prev} />}
-          <Button title={i + 1 < text.sentences.length ? (score ? 'Nächster Satz' : 'Satz überspringen') : 'Weiter zum Quiz'}
+          <Button title={(filling ? missing.some((m) => m > i) : i + 1 < text.sentences.length) ? (score ? 'Nächster Satz' : 'Satz überspringen') : 'Weiter zum Quiz'}
             kind={score ? 'primary' : 'secondary'} style={{ flex: 1 }} onPress={next} />
         </Row>
       </ScrollView>

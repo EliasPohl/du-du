@@ -1,11 +1,22 @@
 ---
-stand: 2026-12-18
+stand: 2026-12-23
 sicherheit: belegt
 ---
 
 # Lessons Learned
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
+
+### Zeit im Bildschirm veraltet, wenn die App offen bleibt (23.12.2026)
+- **Unklar:** warum Startseite und Erinnerung am nächsten Morgen noch den Vortag kannten.
+- **Jetzt bekannt:** Android hält die App über Nacht im Speicher. `new Date()` oder `dayKey()` direkt im Bildschirm laufen nur beim Neuzeichnen, der React Compiler merkt sich das Ergebnis sogar. (Belegt, `e2e/review.spec.ts` „über Nacht“)
+- **Worauf achten:** Heute, Uhrzeit und Fälligkeit immer über `useNow()`, Lernzeit über `useStudyTime()`. Bei neuen Bildschirmen „Sehr groß“ auf 360 × 640 mit langen Wörtern ansehen.
+- Verweis: Issue #115, `src/ui/use-now.ts`, `src/ui/study-time.ts`
+
+### Wörter außerhalb der HSK-Liste brauchen eine Bedeutung (23.12.2026)
+- **Unklar:** warum 火车站 beim Antippen „—“ zeigte.
+- **Jetzt bekannt:** Zusammensetzungen aus bekannten Teilen zählten als bekannt, darum meldete der Bau nichts. (Belegt)
+- **Worauf achten:** Fehlt eine Bedeutung, bricht `tools/build-texts.mjs` ab und nennt die Wörter. Dann `tools/gloss-extra.txt` ergänzen.
 
 ### Auswahl wirkt träge, wenn die ganze App neu zeichnet (18.12.2026)
 - **Unklar:** warum die Wahl der HSK-Stufe unter „Ich“ verzögert wirkte.

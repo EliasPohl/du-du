@@ -2,19 +2,21 @@ import { router, useFocusEffect, useScrollToTop } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BackHandler, FlatList, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { LEVELS, meaningOf, THEMES, themeById, WORDS, WORDS_ABC } from '@/lib/data';
+import { EXTRA_WORDS, LEVELS, meaningOf, myWords, THEMES, themeById, WORDS, WORDS_ABC } from '@/lib/data';
 import { tally, tallyByTheme, type Tally } from '@/lib/progress';
 import { searchWords } from '@/lib/search';
 import { speakWord } from '@/lib/speech';
-import { dueCards, wordStatus } from '@/lib/srs';
+import { dueCount, wordStatus } from '@/lib/srs';
 import { actions, useApp } from '@/lib/store';
-import { Button, Chip, EmptyState, Icon, IconButton, PressableScale, Row, Segmented, T, ToTop, type IconName } from '@/ui/kit';
+import { Button, Chip, EmptyState, headerGap, Icon, IconButton, PressableScale, Row, Segmented, T, ToTop, type IconName } from '@/ui/kit';
 import { font, useTheme, zh } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
 import { TallyBar, TallyLegend, tallyText, type StatusFilter } from '@/ui/progress';
+import { useNow } from '@/ui/use-now';
 import { WordSheet } from '@/ui/word-sheet';
 import type { TextToken, Word } from '@/lib/types';
 
+const ALL_WORDS = [...WORDS, ...EXTRA_WORDS];
 const STATUS_OF = { new: 'open', learning: 'learning', known: 'known' } as const;
 
 /** Kachel eines Themas: Symbol, Name, Wortzahl und Lernstand als schmaler Balken (wie die Einheiten-Kacheln bei HelloChinese). */
@@ -53,7 +55,8 @@ export default function Words() {
   const [status, setStatus] = useState<StatusFilter>('all');
   const [query, setQuery] = useState('');
   const [sheet, setSheet] = useState<TextToken | null>(null);
-  const due = dueCards(Object.values(cards)).length;
+  const now = useNow();
+  const due = dueCount(cards, now);
   const q = query.trim().toLowerCase();
   const listMode = level === 'mine' || !!q || !!theme || browseAll || status !== 'all';
   // Beim Wechsel zwischen Übersicht und Liste oben anfangen, sonst steht man mitten in der neuen Liste.
@@ -85,7 +88,7 @@ export default function Words() {
 
   // Alphabetisch nach Pinyin (Feedback #95). Die Suche ordnet danach nach Treffergüte.
   const levelWords = useMemo(
-    () => WORDS_ABC.filter((w) => (level === 'mine' ? !!cards[w.hanzi] : w.level === level)),
+    () => (level === 'mine' ? myWords(cards) : WORDS_ABC.filter((w) => w.level === level)),
     [level, cards],
   );
   const levelTally = useMemo(() => tally(levelWords, cards), [levelWords, cards]);
@@ -94,18 +97,21 @@ export default function Words() {
   const scope = useMemo(() => (theme && level !== 'mine' ? levelWords.filter((w) => w.themes.includes(theme)) : levelWords), [levelWords, theme, level]);
   const scopeTally = theme && level !== 'mine' ? (themeTally[theme] ?? levelTally) : levelTally;
 
+  // Suche ohne gewähltes Thema gilt für alle Stufen, wie in „Schreiben“: Man weiß oft nicht, wo ein Wort steht.
+  const everywhere = !!q && level !== 'mine' && !theme && !browseAll && status === 'all';
   const list = useMemo(() => {
     if (!listMode) return [];
+    if (everywhere) return searchWords(ALL_WORDS, query);
     const byStatus = status === 'all' ? scope : scope.filter((w) => STATUS_OF[wordStatus(cards[w.hanzi])] === status);
     return q ? searchWords(byStatus, query) : byStatus;
-  }, [listMode, scope, status, q, query, cards]);
+  }, [listMode, everywhere, scope, status, q, query, cards]);
 
   const levelName = level === 'mine' ? 'Meine Wörter' : `HSK ${level}`;
   const scopeName = level === 'mine' ? 'Meine Wörter' : theme ? themeById(theme)?.label ?? '' : `Alle Wörter HSK ${level}`;
 
   const top = (
     <View style={{ gap: 12, paddingTop: 16 }}>
-      <Row style={{ justifyContent: 'space-between' }}>
+      <Row style={{ justifyContent: 'space-between', paddingRight: headerGap }}>
         <T variant="display">Wörter</T>
         {due > 0 && <Button title={`${due} wiederholen`} icon="cards-outline" onPress={() => router.push('/review')} style={{ minHeight: 52 }} />}
       </Row>
@@ -154,12 +160,12 @@ export default function Words() {
         <Row gap={4} style={{ marginLeft: -8 }}>
           <IconButton icon="arrow-left" label="Zurück zur Übersicht" onPress={backToOverview} />
           {theme && <Icon name={themeIcon(theme)} size={22} color={c.red} />}
-          <T variant="title" lines={1} style={{ flex: 1 }}>{q && !theme && !browseAll ? `Suche in HSK ${level}` : scopeName}</T>
+          <T variant="title" lines={1} style={{ flex: 1 }}>{everywhere ? 'Suche in allen Stufen' : scopeName}</T>
         </Row>
       )}
       {!q && <TallyBar t={scopeTally} height={8} />}
       {!q && <TallyLegend t={scopeTally} value={status} onChange={setStatus} />}
-      <T variant="small" color={c.soft}>{list.length} Wörter</T>
+      <T variant="small" color={c.soft}>{list.length} {list.length === 1 ? 'Wort' : 'Wörter'}</T>
     </View>
   );
 
@@ -188,7 +194,10 @@ export default function Words() {
               style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, minHeight: 72, borderBottomWidth: 1, borderBottomColor: c.line }}>
               <Text style={{ fontSize: hz(26), lineHeight: hz(36), color: c.ink, minWidth: 64, fontFamily: zh[500] }}>{w.hanzi}</Text>
               <View style={{ flex: 1 }}>
-                <T variant="label" color={c.red}>{w.pinyin}</T>
+                <Row gap={8}>
+                  <T variant="label" color={c.red}>{w.pinyin}</T>
+                  {everywhere && w.level > 0 && <T size={14} color={c.soft}>HSK {w.level}</T>}
+                </Row>
                 <T variant="small" color={c.soft} lines={2}>{meaningOf(w)}</T>
               </View>
               {st !== 'new' && (

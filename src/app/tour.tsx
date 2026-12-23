@@ -8,7 +8,7 @@ import { speakSentence } from '@/lib/speech';
 import { actions } from '@/lib/store';
 import { Button, Hz, Icon, PressableScale, Row, Seal, T } from '@/ui/kit';
 import { StrokeOrder } from '@/ui/stroke-order';
-import { useTheme } from '@/ui/theme';
+import { maxContentWidth, useTheme } from '@/ui/theme';
 
 /** Kleiner Satz mit Pinyin über jedem Wort, wie in der Lektion. */
 function Sentence({ words, mark }: { words: [string, string][]; mark?: number }) {
@@ -117,14 +117,16 @@ const PAGES: { title: string; text: string; picture: () => ReactNode }[] = [
   { title: 'Nachsprechen', picture: SpeakPicture,
     text: 'Tippe auf das Mikrofon und sprich den Satz nach. Die App zeigt dir für jede Silbe, was schon gut klingt. Du kannst dich auch selbst anhören.' },
   { title: 'Schreiben', picture: WritePicture,
-    text: 'Schreib die Zeichen selbst, mit Stift oder Finger. Die App prüft jeden Strich und hilft dir, wenn er nicht passt. Du findest die Übung auf der Startseite und im Wort-Fenster.' },
+    text: 'Schreib die Zeichen selbst, mit Stift oder Finger. Die App prüft jeden Strich und hilft dir, wenn er nicht passt. Du findest die Übung unten im Tab „Schreiben“ und im Wort-Fenster.' },
   { title: 'Dranbleiben', picture: KeepPicture,
-    text: 'Für jeden gelesenen Text bekommst du ein Siegel. Gemerkte Wörter fragt die App zur richtigen Zeit wieder ab. Zehn Minuten am Tag reichen.' },
+    text: 'Für jeden Text, den du liest und nachsprichst, bekommst du ein Siegel. Gemerkte Wörter fragt die App zur richtigen Zeit wieder ab. Zehn Minuten am Tag reichen.' },
 ];
 
 export default function Tour() {
   const { c } = useTheme();
-  const { width } = useWindowDimensions();
+  const { width: screen } = useWindowDimensions();
+  // Auf Tablets ist die Spalte schmaler als der Bildschirm (_layout.tsx).
+  const width = Math.min(screen, maxContentWidth);
   const [page, setPage] = useState(0);
   const ref = useRef<ScrollViewInstance>(null);
   /** Ziel eines Knopf-Wechsels; solange die Seite dorthin gleitet, zählt das Wischen nicht. */

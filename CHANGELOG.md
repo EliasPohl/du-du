@@ -39,6 +39,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Icon und Startbildschirm:** rotes Siegel mit 读. (ADR 0004)
 
 ### Geändert
+- **Suche in allen Stufen:** Die Suche in „Wörter“ findet jetzt Wörter jeder HSK-Stufe, wie schon in „Schreiben“.
+- **Wiederholen in Runden:** Warten nach 20 Karten noch weitere Wörter, bietet die App „Noch eine Runde“ an.
 - **Ruhiger und schneller unter „Ich“:** Beim Wählen von HSK-Stufe, Tagesziel und anderen Einstellungen springt die Markierung sofort und gleitet kurz ohne Nachfedern. Knöpfe vibrieren beim Antippen nicht mehr und tönen nur noch leicht, ohne zu schrumpfen; Vibration gibt es nur noch bei Erfolgen. Der Verlauf zeigt die letzten zwei Tage, alles Weitere steht unter „Ganzer Verlauf“ auf einer eigenen Seite, statt dass die Seite auf- und zuspringt.
 - **Langsames Vorlesen klingt flüssiger:** Die langsamen Sätze sind jetzt vorab sauber verlangsamt aufgenommen, statt dass das Handy sie beim Abspielen dehnt. Das leichte Stocken ist weg, das Mitlesen läuft weiter mit. (ADR 0005)
 - **Kleinere App:** Alle Satzaufnahmen sind platzsparender gespeichert, bei gleicher Verständlichkeit. Die App ist dadurch rund 13 MB kleiner als die Version mit den neuen langsamen Aufnahmen. (ADR 0005)
@@ -73,6 +75,16 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Jedes Wort hat eine Bedeutung:** 322 Wörter aus den Geschichten (zum Beispiel 火车站, 面条, 迷路) zeigten beim Antippen nur einen Strich. Jetzt steht dort die deutsche Bedeutung, auch beim Wiederholen, und die Wörter erscheinen in „Meine“.
+- **Zahlen sind keine neuen Wörter:** 五十 oder 每天 werden in höheren Stufen nicht mehr als neu unterstrichen oder abgefragt.
+- **Wort-Fenster bei großer Schrift:** Lange Wörter zerfielen auf kleinen Handys in einzelne Buchstaben. Das Fenster passt sich an und lässt sich scrollen.
+- **Quiz verrät sich nicht mehr:** Die richtige Antwort stand meist an erster Stelle, jetzt sind die Antworten gemischt.
+- **Lernzeit stimmt:** Es zählt nur die Zeit, in der du wirklich übst, auch beim Schreiben und Wiederholen. Gesperrtes Handy und kurzes Nachsehen zählen nicht.
+- **Neuer Tag, neue Startseite:** Bleibt die App über Nacht offen, zeigt sie am Morgen den neuen Tag. Die Erinnerung bleibt still, wenn du schon gelernt hast.
+- **Nachsprechen genauer:** Zahlen werden richtig erkannt, Weiterblättern während der Aufnahme bewertet nicht mehr den falschen Satz, eigene Aufnahme und Vorbild laufen nicht mehr gleichzeitig. Fehlt noch ein Satz, geht es direkt dorthin und danach zum Quiz.
+- **„Langsam“ wirkt sofort:** Umschalten während des Vorlesens gilt gleich für den laufenden Satz.
+- **Stern weg löscht keinen Fortschritt:** Wörter aus einer Geschichte behalten ihren Lernstand.
+- **Kleine Korrekturen:** „1 Tag“ statt „1 Tage“, Einführung auf Tablets vollständig, Satzzeichen nicht mehr allein am Zeilenanfang, Feedback-Knopf der Web-Version verdeckt nichts mehr.
 - **Erinnerung zuverlässiger:** Beim Einschalten der täglichen Erinnerung kommt sofort eine Bestätigung aufs Handy. So siehst du gleich, ob Benachrichtigungen ankommen. Außerdem legt die App den Benachrichtigungs-Kanal jetzt vor jeder Planung an, damit Android keine Erinnerung still verwirft.
 - **Vorlesen in älterem Safari:** Kann der Browser die Aufnahmen nicht abspielen, liest wieder die Gerätestimme vor, statt still zu bleiben. Die Prüfung war bei der Wort-Sammeldatei verloren gegangen.
 - **Vorlesen stoppen:** Wer in der kurzen Pause zwischen zwei Sätzen auf „Pause“ tippte, bekam danach trotzdem den nächsten Satz, ohne ihn anhalten zu können. Jetzt stoppt „Pause“ immer. Auch ein einzeln angehörter Satz lässt sich anhalten: unten mit „Stopp“ oder am Satz selbst.
