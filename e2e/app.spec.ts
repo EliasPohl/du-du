@@ -93,6 +93,35 @@ test('Pinyin lässt sich in drei Stufen umschalten', async ({ page }) => {
   await expect(page.getByText('jiào')).toHaveCount(0);
 });
 
+test('Nachsprechen zeigt Prozent unter jedem Zeichen, ohne Legende', async ({ page }) => {
+  const errors = watchErrors(page);
+  // Spracherkennung nachgestellt: aus 我叫王明 wird 我叫忘 (Ton falsch), 明 fehlt.
+  await page.addInitScript(() => {
+    class FakeRecognition extends EventTarget {
+      start() {
+        setTimeout(() => {
+          const result = Object.assign([{ transcript: '我叫忘', confidence: 0.9 }], { isFinal: true });
+          this.dispatchEvent(Object.assign(new Event('result'), { resultIndex: 0, results: [result] }));
+          this.dispatchEvent(new Event('end'));
+        }, 100);
+      }
+      stop() {}
+      abort() {}
+    }
+    Object.assign(window, { webkitSpeechRecognition: FakeRecognition });
+  });
+  await onboard(page);
+  await page.goto('/speak/h1-wang-jia');
+  await page.getByTestId('mic').click();
+  const syllables = page.getByTestId('syllable');
+  await expect(syllables).toHaveCount(4);
+  await expect(syllables).toContainText(['100 %', '100 %', '50 %', '0 %']);
+  await expect(page.getByLabel('王, 50 Prozent, Ton prüfen')).toBeVisible();
+  await expect(page.getByText('63 %', { exact: true })).toBeVisible();
+  await expect(page.getByText('andere Silbe')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
 test('Nachsprechen zeigt Satz, Übersetzung und Mikrofon', async ({ page }) => {
   const errors = watchErrors(page);
   await onboard(page);
