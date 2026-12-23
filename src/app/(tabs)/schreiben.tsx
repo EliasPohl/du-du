@@ -5,7 +5,7 @@ import { router, useScrollToTop } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
 import { ScrollView, Text, TextInput, View, type ScrollViewInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { LEVELS, meaningOf, THEMES, themeById, WORDS, WORDS_ABC } from '@/lib/data';
+import { LEVELS, meaningOf, myWords, THEMES, themeById, WORDS, WORDS_ABC } from '@/lib/data';
 import { searchWords } from '@/lib/search';
 import { useApp } from '@/lib/store';
 import { Button, EmptyState, Icon, IconButton, ListItem, PressableScale, Row, Segmented, T, ToTop } from '@/ui/kit';
@@ -53,7 +53,7 @@ export default function Schreiben() {
   const [query, setQuery] = useState('');
 
   // Listen alphabetisch nach Pinyin; die Suche ordnet nach Treffergüte.
-  const mine = useMemo(() => WORDS_ABC.filter((w) => cards[w.hanzi]), [cards]);
+  const mine = useMemo(() => myWords(cards), [cards]);
   const levelWords = useMemo(() => WORDS_ABC.filter((w) => w.level === level), [level]);
   // Suche gilt für alle Stufen (man weiß oft nicht, auf welcher ein Wort steht), sonst Stufe und Thema.
   const shownWords = useMemo(
@@ -132,7 +132,7 @@ export default function Schreiben() {
           </>
         )}
         <T variant="small" color={c.soft}>
-          {query.trim() ? `${shownWords.length} Treffer in allen Stufen` : `${shownWords.length} Wörter`}
+          {query.trim() ? `${shownWords.length} Treffer in allen Stufen` : `${shownWords.length} ${shownWords.length === 1 ? 'Wort' : 'Wörter'}`}
         </T>
         {shownWords.length === 0 && (
           <EmptyState icon="magnify-close" title="Nichts gefunden" text="Versuch es mit Pinyin ohne Töne (mao) oder einem deutschen Wort." />

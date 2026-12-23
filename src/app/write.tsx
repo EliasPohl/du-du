@@ -14,6 +14,7 @@ import type { CharStrokes } from '@/lib/strokes-math';
 import { pickWords } from '@/lib/writing';
 import { Button, EmptyState, Hz, IconButton, ProgressBar, Row, Segmented, T } from '@/ui/kit';
 import { StrokeOrder } from '@/ui/stroke-order';
+import { useStudyTime } from '@/ui/study-time';
 import { maxContentWidth, useTheme } from '@/ui/theme';
 import { WritePad, type PadResult } from '@/ui/write-pad';
 
@@ -21,6 +22,7 @@ const isHan = (ch: string) => /\p{Script=Han}/u.test(ch);
 
 export default function Write() {
   const { c, hz } = useTheme();
+  useStudyTime();
   const { w } = useLocalSearchParams<{ w?: string }>();
   const { width, height } = useWindowDimensions();
   const [queue] = useState(() => {
@@ -86,7 +88,7 @@ export default function Write() {
         <Stack.Screen options={{ title: 'Geschafft' }} />
         <Animated.View entering={FadeIn.duration(300)}>
           <EmptyState icon="check-decagram" title={queue.length === 1 ? 'Gut geschrieben!' : `${queue.length} Wörter geschrieben`}
-            text="Schreiben verankert die Zeichen im Gedächtnis. Morgen gibt es eine neue Runde."
+            text="Schreiben verankert die Zeichen im Gedächtnis. Eine neue Runde wartet, wann immer du magst."
             action={{ title: 'Fertig', icon: 'check', onPress: () => router.back() }} />
         </Animated.View>
       </SafeAreaView>

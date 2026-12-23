@@ -1,7 +1,7 @@
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { font, radius, touch, type, useTheme, zh, type TypeName, type Weight } from './theme';
@@ -11,6 +11,9 @@ import { font, radius, touch, type, useTheme, zh, type TypeName, type Weight } f
 // Haptik nur bei wichtigen Momenten (richtig, fertig, Siegel), nicht bei jedem Antippen (Feedback Elias 18.12.,
 // app-guidelines-ux-ui.md: „nicht bei jeder Aktion“).
 export const success = () => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+
+/** Platz rechts oben für den Feedback-Knopf der Web-Vorschau (feedback-tab.tsx); in der App gibt es ihn nicht. */
+export const headerGap = Platform.OS === 'web' ? 44 : 0;
 
 export type IconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
 export function Icon({ name, size = 24, color }: { name: IconName; size?: number; color?: string }) {
@@ -167,7 +170,7 @@ export function ToggleBar({ items }: { items: { label: string; on: boolean; onPr
   return (
     <View style={{ flexDirection: 'row', borderRadius: radius.s + 4, backgroundColor: c.card, padding: 4, gap: 4 }}>
       {items.map((it) => (
-        <PressableScale key={it.label} role="checkbox" quiet label={it.label} onPress={it.onPress}
+        <PressableScale key={it.label} role="checkbox" quiet checked={it.on} label={it.label} onPress={it.onPress}
           style={{ flex: 1, minHeight: touch.min, borderRadius: radius.s, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4,
             backgroundColor: it.on ? c.raised : 'transparent', shadowColor: c.shadow, shadowOpacity: it.on ? 0.1 : 0, shadowRadius: 6,
             shadowOffset: { width: 0, height: 2 }, elevation: it.on ? 2 : 0 }}>
