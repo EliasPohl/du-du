@@ -102,7 +102,8 @@ class Engine:
             self.cache[key] = sherpa_onnx.OfflineTts(cfg)
         return self.cache[key]
 
-    def render(self, sid, words, speed, bitrate, codec, path):
+    def synth(self, sid, words, speed):
+        """Spricht einen Satz: Samples (24 kHz, Stille vorn und hinten bis auf 80 ms gekürzt, Pegel angeglichen)."""
         txt, ov = overrides(words, self.lex, self.pmap)
         a = self.tts(ov).generate(txt, sid=sid, speed=float(speed))
         x = np.asarray(a.samples, dtype=np.float32)
@@ -111,7 +112,11 @@ class Engine:
         if loud.size:
             x = x[max(0, loud[0] - pad):loud[-1] + pad]
         peak = float(np.max(np.abs(x))) or 1.0
-        x = x * (0.89 / peak)
+        return x * (0.89 / peak), a.sample_rate, txt, ov
+
+    def render(self, sid, words, speed, bitrate, codec, path):
+        x, sr, txt, ov = self.synth(sid, words, speed)
+        a = type('A', (), {'sample_rate': sr})
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with tempfile.NamedTemporaryFile(suffix='.wav') as w:
             sf.write(w.name, x, a.sample_rate)
