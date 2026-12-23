@@ -6,7 +6,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 ## Unveröffentlicht
 
 ### Neu
-- **Hell oder dunkel wählen:** Unter „Ich“ → „Aussehen“ stellst du ein, ob Dúdu hell, dunkel oder wie das Handy aussieht. Die Schriftgröße steht jetzt auch dort.
+- **Hell oder dunkel wählen:** Unter „Ich“ → „Aussehen“ stellst du ein, ob Dúdu hell, dunkel oder automatisch wie das Handy aussieht. Die Schriftgröße steht jetzt auch dort.
 - **Lange Listen wie in großen Apps:** In „Schreiben“ kommen beim Scrollen von selbst weitere Wörter dazu, „Mehr zeigen“ ist weg. In langen Listen erscheint unten rechts ein Pfeil nach oben, und ein zweites Antippen des Tabs „Wörter“ oder „Schreiben“ springt ebenfalls nach oben. „Deine Wörter“ lässt sich auf- und wieder zuklappen.
 - **Tägliche Erinnerung:** Unter „Ich“ lässt sich eine Erinnerung einschalten, um 8, 12, 18 oder 20 Uhr. Höchstens eine am Tag, und keine, wenn du an dem Tag schon gelernt hast. Alles bleibt auf dem Handy. Braucht die neue APK.
 - **Freundliche Fehlerseite:** Hakt ein Bildschirm, erscheint statt eines leeren Bildschirms eine Seite mit „Neu starten“, die zur Startseite zurückführt. Der Fortschritt bleibt erhalten, und „Fehler weitergeben“ schickt den Fehler auf Wunsch per Nachricht.
