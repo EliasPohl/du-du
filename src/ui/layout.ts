@@ -1,0 +1,57 @@
+import { useIsFocused } from 'expo-router';
+import { useEffect } from 'react';
+import { Platform, useWindowDimensions } from 'react-native';
+import { layoutFor, shortcutKey } from '@/lib/layout';
+
+// Laptop-Ansicht der Web-Version (ADR 0009). In der App auf dem Handy ändert sich nichts.
+const WEB = Platform.OS === 'web' && typeof window !== 'undefined';
+
+/** Maus oder Touchpad vorhanden? Dann passen Tastatur-Hinweise und „Maus“ in den Texten. */
+export const hasMouse = WEB && typeof window.matchMedia === 'function' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+/** Womit man hier schreibt, für die Texte der Schreib-Übung. */
+export const WRITE_WITH = hasMouse ? 'mit Maus, Stift oder Finger' : 'mit Stift oder Finger';
+
+/** `wide`: Menü links und zwei Spalten. `panel`: daneben ist noch Platz für die Wort-Erklärung. */
+export function useLayout() {
+  const { width } = useWindowDimensions();
+  return layoutFor(width, WEB);
+}
+
+// Mit Tab angesteuerte Knöpfe behalten Leertaste und Pfeile. Nach einem Mausklick gelten die Kürzel.
+let byTab = false;
+if (WEB) {
+  window.addEventListener('keydown', (e) => { if (e.key === 'Tab') byTab = true; }, true);
+  // react-native-web lässt die Leertaste nur bei Knöpfen wirken, nicht bei Schaltern, Auswahl und Menü.
+  window.addEventListener('keydown', (e) => {
+    const el = document.activeElement as HTMLElement | null;
+    if (e.key !== ' ' || e.repeat || !byTab || el?.tagName !== 'DIV' || !/^(checkbox|radio|tab)$/.test(el.getAttribute('role') ?? '')) return;
+    e.preventDefault();
+    el.click();
+  }, true);
+  window.addEventListener('pointerdown', () => { byTab = false; }, true);
+}
+
+/** Tastenkürzel, solange dieser Bildschirm vorn ist. Schlüssel: „Space“, „ArrowLeft“, „a“ … */
+export function useShortcuts(keys: Record<string, (() => void) | undefined>) {
+  const focused = useIsFocused();
+  useEffect(() => {
+    if (!WEB || !focused) return;
+    const onKey = (e: KeyboardEvent) => {
+      const el = document.activeElement as HTMLElement | null;
+      const key = shortcutKey(e, {
+        typing: !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)),
+        tabbed: byTab && !!el && el !== document.body,
+        dialog: !!document.querySelector('[aria-modal="true"]'),
+      });
+      const run = key ? keys[key] : undefined;
+      if (!run) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      el?.blur(); // sonst löst die Leertaste zusätzlich den zuletzt angeklickten Knopf aus
+      run();
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  });
+}

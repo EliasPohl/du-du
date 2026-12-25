@@ -6,6 +6,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 ## Unveröffentlicht
 
 ### Neu
+- **Dúdu am Laptop:** Unter eliaspohl.github.io/du-du passt sich die Web-Version jetzt an breite Bildschirme an: Menü links, zwei Spalten, die Erklärung eines Worts steht neben der Geschichte, das Schreibfeld ist groß genug für die Maus. Vorlesen, Nachsprechen und Wiederholen gehen auch mit der Tastatur, und in Chrome kannst du dich nach dem Nachsprechen selbst anhören. (ADR 0009)
 - **Download-Seite mit QR-Code:** Unter eliaspohl.github.io/du-du/app/ gibt es einen Knopf, der immer die neueste Android-App lädt, mit kurzer Anleitung zum Installieren. Die Adresse bleibt gleich und eignet sich darum für einen gedruckten QR-Code.
 - **Sagen & Fabeln:** Neues Thema beim Lesen mit 15 kurzen chinesischen Geschichten für HSK 2 bis 5, darunter der Frosch im Brunnen, der Alte, der Berge versetzte, die Frau im Mond und Mulan. Alle selbst nacherzählt, mit Quiz, Aufnahmen in beiden Stimmen und Mitlesen; bei Redewendungen erklärt die Geschichte, was man damit heute meint.
 - **Hell oder dunkel wählen:** Unter „Ich“ → „Aussehen“ stellst du ein, ob Dúdu hell, dunkel oder automatisch wie das Handy aussieht. Die Schriftgröße steht jetzt auch dort.
@@ -41,6 +42,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Icon und Startbildschirm:** rotes Siegel mit 读. (ADR 0004)
 
 ### Geändert
+- **Download-Seite am Computer:** Wer die Adresse vom QR-Code am Computer öffnet, bekommt zuerst den Knopf zur Web-Version, darunter die Android-App.
 - **Kleinere App:** Der Download ist rund 12 MB kleiner, die Aufnahmen klingen unverändert. Dafür läuft die App nur noch auf Handys mit 64-Bit, das sind praktisch alle der letzten Jahre. (ADR 0001)
 - **Suche in allen Stufen:** Die Suche in „Wörter“ findet jetzt Wörter jeder HSK-Stufe, wie schon in „Schreiben“.
 - **Wiederholen in Runden:** Warten nach 20 Karten noch weitere Wörter, bietet die App „Noch eine Runde“ an.
@@ -79,6 +81,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Hinweise beim Nachsprechen im Browser:** Ist das Mikrofon gesperrt oder kann der Browser nicht zuhören, sagt Dúdu jetzt, was zu tun ist, statt auf Handy-Einstellungen zu verweisen oder still zu bleiben.
 - **Jedes Wort hat eine Bedeutung:** 322 Wörter aus den Geschichten (zum Beispiel 火车站, 面条, 迷路) zeigten beim Antippen nur einen Strich. Jetzt steht dort die deutsche Bedeutung, auch beim Wiederholen, und die Wörter erscheinen in „Meine“.
 - **Zahlen sind keine neuen Wörter:** 五十 oder 每天 werden in höheren Stufen nicht mehr als neu unterstrichen oder abgefragt.
 - **Wort-Fenster bei großer Schrift:** Lange Wörter zerfielen auf kleinen Handys in einzelne Buchstaben. Das Fenster passt sich an und lässt sich scrollen.

@@ -47,6 +47,8 @@ header img { width: 112px; height: 112px; border-radius: 26px; }
 h1 { font-size: 2rem; line-height: 1.2; margin-top: 16px; }
 header p { color: var(--soft); margin-top: 6px; }
 .button { display: block; margin-top: 28px; padding: 18px 20px; border-radius: 18px; background: var(--red); color: #fff; font-weight: 700; font-size: 1.25rem; line-height: 1.3; text-align: center; text-decoration: none; }
+[hidden] { display: none; }
+.button.second { background: var(--card); color: var(--ink); margin-top: 12px; }
 .button:active { background: var(--press); }
 .button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .size { text-align: center; color: var(--soft); font-size: 1rem; margin-top: 10px; }
@@ -68,6 +70,7 @@ details p { padding-bottom: 16px; }
 <h1>Dúdu</h1>
 <p>Chinesisch lesen, hören und nachsprechen</p>
 </header>
+<a class="button" id="web" href="${basePath}/" hidden>Am Computer öffnen</a>
 <a class="button" id="apk" href="${href}">App herunterladen</a>
 <p class="size" id="size">${size}</p>
 <h2>So geht’s</h2>
@@ -83,6 +86,11 @@ details p { padding-bottom: 16px; }
 <p class="other"><a href="${basePath}/">Kein Android? Dúdu im Browser öffnen</a></p>
 </main>
 <script>
+// Am Rechner hilft die APK nicht: dann steht die Web-Version vorn.
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !/Android/.test(navigator.userAgent)) {
+  document.getElementById('web').hidden = false;
+  document.getElementById('apk').classList.add('second');
+}
 ${newestApk.toString()}
 fetch('${RELEASES_API}')
   .then((r) => (r.ok ? r.json() : null))

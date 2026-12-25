@@ -29,6 +29,7 @@ describe('download-page', () => {
     expect(downloadPage('/du-du', { url: 'https://github.com/x/a.apk', mb: 96 })).toContain('id="apk" href="https://github.com/x/a.apk"');
     const html = downloadPage('/du-du', null);
     expect(html).toContain(`id="apk" href="${RELEASES_PAGE}"`);
+    expect(html).toContain('id="web" href="/du-du/" hidden');
     expect(() => new Function(html.match(/<script>([\s\S]*)<\/script>/)[1])).not.toThrow();
   });
 });

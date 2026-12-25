@@ -8,7 +8,8 @@ import { dueCount } from '@/lib/srs';
 import { useApp } from '@/lib/store';
 import { pickNextText, seededRandom, shuffleText, textThemes } from '@/lib/textbank';
 import type { ReadingText } from '@/lib/types';
-import { Button, headerGap, Hz, Icon, ListItem, PressableScale, ProgressBar, Row, Screen, Seal, T } from '@/ui/kit';
+import { Button, Columns, Hz, Icon, ListItem, PressableScale, ProgressBar, Row, Screen, Seal, T, useHeaderGap } from '@/ui/kit';
+import { WRITE_WITH } from '@/ui/layout';
 import { radius, useTheme } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
 import { useNow } from '@/ui/use-now';
@@ -24,6 +25,7 @@ const preview = (t: ReadingText) => t.sentences.slice(0, 2).map((s) => s.words.m
 
 export default function Home() {
   const { c } = useTheme();
+  const headerGap = useHeaderGap();
   const now = useNow();
   const today = dayKey(now);
   const level = useApp((s) => s.settings.level) ?? 1;
@@ -88,8 +90,7 @@ export default function Home() {
         </View>
       </Animated.View>
 
-      {/* Heutige Lektion als Seite auf dem Papier */}
-      {next && (
+      <Columns ratio={1.6} left={/* Heutige Lektion als Seite auf dem Papier */ next && (
         <View style={{ backgroundColor: c.card, borderRadius: radius.l, padding: 22, gap: 6 }}>
           <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <T variant="label" color={c.red}>{read.has(next.id) ? 'Noch einmal lesen' : 'Heute lesen'}</T>
@@ -104,8 +105,7 @@ export default function Home() {
             {next.sentences.length} Sätze, etwa {minutesFor(next)} Minuten
           </T>
         </View>
-      )}
-
+      )} right={<>
       {/* Thema wählen: verändert die heutige Lektion. Blatt statt seitlicher Leiste (die kollidierte mit dem Tab-Wischen). */}
       <View style={{ backgroundColor: c.card, borderRadius: radius.m, paddingHorizontal: 16 }}>
         <ListItem icon={theme ? themeIcon(theme) : 'shuffle-variant'} iconBg={c.paper} iconColor={c.red}
@@ -113,9 +113,6 @@ export default function Home() {
           subtitle="Thema oder Geschichte wählen"
           onPress={() => setThemeSheet(true)} />
       </View>
-      <StorySheet visible={themeSheet} level={level} texts={TEXTS} read={read} value={theme} onShuffle={shuffle}
-        onOpen={(id) => router.push(`/lesson/${id}`)} onClose={() => setThemeSheet(false)} />
-
       {due > 0 && (
         <View style={{ backgroundColor: c.jadeBg, borderRadius: radius.m, paddingHorizontal: 16 }}>
           <ListItem icon="cards-outline" iconBg={c.card} iconColor={c.jade}
@@ -127,8 +124,11 @@ export default function Home() {
       {/* Schreiben: eigene Übung neben Lesen, Nachsprechen und Wiederholen */}
       <View style={{ backgroundColor: c.card, borderRadius: radius.m, paddingHorizontal: 16 }}>
         <ListItem icon="draw" iconBg={c.paper} iconColor={c.red} title="Zeichen schreiben"
-          subtitle="Strich für Strich, mit Stift oder Finger" onPress={() => router.push('/write')} />
+          subtitle={`Strich für Strich, ${WRITE_WITH}`} onPress={() => router.push('/write')} />
       </View>
+      </>} />
+      <StorySheet visible={themeSheet} level={level} texts={TEXTS} read={read} value={theme} onShuffle={shuffle}
+        onOpen={(id) => router.push(`/lesson/${id}`)} onClose={() => setThemeSheet(false)} />
 
       {/* Siegelbuch: jeder gelesene Text bekommt ein Siegel */}
       <View style={{ gap: 12, marginTop: 8 }}>

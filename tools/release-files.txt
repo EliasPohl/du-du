@@ -12,6 +12,9 @@ src/lib/days.ts
 src/lib/feedback.ts
 src/lib/kv.ts
 src/lib/kv.web.ts
+src/lib/layout.ts
+src/lib/mic-recorder.ts
+src/lib/mic-recorder.web.ts
 src/lib/order.ts
 src/lib/progress.ts
 src/lib/reminder.ts

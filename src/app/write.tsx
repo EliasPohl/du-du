@@ -2,7 +2,7 @@
 // Aufruf ohne Wort: eine Runde aus Wiederholungs- und neuen Wörtern der eigenen Stufe. Mit ?w=…: nur dieses Wort.
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { useWindowDimensions, View } from 'react-native';
+import { ScrollView, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -13,9 +13,11 @@ import { loadStrokes } from '@/lib/strokes';
 import type { CharStrokes } from '@/lib/strokes-math';
 import { pickWords } from '@/lib/writing';
 import { Button, EmptyState, Hz, IconButton, ProgressBar, Row, Segmented, T } from '@/ui/kit';
+import { useLayout, useShortcuts } from '@/ui/layout';
+import { sideNavWidth } from '@/ui/side-nav';
 import { StrokeOrder } from '@/ui/stroke-order';
 import { useStudyTime } from '@/ui/study-time';
-import { maxContentWidth, useTheme } from '@/ui/theme';
+import { maxContentWidth, maxWideWidth, useTheme } from '@/ui/theme';
 import { WritePad, type PadResult } from '@/ui/write-pad';
 
 const isHan = (ch: string) => /\p{Script=Han}/u.test(ch);
@@ -58,7 +60,12 @@ export default function Write() {
   useEffect(() => { if (word) speakWord(word); }, [word]);
 
   // Feld so groß wie möglich: Breite der Spalte, aber Platz für Kopf und Knöpfe lassen (auch quer).
-  const size = Math.round(Math.max(220, Math.min(Math.min(width, maxContentWidth) - 40, height - 430, 440)));
+  // Am Laptop stehen Wort und Knöpfe daneben, das Feld bekommt fast die ganze Höhe.
+  const { wide } = useLayout();
+  const size = Math.round(wide
+    ? Math.max(260, Math.min(height - 190, 560, Math.min(width - sideNavWidth, maxWideWidth) - 410))
+    : Math.max(220, Math.min(Math.min(width, maxContentWidth) - 40, height - 430, 440)));
+  useShortcuts({ Space: word ? () => speakWord(word) : undefined });
 
   if (!word) {
     return (
@@ -95,11 +102,9 @@ export default function Write() {
     );
   }
 
-  return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['bottom', 'left', 'right']}>
-      <Stack.Screen options={{ title: queue.length > 1 ? `Schreiben ${i + 1}/${queue.length}` : 'Schreiben' }} />
-      <View style={{ flex: 1, paddingHorizontal: 20, paddingTop: 4, gap: 14 }}>
-        {queue.length > 1 && <ProgressBar value={(i + (result ? 1 : 0)) / queue.length} height={6} />}
+  const progress = queue.length > 1 && <ProgressBar value={(i + (result ? 1 : 0)) / queue.length} height={6} />;
+  const about = (
+    <>
         <Row style={{ justifyContent: 'space-between' }}>
           <View style={{ flex: 1, gap: 2 }}>
             <T variant="title" color={c.red}>{entry?.pinyin ?? ''}</T>
@@ -115,7 +120,9 @@ export default function Write() {
             </View>
           ))}
         </Row>}
-
+    </>
+  );
+  const pad = (
         <View style={{ alignItems: 'center' }}>
           {result ? (
             <Animated.View entering={FadeIn.duration(250)} style={{ width: size, gap: 14, alignItems: 'center', paddingVertical: 12 }}>
@@ -135,10 +142,9 @@ export default function Write() {
             <View style={{ width: size, height: size, borderRadius: 18, backgroundColor: c.card }} />
           )}
         </View>
-
-      </View>
-
-      <View style={{ paddingHorizontal: 20, paddingBottom: 16, paddingTop: 8, gap: 10 }}>
+  );
+  const controls = (
+    <>
         {result ? (
           <Row>
             <Button title="Nochmal" icon="restore" kind="secondary" style={{ flex: 1 }}
@@ -155,7 +161,37 @@ export default function Write() {
             </Row>
           </>
         )}
+    </>
+  );
+  const title = queue.length > 1 ? `Schreiben ${i + 1}/${queue.length}` : 'Schreiben';
+
+  if (wide) {
+    return (
+      <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['bottom', 'left', 'right']}>
+        <Stack.Screen options={{ title }} />
+        <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 4, paddingBottom: 20, gap: 20 }}>
+          {progress}
+          <View style={{ flexDirection: 'row', gap: 40, justifyContent: 'center' }}>
+            {pad}
+            <View style={{ flex: 1, maxWidth: 400, minWidth: 0, gap: 14, height: size, justifyContent: 'space-between' }}>
+              <View style={{ gap: 20 }}>{about}</View>
+              <View style={{ gap: 10 }}>{controls}</View>
+            </View>
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['bottom', 'left', 'right']}>
+      <Stack.Screen options={{ title }} />
+      <View style={{ flex: 1, paddingHorizontal: 20, paddingTop: 4, gap: 14 }}>
+        {progress}
+        {about}
+        {pad}
       </View>
+      <View style={{ paddingHorizontal: 20, paddingBottom: 16, paddingTop: 8, gap: 10 }}>{controls}</View>
     </SafeAreaView>
   );
 }

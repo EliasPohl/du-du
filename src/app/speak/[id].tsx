@@ -3,22 +3,40 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { ExpoSpeechRecognitionModule, useSpeechRecognitionEvent } from 'expo-speech-recognition';
 import { useEffect, useRef, useState } from 'react';
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withTiming, FadeIn } from 'react-native-reanimated';
-import { ScrollView, Text, View } from 'react-native';
+import { Platform, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { sealChar, textById, TEXTS } from '@/lib/data';
 import { feedback, scoreAttempt, type Score, type SyllableStatus } from '@/lib/scoring';
+import { canHearMyself, discardRecording, startRecording, stopRecording } from '@/lib/mic-recorder';
 import { unspokenSentences } from '@/lib/progress';
 import { speakSentence, stopSpeaking } from '@/lib/speech';
 import { actions, getState, useApp } from '@/lib/store';
 import { groupTokens, mixQuestion, wordsToReview } from '@/lib/textbank';
 import { isWord, type ReadingText } from '@/lib/types';
-import { Button, Card, EmptyState, Icon, PressableScale, ProgressBar, Row, Stamp, success, T } from '@/ui/kit';
+import { Button, Card, Columns, EmptyState, Icon, PressableScale, ProgressBar, Row, Stamp, success, T } from '@/ui/kit';
 import { useKeepAwakeWhile } from '@/ui/keep-awake';
+import { hasMouse, useLayout, useShortcuts } from '@/ui/layout';
 import { useStudyTime } from '@/ui/study-time';
-import { font, useTheme, zh } from '@/ui/theme';
+import { font, maxContentWidth, useTheme, zh } from '@/ui/theme';
+
+/** Quiz und Abschluss bleiben auch am Laptop eine schmale Spalte. */
+const column = { width: '100%', maxWidth: maxContentWidth, alignSelf: 'center' } as const;
 
 /** Befund je Zeichen für TalkBack; sichtbar sagen es Farbe und Prozentzahl. */
 const SPOKEN: Record<SyllableStatus, string> = { ok: 'richtig', tone: 'Ton prüfen', wrong: 'andere Silbe', missing: 'nicht gehört' };
+
+/** Hinweise, wenn das Zuhören nicht klappt. Im Browser liegen Erlaubnis und Spracherkennung woanders als auf dem Handy. */
+const HELP = Platform.OS === 'web' ? {
+  blocked: 'Das Mikrofon ist gesperrt. Klick links neben der Internetadresse auf das Symbol, erlaube das Mikrofon und versuch es noch einmal.',
+  noMic: 'Ich finde kein Mikrofon. Ist eins angeschlossen und eingeschaltet?',
+  service: 'Die Spracherkennung dieses Browsers antwortet nicht. Prüfe die Internetverbindung oder öffne Dúdu in Google Chrome.',
+  missing: 'Dieser Browser kann leider nicht zuhören. Öffne Dúdu in Google Chrome, dann geht das Nachsprechen.',
+} : {
+  blocked: 'Bitte erlaube den Zugriff aufs Mikrofon in den Einstellungen.',
+  noMic: 'Die Spracherkennung hat nicht geklappt. Versuch es noch einmal.',
+  service: 'Die Spracherkennung hat nicht geklappt. Versuch es noch einmal.',
+  missing: 'Die Spracherkennung für Chinesisch fehlt. Installiere sie in den Google-Einstellungen unter „Spracheingabe“.',
+};
 
 type Phase = 'idle' | 'listening' | 'result' | 'missing' | 'quiz' | 'done';
 
@@ -52,6 +70,9 @@ function Speak({ text }: { text: ReadingText }) {
   const transcript = useRef('');
   /** Satz, für den gerade zugehört wird; null = Ergebnis verwerfen (abgebrochen oder weitergeblättert). */
   const listeningTo = useRef<number | null>(null);
+  /** Zählt Versuche: Bis der Browser das Mikrofon freigibt, kann man schon weitergeblättert haben. */
+  const attempt = useRef(0);
+  const { wide } = useLayout();
   useStudyTime();
   useKeepAwakeWhile(phase === 'listening', 'zuhoeren');
 
@@ -66,16 +87,19 @@ function Speak({ text }: { text: ReadingText }) {
   const plain = sentence.words.map((w) => w.w).join('');
   const colors: Record<SyllableStatus, string> = { ok: c.jade, tone: c.gold, wrong: c.red, missing: c.soft };
 
-  useEffect(() => () => { stopSpeaking(); player.current?.remove(); ExpoSpeechRecognitionModule.abort(); }, []);
+  useEffect(() => () => { stopSpeaking(); player.current?.remove(); attempt.current++; discardRecording(); if (canListen) ExpoSpeechRecognitionModule.abort(); }, [canListen]);
 
   useSpeechRecognitionEvent('result', (e) => { if (listeningTo.current === null) return; transcript.current = e.results[0]?.transcript ?? ''; setHeard(transcript.current); });
   useSpeechRecognitionEvent('audioend', (e) => { if (e.uri) setRecording(e.uri); });
   useSpeechRecognitionEvent('error', (e) => {
     if (listeningTo.current === null) return;
     listeningTo.current = null;
+    discardRecording();
     if (e.error === 'no-speech' || e.error === 'speech-timeout') setError('Ich habe nichts gehört. Tippe auf das Mikrofon und sprich den Satz.');
-    else if (e.error === 'not-allowed') setError('Bitte erlaube den Zugriff aufs Mikrofon in den Einstellungen.');
-    else if (e.error === 'language-not-supported') setError('Die Spracherkennung für Chinesisch fehlt. Installiere sie in den Google-Einstellungen unter „Spracheingabe“.');
+    else if (e.error === 'not-allowed') setError(HELP.blocked);
+    else if (e.error === 'audio-capture') setError(HELP.noMic);
+    else if (e.error === 'network' || e.error === 'service-not-allowed') setError(HELP.service);
+    else if (e.error === 'language-not-supported') setError(HELP.missing);
     else if (e.error !== 'aborted') setError('Die Spracherkennung hat nicht geklappt. Versuch es noch einmal.');
     setPhase('idle');
   });
@@ -83,6 +107,8 @@ function Speak({ text }: { text: ReadingText }) {
     const at = listeningTo.current;
     listeningTo.current = null;
     if (at === null) return;
+    const mine = attempt.current;
+    void stopRecording().then((uri) => { if (uri && mine === attempt.current) setRecording(uri); });
     if (!transcript.current) { setPhase((p) => (p === 'listening' ? 'idle' : p)); return; }
     const s = scoreAttempt(text.sentences[at], transcript.current);
     setScore(s);
@@ -91,11 +117,15 @@ function Speak({ text }: { text: ReadingText }) {
   });
 
   const start = async () => {
+    if (!canListen) { setError(HELP.missing); return; }
+    const mine = ++attempt.current;
     stopSpeaking();
     stopMine();
     setError(null); setScore(null); setHeard(''); setRecording(null); transcript.current = '';
     const perm = await ExpoSpeechRecognitionModule.requestPermissionsAsync();
     if (!perm.granted) { setError('Ohne Mikrofon kann ich nicht zuhören. Bitte in den Einstellungen erlauben.'); return; }
+    await startRecording();
+    if (mine !== attempt.current) return;
     listeningTo.current = i;
     setPhase('listening');
     ExpoSpeechRecognitionModule.start({
@@ -120,6 +150,8 @@ function Speak({ text }: { text: ReadingText }) {
 
   /** Vor jedem Satzwechsel: Aufnahme verwerfen, Ton aus, Anzeige leeren. */
   const leaveSentence = () => {
+    attempt.current++;
+    discardRecording();
     if (listeningTo.current !== null) { listeningTo.current = null; ExpoSpeechRecognitionModule.abort(); }
     transcript.current = '';
     stopSpeaking();
@@ -140,12 +172,20 @@ function Speak({ text }: { text: ReadingText }) {
     if (!text.questions.length) { setAdded(actions.finishText(text.id, wordsToReview(text))); success(); }
   };
 
+  // Laptop: Leertaste startet und beendet die Aufnahme, Pfeile wechseln den Satz.
+  const speaking = phase === 'idle' || phase === 'listening' || phase === 'result';
+  useShortcuts(speaking ? {
+    Space: toggleMic, ArrowRight: next, ArrowLeft: i > 0 ? prev : undefined,
+    a: phase === 'listening' ? undefined : () => playModel(false),
+    l: phase === 'listening' ? undefined : () => playModel(true),
+  } : {});
+
   if (phase === 'missing') {
     const first = missing[0] ?? 0;
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['bottom', 'left', 'right']}>
         <Stack.Screen options={{ title: 'Fast geschafft' }} />
-        <ScrollView contentContainerStyle={{ padding: 20, gap: 14, paddingTop: 40 }}>
+        <ScrollView contentContainerStyle={[{ padding: 20, gap: 14, paddingTop: 40 }, column]}>
           <View style={{ alignSelf: 'center' }}><Icon name="microphone-outline" size={56} color={c.red} /></View>
           <T variant="title" center>{missing.length === 1 ? 'Noch ein Satz fehlt' : `Noch ${missing.length} Sätze fehlen`}</T>
           <T center color={c.soft}>
@@ -165,7 +205,7 @@ function Speak({ text }: { text: ReadingText }) {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['bottom', 'left', 'right']}>
         <Stack.Screen options={{ title: phase === 'done' ? 'Geschafft' : 'Verstehen' }} />
-        <ScrollView contentContainerStyle={{ padding: 20, gap: 14 }}>
+        <ScrollView contentContainerStyle={[{ padding: 20, gap: 14 }, column]}>
           {phase === 'done' ? (
             <DoneView char={sealChar(text)} title={text.title.de} level={text.level} added={added} />
           ) : (
@@ -202,11 +242,20 @@ function Speak({ text }: { text: ReadingText }) {
   }
 
   const fb = score ? feedback(score) : null;
+  // Satz wechseln: am Laptop links unter dem Satz, damit es auch mit Ergebnis ohne Scrollen sichtbar bleibt.
+  const steps = (
+    <Row>
+      {i > 0 && <Button title="Zurück" kind="secondary" onPress={prev} />}
+      <Button title={(filling ? missing.some((m) => m > i) : i + 1 < text.sentences.length) ? (score ? 'Nächster Satz' : 'Satz überspringen') : 'Weiter zum Quiz'}
+        kind={score ? 'primary' : 'secondary'} style={{ flex: 1 }} onPress={next} />
+    </Row>
+  );
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['bottom', 'left', 'right']}>
       <Stack.Screen options={{ title: `Nachsprechen ${i + 1}/${text.sentences.length}` }} />
       <ScrollView contentContainerStyle={{ padding: 20, gap: 18, paddingBottom: 40 }}>
         <ProgressBar value={(i + (score ? 1 : 0)) / text.sentences.length} color={c.red} height={8} />
+        <Columns gap={18} left={<>
         <Card style={{ gap: 10, paddingVertical: 24 }}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>
           {groupTokens(sentence.words).map((g, k) => (
@@ -227,7 +276,9 @@ function Speak({ text }: { text: ReadingText }) {
           <Button title="Anhören" icon="volume-high" kind="secondary" style={{ flex: 1 }} disabled={phase === 'listening'} onPress={() => playModel(false)} />
           <Button title="Langsam" icon="tortoise" kind="secondary" style={{ flex: 1 }} disabled={phase === 'listening'} onPress={() => playModel(true)} />
         </Row>
-
+        {wide && hasMouse && <T variant="small" color={c.soft} center>Leertaste: sprechen. A: anhören. L: langsam. Pfeile: Satz wechseln.</T>}
+        {wide && steps}
+        </>} right={<>
         <View style={{ alignItems: 'center', justifyContent: 'center', height: 170 }}>
           <Animated.View pointerEvents="none" style={[{ position: 'absolute', width: 132, height: 132, borderRadius: 66, backgroundColor: c.red }, ring]} />
           <PressableScale onPress={toggleMic} label={phase === 'listening' ? 'Aufnahme beenden' : 'Antippen und sprechen'} testID="mic"
@@ -238,7 +289,7 @@ function Speak({ text }: { text: ReadingText }) {
           </PressableScale>
         </View>
         <T variant="label" color={c.soft} center>
-          {phase === 'listening' ? (heard || 'Ich höre zu … Tippe zum Beenden.') : 'Antippen und den Satz sprechen'}
+          {phase === 'listening' ? (heard || 'Ich höre zu … Tippe zum Beenden.') : hasMouse ? 'Anklicken und den Satz sprechen' : 'Antippen und den Satz sprechen'}
         </T>
         {error && (
           <Card style={{ backgroundColor: c.goldBg }}>
@@ -264,16 +315,13 @@ function Speak({ text }: { text: ReadingText }) {
             </View>
             <T size={16} color={c.soft}>{fb.hint}</T>
             <Row>
-              <Button title="Mich anhören" icon="account-voice" kind="secondary" style={{ flex: 1 }} disabled={!recording} onPress={playMine} />
+              {canHearMyself() && <Button title="Mich anhören" icon="account-voice" kind="secondary" style={{ flex: 1 }} disabled={!recording} onPress={playMine} />}
               <Button title="Original" icon="volume-high" kind="secondary" style={{ flex: 1 }} onPress={() => playModel(true)} />
             </Row>
           </Card></Animated.View>
         )}
-        <Row>
-          {i > 0 && <Button title="Zurück" kind="secondary" onPress={prev} />}
-          <Button title={(filling ? missing.some((m) => m > i) : i + 1 < text.sentences.length) ? (score ? 'Nächster Satz' : 'Satz überspringen') : 'Weiter zum Quiz'}
-            kind={score ? 'primary' : 'secondary'} style={{ flex: 1 }} onPress={next} />
-        </Row>
+        </>} />
+        {!wide && steps}
       </ScrollView>
     </SafeAreaView>
   );
