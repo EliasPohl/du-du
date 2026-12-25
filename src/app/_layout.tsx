@@ -1,5 +1,5 @@
 import { useFonts } from 'expo-font';
-import { router, Stack } from 'expo-router';
+import { router, Stack, usePathname } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
@@ -9,8 +9,10 @@ import { getState, useApp } from '@/lib/store';
 import { ErrorScreen } from '@/ui/error-screen';
 import { FeedbackTab } from '@/ui/feedback-tab';
 import { IconButton } from '@/ui/kit';
+import { useLayout } from '@/ui/layout';
 import { useReminderSync } from '@/ui/reminder';
-import { font, maxContentWidth, useTheme } from '@/ui/theme';
+import { SideNav } from '@/ui/side-nav';
+import { font, maxContentWidth, maxWideWidth, useTheme } from '@/ui/theme';
 
 /** Großer Zurück-Knopf (48 dp); ohne Verlauf geht es zur Startseite. */
 function BackButton() {
@@ -20,11 +22,18 @@ function BackButton() {
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
+/** Ohne Menü, auch am Laptop: Einstieg und Einführung sollen ungestört bleiben. */
+const CALM = ['/onboarding', '/tour'];
+/** Reine Lese- und Formularseiten bleiben auch am Laptop eine schmale Spalte. */
+const NARROW = [...CALM, '/review', '/verlauf', '/feedback'];
+
 /** Fängt Fehler aller Bildschirme ab: freundliche Seite mit „Nochmal versuchen“ statt Absturz (Issue #97). */
 export const ErrorBoundary = ErrorScreen;
 
 export default function RootLayout() {
   const { c, dark } = useTheme();
+  const { wide } = useLayout();
+  const path = usePathname();
   const [loaded] = useFonts({
     'Figtree-400': require('../../assets/fonts/Figtree-400.ttf'),
     'Figtree-600': require('../../assets/fonts/Figtree-600.ttf'),
@@ -51,9 +60,11 @@ export default function RootLayout() {
   if (!loaded) return null;
 
   return (
-    // Auf breiten Bildschirmen eine mittige Spalte (maxContentWidth), Kopfzeile und Tab-Leiste eingeschlossen.
-    <View style={{ flex: 1, backgroundColor: c.paper, alignItems: 'center' }}>
-      <View style={{ flex: 1, width: '100%', maxWidth: maxContentWidth }}>
+    // Tablet: eine mittige Spalte (maxContentWidth) samt Kopfzeile und Tab-Leiste. Laptop: Menü links, Platz für zwei Spalten.
+    <View style={{ flex: 1, backgroundColor: c.paper, flexDirection: 'row' }}>
+      {wide && !CALM.includes(path) && <SideNav />}
+      <View key="main" style={{ flex: 1, minWidth: 0, alignItems: 'center' }}>
+      <View style={{ flex: 1, width: '100%', maxWidth: wide && !NARROW.includes(path) ? maxWideWidth : maxContentWidth }}>
         <StatusBar style={dark ? 'light' : 'dark'} />
         <Stack screenOptions={{
           headerStyle: { backgroundColor: c.paper }, headerTintColor: c.ink, headerShadowVisible: false,
@@ -72,6 +83,7 @@ export default function RootLayout() {
           <Stack.Screen name="verlauf" options={{ title: 'Verlauf' }} />
         </Stack>
         <FeedbackTab />
+      </View>
       </View>
     </View>
   );

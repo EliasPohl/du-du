@@ -8,7 +8,8 @@ import { searchWords } from '@/lib/search';
 import { speakWord } from '@/lib/speech';
 import { dueCount, wordStatus } from '@/lib/srs';
 import { actions, useApp } from '@/lib/store';
-import { Button, Chip, EmptyState, headerGap, Icon, IconButton, PressableScale, Row, Segmented, T, ToTop, type IconName } from '@/ui/kit';
+import { Button, Chip, EmptyState, Icon, IconButton, PressableScale, Row, Segmented, T, ToTop, useHeaderGap, type IconName } from '@/ui/kit';
+import { useLayout } from '@/ui/layout';
 import { font, useTheme, zh } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
 import { TallyBar, TallyLegend, tallyText, type StatusFilter } from '@/ui/progress';
@@ -22,10 +23,11 @@ const STATUS_OF = { new: 'open', learning: 'learning', known: 'known' } as const
 /** Kachel eines Themas: Symbol, Name, Wortzahl und Lernstand als schmaler Balken (wie die Einheiten-Kacheln bei HelloChinese). */
 function ThemeTile({ icon, label, t, onPress }: { icon: IconName; label: string; t: Tally; onPress: () => void }) {
   const { c } = useTheme();
+  const { wide } = useLayout();
   const done = t.known + t.learning;
   return (
     <PressableScale onPress={onPress} label={`${label}, ${t.total} Wörter, ${tallyText(t)}`}
-      style={{ width: '47%', flexGrow: 1, minHeight: 104, borderRadius: 18, padding: 14, gap: 10, backgroundColor: c.card, justifyContent: 'space-between' }}>
+      style={{ width: wide ? '23%' : '47%', flexGrow: 1, minHeight: 104, borderRadius: 18, padding: 14, gap: 10, backgroundColor: c.card, justifyContent: 'space-between' }}>
       <Row gap={10} style={{ alignItems: 'flex-start' }}>
         <View style={{ width: 36, height: 36, borderRadius: 12, backgroundColor: c.redBg, alignItems: 'center', justifyContent: 'center' }}>
           <Icon name={icon} size={20} color={c.red} />
@@ -42,6 +44,8 @@ function ThemeTile({ icon, label, t, onPress }: { icon: IconName; label: string;
 
 export default function Words() {
   const { c, hz } = useTheme();
+  const { wide } = useLayout();
+  const headerGap = useHeaderGap();
   const myLevel = useApp((s) => s.settings.level) ?? 1;
   const cards = useApp((s) => s.cards);
   const starred = useApp((s) => s.starred);
@@ -115,14 +119,16 @@ export default function Words() {
         <T variant="display">Wörter</T>
         {due > 0 && <Button title={`${due} wiederholen`} icon="cards-outline" onPress={() => router.push('/review')} style={{ minHeight: 52 }} />}
       </Row>
-      <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: c.card, borderRadius: 16, paddingLeft: 14 }}>
+      {/* Am Laptop stehen Suche und Stufe nebeneinander. */}
+      <View style={wide ? { flexDirection: 'row', alignItems: 'flex-end', gap: 24 } : { gap: 12 }}>
+      <View style={[{ flexDirection: 'row', alignItems: 'center', backgroundColor: c.card, borderRadius: 16, paddingLeft: 14 }, wide && { flex: 1 }]}>
         <Icon name="magnify" color={c.soft} />
         <TextInput value={query} onChangeText={setQuery} placeholder="Suchen: 猫, mao, Katze" accessibilityLabel="Wörter suchen"
           placeholderTextColor={c.soft} returnKeyType="search"
           style={{ flex: 1, paddingHorizontal: 10, minHeight: 52, fontSize: 18, color: c.ink, fontFamily: font[400] }} />
         {!!query && <IconButton icon="close-circle" label="Suche löschen" color={c.soft} onPress={() => setQuery('')} />}
       </View>
-      <View style={{ gap: 6 }}>
+      <View style={[{ gap: 6 }, wide && { flex: 1 }]}>
         <Row style={{ justifyContent: 'space-between' }}>
           <T variant="small" color={c.soft}>HSK-Stufe</T>
           <Chip icon={level === 'mine' ? 'star' : 'star-outline'} label={`Meine (${Object.keys(cards).length})`} active={level === 'mine'}
@@ -130,6 +136,7 @@ export default function Words() {
         </Row>
         <Segmented options={LEVELS.map((l) => ({ value: l as number | 'mine', label: String(l), a11y: `HSK ${l}` }))} value={level}
           onChange={chooseLevel} />
+      </View>
       </View>
     </View>
   );

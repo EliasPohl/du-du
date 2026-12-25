@@ -1,11 +1,11 @@
 ---
-stand: 2026-12-23
+stand: 2026-12-25
 sicherheit: belegt
 ---
 
 # Stand
 
-**Stand 23.12.2026, 11:15 Uhr** (Belegt, geprüft mit `npm run check` und `npm run e2e`)
+**Stand 25.12.2026** (Belegt, geprüft mit `npm run check` und `npm run e2e`)
 
 ## Fertig
 - Alle Bildschirme: Einstieg mit HSK-Stufe, Lesen (Pinyin in drei Stufen, Vorlesen langsam und normal, Wortkarte),
@@ -18,6 +18,7 @@ sicherheit: belegt
 - Größe: APK 96,7 MB (23.12. vormittags), danach nur noch 64-Bit und gepacktes JS-Bundle, gemessen 84,4 MB (ADR 0001). Jede APK läuft vor dem Release im Emulator (`tools/apk-starttest.py`). Messen: Workflow „APK-Größe messen“. Seit #51 nur noch normale Aufnahmen (langsam = Abspieltempo), jeder neue Text kostet etwa 0,15 MB Audio für beide Stimmen.
 - Strichfolge für alle 1.812 Zeichen der App im Wort-Fenster (Lektion und Wortliste), offline. (ADR 0006)
 - Web-Vorschau für iPhone-Tester auf GitHub Pages (https://eliaspohl.github.io/du-du/, Workflow „Web-Vorschau“) mit Feedback-Bildschirm (Text, Diktat, Teilen oder GitHub-Issue), auch unter „Ich“.
+- Laptop-Ansicht der Web-Version (ab 1000 px Fensterbreite): Menü links, zwei Spalten, Wort neben dem Text, Tastenkürzel, eigene Aufnahme in Chrome (ADR 0009, `e2e/laptop.spec.ts`). Lernstand je Browser, kein Abgleich mit dem Handy.
 - Download-Seite für den QR-Code: https://eliaspohl.github.io/du-du/app/ führt immer zur neuesten APK (`tools/download-page.mjs`).
 - Wortlisten in „Wörter“ und „Schreiben“ alphabetisch nach Pinyin (Feedback #95, `src/lib/order.ts`); lange Listen laden beim Scrollen nach, Pfeil und Tab-Antippen bringen nach oben (#101).
 - Wortliste: Übersicht mit „Dein Stand“ (sicher, am Lernen, offen, antippbar als Filter) und Themen-Kacheln mit Fortschritt. Unter „Ich“ (früher „Stand“) Wortschatz je HSK-Stufe und Verlauf der letzten Tage.
@@ -47,4 +48,6 @@ sicherheit: belegt
 5. Vorschläge aus der [Best-Practice-Recherche](recherchen/2026-12-18-best-practices.md): Hinweis „Neue Version bereit“, Zurückrollen von Updates dokumentieren, eingebettete Schriften.
 
 ## Offen
+- Laptop: Nachsprechen und „Mich anhören“ mit echter Stimme in Chrome auf Papas Laptop prüfen (bisher nur mit nachgestellter Erkennung und künstlichem Mikrofon getestet).
+- Lernstand zwischen Handy und Laptop übertragen: noch nicht entschieden.
 - Papa: etwa HSK 3 bis 4, Samsung Galaxy mit Stift (vermutlich S25 Ultra). Schreiben mit S Pen auf dem echten Gerät prüfen.

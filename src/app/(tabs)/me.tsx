@@ -3,7 +3,7 @@ import * as Updates from 'expo-updates';
 import { VOICES } from '@/lib/audio-index';
 import { speakSentence } from '@/lib/speech';
 import { useMemo, useState } from 'react';
-import { Switch, View } from 'react-native';
+import { Platform, Switch, View } from 'react-native';
 import { LEVELS, levelsWithTexts, WORDS } from '@/lib/data';
 import { recentDays, tally } from '@/lib/progress';
 import { REMINDER_HOURS, reminderLabel } from '@/lib/reminder';
@@ -11,12 +11,13 @@ import { currentStreak, dayKey } from '@/lib/days';
 import { wordStatus } from '@/lib/srs';
 import { actions, useApp, type Appearance, type PinyinMode } from '@/lib/store';
 import { HistoryDays } from '@/ui/history';
-import { Card, Icon, ListItem, Row, Screen, Section, Segmented, T, type IconName } from '@/ui/kit';
+import { Card, Columns, Icon, ListItem, Row, Screen, Section, Segmented, T, type IconName } from '@/ui/kit';
 import { TallyBar, TallyLegend, tallyText } from '@/ui/progress';
 import { askReminderPermission, confirmReminder, openNotificationSettings, reminderSupported } from '@/ui/reminder';
 import { useTheme } from '@/ui/theme';
 import { useNow } from '@/ui/use-now';
 
+const WEB = Platform.OS === 'web';
 const PINYIN: { value: PinyinMode; label: string }[] = [{ value: 'all', label: 'Immer' }, { value: 'new', label: 'Neue' }, { value: 'off', label: 'Aus' }];
 const SIZES = [{ value: 1, label: 'Normal' }, { value: 1.2, label: 'Groß' }, { value: 1.4, label: 'Sehr groß' }];
 const SPEEDS = [{ value: 0.5, label: 'Sehr' }, { value: 0.7, label: 'Mittel' }, { value: 0.85, label: 'Etwas' }];
@@ -157,8 +158,7 @@ export default function Me() {
         <Stat value={known} label="Wörter sicher" one="Wort sicher" empty="Sichere Wörter folgen bald" icon="check-decagram" color={c.jade} />
       </Card>
 
-      <Vocabulary />
-
+      <Columns left={<Vocabulary />} right={<>
       <Section title="Lernen">
         <Setting title="Meine HSK-Stufe" hint={levelHint}>
           <Segmented options={LEVELS.map((l) => ({ value: l, label: String(l), a11y: `HSK ${l}` }))} value={s.level ?? 1}
@@ -187,7 +187,7 @@ export default function Me() {
       </Section>
 
       <Section title="Aussehen">
-        <Setting title="Hell oder dunkel" hint="„Automatisch“ folgt der Einstellung deines Handys.">
+        <Setting title="Hell oder dunkel" hint="„Automatisch“ folgt der Einstellung deines Geräts.">
           <Segmented options={LOOKS} value={s.appearance} onChange={(v) => actions.updateSettings({ appearance: v })} />
         </Setting>
         <Setting title="Schriftgröße">
@@ -205,8 +205,10 @@ export default function Me() {
       <Section title="Über Dúdu">
         <ListItem icon="information-outline" title={`Version ${Updates.runtimeVersion ?? 'dev'}`}
           subtitle={Updates.updateId ? `Update ${Updates.updateId.slice(0, 8)}` : 'Kostenlos und Open Source'} />
-        <ListItem icon="shield-check-outline" iconBg={c.jadeBg} iconColor={c.jade} title="Deine Daten bleiben auf diesem Handy" subtitle="Kein Konto, kein Tracking" />
+        <ListItem icon="shield-check-outline" iconBg={c.jadeBg} iconColor={c.jade} title={WEB ? 'Dein Lernstand bleibt in diesem Browser' : 'Deine Daten bleiben auf diesem Handy'}
+          subtitle={WEB ? 'Kein Konto, kein Tracking. Beim Nachsprechen hört die Spracherkennung deines Browsers zu.' : 'Kein Konto, kein Tracking'} />
       </Section>
+      </>} />
       <T variant="small" color={c.soft}>Vokabeln: complete-hsk-vocabulary (MIT), Deutsch: HanDeDict (CC BY-SA 2.0), Englisch: CC-CEDICT. Schriften: Figtree und Noto Serif SC (beide OFL).</T>
     </Screen>
   );

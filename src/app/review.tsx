@@ -7,6 +7,7 @@ import { dueCards, type WordCard } from '@/lib/srs';
 import { actions, getState } from '@/lib/store';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 import { Button, Card, EmptyState, Hz, IconButton, ProgressBar, Row, Screen, T } from '@/ui/kit';
+import { hasMouse, useShortcuts } from '@/ui/layout';
 import { useStudyTime } from '@/ui/study-time';
 import { useTheme } from '@/ui/theme';
 
@@ -26,6 +27,13 @@ export default function Review() {
   const [rest, setRest] = useState<WordCard[]>([]);
   const knewCount = Object.values(rated).filter(Boolean).length;
   const ratedCount = Object.keys(rated).length;
+  const open = i < queue.length && rated[i] === undefined;
+  // Laptop: Leertaste deckt auf, dann 1 oder 2 wie bei Anki.
+  useShortcuts({
+    Space: open && !shown ? () => reveal() : undefined,
+    1: open && shown ? () => answer(false) : undefined,
+    2: open && shown ? () => answer(true) : undefined,
+  });
 
   if (i >= queue.length) {
     // Eine Runde hat höchstens 20 Karten. Warten noch mehr, steht hier nicht „Alles wiederholt“.
@@ -61,11 +69,12 @@ export default function Review() {
     }
     setShown(rated[n] !== undefined); setI(n);
   };
-  const answer = (knew: boolean) => {
+  function reveal() { setShown(true); speakWord(card.hanzi); }
+  function answer(knew: boolean) {
     actions.reviewWord(card.hanzi, knew);
     setRated({ ...rated, [i]: knew });
     goTo(i + 1);
-  };
+  }
 
   return (
     <Screen edges={['bottom', 'left', 'right']}>
@@ -76,7 +85,7 @@ export default function Review() {
       </Row>
       <ProgressBar value={ratedCount / queue.length} color={c.jade} height={8} />
       <Animated.View key={i} entering={FadeInDown.duration(250)}>
-      <Card label="Karte aufdecken" style={{ alignItems: 'center', paddingVertical: 40, gap: 12, minHeight: 280, justifyContent: 'center' }} onPress={() => { setShown(true); speakWord(card.hanzi); }}>
+      <Card label="Karte aufdecken" style={{ alignItems: 'center', paddingVertical: 40, gap: 12, minHeight: 280, justifyContent: 'center' }} onPress={reveal}>
         <Hz size={hz(72)} bold center>{card.hanzi}</Hz>
         {shown ? (
           <View style={{ alignItems: 'center', gap: 6 }}>
@@ -107,8 +116,9 @@ export default function Review() {
           <Button title="Gewusst" icon="check" style={{ flex: 1 }} onPress={() => answer(true)} />
         </Row>
       ) : (
-        <Button title="Aufdecken" icon="eye-outline" kind="secondary" onPress={() => { setShown(true); speakWord(card.hanzi); }} />
+        <Button title="Aufdecken" icon="eye-outline" kind="secondary" onPress={reveal} />
       )}
+      {hasMouse && done === undefined && <T variant="small" color={c.soft} center>{shown ? 'Tasten: 1 für „Nochmal“, 2 für „Gewusst“' : 'Leertaste zum Aufdecken'}</T>}
     </Screen>
   );
 }

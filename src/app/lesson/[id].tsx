@@ -8,13 +8,14 @@ import { speakSentence, speakWord, stopSpeaking } from '@/lib/speech';
 import { actions, useApp, type PinyinMode } from '@/lib/store';
 import { wordStatus } from '@/lib/srs';
 import { groupTokens } from '@/lib/textbank';
-import { isWord, type Sentence, type TextToken } from '@/lib/types';
+import { isWord, type ReadingText, type Sentence, type TextToken } from '@/lib/types';
 import { Button, EmptyState, Hz, Icon, IconButton, Row, T, ToggleBar } from '@/ui/kit';
+import { hasMouse, useLayout, useShortcuts } from '@/ui/layout';
 import { font, radius, useTheme, zh } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
 import { useKeepAwakeWhile } from '@/ui/keep-awake';
 import { useStudyTime } from '@/ui/study-time';
-import { WordSheet } from '@/ui/word-sheet';
+import { WordDetails, WordSheet } from '@/ui/word-sheet';
 
 const sentenceText = (s: Sentence) => s.words.map((w) => w.w).join('');
 const PINYIN_LABEL: Record<PinyinMode, string> = { all: 'Pinyin', new: 'Pinyin: neu', off: 'Ohne Pinyin' };
@@ -45,9 +46,33 @@ function WordFace({ word, pinyin, spoken, isNew, size, line }: { word: string; p
   );
 }
 
-export default function Lesson() {
+export default function LessonScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const text = textById(id);
+  if (!text) return <EmptyState icon="book-off-outline" title="Geschichte nicht gefunden" text="Wähle auf der Startseite eine andere." action={{ title: 'Zur Startseite', onPress: () => router.replace('/') }} />;
+  return <Lesson key={text.id} text={text} />;
+}
+
+/** Laptop: Platz neben dem Text für das angeklickte Wort. So bleibt die Geschichte beim Nachschlagen sichtbar. */
+function WordPanel({ token, textId, onClose }: { token: TextToken | null; textId: string; onClose: () => void }) {
+  const { c } = useTheme();
+  return (
+    <View testID="word-panel" style={{ width: 360, marginRight: 16, marginTop: 4, marginBottom: 24, borderRadius: radius.l, backgroundColor: c.paper, overflow: 'hidden',
+      shadowColor: c.shadow, shadowOpacity: 0.1, shadowRadius: 16, shadowOffset: { width: 0, height: 2 } }}>
+      {token ? <WordDetails key={token.w} token={token} textId={textId} onClose={onClose} /> : (
+        <View style={{ flex: 1, justifyContent: 'center', padding: 28, gap: 12 }}>
+          <Hz size={56} bold color={c.red}>字</Hz>
+          <T variant="heading">Klick auf ein Wort</T>
+          <T color={c.soft}>Hier stehen dann Aussprache, Bedeutung und wie man es schreibt.</T>
+          {hasMouse && <T variant="small" color={c.soft} style={{ marginTop: 12 }}>Leertaste: vorlesen und anhalten{'\n'}Pfeil nach rechts oder links: Satz vor und zurück</T>}
+        </View>
+      )}
+    </View>
+  );
+}
+
+function Lesson({ text }: { text: ReadingText }) {
+  const { panel } = useLayout();
   const { c, hz } = useTheme();
   const settings = useApp((s) => s.settings);
   const cards = useApp((s) => s.cards);
@@ -74,8 +99,6 @@ export default function Lesson() {
     if (gap.current) clearTimeout(gap.current);
     stopSpeaking();
   }, []);
-
-  if (!text) return <EmptyState icon="book-off-outline" title="Geschichte nicht gefunden" text="Wähle auf der Startseite eine andere." action={{ title: 'Zur Startseite', onPress: () => router.replace('/') }} />;
 
   // Alles anhalten: auch die kurze Pause zwischen zwei Sätzen, sonst startete danach der nächste Satz
   // ohne Stopp-Knopf (früherer Fehler).
@@ -125,6 +148,16 @@ export default function Lesson() {
     else playSentence(audio);
   };
 
+  // Laptop: Leertaste liest vor, Pfeile springen satzweise.
+  const jump = (by: number) => {
+    const to = Math.min(text.sentences.length - 1, Math.max(0, current === null ? 0 : current + by));
+    const all = audio === 'all';
+    stopAll();
+    scroll.current?.scrollTo({ y: Math.max(0, cardY.current + (rowY.current[to] ?? 0) - 16), animated: true });
+    if (all) { playRef.current = true; setAudio('all'); playFrom(to); } else playSentence(to);
+  };
+  useShortcuts({ Space: togglePlay, ArrowRight: () => jump(1), ArrowLeft: () => jump(-1) });
+
   const toggleOpen = (i: number) => {
     const next = new Set(open);
     if (next.has(i)) next.delete(i); else next.add(i);
@@ -142,6 +175,8 @@ export default function Lesson() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['bottom', 'left', 'right']}>
       <Stack.Screen options={{ title: text.title.de }} />
+      <View style={{ flex: 1, flexDirection: 'row' }}>
+      <View style={{ flex: 1, minWidth: 0 }}>
       <Row gap={8} style={{ paddingHorizontal: 16, paddingTop: 4, paddingBottom: 8 }}>
         <View style={{ flex: 1 }}>
           <ToggleBar items={[
@@ -183,7 +218,8 @@ export default function Lesson() {
                         {g.map((t, k) => isWord(t) ? (
                           <Pressable key={k} accessibilityRole="button" accessibilityLabel={`${t.w}, ${t.p}`} testID="inline-word"
                             onPress={() => { if (audio !== null) stopAll(); setSheet(t); speakWord(t.w); }}
-                            style={({ pressed }) => ({ alignItems: 'center', paddingHorizontal: 2, minHeight: 48, justifyContent: 'flex-end', borderRadius: 10, backgroundColor: pressed ? c.redBg : 'transparent' })}>
+                            style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => ({ alignItems: 'center', paddingHorizontal: 2, minHeight: 48, justifyContent: 'flex-end', borderRadius: 10,
+                              backgroundColor: pressed || hovered || (panel && sheet === t) ? c.redBg : 'transparent' })}>
                             <WordFace word={t.w} pinyin={showPinyin(t) ? t.p.replace(/ /g, '') : ' '} spoken={spoken?.s === i && spoken.w === t.idx}
                               isNew={isNew(t)} size={hz(30)} line={hz(42)} />
                           </Pressable>
@@ -219,7 +255,10 @@ export default function Lesson() {
           icon={audio === 'all' ? 'pause' : audio !== null ? 'stop' : 'play'} kind="secondary" iconOnly onPress={togglePlay} />
         <Button title="Nachsprechen" icon="microphone" style={{ flex: 1 }} onPress={() => { stopAll(); router.push(`/speak/${text.id}`); }} />
       </View>
-      <WordSheet token={sheet} textId={text.id} onClose={() => setSheet(null)} />
+      </View>
+      {panel && <WordPanel token={sheet} textId={text.id} onClose={() => setSheet(null)} />}
+      </View>
+      {!panel && <WordSheet token={sheet} textId={text.id} onClose={() => setSheet(null)} />}
     </SafeAreaView>
   );
 }

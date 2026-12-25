@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-18
+stand: 2026-12-25
 sicherheit: gemischt
 ---
 
@@ -21,6 +21,7 @@ Gilt für jede sichtbare Änderung. Quellen: [Material Design 3](https://m3.mate
 | Hanzi im Lesetext | ≥ 28 sp, mit Schriftgröße-Einstellung skalierbar | `hz()` |
 | Kontrast Text/Hintergrund | ≥ 4,5 : 1 (große Schrift 3 : 1) | `src/ui/__tests__/contrast.test.ts` |
 | Keine Emoji als Bedienelement | Icons aus `@expo/vector-icons` (MaterialCommunityIcons) | Review |
+| Laptop (Browser ab 1000 px) | Menü links, zwei Spalten, Hauptaktion bei 1366 × 650 ohne Scrollen, Leertaste = Hauptaktion (ADR 0009) | `e2e/laptop.spec.ts` |
 | Jede Unterseite | Kopfzeile mit Zurück-Knopf (≥ 48 dp) und Titel | `e2e/ux.spec.ts` |
 | Leerzustand | Erklärung in einem Satz und eine nächste Aktion | Review |
 | Schriftzeichen | immer Noto Serif SC (`Hz` oder `zh[500/700]`), nie die Systemschrift | `tools/check-font.mjs` prüft, dass jedes Zeichen in der Schrift ist |

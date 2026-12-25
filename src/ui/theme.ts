@@ -51,3 +51,5 @@ export const space = (n: number) => n * 4;
 export const touch = { min: 48, main: 56 };
 /** Breiteste Inhaltsspalte in dp. Darüber (Tablet, quer, Browser) bleibt die Spalte mittig, wie bei Lese-Apps üblich. */
 export const maxContentWidth = 720;
+/** Laptop-Ansicht (src/ui/layout.ts): Platz für zwei Spalten neben dem Menü. */
+export const maxWideWidth = 1080;

@@ -3,6 +3,7 @@
 import { router, usePathname } from 'expo-router';
 import { Platform, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useLayout } from './layout';
 import { Icon, PressableScale } from './kit';
 import { touch, useTheme } from './theme';
 
@@ -13,7 +14,8 @@ export function FeedbackTab() {
   const { c } = useTheme();
   const path = usePathname();
   const insets = useSafeAreaInsets();
-  if (Platform.OS !== 'web' || HIDDEN.some((h) => path.startsWith(h))) return null;
+  const { wide } = useLayout(); // am Laptop steht Feedback im Menü links
+  if (Platform.OS !== 'web' || wide || HIDDEN.some((h) => path.startsWith(h))) return null;
   return (
     <View pointerEvents="box-none" style={{ position: 'absolute', right: 8, top: insets.top + 4 }}>
       <PressableScale label="Feedback geben" testID="feedback-tab"

@@ -1,11 +1,17 @@
 ---
-stand: 2026-12-23
+stand: 2026-12-25
 sicherheit: belegt
 ---
 
 # Lessons Learned
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
+
+### Web am Laptop: Leertaste, Aufnahme und Browser (25.12.2026)
+- **Unklar:** warum am Rechner Schalter nicht auf die Leertaste hörten und „Mich anhören“ immer grau war.
+- **Jetzt bekannt:** react-native-web lässt die Leertaste nur bei Rolle „button“ wirken (`PressResponder.js`), nicht bei checkbox, radio und tab. Die Web-Variante von expo-speech-recognition liefert nie eine Aufnahme (`uri: null`). Nach einem Mausklick behält der Knopf den Fokus und würde die Leertaste mitbekommen. (Belegt, `e2e/laptop.spec.ts`)
+- **Worauf achten:** Tastenkürzel nur über `useShortcuts`. Bilder auch bei 1366 × 650 ansehen, so viel bleibt auf einem kleinen Laptop neben der Browserleiste.
+- Verweis: [ADR 0009](../docs/adr/0009-laptop-ansicht.md)
 
 ### Zeit im Bildschirm veraltet, wenn die App offen bleibt (23.12.2026)
 - **Unklar:** warum Startseite und Erinnerung am nächsten Morgen noch den Vortag kannten.

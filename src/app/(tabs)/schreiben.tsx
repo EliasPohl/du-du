@@ -9,6 +9,7 @@ import { LEVELS, meaningOf, myWords, THEMES, themeById, WORDS, WORDS_ABC } from 
 import { searchWords } from '@/lib/search';
 import { useApp } from '@/lib/store';
 import { Button, EmptyState, Icon, IconButton, ListItem, PressableScale, Row, Segmented, T, ToTop } from '@/ui/kit';
+import { WRITE_WITH } from '@/ui/layout';
 import { font, radius, useTheme, zh } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
 import { ThemeSheet } from '@/ui/theme-sheet';
@@ -81,7 +82,7 @@ export default function Schreiben() {
     <View style={{ padding: 20, paddingBottom: 48, gap: 24 }}>
       <View style={{ gap: 4 }}>
         <T variant="display">Schreiben</T>
-        <T color={c.soft}>Strich für Strich, mit Stift oder Finger.</T>
+        <T color={c.soft}>Strich für Strich, {WRITE_WITH}.</T>
       </View>
 
       <View style={{ backgroundColor: c.card, borderRadius: radius.l, padding: 20, gap: 10 }}>

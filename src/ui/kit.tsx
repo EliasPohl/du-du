@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useLayout } from './layout';
 import { font, radius, touch, type, useTheme, zh, type TypeName, type Weight } from './theme';
 
 // Bausteine der Oberfläche. Regeln dazu: wissen/gestaltung.md
@@ -12,8 +13,22 @@ import { font, radius, touch, type, useTheme, zh, type TypeName, type Weight } f
 // app-guidelines-ux-ui.md: „nicht bei jeder Aktion“).
 export const success = () => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
 
-/** Platz rechts oben für den Feedback-Knopf der Web-Vorschau (feedback-tab.tsx); in der App gibt es ihn nicht. */
-export const headerGap = Platform.OS === 'web' ? 44 : 0;
+/** Platz rechts oben für den Feedback-Knopf der Web-Version (feedback-tab.tsx). In der App gibt es ihn nicht, am Laptop steht er im Menü. */
+export function useHeaderGap() {
+  const { wide } = useLayout();
+  return Platform.OS === 'web' && !wide ? 44 : 0;
+}
+
+/** Zwei Spalten am Laptop, sonst alles untereinander. `ratio`: Breite links im Verhältnis zu rechts. */
+export function Columns({ left, right, ratio = 1, gap = 24 }: { left: ReactNode; right: ReactNode; ratio?: number; gap?: number }) {
+  const { wide } = useLayout();
+  return (
+    <View style={wide ? { flexDirection: 'row', gap: 32, alignItems: 'flex-start' } : { gap }}>
+      <View style={[{ gap }, wide && { flex: ratio, minWidth: 0 }]}>{left}</View>
+      <View style={[{ gap }, wide && { flex: 1, minWidth: 0 }]}>{right}</View>
+    </View>
+  );
+}
 
 export type IconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
 export function Icon({ name, size = 24, color }: { name: IconName; size?: number; color?: string }) {
@@ -26,11 +41,13 @@ export function Icon({ name, size = 24, color }: { name: IconName; size?: number
  * Kein Schrumpfen, keine Vibration: ruhig, aber sofort sichtbar. `quiet` lässt auch die Tönung weg, für Auswahlfelder,
  * deren Markierung selbst schon die Rückmeldung ist (Segmented, ToggleBar).
  */
-export function PressableScale({ children, onPress, onLongPress, style, disabled, label, role = 'button', testID, checked, quiet }: {
+export function PressableScale({ children, onPress, onLongPress, style, disabled, label, role = 'button', testID, checked, selected, quiet }: {
   children: ReactNode; onPress?: () => void; onLongPress?: () => void; style?: StyleProp<ViewStyle>;
   disabled?: boolean; label?: string; role?: 'button' | 'link' | 'tab' | 'radio' | 'checkbox'; testID?: string;
   /** Für Auswahlfelder: Screenreader sagen „ausgewählt“. */
   checked?: boolean;
+  /** Für Menüpunkte (role „tab“). */
+  selected?: boolean;
   quiet?: boolean;
 }) {
   const { c } = useTheme();
@@ -40,10 +57,13 @@ export function PressableScale({ children, onPress, onLongPress, style, disabled
   return (
     <Pressable
       accessibilityRole={role} accessibilityLabel={label} testID={testID}
-      aria-checked={checked} aria-disabled={disabled}
+      aria-checked={checked} aria-selected={selected} aria-disabled={disabled}
       disabled={disabled}
       onPressIn={quiet ? undefined : () => { p.set(withTiming(1, { duration: 60 })); }}
       onPressOut={quiet ? undefined : () => { p.set(withTiming(0, { duration: 160 })); }}
+      // Maus über dem Element: halbe Tönung, damit man sieht, was sich anklicken lässt (nur Web, Touch löst das nicht aus).
+      onHoverIn={quiet ? undefined : () => { p.set(withTiming(0.6, { duration: 100 })); }}
+      onHoverOut={quiet ? undefined : () => { p.set(withTiming(0, { duration: 160 })); }}
       onPress={onPress} onLongPress={onLongPress}
       style={style}>
       {children}
@@ -169,8 +189,9 @@ export function ToggleBar({ items }: { items: { label: string; on: boolean; onPr
   const { c } = useTheme();
   return (
     <View style={{ flexDirection: 'row', borderRadius: radius.s + 4, backgroundColor: c.card, padding: 4, gap: 4 }}>
-      {items.map((it) => (
-        <PressableScale key={it.label} role="checkbox" quiet checked={it.on} label={it.label} onPress={it.onPress}
+      {/* Schlüssel ist der Platz, nicht die Beschriftung: „Pinyin“ wechselt den Namen und verlöre sonst den Fokus. */}
+      {items.map((it, i) => (
+        <PressableScale key={i} role="checkbox" quiet checked={it.on} label={it.label} onPress={it.onPress}
           style={{ flex: 1, minHeight: touch.min, borderRadius: radius.s, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4,
             backgroundColor: it.on ? c.raised : 'transparent', shadowColor: c.shadow, shadowOpacity: it.on ? 0.1 : 0, shadowRadius: 6,
             shadowOffset: { width: 0, height: 2 }, elevation: it.on ? 2 : 0 }}>

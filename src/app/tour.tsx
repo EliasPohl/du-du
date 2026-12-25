@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { speakSentence } from '@/lib/speech';
 import { actions } from '@/lib/store';
 import { Button, Hz, Icon, PressableScale, Row, Seal, T } from '@/ui/kit';
+import { WRITE_WITH } from '@/ui/layout';
 import { StrokeOrder } from '@/ui/stroke-order';
 import { maxContentWidth, useTheme } from '@/ui/theme';
 
@@ -117,7 +118,7 @@ const PAGES: { title: string; text: string; picture: () => ReactNode }[] = [
   { title: 'Nachsprechen', picture: SpeakPicture,
     text: 'Tippe auf das Mikrofon und sprich den Satz nach. Die App zeigt dir unter jedem Zeichen in Prozent, wie gut es klang. Du kannst dich auch selbst anhören.' },
   { title: 'Schreiben', picture: WritePicture,
-    text: 'Schreib die Zeichen selbst, mit Stift oder Finger. Die App prüft jeden Strich und hilft dir, wenn er nicht passt. Du findest die Übung unten im Tab „Schreiben“ und im Wort-Fenster.' },
+    text: `Schreib die Zeichen selbst, ${WRITE_WITH}. Die App prüft jeden Strich und hilft dir, wenn er nicht passt. Du findest die Übung im Tab „Schreiben“ und im Wort-Fenster.` },
   { title: 'Dranbleiben', picture: KeepPicture,
     text: 'Für jeden Text, den du liest und nachsprichst, bekommst du ein Siegel. Gemerkte Wörter fragt die App zur richtigen Zeit wieder ab. Zehn Minuten am Tag reichen.' },
 ];

@@ -1,6 +1,8 @@
 import { TopTabs, type MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
 import { Animated, Platform, Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useLayout } from '@/ui/layout';
+import { TABS } from '@/ui/side-nav';
 import { font, useTheme, zh } from '@/ui/theme';
 
 // Vier Tabs, zwischen denen man auch wischen kann (Elias-Wunsch, wie bei WhatsApp oder Google Fotos).
@@ -8,7 +10,7 @@ import { font, useTheme, zh } from '@/ui/theme';
 // Im Browser nur auf Touch-Geräten (Handy, Tablet); Safaris Zurück-Wischen vom Rand bleibt davon unberührt.
 const touchWeb = Platform.OS === 'web' && typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
 // Tab-Symbole sind Schriftzeichen: 读 lesen, 字 Wörter, 写 schreiben, 我 ich (Fortschritt und Einstellungen).
-const CHAR: Record<string, string> = { index: '读', words: '字', schreiben: '写', me: '我' };
+const CHAR: Record<string, string> = Object.fromEntries(TABS.map((t) => [t.path.slice(1) || 'index', t.char]));
 
 /**
  * Untere Leiste im Stil von Material 3: weiche Markierung hinter dem Zeichen.
@@ -49,10 +51,12 @@ function TabBar({ state, descriptors, emitter, navigateToTab, position }: Materi
 
 export default function TabsLayout() {
   const { c } = useTheme();
+  const { wide } = useLayout();
   return (
     <TopTabs
       tabBarPosition="bottom"
-      tabBar={(props) => <TabBar {...props} />}
+      // Am Laptop steht das Menü links (side-nav.tsx).
+      tabBar={(props) => (wide ? null : <TabBar {...props} />)}
       screenOptions={{ swipeEnabled: Platform.OS !== 'web' || touchWeb, lazy: true, lazyPreloadDistance: 1, sceneStyle: { backgroundColor: c.paper } }}>
       <TopTabs.Screen name="index" options={{ title: 'Lesen' }} />
       <TopTabs.Screen name="words" options={{ title: 'Wörter' }} />

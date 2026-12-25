@@ -405,15 +405,16 @@ test('Stimme lässt sich wechseln und spielt eine Probe', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('Breiter Bildschirm: Inhalt bleibt eine mittige Spalte', async ({ page }) => {
+test('Tablet: Inhalt bleibt eine mittige Spalte', async ({ page }) => {
   const errors = watchErrors(page);
-  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.setViewportSize({ width: 960, height: 800 });
   await onboard(page);
   const box = await page.getByText('Lektion starten').boundingBox();
   expect(box).not.toBeNull();
-  // Spalte höchstens 720 dp (maxContentWidth), mittig: Knopf beginnt rechts von (1280 - 720) / 2.
-  expect(box!.x).toBeGreaterThan(280);
-  expect(box!.x + box!.width).toBeLessThan(1000);
+  // Spalte höchstens 720 dp (maxContentWidth), mittig: Knopf beginnt rechts von (960 - 720) / 2. Laptop: laptop.spec.ts.
+  expect(box!.x).toBeGreaterThan(120);
+  expect(box!.x + box!.width).toBeLessThan(840);
+  await expect(page.getByTestId('side-nav')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 

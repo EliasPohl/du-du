@@ -1,9 +1,10 @@
 import { useState, type ReactNode } from 'react';
-import { Modal, Pressable, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { sealChar, themeById } from '@/lib/data';
 import type { ReadingText } from '@/lib/types';
 import { Button, Hz, Icon, IconButton, PressableScale, Row, Seal, T, type IconName } from './kit';
-import { maxContentWidth, useTheme } from './theme';
+import { Grip, SheetFrame } from './sheet';
+import { useTheme } from './theme';
 import { themeIcon } from './theme-icons';
 
 /** Blatt von unten mit Kopf (Titel, Untertitel, Schließen) und scrollbarem Inhalt. */
@@ -12,11 +13,9 @@ function Sheet({ title, subtitle, onClose, onBack, children }: {
 }) {
   const { c } = useTheme();
   return (
-    <Modal transparent animationType="slide" visible onRequestClose={onBack ?? onClose}>
-      <Pressable accessibilityLabel="Schließen" style={{ flex: 1, backgroundColor: c.scrim }} onPress={onClose} />
-      <View style={{ width: '100%', maxWidth: maxContentWidth, maxHeight: '82%', alignSelf: 'center', backgroundColor: c.paper,
-        borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingTop: 12 }}>
-        <View style={{ alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: c.line }} />
+    <SheetFrame onClose={onClose} onBack={onBack} maxHeight="82%">
+      <View style={{ paddingTop: 12, flexShrink: 1 }}>
+        <Grip />
         <Row gap={4} style={{ paddingHorizontal: onBack ? 8 : 20, paddingTop: 8 }}>
           {onBack && <IconButton icon="arrow-left" label="Zurück zu den Themen" onPress={onBack} />}
           <View style={{ flex: 1 }}>
@@ -27,7 +26,7 @@ function Sheet({ title, subtitle, onClose, onBack, children }: {
         </Row>
         <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 40, gap: 10 }}>{children}</ScrollView>
       </View>
-    </Modal>
+    </SheetFrame>
   );
 }
 

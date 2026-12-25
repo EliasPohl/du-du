@@ -1,33 +1,36 @@
 import { router } from 'expo-router';
-import { Modal, Pressable, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { lookupWord, meaningOf, themeById } from '@/lib/data';
 import { speakWord } from '@/lib/speech';
 import { actions, useApp } from '@/lib/store';
 import { wordStatus } from '@/lib/srs';
 import type { TextToken } from '@/lib/types';
 import { Button, Chip, Hz, IconButton, Row, T } from './kit';
-import { maxContentWidth, useTheme } from './theme';
+import { Grip, SheetFrame } from './sheet';
+import { useTheme } from './theme';
 import { StrokeOrder } from './stroke-order';
 import { themeIcon } from './theme-icons';
 
 const STATUS = { new: 'neu', learning: 'wird gelernt', known: 'bekannt' } as const;
 
-/** Wort-Popup: Pinyin, Bedeutung, Stufe, Themen, Vorlesen, Merken. */
+/** Wort-Fenster: am Handy ein Blatt von unten, am Laptop ein Dialog. */
 export function WordSheet({ token, onClose, textId }: { token: TextToken | null; onClose: () => void; textId?: string }) {
-  const { c, hz } = useTheme();
-  const card = useApp((s) => (token ? s.cards[token.w] : undefined));
-  const starred = useApp((s) => (token ? s.starred.includes(token.w) : false));
   if (!token) return null;
+  return <SheetFrame onClose={onClose} width={520}><WordDetails token={token} onClose={onClose} textId={textId} /></SheetFrame>;
+}
+
+/** Inhalt zu einem Wort: Pinyin, Bedeutung, Stufe, Themen, Strichfolge, Vorlesen, Merken. In der Lektion am Laptop direkt neben dem Text. */
+export function WordDetails({ token, onClose, textId }: { token: TextToken; onClose: () => void; textId?: string }) {
+  const { c, hz } = useTheme();
+  const card = useApp((s) => s.cards[token.w]);
+  const starred = useApp((s) => s.starred.includes(token.w));
   const entry = lookupWord(token.w);
   const meaning = token.g ?? (entry ? meaningOf(entry, 3) : token.name ? 'Name' : '—');
   const count = [...token.w].length;
   const long = count > 2;
   return (
-    <Modal transparent animationType="slide" visible onRequestClose={onClose}>
-      <Pressable accessibilityLabel="Schließen" style={{ flex: 1, backgroundColor: c.scrim }} onPress={onClose} />
-      <View style={{ width: '100%', maxWidth: maxContentWidth, alignSelf: 'center', backgroundColor: c.paper, borderTopLeftRadius: 28, borderTopRightRadius: 28, maxHeight: '90%', flexShrink: 1 }}>
       <ScrollView testID="word-sheet" contentContainerStyle={{ padding: 24, paddingTop: 12, gap: 14, paddingBottom: 40 }}>
-        <View style={{ alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: c.line }} />
+        <Grip />
         {/* Kurze Wörter: Pinyin daneben. Ab drei Zeichen darunter, sonst bleibt bei großer Schrift kein Platz dafür. */}
         <Row gap={16} style={{ alignItems: long ? 'flex-start' : 'center' }}>
           {!long && <Hz size={hz(52)} bold>{token.w}</Hz>}
@@ -59,7 +62,5 @@ export function WordSheet({ token, onClose, textId }: { token: TextToken | null;
             onPress={() => { onClose(); router.push({ pathname: '/write', params: { w: token.w } }); }} />
         )}
       </ScrollView>
-      </View>
-    </Modal>
   );
 }
