@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { ScrollView, View } from 'react-native';
-import { lookupWord, meaningOf, themeById } from '@/lib/data';
+import { glossOf, lookupWord, meaningOf, themeById } from '@/lib/data';
 import { speakWord } from '@/lib/speech';
 import { actions, useApp } from '@/lib/store';
 import { wordStatus } from '@/lib/srs';
@@ -25,7 +25,7 @@ export function WordDetails({ token, onClose, textId }: { token: TextToken; onCl
   const card = useApp((s) => s.cards[token.w]);
   const starred = useApp((s) => s.starred.includes(token.w));
   const entry = lookupWord(token.w);
-  const meaning = token.g ?? (entry ? meaningOf(entry, 3) : token.name ? 'Name' : '—');
+  const meaning = glossOf(token) ?? (entry ? meaningOf(entry, 3) : token.name ? 'Name' : '—');
   const count = [...token.w].length;
   const long = count > 2;
   return (
@@ -51,7 +51,7 @@ export function WordDetails({ token, onClose, textId }: { token: TextToken; onCl
           </Row>
         )}
         <Row>
-          <Button title="Anhören" icon="volume-high" kind="secondary" style={{ flex: 1 }} onPress={() => speakWord(token.w)} />
+          <Button title="Anhören" icon="volume-high" kind="secondary" style={{ flex: 1 }} onPress={() => speakWord(token.w, token.p)} />
           {!token.name && (
             <Button title={starred ? 'Gemerkt' : 'Merken'} icon={starred ? 'star' : 'star-outline'} kind={starred ? 'primary' : 'secondary'} style={{ flex: 1 }}
               onPress={() => actions.toggleStar(token.w, textId)} />

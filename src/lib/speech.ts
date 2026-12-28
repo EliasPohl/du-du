@@ -133,8 +133,11 @@ export function speakSentence(
 
 const wordRanges: Partial<Record<VoiceId, Map<string, [number, number]>>> = {};
 
-/** Start und Ende eines Worts in der Sammeldatei der Stimme, in ms. Wird beim ersten Wort einmal aufgebaut. */
-export function wordRange(voice: VoiceId, hanzi: string): [number, number] | undefined {
+/**
+ * Start und Ende eines Worts in der Sammeldatei der Stimme, in ms. Wird beim ersten Wort einmal aufgebaut.
+ * Mit Pinyin zuerst die Aufnahme zu dieser Lesart (只 zhī statt zhǐ), falls es eine zweite gibt.
+ */
+export function wordRange(voice: VoiceId, hanzi: string, pinyin?: string): [number, number] | undefined {
   let map = wordRanges[voice];
   if (!map) {
     map = new Map();
@@ -146,17 +149,16 @@ export function wordRange(voice: VoiceId, hanzi: string): [number, number] | und
     });
     wordRanges[voice] = map;
   }
-  return map.get(hanzi);
+  return (pinyin && map.get(`${hanzi}|${pinyin.replace(/ /g, '')}`)) || map.get(hanzi);
 }
 
 /** Liest ein einzelnes Wort: eigene Aufnahme (alle Wörter der Texte und der HSK-Liste), sonst die Gerätestimme. */
-export function speakWord(hanzi: string, onDone?: () => void) {
+export function speakWord(hanzi: string, pinyin?: string) {
   const voice = getState().settings.voice;
-  const at = wordRange(voice, hanzi);
-  if (at && playAsset(WORD_SPRITE[voice], 1, onDone, undefined, at)) return;
-  speak(hanzi, { rate: 0.7, onDone });
+  const at = wordRange(voice, hanzi, pinyin);
+  if (at && playAsset(WORD_SPRITE[voice], 1, undefined, undefined, at)) return;
+  speak(hanzi, { rate: 0.7 });
 }
-
 
 /** Hält jede Wiedergabe an. Rückrufe laufen danach nicht mehr. */
 export function stopSpeaking() {

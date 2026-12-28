@@ -8,6 +8,7 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pinyin } from 'pinyin-pro';
+import { lesarten } from './lesarten.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const MIN_COVERAGE = 0.9;
@@ -27,9 +28,15 @@ for (const [h, py, , l] of vocab.words) {
  * Strukturpartikeln 得 und 地 neutral.
  */
 const PARTICLES = { 的: 'de', 得: 'de', 地: 'de', 了: 'le', 着: 'zhe', 过: 'guo', 吗: 'ma', 呢: 'ne', 吧: 'ba', 啊: 'a' };
+/** Wörter, bei denen pinyin-pro danebenliegt: andere Lesart als in der Wortliste, fehlender neutraler Ton, Erhua. */
+const OWN_PINYIN = {
+  谁: 'shéi', 和尚: 'hé shang', 记号: 'jì hao', 早点儿: 'zǎo diǎn r', 村子: 'cūn zi', 说说: 'shuō shuo', 摇摇头: 'yáo yao tóu',
+  看不清楚: 'kàn bù qīng chu', 怪不得: 'guài bu de', 帐篷: 'zhàng peng', 比划: 'bǐ hua', 公道: 'gōng dao',
+};
 
 export function wordPinyin(w, next) {
   if (PARTICLES[w]) return PARTICLES[w];
+  if (OWN_PINYIN[w]) return OWN_PINYIN[w];
   if ((w === '一' || w === '不') && next && !PUNCT.test(next)) {
     return pinyin(w + next, { type: 'array', toneSandhi: true })[0];
   }
@@ -40,17 +47,26 @@ export function wordPinyin(w, next) {
     const sandhi = [...w].some((ch, i) => (ch === '一' || ch === '不') && !/^(yi|bu)$/.test(syl[i]));
     if (!sandhi) return dict;
   }
-  return pinyin(w, { type: 'array', toneSandhi: true }).join(' ');
+  const own = pinyin(w, { type: 'array', toneSandhi: true }).join(' ');
+  return dict?.endsWith(' r') ? own.replace(/ ér$/, ' r') : own; // Erhua als eigene Silbe r (一点儿 yì diǎn r)
 }
 
 /**
  * Pinyin eines Worts, das allein gesprochen wird (Wortliste). Einzelne Zeichen nach dem Wörterbuch,
- * weil pinyin-pro ohne Zusammenhang bei Mehrfachlesungen rät. Erhua (Wörterbuch „…r5“) als eigene Silbe r.
+ * weil pinyin-pro ohne Zusammenhang bei Mehrfachlesungen rät.
  */
-export function isolatedPinyin(w, dict) {
-  if (w.length === 1) return PARTICLES[w] && dict.endsWith('5') ? PARTICLES[w] : dict.replace(/5$/, '');
-  if (w.endsWith('儿') && /r5$/.test(dict)) return [...wordPinyin(w.slice(0, -1)).split(' '), 'r'].join(' ');
-  return wordPinyin(w);
+export const isolatedPinyin = (w, dict) => (w.length === 1 ? dict : wordPinyin(w));
+
+const bare = (p) => p.normalize('NFD').replace(/[\u0300\u0301\u0304\u030c]/g, '').normalize('NFC');
+/**
+ * Dieselbe Lesart? Der Tonwechsel von 一 und 不 zählt nicht als andere Lesart, ebenso ein neutraler Ton
+ * in mehrsilbigen Wörtern (下去 xià qù, xià qu). 只 zhī und zhǐ sind zwei Lesarten.
+ */
+export function sameReading(w, a, b) {
+  if (/[一不]/.test(w)) return true;
+  const x = a.toLowerCase().split(' '), y = b.toLowerCase().split(' ');
+  return x.length === y.length && x.every((s, i) => s === y[i]
+    || (w.length > 1 && bare(s) === bare(y[i]) && (bare(s) === s || bare(y[i]) === y[i])));
 }
 
 // Zahlen, Uhrzeiten und Zusammensetzungen aus bekannten Teilen zählen als bekannt.
@@ -85,6 +101,9 @@ const extra = new Map();
 /** Erklärungen aus allen Texten: ein Wort, das nur in einem Text erklärt ist, hat so überall eine Bedeutung. */
 const anyGlossary = new Map();
 const noMeaning = new Set();
+/** Lesarten aus tools/lesarten.txt, die in den Texten vorkommen, und Stellen, an denen ein Eintrag fehlt. */
+const usedReadings = new Set();
+const unknownReadings = [];
 
 const files = readdirSync(join(root, 'tools/texts-src')).filter((f) => f.endsWith('.json')).sort();
 for (const file of files) for (const src of JSON.parse(readFileSync(join(root, 'tools/texts-src', file), 'utf8'))) {
@@ -110,6 +129,11 @@ for (const file of files) {
         const lvl = names.includes(w) ? 0 : levelOf.get(w) ?? partsLevel(w);
         if (glossary[w] || knownAt(w, src.level, names)) known++; else unknown.add(w);
         if (lvl === 0) return { w, p, name: true };
+        const listed = pinyinOf.get(w);
+        if (listed && !glossary[w] && !sameReading(w, p, listed)) {
+          if (lesarten.has(`${w} ${p}`)) usedReadings.add(`${w} ${p}`);
+          else unknownReadings.push(`${src.id}: ${w} ${p} (Wortliste: ${listed})`);
+        }
         if (!levelOf.has(w)) {
           const de = glossary[w] ?? extraGloss.get(w)?.de ?? anyGlossary.get(w);
           if (!de) noMeaning.add(w);
@@ -119,6 +143,7 @@ for (const file of files) {
       });
       return { de: s.de, words };
     });
+    if (/[|~]/.test(src.title.zh)) throw new Error(`${src.id}: Lesart im Titel, dort steht kein Pinyin: ${src.title.zh}`);
     const coverage = known / total;
     const ok = coverage >= MIN_COVERAGE;
     if (!ok) failed = true;
@@ -132,22 +157,39 @@ for (const file of files) {
   }
 }
 
-writeFileSync(join(root, 'assets/data/texts.json'), JSON.stringify({ texts, extra: [...extra].map(([w, [p, de]]) => [w, p, de]) }));
+writeFileSync(join(root, 'assets/data/texts.json'), JSON.stringify({
+  texts, extra: [...extra].map(([w, [p, de]]) => [w, p, de]),
+  readings: [...lesarten.values()].map(({ w, p, de }) => [w, p, de]),
+}));
 console.log(`${texts.length} Texte geschrieben.`);
 
-// Wörter mit eigener Aufnahme (tools/audio/make-audio.py): zuerst jedes Wort der Texte mit der Lesart aus dem Text,
-// dann alle übrigen Wörter der HSK-Liste. Gleiche Reihenfolge für jede Stimme.
+// Wörter mit eigener Aufnahme (tools/audio/make-audio.py): zuerst jedes Wort der Texte, dann alle übrigen Wörter der
+// HSK-Liste. Gleiche Reihenfolge für jede Stimme. Wörter der Liste klingen so, wie die Liste sie zeigt. Andere Lesarten
+// aus den Texten bekommen am Ende eine zweite Aufnahme mit dem Schlüssel „只|zhī“ (src/lib/speech.ts, wordRange).
 const spoken = new Map();
-for (const t of texts) for (const s of t.sentences) for (const w of s.words) {
-  // 一 und 不 allein in Grundform (yī, bù), nicht mit dem Tonwechsel aus dem Satz.
-  if (w.p && !spoken.has(w.w)) spoken.set(w.w, w.w === '一' ? 'yī' : w.w === '不' ? 'bù' : w.p);
+const variants = new Map();
+for (const t of texts) for (const s of t.sentences) for (const { w, p } of s.words) {
+  if (!p) continue;
+  if (!spoken.has(w)) {
+    const listed = pinyinOf.get(w);
+    // 一 und 不 allein in Grundform (yī, bù), nicht mit dem Tonwechsel aus dem Satz.
+    spoken.set(w, w === '一' ? 'yī' : w === '不' ? 'bù' : listed && !sameReading(w, p, listed) ? isolatedPinyin(w, listed) : p);
+  }
+  if (!sameReading(w, p, spoken.get(w))) variants.set(`${w}|${p.replace(/ /g, '')}`, p);
 }
 for (const [h, py] of vocab.words) if (!spoken.has(h)) spoken.set(h, isolatedPinyin(h, py));
+for (const [key, p] of variants) spoken.set(key, p);
 writeFileSync(join(root, 'tools/audio/words.json'),
   '[\n' + [...spoken].map((e) => JSON.stringify(e)).join(',\n') + '\n]\n');
 console.log(`${spoken.size} Wörter für Aufnahmen.`);
 if (noMeaning.size) {
   console.error(`Ohne deutsche Bedeutung (in tools/gloss-extra.txt oder glossary ergänzen): ${[...noMeaning].join(' ')}`);
+  process.exit(1);
+}
+const unusedReadings = [...lesarten.keys()].filter((k) => !usedReadings.has(k));
+if (unknownReadings.length || unusedReadings.length) {
+  console.error([...unknownReadings.map((x) => `Lesart ohne Bedeutung (in tools/lesarten.txt ergänzen oder im Text erzwingen): ${x}`),
+    ...unusedReadings.map((x) => `tools/lesarten.txt: ${x} kommt in keinem Text vor`)].join('\n'));
   process.exit(1);
 }
 if (failed) { console.error(`Mindestens ein Text liegt unter ${MIN_COVERAGE * 100} %.`); process.exit(1); }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  levelChar, levelsWithTexts, lookupWord, meaningOf, sealChar, textById, TEXTS, themeById, THEMES, WORDS,
+  glossOf, levelChar, levelsWithTexts, lookupWord, meaningOf, sealChar, textById, TEXTS, themeById, THEMES, WORDS,
 } from '../data';
 import { currentStreak, dayKey, nextStreak } from '../days';
 import { feedback, scoreAttempt } from '../scoring';
@@ -44,6 +44,27 @@ describe('Sagen & Fabeln', () => {
   });
   it('jeder Text hat ein bekanntes Thema', () => {
     for (const t of TEXTS) expect(themeById(t.theme), t.id).toBeDefined();
+  });
+});
+
+describe('Zeichen mit zwei Lesarten', () => {
+  const token = (id: string, w: string) => textById(id)!.sentences.flatMap((s) => s.words).find((t) => t.w === w)!;
+  it('zeigen im Text die Bedeutung, die zur Aussprache passt', () => {
+    expect(token('h1-wang-jia', '只')).toMatchObject({ p: 'zhī' });
+    expect(glossOf(token('h1-wang-jia', '只'))).toBe('Zählwort für Tiere');
+    expect(glossOf({ w: '只', p: 'zhǐ' })).toBeUndefined(); // wie in der Liste: „nur“
+    expect(glossOf(token('h3-ba-miao-zhu-zhang', '种'))).toBe('pflanzen, anbauen');
+    expect(glossOf({ w: '得', p: 'de' })).toBeUndefined(); // Partikel wie in der Liste
+    expect(glossOf({ w: '周', p: 'zhōu', name: true })).toBeUndefined();
+  });
+  it('stehen in der Liste mit der Lesart, die zur Bedeutung gehört', () => {
+    const p = (h: string) => lookupWord(h)?.pinyin;
+    expect([p('东西'), p('干'), p('教'), p('夹'), p('有空儿')]).toEqual(['dōng xi', 'gàn', 'jiāo', 'jiā', 'yǒu kòng r']);
+    expect(lookupWord('东西')?.de).toBe('Sache, Ding'); // nicht „Ost und West“
+    for (const w of WORDS) expect(w.pinyin.split(' ').length, `${w.hanzi} ${w.pinyin}`).toBe([...w.hanzi].length);
+  });
+  it('Titel enthalten keine Steuerzeichen für die Lesart', () => {
+    for (const t of TEXTS) expect(t.title.zh, t.id).not.toMatch(/[|~]/);
   });
 });
 

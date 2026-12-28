@@ -1,12 +1,14 @@
 import { byPinyin } from './order';
-import type { ReadingText, Theme, Word } from './types';
+import type { ReadingText, TextToken, Theme, Word } from './types';
 
 // Die Daten werden beim Bauen der App eingebettet (tools/build-vocab.mjs, tools/build-texts.mjs).
 const vocabJson = require('../../assets/data/vocab.json') as {
   themes: Theme[];
   words: [string, string, string, number, string[], string][];
 };
-const textsJson = require('../../assets/data/texts.json') as { texts: ReadingText[]; extra: [string, string, string][] };
+const textsJson = require('../../assets/data/texts.json') as {
+  texts: ReadingText[]; extra: [string, string, string][]; readings: [string, string, string][];
+};
 // Reihenfolge nach Pinyin, beim Bauen berechnet (tools/build-order.mjs), damit der Start nicht 5.000 Wörter sortiert.
 const abcJson = require('../../assets/data/abc.json') as number[];
 
@@ -30,6 +32,13 @@ const byHanzi = new Map<string, Word>();
 for (const w of [...WORDS, ...EXTRA_WORDS]) if (!byHanzi.has(w.hanzi)) byHanzi.set(w.hanzi, w);
 
 export const lookupWord = (hanzi: string): Word | undefined => byHanzi.get(hanzi);
+/**
+ * Zeichen, die im Satz anders gelesen werden als in der Wortliste, mit der passenden Bedeutung (tools/lesarten.txt):
+ * 只 ist in der Liste zhǐ „nur“, in 一只猫 aber zhī, das Zählwort für Tiere.
+ */
+const READINGS = new Map(textsJson.readings.map(([w, p, de]) => [`${w} ${p}`, de]));
+/** Bedeutung, die nur an dieser Stelle gilt: eigene Erklärung im Text oder passende Lesart. Sonst gilt die Wortliste. */
+export const glossOf = (t: TextToken): string | undefined => t.g ?? (t.name ? undefined : READINGS.get(`${t.w} ${t.p}`));
 /** Eigene Wörter (alles in der Wiederholung), alphabetisch nach Pinyin, auch solche außerhalb der HSK-Liste. */
 export const myWords = (cards: Record<string, unknown>): Word[] =>
   byPinyin(Object.keys(cards).map((h) => byHanzi.get(h)).filter((w): w is Word => !!w));

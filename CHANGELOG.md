@@ -81,6 +81,10 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Bedeutung passt zur Aussprache:** Manche Zeichen haben zwei Aussprachen. Bei 一只猫 stand zu 只 „nur“, obwohl es hier das Zählwort für Tiere ist. Jetzt zeigt das Wort-Fenster an rund 60 Stellen die Bedeutung, die im Satz gemeint ist, und liest das Zeichen auch so vor. (ADR 0002)
+- **Wörterliste richtig ausgesprochen:** Fast 60 Wörter standen mit einer Aussprache da, die nicht zur Bedeutung passt, zum Beispiel 东西 als „Ost und West“ statt „Sache“. Pinyin, Bedeutung und Aufnahme stimmen jetzt überein, auch in den Geschichten.
+- **Nachsprechen zählt den richtigen Ton:** Bei Zeichen mit zwei Aussprachen und bei leicht gesprochenen Silben verglich Dúdu manchmal mit einem anderen Ton, als über dem Zeichen steht. Jetzt gilt immer das angezeigte Pinyin.
+- **Titel der Weihnachtsgeschichte:** Zwischen den Schriftzeichen standen technische Zeichen. Jetzt heißt sie wieder 在德国过圣诞节.
 - **Aufnahmen sammeln sich nicht mehr an:** Beim Nachsprechen blieb bisher jeder Versuch als Datei auf dem Handy liegen. Jetzt überschreibt jeder neue Versuch den vorigen, und die alten Dateien werden gelöscht.
 - **Richtige Bedeutungen zuerst:** Rund 600 häufige Wörter zeigten zuerst eine seltene oder falsche Bedeutung, zum Beispiel 告诉 „rechtliche Schritte einleiten“ statt „sagen“ oder 和 „ein Antwortgedicht verfassen“ statt „und“. Auch Kürzel aus dem Wörterbuch wie „(P)“ und „Radikal Nr. 9“ sind weg.
 - **Wortliste vollständig:** Wer im Browser gleich nach dem Öffnen einer Wortliste scrollte, sah manchmal nur die ersten 20 Wörter. Jetzt lädt der Rest zuverlässig nach.

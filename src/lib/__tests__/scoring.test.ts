@@ -56,4 +56,12 @@ describe('scoreAttempt', () => {
     expect(r.missing).toBe(6);
     expect(feedback(r).title).toBe('Nochmal?');
   });
+
+  it('vergleicht mit dem Ton, der über dem Zeichen steht, nicht mit einem geratenen', () => {
+    const cat = { de: '', words: [{ w: '一', p: 'yì' }, { w: '只', p: 'zhī' }, { w: '猫', p: 'māo' }] };
+    expect(scoreAttempt(cat, '一支猫').percent).toBe(100); // 支 klingt wie 只 zhī
+    expect(scoreAttempt(cat, '一纸猫').syllables[1]).toMatchObject({ status: 'tone', percent: 50 });
+    const know = { de: '', words: [{ w: '知道', p: 'zhī dao' }, { w: '了', p: 'le' }] };
+    expect(scoreAttempt(know, '知道乐').syllables[2]).toMatchObject({ status: 'ok' });
+  });
 });
