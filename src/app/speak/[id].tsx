@@ -7,7 +7,7 @@ import { Platform, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { sealChar, textById, TEXTS } from '@/lib/data';
 import { feedback, scoreAttempt, type Score, type SyllableStatus } from '@/lib/scoring';
-import { canHearMyself, discardRecording, startRecording, stopRecording } from '@/lib/mic-recorder';
+import { canHearMyself, discardRecording, RECORDING_FILE, startRecording, stopRecording, tidyRecordings } from '@/lib/mic-recorder';
 import { unspokenSentences } from '@/lib/progress';
 import { speakSentence, stopSpeaking } from '@/lib/speech';
 import { actions, getState, useApp } from '@/lib/store';
@@ -87,6 +87,7 @@ function Speak({ text }: { text: ReadingText }) {
   const plain = sentence.words.map((w) => w.w).join('');
   const colors: Record<SyllableStatus, string> = { ok: c.jade, tone: c.gold, wrong: c.red, missing: c.soft };
 
+  useEffect(() => { tidyRecordings(); }, []);
   useEffect(() => () => { stopSpeaking(); player.current?.remove(); attempt.current++; discardRecording(); if (canListen) ExpoSpeechRecognitionModule.abort(); }, [canListen]);
 
   useSpeechRecognitionEvent('result', (e) => { if (listeningTo.current === null) return; transcript.current = e.results[0]?.transcript ?? ''; setHeard(transcript.current); });
@@ -131,7 +132,7 @@ function Speak({ text }: { text: ReadingText }) {
     ExpoSpeechRecognitionModule.start({
       lang: 'zh-CN', interimResults: true, maxAlternatives: 1,
       contextualStrings: [plain],
-      recordingOptions: { persist: true },
+      recordingOptions: { persist: true, outputFileName: RECORDING_FILE },
     });
   };
   const stop = () => { if (phase === 'listening') ExpoSpeechRecognitionModule.stop(); };

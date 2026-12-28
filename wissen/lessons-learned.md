@@ -7,6 +7,11 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Aufnahmen beim Nachsprechen blieben liegen (28.12.2026)
+- **Unklar:** was mit „Mich anhören“-Aufnahmen passiert.
+- **Jetzt bekannt:** `expo-speech-recognition` legt mit `persist: true` je Versuch eine neue Datei im Zwischenspeicher an und löscht nie. (Belegt, `ExpoSpeechService.kt`) Ein fester `outputFileName` überschreibt.
+- **Worauf achten:** Wer Dateien anlegt, regelt gleich, wer sie löscht.
+
 ### HanDeDict: erste Bedeutung oft falsch (28.12.2026)
 - **Unklar:** ob die deutschen Bedeutungen zu den Geschichten passen.
 - **Jetzt bekannt:** Bei rund 430 der 2.300 Wörter aus den Geschichten stand zuerst etwas Seltenes oder Falsches (要 „Hauptpunkt“, 累 „anhäufen“). Korrekturen stehen in `tools/de-overrides.json`. (Belegt, Abgleich Wort für Wort)

@@ -1,6 +1,10 @@
 // Im Browser gibt die Spracherkennung keine Aufnahme heraus. Darum nimmt MediaRecorder nebenher auf, nur für „Mich anhören“.
 // Die Aufnahme bleibt im Speicher des Browsers und verschwindet mit der nächsten.
 // Nur Chrome, Edge und Co. am Rechner: Auf Handys und in Safari stören sich Aufnahme und Erkennung gegenseitig (Vermutung).
+/** Nur die App legt eine Datei an (mic-recorder.ts), im Browser gibt es nichts aufzuräumen. */
+export const RECORDING_FILE = '';
+export function tidyRecordings(): void {}
+
 let recorder: MediaRecorder | null = null;
 let url: string | null = null;
 /** Zählt Starts, damit eine verspätete Mikrofon-Freigabe keine alte Aufnahme beginnt. */
