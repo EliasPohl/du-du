@@ -47,6 +47,14 @@ describe('Sagen & Fabeln', () => {
   });
 });
 
+describe('Deutsche Bedeutungen', () => {
+  it('nennen bei häufigen Wörtern den üblichen Sinn zuerst, ohne Kürzel aus dem Wörterbuch', () => {
+    const first = (h: string) => lookupWord(h)?.de.split(/[,;]/)[0];
+    expect([first('要'), first('和'), first('告诉'), first('累'), first('就')]).toEqual(['wollen', 'und', 'sagen', 'müde', 'gleich']);
+    for (const w of WORDS.filter((x) => x.level <= 4)) expect(w.de, w.hanzi).not.toMatch(/\((P|Pron|Redew|Konj|Art|Num)\)|Radikal Nr/);
+  });
+});
+
 describe('Tage', () => {
   it('formatiert den Tag lokal mit führenden Nullen', () => {
     expect(dayKey(new Date(2026, 0, 5))).toBe('2026-01-05');

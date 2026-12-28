@@ -7,6 +7,16 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### HanDeDict: erste Bedeutung oft falsch (28.12.2026)
+- **Unklar:** ob die deutschen Bedeutungen zu den Geschichten passen.
+- **Jetzt bekannt:** Bei rund 430 der 2.300 Wörter aus den Geschichten stand zuerst etwas Seltenes oder Falsches (要 „Hauptpunkt“, 累 „anhäufen“). Korrekturen stehen in `tools/de-overrides.json`. (Belegt, Abgleich Wort für Wort)
+- **Worauf achten:** Neue Wörter nie ungesehen aus HanDeDict übernehmen, sondern in `de-overrides.json` nachtragen.
+
+### Lange Liste endet im Browser nach 20 Wörtern (28.12.2026)
+- **Unklar:** warum der Test „Lange Listen“ manchmal scheiterte.
+- **Jetzt bekannt:** Scrollt man, bevor die Zeilen vermessen sind, lädt die FlatList von react-native-web nichts mehr nach (6 von 84 Versuchen). Ein wechselndes `extraData` am Listenende stößt sie an (danach 0 von 92). (Belegt, gemessen im Browser)
+- **Worauf achten:** Einen wackligen Test erst messen, dann reparieren.
+
 ### Web am Laptop: Leertaste, Aufnahme und Browser (25.12.2026)
 - **Unklar:** warum am Rechner Schalter nicht auf die Leertaste hörten und „Mich anhören“ immer grau war.
 - **Jetzt bekannt:** react-native-web lässt die Leertaste nur bei Rolle „button“ wirken (`PressResponder.js`), nicht bei checkbox, radio und tab. Die Web-Variante von expo-speech-recognition liefert nie eine Aufnahme (`uri: null`). Nach einem Mausklick behält der Knopf den Fokus und würde die Leertaste mitbekommen. (Belegt, `e2e/laptop.spec.ts`)

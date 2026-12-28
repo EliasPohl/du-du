@@ -70,6 +70,9 @@ export default function Words() {
   // oder der Pfeil unten rechts bringt nach oben.
   useScrollToTop(listRef);
   const [far, setFar] = useState(false);
+  // Stößt die Liste am Ende an: Wer im Browser scrollt, bevor die ersten Zeilen vermessen sind, sähe sonst manchmal nur
+  // rund 20 Wörter, weil react-native-web dann nichts mehr nachlädt.
+  const [atEnd, setAtEnd] = useState(false);
 
   // Stufe wechseln: Thema behalten, wenn es auf der neuen Stufe Wörter hat, sonst zur Übersicht.
   // „Meine“ hat keine Themen-Übersicht, darum dort Thema und „Alle Wörter“ zurücksetzen.
@@ -184,7 +187,12 @@ export default function Words() {
         keyExtractor={(w) => w.hanzi + w.pinyin}
         initialNumToRender={20}
         scrollEventThrottle={100}
-        onScroll={(e) => setFar(e.nativeEvent.contentOffset.y > e.nativeEvent.layoutMeasurement.height * 1.5)}
+        extraData={atEnd}
+        onScroll={(e) => {
+          const { contentOffset, layoutMeasurement, contentSize } = e.nativeEvent;
+          setFar(contentOffset.y > layoutMeasurement.height * 1.5);
+          setAtEnd(contentOffset.y + layoutMeasurement.height > contentSize.height - 100);
+        }}
         keyboardShouldPersistTaps="handled"
         ListHeaderComponent={<View style={{ gap: 4 }}>{top}{listMode ? listHead : overview}</View>}
         contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 24, flexGrow: 1 }}
