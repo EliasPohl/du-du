@@ -17,7 +17,8 @@ describe('Wort-Sammeldatei', () => {
     for (const t of texts) for (const s of t.sentences) for (const w of s.words) {
       if (typeof w.p === 'string') expect(set.has(w.w), w.w).toBe(true);
     }
-    for (const [w, p] of words) expect(p.split(' ').length, `${w} ${p}`).toBe([...w].length);
+    // Zweite Lesarten heißen „只|zhī“: Die Silben gehören zu den Zeichen vor dem Strich.
+    for (const [w, p] of words) expect(p.split(' ').length, `${w} ${p}`).toBe([...w.split('|')[0]].length);
   });
   for (const voice of ['f', 'm']) {
     it(`hat jedes Wort lückenlos in Reihenfolge (${voice})`, () => {
