@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
-import { lookupWord, meaningOf, textById } from '@/lib/data';
+import { glossOf, lookupWord, meaningOf, textById } from '@/lib/data';
 import { speakWord } from '@/lib/speech';
 import { dueCards, type WordCard } from '@/lib/srs';
 import { actions, getState } from '@/lib/store';
@@ -59,7 +59,7 @@ export default function Review() {
   const src = card.fromText ? textById(card.fromText) : undefined;
   const example = src?.sentences.find((s) => s.words.some((t) => t.w === card.hanzi));
   const token = src?.sentences.flatMap((s) => s.words).find((t) => t.w === card.hanzi);
-  const gloss = token?.g;
+  const gloss = token && glossOf(token);
 
   const done = rated[i];
   const goTo = (n: number) => {
@@ -69,7 +69,7 @@ export default function Review() {
     }
     setShown(rated[n] !== undefined); setI(n);
   };
-  function reveal() { setShown(true); speakWord(card.hanzi); }
+  function reveal() { setShown(true); speakWord(card.hanzi, token?.p); }
   function answer(knew: boolean) {
     actions.reviewWord(card.hanzi, knew);
     setRated({ ...rated, [i]: knew });
@@ -92,7 +92,7 @@ export default function Review() {
             {/* Noch einmal anhören, wie bei Pleco und Anki: ohne die Karte neu aufzudecken. */}
             <Row gap={4}>
               <T size={24} weight="600" color={c.red}>{token?.p ?? w?.pinyin ?? ''}</T>
-              <IconButton icon="volume-high" label="Noch einmal anhören" color={c.red} onPress={() => speakWord(card.hanzi)} />
+              <IconButton icon="volume-high" label="Noch einmal anhören" color={c.red} onPress={() => speakWord(card.hanzi, token?.p)} />
             </Row>
             <T size={18} center>{gloss ?? (w ? meaningOf(w, 3) : '')}</T>
             {example && (

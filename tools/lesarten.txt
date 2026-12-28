@@ -1,0 +1,14 @@
+# Bedeutung je Lesart: Zeichen, die im Satz anders gelesen werden als in der Wortliste (只 zhǐ „nur“, aber 一只 zhī 猫).
+# Eine Zeile je Lesart: Wort Pinyin = Deutsch. tools/build-texts.mjs bricht ab, wenn in einer Geschichte eine Lesart
+# ohne Eintrag vorkommt. So fällt auch eine falsch geratene Lesart auf.
+只 zhī = Zählwort für Tiere
+过 guo = Partikel nach dem Verb: schon einmal erlebt
+地 dì = Boden, Feld; Erde
+长 zhǎng = wachsen; aussehen
+种 zhòng = pflanzen, anbauen
+得 dé = bekommen, erreichen
+划 huá = rudern, paddeln
+了 liǎo = nach 不 oder 得: können, schaffen (忘不了 = nicht vergessen können)
+倒车 dào chē = rückwärtsfahren
+背 bēi = auf dem Rücken oder über der Schulter tragen
+还 huán = zurückgeben, zurückzahlen

@@ -19,5 +19,14 @@ Text aus dieser Bank (`src/lib/textbank.ts`).
 - Neue Texte brauchen einen Build-Schritt (`npm run content`), CI prüft, dass er gelaufen ist.
 - CC BY-SA verlangt Namensnennung (README).
 
+## Nachtrag 28.12.2026: Bedeutung und Aufnahme je Lesart
+Die Wortliste hat je Wort eine Lesart. Im Satz gilt oft eine andere (一只 zhī 猫, 长 zhǎng 高). Die App zeigte dort trotzdem die
+Bedeutung der Liste. Jetzt nennt `tools/lesarten.txt` die Bedeutung je Lesart, und `build-texts.mjs` bricht ab, wenn eine
+Lesart ohne Eintrag vorkommt. So fällt auch eine falsch geratene Lesart auf (铺 pù statt pū). Jede zweite Lesart hat eine
+eigene Aufnahme mit dem Schlüssel `只|zhī` in der Sammeldatei. Lesarten der Quelle, die nicht zur Bedeutung passen
+(东西 dōng xī „Ost und West“), berichtigt `FIX_PINYIN` in `build-vocab.mjs`; deutsche Bedeutungen werden jetzt mit Ton
+zugeordnet (降 jiàng „sinken“, nicht xiáng „sich ergeben“). Verworfen: die Erklärung je Text (`glossary`), denn sie macht
+ein bekanntes Zeichen zum neuen Wort der Lektion.
+
 ## Lessons Learned
 Siehe Eintrag zu Wörterbuchbedeutungen in [wissen/lessons-learned.md](../../wissen/lessons-learned.md).

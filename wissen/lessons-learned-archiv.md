@@ -7,6 +7,16 @@ sicherheit: belegt
 
 Fortsetzung von [lessons-learned.md](lessons-learned.md), gleiches Format, neueste oben.
 
+### Ränder und 3D-Knöpfe wirken billig (16.12.2026)
+- **Unklar:** warum die App auch mit eigenem Charakter noch „nach KI“ aussah.
+- **Jetzt bekannt:** 1-px-Rahmen um jedes Element, Rand-in-Rand, Knöpfe mit dicker Unterkante, umbrechende Chip-Reihen und rote Filter neben roten Knöpfen erzeugen Unruhe. Tonale Flächen, flache Knöpfe, eine Werkzeugzeile und Rot nur für die Hauptaktion wirken ruhiger. (Vermutung, bis Elias es auf dem Handy bestätigt)
+- **Worauf achten:** Vor einem neuen Baustein fragen: Braucht er einen Rand? Meist nein.
+
+### Zwei Auswahlfelder für einen Wert (16.12.2026)
+- **Unklar:** ob die HSK-Stufe in zwei Zeilen à drei Optionen sauber funktioniert.
+- **Jetzt bekannt:** Mit der gleitenden Markierung zeigte die zweite Zeile fälschlich eine Auswahl. Ein Wert gehört in ein Auswahlfeld; die Markierung ist versteckt, wenn kein Wert passt. (Belegt)
+- **Worauf achten:** Ein Wert, ein Bedienelement.
+
 ### Strichdaten: y-Achse und Strichenden (16.12.2026)
 - **Unklar:** wie man Make-Me-a-Hanzi-Daten in React Native zeichnet, ohne hanzi-writer (braucht DOM).
 - **Jetzt bekannt:** Die Pfade haben y nach oben (`translate(0,900) scale(1,-1)`). Mittellinien reichen nicht immer bis ans Strichende; den echten Umriss nach jedem Strich darüberlegen. Daten nach Codepunkt auf kleine Dateien verteilen, dann liest die App nur, was sie braucht. (Belegt im Web-Test, hell und dunkel)

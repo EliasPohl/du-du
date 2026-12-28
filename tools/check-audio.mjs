@@ -25,7 +25,7 @@ for (const v of conf.voices) {
       want.set(`${t.id}/${i}/n`, hash(words, conf.speed, conf.bitrate, conf.codec));
     });
   }
-  for (const [w, p] of wordList) want.set(`w/${w}`, hash([[w, p]], conf.wordSpeed, conf.wordBitrate, conf.wordCodec));
+  for (const [w, p] of wordList) want.set(`w/${w}`, hash([[w.split('|')[0], p]], conf.wordSpeed, conf.wordBitrate, conf.wordCodec));
   for (const [key, h] of want) {
     const it = manifest.items[key];
     if (!it) problems.push(`${v.id} fehlt: ${key}`);

@@ -26,19 +26,21 @@ interface Syl { char: string; base: string; tone: number; mark: string }
 
 const PUNCT = /[\s，。！？：；、“”‘’（）《》…—,.!?:;"'()]/g;
 
-/** 'shì' → { base: 'shi', tone: 4 } über pinyin-pro im Zahlenformat. */
-function toSyl(char: string, mark: string, num: string): Syl {
-  const m = /^([a-zü]+?)([0-5])?$/.exec(num.toLowerCase().replace('v', 'ü'));
-  return { char, mark, base: m ? m[1] : num, tone: m && m[2] ? Number(m[2]) : 0 };
+const TONE_MARKS = '\u0304\u0301\u030c\u0300'; // ā á ǎ à
+
+/** 'shì' → { base: 'shi', tone: 4 }, ohne Zeichen Ton 0. Grundlage ist das Pinyin, denn 只 kann zhī oder zhǐ sein. */
+function toSyl(char: string, mark: string): Syl {
+  const parts = [...mark.toLowerCase().normalize('NFD')];
+  const tone = parts.reduce((t, c) => t || TONE_MARKS.indexOf(c) + 1, 0);
+  return { char, mark, base: parts.filter((c) => !TONE_MARKS.includes(c)).join('').normalize('NFC'), tone };
 }
 
 function analyse(text: string): Syl[] {
   const clean = text.replace(PUNCT, '');
   if (!clean) return [];
   const marks = pinyin(clean, { type: 'array', toneSandhi: true, nonZh: 'removed' });
-  const nums = pinyin(clean, { type: 'array', toneType: 'num', toneSandhi: true, nonZh: 'removed' });
   const chars = [...clean].filter((c) => /\p{Script=Han}/u.test(c));
-  return chars.map((c, i) => toSyl(c, marks[i] ?? '', nums[i] ?? ''));
+  return chars.map((c, i) => toSyl(c, marks[i] ?? ''));
 }
 
 /** Silben des Zielsatzes, mit dem Pinyin aus der Textbank (inkl. Sandhi). */
@@ -46,10 +48,8 @@ export function targetSyllables(sentence: Sentence): Syl[] {
   const out: Syl[] = [];
   for (const t of sentence.words) {
     if (!isWord(t)) continue;
-    const chars = [...t.w];
     const marks = t.p.split(' ');
-    const nums = pinyin(t.w, { type: 'array', toneType: 'num', toneSandhi: true });
-    chars.forEach((c, i) => out.push(toSyl(c, marks[i] ?? '', nums[i] ?? '')));
+    [...t.w].forEach((c, i) => out.push(toSyl(c, marks[i] ?? '')));
   }
   return out;
 }

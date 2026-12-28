@@ -64,9 +64,10 @@ def items(voice):
             out.append({'key': f"{t['id']}/{i}/n", 'file': f"s/{t['id']}-{i}.ogg", 'words': words, 'speed': CONF['speed'],
                         'bitrate': CONF['bitrate'], 'codec': CONF['codec']})
     # Jedes Wort der Texte und der HSK-Liste, Liste aus tools/build-texts.mjs (ADR 0005, Nachtrag 16.12. abends).
+    # Zweite Lesarten haben den Schlüssel „只|zhī“, gesprochen wird nur der Teil vor dem Strich.
     for w, p in json.load(open(WORDS, encoding='utf8')):
         h = hashlib.sha1(w.encode('utf8')).hexdigest()[:10]
-        out.append({'key': f'w/{w}', 'file': f'w/{h}.ogg', 'words': [[w, p]], 'speed': CONF['wordSpeed'],
+        out.append({'key': f'w/{w}', 'file': f'w/{h}.ogg', 'words': [[w.split('|')[0], p]], 'speed': CONF['wordSpeed'],
                     'bitrate': CONF['wordBitrate'], 'codec': CONF['wordCodec']})
     for it in out:
         it['hash'] = item_hash(voice['sid'], it['words'], it['speed'], it['bitrate'], it['codec'])

@@ -105,6 +105,8 @@ Fakten nur an einer Stelle, sonst verlinken. Dateien unter 200 Zeilen. Kopf mit 
 
 - Neue Lesetexte in `tools/texts-src/` anlegen, dann `npm run content`. Jeder Text braucht mindestens 90 % bekannte
   Wörter der Stufe (sonst FAIL). `assets/data/*.json` nie von Hand ändern.
+- Zeichen mit mehreren Lesarten: im Text erzwingen (`一 只|zhī 猫`) und die Bedeutung dazu in `tools/lesarten.txt` eintragen.
+  Fehlt sie, bricht der Bau ab.
 - Pakete: `npx expo install` braucht api.expo.dev. Ist es gesperrt (Cloud-Umgebung), `npm install paket@~58`.
   Expo-Befehle dort mit `EXPO_OFFLINE=1 CI=1`.
 

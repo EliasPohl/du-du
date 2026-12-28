@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-25
+stand: 2026-12-28
 sicherheit: belegt
 ---
 
@@ -9,6 +9,7 @@ Neueste oben. Format: Datum · Entscheidung · Warum · Status · Verweis.
 
 | Datum | Entscheidung | Warum | Status | Verweis |
 |---|---|---|---|---|
+| 28.12.2026 | Bedeutung und Aufnahme je Lesart (`tools/lesarten.txt`), der Bau bricht bei unbekannten Lesarten ab; falsche Lesarten der Wortliste stehen berichtigt in `FIX_PINYIN` | Rund 60 Stellen zeigten eine falsche Bedeutung (只 „nur“ in 一只猫), fast 60 Wörter der Liste eine Lesart, die nicht zur Bedeutung passt | angenommen | [ADR 0002](../docs/adr/0002-inhalte-vorab-gebaut.md) (Nachtrag), Issue #132 |
 | 25.12.2026 | Laptop: dieselbe Web-Adresse mit eigener Ansicht ab 1000 px (Menü links, zwei Spalten, Tastatur), keine Desktop-App; in der APK bleibt alles gleich; empfohlener Browser Chrome | Wunsch Elias: Papa soll Dúdu am Laptop nutzen, „responsive“ | angenommen | [ADR 0009](../docs/adr/0009-laptop-ansicht.md), Issue #126 |
 | 23.12.2026 | QR-Code führt auf die feste Seite `/du-du/app/` (GitHub Pages), die die neueste `apk-`Release nachschlägt. Adresse nie ändern, sie ist gedruckt | Links auf einzelne Builds veralten; `releases/latest` übergeht Vorab-Releases; die Seite hat Platz für die Installationshilfe | angenommen | `tools/download-page.mjs` |
 | 23.12.2026 | „Langsam“: Kokoro spricht selbst langsam (0,6, Satzanfang per Praat sanft verlangsamt), eigene Zeitmarken; „Sehr“ dehnt auf dem Handy höchstens auf 0,85 | Elias wählte nach Hörproben „sehr sauber“; Dehnen klang nie ganz sauber | angenommen | ADR 0005 (Nachtrag 23.12.) |
