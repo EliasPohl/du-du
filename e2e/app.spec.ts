@@ -554,6 +554,13 @@ test('Schreiben: Wort suchen (auch mit Tippfehler) und nach Thema wählen', asyn
   expect(errors).toEqual([]);
 });
 
+/** Scrollt, bis der Pfeil nach oben da ist: Direkt nach dem Nachladen einer Liste reicht ein Dreh am Rad nicht immer. */
+async function wheelUntil(page: Page, testId: string) {
+  const top = page.getByTestId(testId);
+  for (let i = 0; i < 10 && !(await top.count()); i++) { await page.mouse.wheel(0, 3000); await page.waitForTimeout(200); }
+  await expect(top).toBeVisible();
+}
+
 test('Lange Listen: Schreiben lädt beim Scrollen nach, Pfeil und Tab bringen nach oben', async ({ page }) => {
   const errors = watchErrors(page);
   await page.setViewportSize({ width: 412, height: 860 });
@@ -566,8 +573,7 @@ test('Lange Listen: Schreiben lädt beim Scrollen nach, Pfeil und Tab bringen na
   await page.mouse.move(200, 500);
   for (let i = 0; i < 6 && !(await later.count()); i++) { await page.mouse.wheel(0, 3000); await page.waitForTimeout(200); }
   await expect(later).toHaveCount(1);
-  await page.mouse.wheel(0, 3000);
-  await expect(page.getByTestId('write-top')).toBeVisible();
+  await wheelUntil(page, 'write-top');
   await page.screenshot({ path: 'e2e/screens/liste-nach-oben.png' });
   // Tab „Schreiben“ nochmal antippen bringt nach oben, wie in Instagram oder Spotify.
   await page.getByRole('tab', { name: 'Schreiben' }).click();
@@ -578,7 +584,7 @@ test('Lange Listen: Schreiben lädt beim Scrollen nach, Pfeil und Tab bringen na
   await page.goto('/words');
   await page.getByRole('button', { name: /^Alle Wörter, \d+ Wörter/ }).click();
   await page.mouse.move(200, 500);
-  for (let i = 0; i < 3; i++) await page.mouse.wheel(0, 3000);
+  await wheelUntil(page, 'words-top');
   await page.getByTestId('words-top').click();
   await expect(page.getByText('Alle Wörter HSK 1')).toBeInViewport();
   expect(errors).toEqual([]);

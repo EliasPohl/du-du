@@ -81,6 +81,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Richtige Bedeutungen zuerst:** Rund 600 häufige Wörter zeigten zuerst eine seltene oder falsche Bedeutung, zum Beispiel 告诉 „rechtliche Schritte einleiten“ statt „sagen“ oder 和 „ein Antwortgedicht verfassen“ statt „und“. Auch Kürzel aus dem Wörterbuch wie „(P)“ und „Radikal Nr. 9“ sind weg.
+- **Wortliste vollständig:** Wer im Browser gleich nach dem Öffnen einer Wortliste scrollte, sah manchmal nur die ersten 20 Wörter. Jetzt lädt der Rest zuverlässig nach.
 - **Hinweise beim Nachsprechen im Browser:** Ist das Mikrofon gesperrt oder kann der Browser nicht zuhören, sagt Dúdu jetzt, was zu tun ist, statt auf Handy-Einstellungen zu verweisen oder still zu bleiben.
 - **Jedes Wort hat eine Bedeutung:** 322 Wörter aus den Geschichten (zum Beispiel 火车站, 面条, 迷路) zeigten beim Antippen nur einen Strich. Jetzt steht dort die deutsche Bedeutung, auch beim Wiederholen, und die Wörter erscheinen in „Meine“.
 - **Zahlen sind keine neuen Wörter:** 五十 oder 每天 werden in höheren Stufen nicht mehr als neu unterstrichen oder abgefragt.
