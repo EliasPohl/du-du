@@ -27,6 +27,10 @@ describe('Wortsuche', () => {
     expect(top('Freund', 8)).toContain('朋友');
   });
 
+  it('zeigt Tippfehler-Treffer nur, wenn sonst nichts passt', () => {
+    expect(searchWords(WORDS, 'Katze').map((w) => w.hanzi)).not.toContain('句'); // „Sätze“
+  });
+
   it('verzeiht einen Tippfehler', () => {
     expect(top('Kaze', 3)).toContain('猫');
     expect(searchWords(WORDS, 'Kaze').length).toBeLessThan(8);

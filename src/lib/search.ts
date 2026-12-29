@@ -36,6 +36,9 @@ function index(w: Word): Indexed {
   return x;
 }
 
+/** Bis zu diesem Wert ist ein Treffer nur ein vermuteter Tippfehler. */
+const TYPO = 25;
+
 /** Wie gut passt ein Wort zur Suche? 0 = gar nicht. */
 export function scoreWord(w: Word, query: string): number {
   const raw = query.trim();
@@ -58,7 +61,7 @@ export function scoreWord(w: Word, query: string): number {
   // („Schwest“ für „Schwester“); bei kürzeren wäre das zu ungenau („Kaze“ fände sonst „Kamera“).
   // Nur Pinyin und Deutsch: englische Bedeutungen brächten Zufallstreffer („Kaze“ ≈ „gaze“).
   for (const t of [pinyin, ...de]) {
-    if (withinOne(q, t)) return 25;
+    if (withinOne(q, t)) return TYPO;
     if (q.length >= 6 && t.length > q.length && withinOne(q, t.slice(0, q.length))) return 20;
   }
   return 0;
@@ -70,8 +73,10 @@ const rank = (w: Word) => w.level || 99;
 /** Treffer, bester zuerst; bei gleicher Güte niedrigere HSK-Stufe und Liste-Reihenfolge (häufige Wörter zuerst). */
 export function searchWords<W extends Word>(words: readonly W[], query: string): W[] {
   if (!query.trim()) return [...words];
-  return words.map((w, i) => ({ w, i, s: scoreWord(w, query) }))
-    .filter((x) => x.s > 0)
+  const hits = words.map((w, i) => ({ w, i, s: scoreWord(w, query) })).filter((x) => x.s > 0);
+  // „Katze“ soll nicht auch „Sätze“ finden: Vermutete Tippfehler nur, wenn sonst nichts passt.
+  const sure = hits.filter((x) => x.s > TYPO);
+  return (sure.length ? sure : hits)
     .sort((a, b) => b.s - a.s || rank(a.w) - rank(b.w) || a.i - b.i)
     .map((x) => x.w);
 }

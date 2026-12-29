@@ -82,6 +82,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Ende der Schreibrunde:** Nach dem letzten Wort stand „Für deine Stufe gibt es gerade keine neuen Wörter“. Jetzt steht da, wie viele Wörter du geschrieben hast.
+- **Wortsuche findet genauer:** „Katze“ zeigt nicht mehr auch 句 („Sätze“). Tippfehler verzeiht die Suche weiterhin, wenn sonst nichts passt.
 - **Einzahl:** Bei 一 steht jetzt „1 Strich“ statt „1 Striche“.
 - **Karten überlappen nicht mehr:** Beim ersten Start auf einem Handy konnte die Karte einer HSK-Stufe über der nächsten liegen. Jetzt bekommt jede Karte sofort den Platz, den sie braucht, und die Symbole sind vom ersten Moment an da.
 - **Anführungszeichen beim Lesen:** Ein öffnendes Anführungszeichen steht jetzt immer in derselben Zeile wie das Wort danach, so wie in chinesischen Büchern.
