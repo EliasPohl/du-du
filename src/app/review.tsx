@@ -5,8 +5,7 @@ import { glossOf, lookupWord, meaningOf, textById } from '@/lib/data';
 import { speakWord } from '@/lib/speech';
 import { dueCards, type WordCard } from '@/lib/srs';
 import { actions, getState } from '@/lib/store';
-import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
-import { Button, Card, EmptyState, Hz, IconButton, ProgressBar, Row, Screen, T } from '@/ui/kit';
+import { Appear, Button, Card, EmptyState, Hz, IconButton, ProgressBar, Row, Screen, T } from '@/ui/kit';
 import { hasMouse, useShortcuts } from '@/ui/layout';
 import { useStudyTime } from '@/ui/study-time';
 import { useTheme } from '@/ui/theme';
@@ -40,7 +39,7 @@ export default function Review() {
     const again = () => { setQueue(rest); setRest([]); setRated({}); setShown(false); setI(0); };
     return (
       <Screen edges={['bottom', 'left', 'right']}>
-        <Animated.View entering={FadeIn.duration(300)}>
+        <Appear duration={300}>
           {queue.length ? (
             <EmptyState icon="check-decagram" title={rest.length ? 'Runde geschafft!' : 'Alles wiederholt!'} text={`${knewCount} von ${ratedCount} gewusst.${ratedCount < queue.length ? ` ${queue.length - ratedCount} übersprungen, die kommen beim nächsten Mal wieder.` : ''} ${rest.length ? 'Es warten noch weitere Wörter. Du kannst auch später weitermachen.' : 'Die nächsten Wörter kommen, wenn sie dran sind.'}`}
               action={{ title: 'Fertig', icon: 'check', onPress: goHome }} />
@@ -49,7 +48,7 @@ export default function Review() {
               action={{ title: 'Zurück', onPress: goHome }} />
           )}
           {rest.length > 0 && <Button title="Noch eine Runde" icon="cards-outline" kind="secondary" onPress={again} />}
-        </Animated.View>
+        </Appear>
       </Screen>
     );
   }
@@ -84,7 +83,7 @@ export default function Review() {
         <IconButton icon="chevron-right" label={done === undefined ? 'Wort überspringen' : 'Nächstes Wort'} color={c.ink} onPress={() => goTo(i + 1)} />
       </Row>
       <ProgressBar value={ratedCount / queue.length} color={c.jade} height={8} />
-      <Animated.View key={i} entering={FadeInDown.duration(250)}>
+      <Appear key={i} rise={25} duration={250}>
       <Card label="Karte aufdecken" style={{ alignItems: 'center', paddingVertical: 40, gap: 12, minHeight: 280, justifyContent: 'center' }} onPress={reveal}>
         <Hz size={hz(72)} bold center>{card.hanzi}</Hz>
         {shown ? (
@@ -104,7 +103,7 @@ export default function Review() {
           </View>
         ) : <T center color={c.soft}>Weißt du es? Dann tippe zum Aufdecken.</T>}
       </Card>
-      </Animated.View>
+      </Appear>
       {done !== undefined ? (
         <Row>
           <T variant="label" color={done ? c.jade : c.gold} style={{ flex: 1 }}>{done ? 'Schon bewertet: gewusst' : 'Schon bewertet: nochmal'}</T>

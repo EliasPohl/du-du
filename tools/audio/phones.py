@@ -1,11 +1,13 @@
-"""Pinyin in die Lautschrift von Kokoro umsetzen und Abweichungen finden.
+"""Pinyin in die Lautschrift von Kokoro umsetzen.
 
-Kokoro liest Chinesisch über ein Wörterbuch (lexicon-zh.txt, Zhuyin mit eigenen Zeichen für
-zusammengesetzte Auslaute). Bei Zeichen mit mehreren Lesarten (种, 长, 行, 只, 地 …) wählt es manchmal
-eine andere als unser Pinyin. Dieses Modul findet solche Stellen und erzeugt Einträge, die unsere
-Lesart erzwingen.
+Kokoro (über sherpa-onnx) liest Chinesisch mit einem Wörterbuch (lexicon-zh.txt, Zhuyin mit eigenen Zeichen für
+zusammengesetzte Auslaute). Es wählt bei Zeichen mit mehreren Lesarten (种, 长, 行, 只, 地 …) manchmal eine andere als
+unser Pinyin, und Wörter, die darin fehlen, liest es Zeichen für Zeichen mit vollem Ton (妈妈 als mā mā, 一年 als
+yī nián). Dieses Modul legt darum für jeden Satz selbst fest, was gesprochen wird: genau unser Pinyin.
+Tests: python3 -m unittest discover -s tools/audio
 """
 import collections
+import hashlib
 import re
 
 from pypinyin import Style, pinyin
@@ -13,8 +15,6 @@ from pypinyin.contrib.tone_convert import to_tone3
 from pypinyin.style.bopomofo import BopomofoConverter
 
 INITIALS = set('ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙ')
-# Bei diesen Zeichen ist der neutrale Ton bedeutungstragend, Abweichungen zählen.
-TONE_MATTERS = set('地得了着的')
 
 
 def load_lexicon(path):
@@ -86,88 +86,94 @@ class PhoneMap:
 
 
 def our_readings(words, pmap):
-    """words: [(hanzi, pinyin)] -> (Text, Liste je Zeichen: (phones, ton) oder None, Wortgrenzen)."""
+    """words: [(hanzi, pinyin)] -> (Text, je Zeichen (Laute, Ton) oder None, je Wort (Anfang, Ende, ist Erhua))."""
     chars, rd, bounds = [], [], []
     for w, p in words:
-        bounds.append((len(chars), len(chars) + len(w), w))
+        a = len(chars)
+        chars += w
         ps = (p or '').lower().split()
-        w2 = w
-        if ps and len(ps) == len(w) - 1 and w.endswith('儿') and ps[-1].endswith('r'):
-            ps[-1] = ps[-1][:-1]
-            w2 = w[:-1]
-        if not ps or len(ps) != len(w2):
-            for c in w:
-                chars.append(c)
-                rd.append(None)
-            continue
-        tones = []
-        for s in ps:
+        erhua = len(ps) == len(w) and len(w) > 1 and ps[-1] == 'r'  # 玩儿 „wán r“: 儿 ist keine eigene Silbe
+        syl = []
+        for s in ps[:-1] if erhua else ps:
             t3 = to_tone3(s, neutral_tone_with_five=True).replace('ü', 'v')
-            base = re.sub(r'\d', '', t3)
-            tones.append([base, int(t3[-1]) if t3[-1].isdigit() else 5])
-        for i in range(len(tones) - 1):  # Dritter-Ton-Sandhi im Wort, wie im Wörterbuch
-            if tones[i][1] == 3 and tones[i + 1][1] == 3:
-                tones[i][1] = 2
-        for c, (b, t) in zip(w2, tones):
-            ph = None if b == 'r' else pmap.syl(b)
-            chars.append(c)
-            rd.append(None if ph is None else (ph, t))
-        if w2 != w:
-            chars.append('儿')
-            rd.append(None)
-    return ''.join(chars), rd, bounds
+            sound = pmap.syl(re.sub(r'\d', '', t3))
+            syl.append(sound and [sound, int(t3[-1]) if t3[-1].isdigit() else 5])
+        if len(ps) != len(w):
+            syl = [None] * len(w)
+        elif erhua:
+            syl.append(None)
+        rd += syl
+        bounds.append((a, len(chars), erhua))
+    # Zwei dritte Töne: Der erste steigt (你好 ní hǎo). Zuerst im Wort, dann von hinten über die Wortgrenzen (我也很好 wó yě hén hǎo).
+    # Ohne Hilfe trifft Kokoro das in etwa jedem achten Fall nicht.
+    def rises(i, j):
+        return rd[i] and rd[j] and rd[i][1] == 3 and rd[j][1] == 3
+    for a, b, _ in bounds:
+        for i in range(a, b - 1):
+            if rises(i, i + 1):
+                rd[i][1] = 2
+    for (a, b, erhua), (c, _, _) in list(zip(bounds, bounds[1:]))[::-1]:
+        last = b - 2 if erhua else b - 1
+        if rises(last, c):
+            rd[last][1] = 2
+    return ''.join(chars), [r and (r[0], r[1]) for r in rd], bounds
 
 
-def overrides(words, lex, pmap):
-    """Wörterbuch-Einträge, die im Satz vorkommen und anders gelesen würden als unser Pinyin."""
+LONGEST = 10  # so viele Zeichen sucht sherpa-onnx höchstens als ein Wort (PhraseMatcher)
+# Hier darf die Stimme leichter sprechen, als die Lautschrift zeigt: 个 (一个 yí ge) und 来, 去 nach einem Verb (起来, 下去).
+LIGHT = set('个来去')
+
+
+def split_like_sherpa(txt, words):
+    """Zerlegt wie sherpa-onnx: von links immer das längste Wort aus dem Wörterbuch."""
+    out, i = [], 0
+    while i < len(txt):
+        n = next((n for n in range(min(LONGEST, len(txt) - i), 1, -1) if txt[i:i + n] in words), 1)
+        out.append((i, i + n))
+        i += n
+    return out
+
+
+def reading(words, lex, pmap):
+    """Was die Stimme spricht: [(Zeichen, Laute)]. Laute None heißt: kein Chinesisch, das macht sherpa-onnx.
+
+    Es gilt unser Pinyin. Aus Kokoros Wörterbuch kommen nur Zeichen ohne Pinyin und die leichten Silben in LIGHT.
+    Meist steht jedes Zeichen für sich. Erhua bleibt zusammen: Kokoro schreibt es als R vor dem Ton (玩儿 wánr).
+    """
     txt, rd, bounds = our_readings(words, pmap)
-    inside = set()
-    for a, b, w in bounds:
-        if w in lex and b - a > 1:
-            for i in range(a, b):
-                for j in range(i + 1, b + 1):
-                    if (i, j) != (a, b):
-                        inside.add((i, j))
-    ov = {}
-    for i in range(len(txt)):
-        for L in range(1, 5):
-            w = txt[i:i + L]
-            if len(w) < L or w not in lex or (i, i + L) in inside:
-                continue
-            kl = syllables(lex[w])
-            if len(kl) != L:
-                continue
-            bad, new = False, []
-            for j in range(L):
-                r = rd[i + j]
-                if r is None:
-                    new = None
-                    break
-                (kp, kt), (op, ot) = kl[j], r
-                if kp != op:
-                    bad = True
-                elif kt != ot:
-                    nxt = rd[i + j + 1] if i + j + 1 < len(rd) else None
-                    if {kt, ot} == {2, 3} and nxt and nxt[1] == 3:
-                        pass
-                    elif txt[i + j] in '一不':
-                        pass
-                    elif 5 in (kt, ot) and txt[i + j] not in TONE_MATTERS:
-                        pass
-                    else:
-                        bad = True
-                new += list(op) + [str(ot)]
-            if new and bad:
-                ov[w] = new
-    # Erhua (玩儿 wánr): Kokoro schreibt es als R vor dem Ton. Fehlt das Wort im Wörterbuch,
-    # liest es 儿 als eigene Silbe „ér“. Darum das ganze Wort mit R eintragen.
-    for a, b, w in bounds:
-        if b - a < 2 or not w.endswith('儿') or rd[b - 1] is not None or any(r is None for r in rd[a:b - 1]):
-            continue
-        ph = []
-        for r in rd[a:b - 1]:
-            ph += list(r[0]) + [str(r[1])]
-        ph.insert(len(ph) - 1, 'R')
-        if lex.get(w) != ph:
-            ov[w] = ph
-    return txt, ov
+    out = [None] * len(txt)
+    for a, b in split_like_sherpa(txt, lex):
+        had = syllables(lex.get(txt[a:b], []))
+        for i in range(a, b):
+            kokoro = had[i - a] if len(had) == b - a else None
+            light = kokoro and kokoro[1] == 5 and txt[i] in LIGHT and txt[a:b] != '过去'  # 过去 „Vergangenheit“ ist nie leicht
+            said = kokoro if light and rd[i] and rd[i][0] == kokoro[0] else rd[i] or kokoro
+            out[i] = (txt[i], said and [*said[0], str(said[1])])
+    for a, b, erhua in bounds[::-1]:
+        if erhua and out[b - 2][1]:
+            ph = out[b - 2][1]
+            out[b - 2:b] = [(txt[b - 2:b], [*ph[:-1], 'R', ph[-1]])]
+    return out
+
+
+def runs(said):
+    """Einträge fürs Wörterbuch: höchstens LONGEST Zeichen am Stück, Satzzeichen trennen. Der Klang ist derselbe wie einzeln."""
+    out, text, phones = [], '', []
+    for part, ph in [*said, ('', None)]:
+        if text and (ph is None or len(text) + len(part) > LONGEST):
+            out.append((text, phones))
+            text, phones = '', []
+        if ph is not None:
+            text, phones = text + part, phones + ph
+    return out
+
+
+def heard(txt, words):
+    """Gegenprobe: welche Laute sherpa-onnx mit diesem Wörterbuch liest."""
+    return [x for a, b in split_like_sherpa(txt, words) for x in words.get(txt[a:b], [])]
+
+
+def reading_key(said):
+    """Kurzer Schlüssel der Lesart. Er steht bei jeder Aufnahme: Ändert sich die Lesart, wird sie neu gesprochen."""
+    s = ' '.join(' '.join(ph) if ph else part for part, ph in said)
+    return hashlib.sha1(s.encode('utf8')).hexdigest()[:10]

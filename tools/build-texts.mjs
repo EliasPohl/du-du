@@ -8,7 +8,9 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pinyin } from 'pinyin-pro';
+import { eigennamen, grossGeschrieben } from './eigennamen.mjs';
 import { lesarten } from './lesarten.mjs';
+import { isLight, isLightInside } from './tonwechsel.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const MIN_COVERAGE = 0.9;
@@ -22,33 +24,37 @@ for (const [h, py, , l] of vocab.words) {
   if (!pinyinOf.has(h)) pinyinOf.set(h, py);
 }
 
+/** 不 und 一 ohne Ton (tonwechsel.mjs). */
+const LIGHT = { 一: 'yi', 不: 'bu' };
 /**
  * Pinyin eines Worts im Satz. Wörterbuch-Pinyin für bekannte mehrsilbige Wörter (richtige neutrale Töne),
- * sonst pinyin-pro je Wort. Sandhi von 一 und 不 über Wortgrenzen mit dem nächsten Wort,
+ * sonst pinyin-pro je Wort. Tonwechsel von 一 und 不 über Wortgrenzen mit den Wörtern davor und danach,
  * Strukturpartikeln 得 und 地 neutral.
  */
 const PARTICLES = { 的: 'de', 得: 'de', 地: 'de', 了: 'le', 着: 'zhe', 过: 'guo', 吗: 'ma', 呢: 'ne', 吧: 'ba', 啊: 'a' };
 /** Wörter, bei denen pinyin-pro danebenliegt: andere Lesart als in der Wortliste, fehlender neutraler Ton, Erhua. */
 const OWN_PINYIN = {
+  摸摸: 'mō mo',
   谁: 'shéi', 和尚: 'hé shang', 记号: 'jì hao', 早点儿: 'zǎo diǎn r', 村子: 'cūn zi', 说说: 'shuō shuo', 摇摇头: 'yáo yao tóu',
-  看不清楚: 'kàn bù qīng chu', 怪不得: 'guài bu de', 帐篷: 'zhàng peng', 比划: 'bǐ hua', 公道: 'gōng dao',
+  看不清楚: 'kàn bu qīng chu', 怪不得: 'guài bu de', 帐篷: 'zhàng peng', 比划: 'bǐ hua', 公道: 'gōng dao',
+  看看: 'kàn kan', 试试: 'shì shi', 看不见: 'kàn bu jiàn', 睡不着: 'shuì bu zháo', 一下子: 'yí xià zi', 粽子: 'zòng zi', 规矩: 'guī ju',
+  戒指: 'jiè zhi', 点心: 'diǎn xin',
 };
 
-export function wordPinyin(w, next) {
+export function wordPinyin(w, next, prev, before) {
   if (PARTICLES[w]) return PARTICLES[w];
   if (OWN_PINYIN[w]) return OWN_PINYIN[w];
   if ((w === '一' || w === '不') && next && !PUNCT.test(next)) {
+    if (isLight(w, prev, next, before)) return LIGHT[w];
     return pinyin(w + next, { type: 'array', toneSandhi: true })[0];
   }
-  const dict = pinyinOf.get(w);
-  if (w.length > 1 && dict && dict.split(' ').length === w.length) {
-    // 一/不 im Wort: Wörterbuch nur, wenn es dort tonlos ist (舍不得 shě bu de); sonst gilt der Tonwechsel.
-    const syl = dict.split(' ');
-    const sandhi = [...w].some((ch, i) => (ch === '一' || ch === '不') && !/^(yi|bu)$/.test(syl[i]));
-    if (!sandhi) return dict;
-  }
-  const own = pinyin(w, { type: 'array', toneSandhi: true }).join(' ');
-  return dict?.endsWith(' r') ? own.replace(/ ér$/, ' r') : own; // Erhua als eigene Silbe r (一点儿 yì diǎn r)
+  const own = pinyin(w, { type: 'array', toneSandhi: true });
+  if (isLightInside(w)) own[1] = LIGHT[w[1]];
+  const dict = w.length > 1 ? pinyinOf.get(w)?.split(' ') : null;
+  if (dict?.length !== own.length) return own.join(' ');
+  // Wörterbuch, denn es kennt leichte Töne und Erhua (一点儿 yì diǎn r). Nur 一 und 不 stehen dort in Grundform: Hier gilt der
+  // Tonwechsel, außer sie sind schon leicht (舍不得 shě bu de).
+  return dict.map((syl, i) => (LIGHT[w[i]] && syl !== LIGHT[w[i]] ? own[i] : syl)).join(' ');
 }
 
 /**
@@ -124,7 +130,7 @@ for (const file of files) {
       const words = raw.map((t, k) => {
         const [w, forced] = t.split('|');
         if (PUNCT.test(w)) return { w };
-        const p = forced ? forced.replace(/~/g, ' ') : wordPinyin(w, tokens[k + 1]);
+        const p = forced ? forced.replace(/~/g, ' ') : wordPinyin(w, tokens[k + 1], tokens[k - 1], tokens[k - 2]);
         total++;
         const lvl = names.includes(w) ? 0 : levelOf.get(w) ?? partsLevel(w);
         if (glossary[w] || knownAt(w, src.level, names)) known++; else unknown.add(w);
@@ -157,9 +163,18 @@ for (const file of files) {
   }
 }
 
+// Eigennamen groß („Wáng Míng“, tools/eigennamen.txt). In den Sätzen bleiben sie klein, weil an der Schreibung dort die Kennung
+// ihrer Aufnahme hängt. Groß macht sie erst die App beim Laden (src/lib/data.ts).
+const names = new Map();
+for (const t of texts) for (const s of t.sentences) for (const { w, p, name } of s.words) {
+  const big = p && grossGeschrieben(w, p, name);
+  if (big && big !== p) names.set(w, [w, big, eigennamen.get(w).nurName ? 1 : 0]);
+}
+
 writeFileSync(join(root, 'assets/data/texts.json'), JSON.stringify({
-  texts, extra: [...extra].map(([w, [p, de]]) => [w, p, de]),
+  texts, extra: [...extra].map(([w, [p, de]]) => [w, grossGeschrieben(w, p), de]),
   readings: [...lesarten.values()].map(({ w, p, de }) => [w, p, de]),
+  names: [...names.values()],
 }));
 console.log(`${texts.length} Texte geschrieben.`);
 

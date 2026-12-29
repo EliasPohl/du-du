@@ -7,7 +7,7 @@ Bisher las die Stimme des Handys (expo-speech). Sie klingt je nach Gerät sehr u
 
 ## Entscheidung
 - Alle Sätze der Lesetexte (normal und langsam) und alle Wörter aus den Texten werden vorab mit **Kokoro v1.1-zh** (Apache 2.0) über sherpa-onnx erzeugt und als Opus (20 kbit/s, mono, .ogg) mitgeliefert. Zwei Stimmen zur Wahl: Frau (57, Standard) und Mann (60), Wunsch von Elias. Anfangs AAC 32 kbit/s; Opus ist für Sprache gut halb so groß bei gleicher Verständlichkeit.
-- Die Lesart kommt aus unseren Daten: `tools/audio/phones.py` vergleicht Kokoros Wörterbuch mit unserem Pinyin und erzwingt bei Abweichung unsere Lesart (种 zhòng, 长 cháng, 银行 háng, 只 zhī …).
+- Die Lesart kommt aus unseren Daten: `tools/audio/phones.py` legt jede Silbe nach unserem Pinyin fest (种 zhòng, 长 cháng, 银行 háng, 只 zhī …), seit dem 29.12. auch jeden leichten Ton und jeden Tonwechsel (Nachtrag „Genau unsere Lautschrift“).
 - Langsam ist eine eigene Aufnahme (Tempo 0,7). Die Einstellung „Sehr / Mittel / Etwas“ ändert nur noch leicht die Abspielgeschwindigkeit (0,71 / 1 / 1,21).
 - Fehlt eine Aufnahme (z. B. Wörter aus der Wortliste, die in keinem Text vorkommen), liest weiter die Handy-Stimme.
 - `tools/check-audio.mjs` prüft in content:check ohne Modell, dass jede Aufnahme zum aktuellen Text und Pinyin passt (Hash).
@@ -23,7 +23,7 @@ Bisher las die Stimme des Handys (expo-speech). Sie klingt je nach Gerät sehr u
 - Neue oder geänderte Texte brauchen einen Lauf von `tools/audio/make-audio.py` (je Stimme rund 40 Minuten für alles, sonst nur das Geänderte; `--voice f` und `--voice m` parallel). CI merkt, wenn er vergessen wurde.
 
 ## Lessons Learned
-- Kokoros Wörterbuch kennt Sandhi schon (你好 = ni2 hao3), unsere Prüfung muss das tolerieren.
+- Kokoros Wörterbuch kennt den Tonwechsel nur in Wörtern, die darin stehen (你好 = ni2 hao3). Unsere Prüfung hat Abweichungen darum lange geduldet. Das war falsch, siehe Nachtrag 29.12.2026.
 - Einzelne Zeichen mit mehreren Lesarten sind die Fehlerquelle, nicht die Stimme selbst.
 
 ## Nachtrag 16.12.2026: Mitlesen
@@ -82,3 +82,11 @@ Bisher las die Stimme des Handys (expo-speech). Sie klingt je nach Gerät sehr u
 - **Messung:** Spracherkennung (paraformer int8) versteht langsam gesprochene Sätze schlechter: Kokoro 0,7 rund 9 %, 0,8 rund 4 %, fertige Dateien (0,6 mit Rampe) 11,6 % (Frau) und 19,2 % (Mann) Fehler je Zeichen. Ein großer Teil sind eingefügte Füllsilben in Pausen und 的/地, aber am Satzanfang sind einzelne Wörter verwaschen (马克 → „妈妈“). Das Ohr entscheidet (Elias), die Zahl ist ein Warnsignal.
 - **Folgen:** Kein Dehnen mehr, keine Dehn-Geräusche. Langsames Audio 35,0 MB (Frau 18,7, Mann 16,3), APK geschätzt rund 97 MB von 100. Erzeugung dauert rund 100 Minuten für alle Texte (im Cloud-Container in Stücken: `--max-min 8.6`, speichert nach jedem Text). Neue Texte: `make-audio.py`, `make-timing.py`, `make-slow.py`.
 - **Offen:** Satzanfang beim Mann auf dem Handy anhören; falls Wörter verwaschen sind, Kokoro 0,7 mit stärkerer Rampe.
+
+## Nachtrag 29.12.2026: Genau unsere Lautschrift
+- **Anlass:** Eine Messung der Tonhöhe fand falsche Töne: 一年 klang wie yī nián, 妈妈 wie mā mā, 晚上 wie wǎn shàng. sherpa-onnx liest nur Wörter aus Kokoros Wörterbuch als Ganzes. Was darin fehlt (妈妈, 朋友, 喜欢, 时候 …), liest es Zeichen für Zeichen mit vollem Ton. Eine erzwungene Lesart galt außerdem für den ganzen Satz.
+- **Entscheidung:** `phones.py` legt jede Silbe selbst fest, nach unserem Pinyin. Zwei dritte Töne werden 2-3, erst im Wort, dann von hinten über die Wortgrenzen (我也很好 wó yě hén hǎo). Jedes Satzstück kommt als ein Eintrag ins Wörterbuch, höchstens 10 Zeichen, denn mehr sucht sherpa-onnx nicht. Leichter als gezeigt darf die Stimme nur 个 sprechen sowie 来 und 去 nach einem Verb.
+- **Messung:** 14 Geschichten, beide Stimmen, 2.322 Silben im ersten, zweiten und vierten Ton: Nach einem anderen Ton klangen vorher 131, nachher 77. Der erste von zwei dritten Tönen stimmt in 96 % der Fälle, wenn 2-3 im Wörterbuch steht, sonst in 83 % (540 Stellen).
+- **Lautschrift:** 不 zwischen Verb und Ergebnis sowie 不 und 一 zwischen zwei gleichen Zeichen sind jetzt auch im Text leicht (听不懂 tīng bu dǒng, 让一让 ràng yi ràng). Regel: `tools/tonwechsel.mjs`.
+- **Folgen:** Rund zwei Drittel der Sätze, viele Wörter und alle langsamen Fassungen sind neu gesprochen. Jede Aufnahme trägt jetzt den Schlüssel ihrer Lesart (`reading`). Ändert sich die Regel, finden `make-audio.py` und `make-slow.py` selbst, was neu muss. Vier Prozesse sprechen gleichzeitig (`--jobs`).
+- **Nachgehört:** Jeden neuen Satz hat ein Ton-Modell nach der Aufnahme abgehört. War ein anderer Ton deutlich wahrscheinlicher als der gezeigte, gab es zwei weitere Versuche in 5 % anderem Tempo, der klarste blieb. Das Modell gehört nicht zu diesem Repo. `make-audio.py --all` würde alles neu sprechen, aber ohne diese Auswahl, darum nur mit Grund benutzen.

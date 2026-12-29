@@ -4,6 +4,7 @@ import { Pressable, ScrollView, Text, View, type ScrollViewInstance } from 'reac
 import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { textById, themeById } from '@/lib/data';
+import { joinPinyin } from '@/lib/pinyin';
 import { speakSentence, speakWord, stopSpeaking } from '@/lib/speech';
 import { actions, useApp, type PinyinMode } from '@/lib/store';
 import { wordStatus } from '@/lib/srs';
@@ -220,7 +221,7 @@ function Lesson({ text }: { text: ReadingText }) {
                             onPress={() => { if (audio !== null) stopAll(); setSheet(t); speakWord(t.w, t.p); }}
                             style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => ({ alignItems: 'center', paddingHorizontal: 2, minHeight: 48, justifyContent: 'flex-end', borderRadius: 10,
                               backgroundColor: pressed || hovered || (panel && sheet === t) ? c.redBg : 'transparent' })}>
-                            <WordFace word={t.w} pinyin={showPinyin(t) ? t.p.replace(/ /g, '') : ' '} spoken={spoken?.s === i && spoken.w === t.idx}
+                            <WordFace word={t.w} pinyin={showPinyin(t) ? joinPinyin(t.p) : ' '} spoken={spoken?.s === i && spoken.w === t.idx}
                               isNew={isNew(t)} size={hz(30)} line={hz(42)} />
                           </Pressable>
                         ) : (

@@ -149,7 +149,7 @@ export function wordRange(voice: VoiceId, hanzi: string, pinyin?: string): [numb
     });
     wordRanges[voice] = map;
   }
-  return (pinyin && map.get(`${hanzi}|${pinyin.replace(/ /g, '')}`)) || map.get(hanzi);
+  return (pinyin && map.get(`${hanzi}|${pinyin.replace(/ /g, '').toLowerCase()}`)) || map.get(hanzi);
 }
 
 /** Liest ein einzelnes Wort: eigene Aufnahme (alle Wörter der Texte und der HSK-Liste), sonst die Gerätestimme. */

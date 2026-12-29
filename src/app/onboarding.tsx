@@ -3,8 +3,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { levelChar, LEVELS } from '@/lib/data';
 import { actions } from '@/lib/store';
-import Animated, { FadeInDown } from 'react-native-reanimated';
-import { Button, Card, Hz, Icon, Row, Screen, Seal, T } from '@/ui/kit';
+import { Appear, Button, Card, Hz, Icon, Row, Screen, Seal, T } from '@/ui/kit';
 import { useTheme } from '@/ui/theme';
 
 const LEVEL_INFO: Record<number, string> = {
@@ -30,7 +29,7 @@ export default function Onboarding() {
       <T variant="title">Wie gut kannst du schon Chinesisch?</T>
       <View style={{ gap: 10 }}>
         {LEVELS.map((l, i) => (
-          <Animated.View key={l} entering={FadeInDown.duration(280).delay(40 * i)}>
+          <Appear key={l} rise={25} duration={280} delay={40 * i}>
           <Card label={`HSK ${l}`} onPress={() => setLevel(l)}
             style={{ backgroundColor: level === l ? c.redBg : c.card, padding: 14 }}>
             <Row gap={14}>
@@ -42,7 +41,7 @@ export default function Onboarding() {
               <Icon name={level === l ? 'radiobox-marked' : 'radiobox-blank'} size={28} color={level === l ? c.red : c.soft} />
             </Row>
           </Card>
-          </Animated.View>
+          </Appear>
         ))}
       </View>
       <T variant="small" color={c.soft}>Unsicher? Nimm lieber eine Stufe leichter. Ändern geht jederzeit unter „Ich“.</T>

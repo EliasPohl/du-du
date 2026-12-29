@@ -1,4 +1,4 @@
-Figtree: Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
+Figtree: Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree). Um einige Pinyin-Buchstaben ergänzt mit tools/add-pinyin-letters.py.
 Noto Serif SC: (c) 2017-2024 Adobe (http://www.adobe.com/). Auf die Zeichen der App verkleinert mit tools/subset-hanzi-font.py.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

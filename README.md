@@ -72,4 +72,4 @@ unter CC BY-SA.
 Vorlese-Stimme: Aufnahmen erzeugt mit [Kokoro v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) (Apache 2.0) über [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (Apache 2.0), offline und vorab (`tools/audio/`). Fehlt eine Aufnahme, liest die Stimme des Handys.
 Strichfolge: [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) über [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data), Arphic Public License (`assets/strokes/ARPHICPL.TXT`), nur die Zeichen der App (`tools/build-strokes.mjs`).
 
-Schriften (SIL Open Font License, `assets/fonts/OFL.txt`): Figtree für lateinische Texte, Noto Serif SC für Schriftzeichen, verkleinert auf die Zeichen der App (`tools/subset-hanzi-font.py`, geprüft mit `tools/check-font.mjs`). Das Icon nutzt ebenfalls Noto Serif SC.
+Schriften (SIL Open Font License, `assets/fonts/OFL.txt`): Figtree für lateinische Texte, um acht Pinyin-Buchstaben ergänzt (`tools/add-pinyin-letters.py`), Noto Serif SC für Schriftzeichen, verkleinert auf die Zeichen der App (`tools/subset-hanzi-font.py`, geprüft mit `tools/check-font.mjs`). Das Icon nutzt ebenfalls Noto Serif SC.

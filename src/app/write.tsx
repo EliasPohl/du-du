@@ -3,7 +3,6 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { ScrollView, useWindowDimensions, View } from 'react-native';
-import Animated, { FadeIn } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { lookupWord, meaningOf, WORDS } from '@/lib/data';
@@ -12,7 +11,7 @@ import { actions, getState } from '@/lib/store';
 import { loadStrokes } from '@/lib/strokes';
 import type { CharStrokes } from '@/lib/strokes-math';
 import { pickWords } from '@/lib/writing';
-import { Button, EmptyState, Hz, IconButton, ProgressBar, Row, Segmented, T } from '@/ui/kit';
+import { Appear, Button, EmptyState, Hz, IconButton, ProgressBar, Row, Segmented, T } from '@/ui/kit';
 import { useLayout, useShortcuts } from '@/ui/layout';
 import { sideNavWidth } from '@/ui/side-nav';
 import { StrokeOrder } from '@/ui/stroke-order';
@@ -93,11 +92,11 @@ export default function Write() {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: c.paper, padding: 20 }} edges={['bottom', 'left', 'right']}>
         <Stack.Screen options={{ title: 'Geschafft' }} />
-        <Animated.View entering={FadeIn.duration(300)}>
+        <Appear duration={300}>
           <EmptyState icon="check-decagram" title={queue.length === 1 ? 'Gut geschrieben!' : `${queue.length} Wörter geschrieben`}
             text="Schreiben verankert die Zeichen im Gedächtnis. Eine neue Runde wartet, wann immer du magst."
             action={{ title: 'Fertig', icon: 'check', onPress: () => router.back() }} />
-        </Animated.View>
+        </Appear>
       </SafeAreaView>
     );
   }
@@ -125,13 +124,13 @@ export default function Write() {
   const pad = (
         <View style={{ alignItems: 'center' }}>
           {result ? (
-            <Animated.View entering={FadeIn.duration(250)} style={{ width: size, gap: 14, alignItems: 'center', paddingVertical: 12 }}>
+            <Appear duration={250} style={{ width: size, gap: 14, alignItems: 'center', paddingVertical: 12 }}>
               <Hz size={hz(Math.min(120, Math.round(size / Math.max(1.6, chars.length))))} bold>{word}</Hz>
               <T variant="title" center>{result.mistakes === 0 ? 'Ohne Fehler!' : result.mistakes === 1 ? 'Ein Fehlversuch' : `${result.mistakes} Fehlversuche`}</T>
               <T center color={c.soft}>
                 {result.mistakes === 0 && template ? 'Probier es beim nächsten Mal ohne Vorlage.' : result.mistakes === 0 ? 'Aus dem Gedächtnis, stark.' : 'Mit jedem Mal sitzt die Reihenfolge besser.'}
               </T>
-            </Animated.View>
+            </Appear>
           ) : showOrder && char ? (
             <StrokeOrder word={char} size={size - 40} />
           ) : data ? (

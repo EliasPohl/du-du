@@ -7,7 +7,7 @@ const vocabJson = require('../../assets/data/vocab.json') as {
   words: [string, string, string, number, string[], string][];
 };
 const textsJson = require('../../assets/data/texts.json') as {
-  texts: ReadingText[]; extra: [string, string, string][]; readings: [string, string, string][];
+  texts: ReadingText[]; extra: [string, string, string][]; readings: [string, string, string][]; names: [string, string, 0 | 1][];
 };
 // Reihenfolge nach Pinyin, beim Bauen berechnet (tools/build-order.mjs), damit der Start nicht 5.000 Wörter sortiert.
 const abcJson = require('../../assets/data/abc.json') as number[];
@@ -24,6 +24,15 @@ export const WORDS_ABC: Word[] = abcJson.map((i) => WORDS[i]);
 /** Bedeutung zum Anzeigen: Deutsch, sonst Englisch gekürzt. */
 export const meaningOf = (w: Word, n = 2): string => w.de || shortMeaning(w.meaning, n);
 export const TEXTS: ReadingText[] = textsJson.texts;
+/**
+ * Eigennamen groß schreiben: „Wáng Míng“ (tools/eigennamen.txt). In den Sätzen stehen sie klein, weil an der Schreibung dort die
+ * Kennung ihrer Aufnahme hängt. Mit 1 gilt die Zeile nur, wo das Wort wirklich ein Name ist (王 heißt sonst „König“).
+ */
+const NAMES = new Map(textsJson.names.map(([w, p, onlyAsName]) => [w, { p, onlyAsName }]));
+for (const text of TEXTS) for (const s of text.sentences) for (const t of s.words) {
+  const name = NAMES.get(t.w);
+  if (name && (t.name || !name.onlyAsName)) t.p = name.p;
+}
 /** Wörter der Geschichten, die nicht in der HSK-Liste stehen (Stufe 0), mit deutscher Bedeutung. */
 export const EXTRA_WORDS: Word[] = textsJson.extra.map(([hanzi, pinyin, de]) => ({ hanzi, pinyin, de, meaning: '', level: 0, themes: [] }));
 export const LEVELS = [1, 2, 3, 4, 5, 6] as const;
@@ -60,7 +69,7 @@ const SEAL_OVERRIDE: Record<string, string> = {
   'h1-xie-han-zi': '汉', 'h1-xin-tong-xue': '新', 'h2-da-gong': '月', 'h2-qian-bao': '包', 'h2-lan-qiu': '篮',
   'h2-zhong-qiu': '秋', 'h2-xi-yi-ji': '洗', 'h2-zhu-yuan': '住', 'h2-gong-yuan': '春', 'h3-xue-kai-che': '开',
   'h3-tong-xue-hui': '年', 'h3-zhao-gu-ye-ye': '护', 'h3-qu-shang-hai': '飞', 'h3-xue-shu-fa': '笔', 'h3-jia-ban': '加',
-  'h4-fang-dong': '房', 'h4-xue-you-yong': '四', 'h4-lao-jie': '街',
+  'h4-fang-dong': '房', 'h4-xue-you-yong': '五', 'h4-lao-jie': '街',
   'h5-xia-xiang-qi': '棋', 'h5-ling-yang': '领', 'h5-yan-jiang': '演', 'h5-dai-kuan': '买', 'h5-cai-shi-chang': '菜',
   'h6-mu-xiao': '母', 'h6-wu-ren-che': '无', 'h4-cun-qian': '存',
   'h6-ye-ye-shou-yan': '爷', 'h6-zhi-jiao': '支', 'h6-cha-guan': '茶', 'h6-hu-lian-wang-yi-liao': '网',

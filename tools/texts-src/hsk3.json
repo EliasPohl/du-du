@@ -15,7 +15,7 @@
     "sentences": [
       {
         "zh": "王明 的 班 里 来 了 一 个 新 同学 ， 他 叫 马克 。",
-        "de": "In Wang Mings Klasse ist ein neuer Mitschüler gekommen, er heißt Mark."
+        "de": "In Wang Mings Klasse kommt ein neuer Mitschüler, er heißt Mark."
       },
       {
         "zh": "马克 是 德国 人 ， 他 来 中国 学习 中文 。",
@@ -220,7 +220,7 @@
       },
       {
         "zh": "上 半场 对方 先 得分 了 。",
-        "de": "In der ersten Halbzeit hat die Gegenseite zuerst ein Tor geschossen."
+        "de": "In der ersten Halbzeit schießt der Gegner das erste Tor."
       },
       {
         "zh": "可是 下 半场 马克 连续 进 了 两 个 球 。",
@@ -270,8 +270,8 @@
     ],
     "sentences": [
       {
-        "zh": "爷爷 今年 八十 岁 了 ， 身体 还 很 好 。",
-        "de": "Opa ist dieses Jahr achtzig geworden und noch sehr gesund."
+        "zh": "爷爷 今年 七十五 岁 了 ， 身体 还 很 好 。",
+        "de": "Opa ist dieses Jahr fünfundsiebzig geworden und noch sehr gesund."
       },
       {
         "zh": "他 年轻 的 时候 在 农村 生活 ， 是 一 个 农民 。",
@@ -287,7 +287,7 @@
       },
       {
         "zh": "爷爷 常常 说 ： “ 现在 的 生活 真 幸福 。 ”",
-        "de": "Opa sagt oft: „Das Leben heute ist wirklich ein Glück.“"
+        "de": "Opa sagt oft: „Das Leben heute ist wirklich schön.“"
       },
       {
         "zh": "王明 很 喜欢 听 爷爷 讲 过去 的 事情 。",
@@ -295,7 +295,7 @@
       },
       {
         "zh": "他 觉得 这些 故事 让 他 更 理解 了 自己 的 家庭 。",
-        "de": "Er findet, dass diese Geschichten ihm seine Familie besser verständlich machen."
+        "de": "Er findet, dass er durch diese Geschichten seine Familie besser versteht."
       }
     ],
     "questions": [
@@ -412,7 +412,7 @@
       },
       {
         "zh": "同学们 一起 去 公园 打扫 卫生 。",
-        "de": "Die Mitschüler gehen zusammen in den Park und räumen auf."
+        "de": "Die Schüler gehen zusammen in den Park und räumen auf."
       },
       {
         "zh": "他们 发现 草地 上 有 很 多 瓶子 和 纸 。",
@@ -546,7 +546,7 @@
       },
       {
         "zh": "可是 站 在 上面 看 ， 景色 美丽 极了 。",
-        "de": "Aber oben stehend war die Aussicht wunderschön."
+        "de": "Aber von oben war die Aussicht wunderschön."
       },
       {
         "zh": "马克 说 ： “ 怪不得 大家 都 说 ‘ 不 到 长城 非 好汉 ’ ！ ”",
@@ -1020,7 +1020,7 @@
         "de": "In der ersten Stunde lehrt er ihn nicht zu kämpfen, sondern lässt ihn eine Stunde lang stehen."
       },
       {
-        "zh": "马克 的 腿 疼 极了 ， 心里 很 不 明白 。",
+        "zh": "马克 的 腿 疼 极了 ， 心里 很 不 理解 。",
         "de": "Marks Beine tun furchtbar weh, und er versteht es nicht."
       },
       {
@@ -1032,7 +1032,7 @@
         "de": "Drei Monate später ist Mark viel kräftiger als vorher."
       },
       {
-        "zh": "他 明白 了 ： 功夫 不 只是 打 ， 也 是 一 种 精神 。",
+        "zh": "他 明白 了 ： 功夫 不 只是 打 ， 也 是 一 种 精神|jīng~shén 。",
         "de": "Er versteht: Kung-Fu ist nicht nur Kämpfen, sondern auch eine Haltung."
       }
     ],
@@ -1302,8 +1302,8 @@
         "de": "Die Vermieterin ist eine ältere Dame und sehr nett."
       },
       {
-        "zh": "她 说 ： “ 房租 每个 月 三千 块 ， 水 电 费 自己 付 。 ”",
-        "de": "Sie sagt: „Die Miete ist 3000 Yuan im Monat, Wasser und Strom zahlst du selbst.“"
+        "zh": "她 说 ： “ 房租 每个 月 六千 块 ， 水 电 费 自己 付 。 ”",
+        "de": "Sie sagt: „Die Miete ist 6000 Yuan im Monat, Wasser und Strom zahlst du selbst.“"
       },
       {
         "zh": "马克 觉得 价格 很 合适 ， 当天 就 决定 租 了 。",
@@ -1318,9 +1318,9 @@
       {
         "q": "Was kostet die Miete?",
         "options": [
-          "2000 Yuan",
           "3000 Yuan",
-          "4000 Yuan"
+          "6000 Yuan",
+          "9000 Yuan"
         ],
         "answer": 1
       },
@@ -1588,7 +1588,7 @@
       },
       {
         "zh": "回家 以后 ， 妈妈 说 ： “ 时间 过|guò 得 真 快 ， 可 朋友 还是 老 朋友 。 ”",
-        "de": "Zu Hause sagt Mama: „Die Zeit vergeht so schnell, aber Freunde bleiben alte Freunde.“"
+        "de": "Zu Hause sagt Mama: „Die Zeit vergeht so schnell, aber alte Freunde bleiben alte Freunde.“"
       }
     ],
     "questions": [
@@ -1706,7 +1706,7 @@
         "de": "Das Flugzeug startet um acht, er ist schon um sechs am Flughafen."
       },
       {
-        "zh": "可是 因为 天气 不 好 ， 飞机 晚 了 两 个 小时 。",
+        "zh": "可是 因为 天气 不 好 ， 飞机 晚点 了 两 个 小时 。",
         "de": "Doch wegen schlechten Wetters hat das Flugzeug zwei Stunden Verspätung."
       },
       {
@@ -1975,8 +1975,8 @@
     },
     "sentences": [
       {
-        "zh": "最近 爸爸 的 公司 很 忙 ， 他 每天 都 要 加班 到 很 晚 。",
-        "de": "In Papas Firma ist gerade viel los, er macht jeden Tag bis spät Überstunden."
+        "zh": "最近 爸爸 的 医院 很 忙 ， 他 每天 都 要 加班 到 很 晚 。",
+        "de": "In Papas Krankenhaus ist gerade viel los, er macht jeden Tag bis spät Überstunden."
       },
       {
         "zh": "他 回家 的 时候 ， 孩子 们 一般 已经 睡觉 了 。",

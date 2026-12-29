@@ -332,3 +332,12 @@
 ~七月 = Juli, siebter Monat
 ~七日 = der siebte Tag
 ~大风 = starker Wind
+~六十五 = fünfundsechzig
+相册 = Fotoalbum
+~七十五 = fünfundsiebzig
+~六千 = sechstausend
+~花盆 = Blumentopf
+平安夜 = Heiligabend
+~九千 = neuntausend
+时速 = Geschwindigkeit pro Stunde
+~二零一七 = 2017 (Jahreszahl)

@@ -23,15 +23,15 @@
       },
       {
         "zh": "小月 画 了 一 张 画 ， 上面 有 很 多 花 。",
-        "de": "Xiaoyue hat ein Bild gemalt, darauf sind viele Blumen."
+        "de": "Xiaoyue malt ein Bild, darauf sind viele Blumen."
       },
       {
         "zh": "王明 去 商店 买 了 一 个 蛋糕 。",
-        "de": "Wang Ming ist in den Laden gegangen und hat einen Kuchen gekauft."
+        "de": "Wang Ming geht in den Laden und kauft einen Kuchen."
       },
       {
-        "zh": "晚上 ， 爸爸 也 早 回 家 了 。",
-        "de": "Am Abend ist auch Papa früh nach Hause gekommen."
+        "zh": "第二 天 ， 爸爸 也 很 早 就 回 家 了 。",
+        "de": "Am nächsten Tag kommt auch Papa früh nach Hause."
       },
       {
         "zh": "妈妈 看到 蛋糕 ， 非常 高兴 。",
@@ -340,7 +340,7 @@
       },
       {
         "zh": "他 的 工作 很 忙 ， 每天 要 看 很 多 病人 。",
-        "de": "Seine Arbeit ist sehr anstrengend, jeden Tag sieht er viele Patienten."
+        "de": "Er hat viel zu tun und sieht jeden Tag viele Patienten."
       },
       {
         "zh": "有时候 晚上 也 要 工作 。",
@@ -410,8 +410,8 @@
         "de": "Xiaoyue sagt: „Hunde sind so süß, ich kümmere mich auch um ihn.“"
       },
       {
-        "zh": "爸爸 想 了 想 ， 说 ： “ 养 狗 要 每天 带 它 出去 走路 。 ”",
-        "de": "Papa überlegt und sagt: „Mit einem Hund muss man jeden Tag spazieren gehen.“"
+        "zh": "爸爸 想 了 想 ， 说 ： “ 养 狗 要 每天 带 它 出去 。 ”",
+        "de": "Papa überlegt und sagt: „Mit einem Hund muss man jeden Tag rausgehen.“"
       },
       {
         "zh": "小月 说 ： “ 没 问题 ！ 我 每天 早上 带 它 出去 。 ”",
@@ -553,7 +553,7 @@
         "de": "Nach einer Stunde haben sie hundert Jiaozi gemacht."
       },
       {
-        "zh": "大家 一起 吃 ， 马克 说 ： “ 这 是 我 吃 过 最 好吃 的 饺子 ！ ”",
+        "zh": "大家 一起 吃 ， 马克 说 ： “ 这 是 我 吃 过 的 最 好吃 的 饺子 ！ ”",
         "de": "Alle essen zusammen, Mark sagt: „Das sind die besten Jiaozi, die ich je gegessen habe!“"
       }
     ],
@@ -736,7 +736,7 @@
         "de": "Wang Ming kauft Eier, Milch und Brot, zusammen achtzig Yuan."
       },
       {
-        "zh": "他 用 手机 给 钱 ， 非常 方便 。",
+        "zh": "他 用 手机 付钱 ， 非常 方便 。",
         "de": "Er bezahlt mit dem Handy, das ist sehr praktisch."
       },
       {
@@ -1433,7 +1433,7 @@
         "de": "Das Spiel beginnt, die Spieler der anderen Mannschaft sind alle sehr groß."
       },
       {
-        "zh": "上半场 ， 王明 他们 一直 比 别人 少 十 分 。",
+        "zh": "上半场 ， 王明 他们 一直 比 对方 少 十 分 。",
         "de": "In der ersten Halbzeit liegen Wang Ming und sein Team immer zehn Punkte zurück."
       },
       {
@@ -1445,7 +1445,7 @@
         "de": "In der zweiten Halbzeit wirft Mark allein acht Körbe."
       },
       {
-        "zh": "最后 他们 多 了 两 分 ， 大家 高兴 得 跳 了 起来 。",
+        "zh": "最后 他们 赢 了 两 分 ， 大家 高兴 得 跳 了 起来 。",
         "de": "Am Ende gewinnen sie mit zwei Punkten, alle springen vor Freude."
       }
     ],
@@ -1578,7 +1578,7 @@
       },
       {
         "zh": "妈妈 笑 着 说 ： “ 还是 儿子 有 办法 ！ ”",
-        "de": "Mama sagt lachend: „Der Sohn weiß eben Rat!“"
+        "de": "Mama sagt lachend: „Unser Sohn weiß eben Rat!“"
       }
     ],
     "questions": [
@@ -1877,7 +1877,7 @@
     "glossary": {},
     "sentences": [
       {
-        "zh": "下雨 天 ， 小月 在 家里 找到 一 本 很 旧 的 照片 本 。",
+        "zh": "下雨 天 ， 小月 在 家里 找到 一 本 很 旧 的 相册 。",
         "de": "An einem Regentag findet Xiaoyue zu Hause ein sehr altes Fotoalbum."
       },
       {

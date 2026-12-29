@@ -21,17 +21,31 @@ def adb(*args, check=True, timeout=300, binaer=False):
     return r.stdout if binaer else r.stdout.decode(errors='replace')
 
 
+def baum():
+    """Was gerade auf dem Bildschirm steht. Die alte Antwort kommt vorher weg, sonst liest man sie bei Last noch einmal."""
+    adb('shell', 'rm -f /sdcard/ui.xml; uiautomator dump /sdcard/ui.xml', check=False, timeout=60)
+    try:
+        return ET.fromstring(adb('exec-out', 'cat', '/sdcard/ui.xml', check=False))
+    except ET.ParseError:
+        return ET.Element('leer')
+
+
+def rahmen(n):
+    return tuple(map(int, re.findall(r'-?\d+', n.get('bounds', '[0,0][0,0]'))))
+
+
+def ragt_heraus(wurzel):
+    """Texte, die unten aus ihrer Karte ragen. Dann ist die Karte zu niedrig und liegt mit der nächsten übereinander (Issue #134)."""
+    unten = next((rahmen(n)[3] for n in wurzel.iter('node')), 0)  # Unterkante des Fensters: Was dort abgeschnitten ist, zählt nicht
+    return [t.get('text') for k in wurzel.iter('node') if k.get('clickable') == 'true' and rahmen(k)[3] < unten
+            for t in k.iter('node') if t.get('text') and rahmen(t)[3] > rahmen(k)[3]]
+
+
 def knoten():
     """Alle sichtbaren Elemente als (Text oder Bezeichnung, Mitte x, Mitte y)."""
-    adb('shell', 'uiautomator', 'dump', '/sdcard/ui.xml', check=False, timeout=60)
-    roh = adb('exec-out', 'cat', '/sdcard/ui.xml', check=False)
-    try:
-        baum = ET.fromstring(roh)
-    except ET.ParseError:
-        return []
     liste = []
-    for n in baum.iter('node'):
-        x1, y1, x2, y2 = map(int, re.findall(r'-?\d+', n.get('bounds', '[0,0][0,0]')))
+    for n in baum().iter('node'):
+        x1, y1, x2, y2 = rahmen(n)
         for text in {n.get('text', ''), n.get('content-desc', '')} - {''}:
             liste.append((text, (x1 + x2) // 2, (y1 + y2) // 2))
     return liste
@@ -136,7 +150,11 @@ def main():
 
 
 def einstieg():
-    tippe('HSK 3', sekunden=180)
+    warte_auf('HSK 3', sekunden=180)
+    time.sleep(3)  # Einblenden abwarten
+    if zu_lang := ragt_heraus(baum()):
+        raise SystemExit(f'FEHLER: Karten überlappen auf der Begrüßungsseite: {zu_lang}')
+    tippe('HSK 3')
     tippe("Los geht's", wischen=True)
     tippe('Einführung überspringen')
     warte_auf('Lektion starten')

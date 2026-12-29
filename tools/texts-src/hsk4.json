@@ -38,7 +38,7 @@
       },
       {
         "zh": "最后 经理 笑 着 说 ： “ 你 很 有 自信 ， 我们 需要 这样 的 人 。 ”",
-        "de": "Zum Schluss sagte der Manager lächelnd: „Du bist sehr selbstbewusst, solche Leute brauchen wir.“"
+        "de": "Zum Schluss sagte der Manager lächelnd: „Sie sind sehr selbstbewusst, solche Leute brauchen wir.“"
       },
       {
         "zh": "回家 的 路上 ， 王明 给 妈妈 打 电话 ， 告诉 她 这个 好 消息 。",
@@ -98,11 +98,11 @@
       },
       {
         "zh": "他们 讨论 了 很 久 ， 最后 选择 了 一 个 两 人 都 满意 的 方案 。",
-        "de": "Sie diskutierten lange und wählten schließlich einen Plan, mit dem beide zufrieden sind."
+        "de": "Sie diskutierten lange und wählten schließlich einen Plan, mit dem beide zufrieden waren."
       },
       {
-        "zh": "小月 负责 布置 自己 的 房间 ， 她 选 了 浅 绿色 的 窗户 和 黄色 的 灯光 。",
-        "de": "Xiaoyue kümmert sich um ihr eigenes Zimmer, sie wählte hellgrüne Fenster und gelbes Licht."
+        "zh": "小月 负责 布置 自己 的 房间 ， 她 选 了 浅 绿色 的 窗帘 和 黄色 的 灯光 。",
+        "de": "Xiaoyue kümmerte sich um ihr eigenes Zimmer, sie wählte hellgrüne Vorhänge und gelbes Licht."
       },
       {
         "zh": "装修 用 了 两 个 月 ， 比 他们 想象 的 时间 长 。",
@@ -153,7 +153,7 @@
       },
       {
         "zh": "医生 提醒 他 ： 再 这样 下去 ， 对 身体 不 好 。",
-        "de": "Der Arzt erinnerte ihn: Wenn es so weitergeht, ist es nicht gut für den Körper."
+        "de": "Der Arzt warnte ihn: Wenn das so weitergeht, schadet es der Gesundheit."
       },
       {
         "zh": "于是 爸爸 决定 减肥 。",
@@ -182,7 +182,7 @@
     ],
     "questions": [
       {
-        "q": "Wer erinnerte Papa an seine Gesundheit?",
+        "q": "Wer warnte Papa?",
         "options": [
           "der Arzt",
           "Mama",
@@ -215,8 +215,8 @@
     ],
     "sentences": [
       {
-        "zh": "毕业 十 年 以后 ， 妈妈 的 高中 同学 要 开 一 个 聚会 。",
-        "de": "Zehn Jahre nach dem Abschluss wollen Mamas Schulfreunde ein Treffen machen."
+        "zh": "毕业 三十 年 以后 ， 妈妈 的 高中 同学 要 开 一 个 聚会 。",
+        "de": "Dreißig Jahre nach dem Abschluss wollen Mamas Schulfreunde ein Treffen machen."
       },
       {
         "zh": "妈妈 收到 消息 以后 ， 兴奋 得 一 晚上 没 睡着 。",
@@ -372,7 +372,7 @@
       },
       {
         "zh": "商店 很 快 回复 了 她 ， 同意 给 她 换 一 件 新 的 ， 而且 免费 寄 回来 。",
-        "de": "Der Laden antwortete schnell und war einverstanden, ihr einen neuen zu geben, und das Zurückschicken war kostenlos."
+        "de": "Der Laden antwortete schnell und war bereit, den Pullover umzutauschen. Auch das Zurückschicken war kostenlos."
       },
       {
         "zh": "妈妈 收到 新 毛衣 以后 ， 高兴 地 说 ： “ 正 合适 ！ ”",
@@ -415,7 +415,7 @@
     "sentences": [
       {
         "zh": "国庆节 的 时候 ， 王明 和 爸爸 回 了 一 次 老家 。",
-        "de": "Zum Nationalfeiertag fuhren Wang Ming und Papa einmal in ihr Heimatdorf."
+        "de": "Zum Nationalfeiertag fuhren Wang Ming und Papa in ihr Heimatdorf."
       },
       {
         "zh": "爸爸 的 老家 在 农村 ， 离 城市 有 三 个 小时 的 路 。",
@@ -431,7 +431,7 @@
       },
       {
         "zh": "爸爸 看着 一 棵 老 树 说 ， 他 小时候 常常 在 下面 玩儿 。",
-        "de": "Papa zeigte auf einen alten Baum und sagte, als Kind habe er oft darunter gespielt."
+        "de": "Papa sah einen alten Baum an und sagte, als Kind habe er oft darunter gespielt."
       },
       {
         "zh": "亲人 们 听说 他们 回来 了 ， 都 来 家里 看望 他们 ， 非常 热闹 。",
@@ -486,11 +486,11 @@
       },
       {
         "zh": "小月 负责 每天 给 植物 浇 水 。",
-        "de": "Xiaoyue ist dafür zuständig, die Pflanzen jeden Tag zu gießen."
+        "de": "Xiaoyue war dafür zuständig, die Pflanzen jeden Tag zu gießen."
       },
       {
         "zh": "阳台 上 阳光 很 好 ， 植物 长|zhǎng 得 很 快 。",
-        "de": "Auf dem Balkon gibt es viel Sonne, die Pflanzen wachsen schnell."
+        "de": "Auf dem Balkon gab es viel Sonne, die Pflanzen wuchsen schnell."
       },
       {
         "zh": "可是 有 一 天 ， 小月 发现 黄瓜 的 叶子 变 黄 了 。",
@@ -578,7 +578,7 @@
       },
       {
         "zh": "小月 觉得 ， 这 是 她 最 有 收获 的 一 天 。",
-        "de": "Xiaoyue fand, das war der lohnendste Tag für sie."
+        "de": "Xiaoyue fand, dass es ihr bisher lohnendster Tag war."
       }
     ],
     "questions": [
@@ -638,8 +638,8 @@
         "de": "Sie bestellten ein Menü für zwei Personen, und der Preis war auch nicht hoch."
       },
       {
-        "zh": "马克 不 太 能 吃 辣 的 ， 王明 就 让 服务员 告诉 厨房 少 放 辣 的 。",
-        "de": "Mark kann nicht gut scharf essen, also bat Wang Ming die Bedienung, der Küche zu sagen, weniger Scharfes hineinzutun."
+        "zh": "马克 不 太 能 吃 辣 ， 王明 就 让 服务员 告诉 厨房 ， 不要 做 得 太 辣 。",
+        "de": "Mark verträgt kein scharfes Essen, also ließ Wang Ming der Küche ausrichten, weniger scharf zu kochen."
       },
       {
         "zh": "鱼 有点儿 咸 ， 可是 味道 好 极 了 。",
@@ -954,8 +954,8 @@
     "theme": "familie",
     "series": "wang",
     "title": {
-      "zh": "爷爷 八十 岁",
-      "de": "Opas achtzigster Geburtstag"
+      "zh": "爷爷 七十五 岁",
+      "de": "Opas fünfundsiebzigster Geburtstag"
     },
     "names": [
       "王明",
@@ -967,8 +967,8 @@
     },
     "sentences": [
       {
-        "zh": "下个月 是 爷爷 八十 岁 的 生日 ， 全家 都 很 重视 。",
-        "de": "Nächsten Monat wird Opa achtzig, die ganze Familie nimmt das sehr ernst."
+        "zh": "下个月 是 爷爷 七十五 岁 的 生日 ， 全家 都 很 重视 。",
+        "de": "Nächsten Monat wird Opa fünfundsiebzig, und der ganzen Familie ist das sehr wichtig."
       },
       {
         "zh": "爸爸 提前 在 饭店 预订 了 一 个 大 房间 。",
@@ -1447,8 +1447,8 @@
     "theme": "freizeit",
     "series": "wang",
     "title": {
-      "zh": "四十 岁 学 游泳",
-      "de": "Mit vierzig schwimmen lernen"
+      "zh": "五十 岁 学 游泳",
+      "de": "Mit fünfzig schwimmen lernen"
     },
     "names": [
       "小月"
@@ -1685,7 +1685,7 @@
       },
       {
         "zh": "后来 她 把 手机 放 在 客厅 ， 睡觉 前 看 半 个 小时 书 。",
-        "de": "Dann legt sie das Handy ins Wohnzimmer und liest vor dem Schlafen ein wenig."
+        "de": "Dann legt sie das Handy ins Wohnzimmer und liest vor dem Schlafen eine halbe Stunde."
       },
       {
         "zh": "慢慢 地 ， 她 睡 得 早 了 ， 早上 也 不 用 妈妈 叫 了 。",

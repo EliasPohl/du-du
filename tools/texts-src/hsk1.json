@@ -452,7 +452,7 @@
       },
       {
         "zh": "火车 票 不 贵 ， 一 张 两百 块 。",
-        "de": "Die Zugfahrkarte ist nicht teuer, eine kostet zweihundert Yuan."
+        "de": "Die Zugfahrkarten sind nicht teuer, eine kostet zweihundert Yuan."
       },
       {
         "zh": "早上 八 点 ， 他们 到 了 火车站 。",
@@ -632,7 +632,7 @@
       },
       {
         "zh": "图书馆 在 学校 的 西边 。",
-        "de": "Die Bibliothek liegt im Westen der Schule."
+        "de": "Die Bibliothek liegt westlich der Schule."
       },
       {
         "zh": "那里 有 很 多 书 ， 人 也 很 多 。",
@@ -659,9 +659,9 @@
       {
         "q": "Wo liegt die Bibliothek?",
         "options": [
-          "im Osten der Schule",
-          "im Westen der Schule",
-          "im Norden der Schule"
+          "östlich der Schule",
+          "westlich der Schule",
+          "nördlich der Schule"
         ],
         "answer": 1
       },
@@ -775,8 +775,8 @@
         "de": "Xiaoyue sagt: „Danke, Opa! Ich benutze ihn gleich morgen!“"
       },
       {
-        "zh": "爷爷 今年 七十 岁 了 ， 身体 还 很 好 。",
-        "de": "Opa ist dieses Jahr siebzig geworden und noch sehr gesund."
+        "zh": "爷爷 今年 六十五 岁 了 ， 身体 还 很 好 。",
+        "de": "Opa ist dieses Jahr fünfundsechzig geworden und noch sehr gesund."
       },
       {
         "zh": "回家 的 时候 ， 奶奶 说 ： “ 下次 再 来 ！ ”",
@@ -797,8 +797,8 @@
         "q": "Wie alt ist Opa?",
         "options": [
           "sechzig",
-          "siebzig",
-          "achtzig"
+          "fünfundsechzig",
+          "siebzig"
         ],
         "answer": 1
       }
@@ -1100,7 +1100,7 @@
         "de": "Die Katze schläft auf dem Baum vor der Tür."
       },
       {
-        "zh": "小月 笑 了 ： “ 你 这个 坏 猫 ！ ”",
+        "zh": "小月 笑 了 ： “ 你 这 只|zhī 坏 猫 ！ ”",
         "de": "Xiaoyue lacht: „Du freche Katze!“"
       }
     ],
@@ -1156,8 +1156,8 @@
         "de": "Unterwegs ist viel Verkehr, sie kommen nur langsam voran."
       },
       {
-        "zh": "九 点 ， 他们 到 了 机场 。",
-        "de": "Um neun Uhr sind sie am Flughafen."
+        "zh": "七 点 ， 他们 到 了 机场 。",
+        "de": "Um sieben Uhr sind sie am Flughafen."
       },
       {
         "zh": "马克 说 ： “ 谢谢 你们 ！ 我 明年 再 来 中国 。 ”",
@@ -1318,7 +1318,7 @@
       {
         "q": "Was ist beim ersten Anruf passiert?",
         "options": [
-          "Er hat sich verwählt",
+          "Die Nummer war falsch",
           "Mark war nicht da",
           "Das Telefon ging nicht"
         ],
@@ -1488,7 +1488,7 @@
         "de": "Wang Ming macht Eier, Xiaoyue kauft Brot und Milch."
       },
       {
-        "zh": "鸡蛋 做 得 不 太 好 ， 可 很 好吃 。",
+        "zh": "鸡蛋 做 得 不 太 好 ， 可是 很 好吃 。",
         "de": "Die Eier sind nicht ganz gelungen, schmecken aber gut."
       },
       {
@@ -1683,7 +1683,7 @@
       },
       {
         "zh": "王明 说 ： “ 先 去 大学 ， 再 去 学校 旁边 。 ”",
-        "de": "Wang Ming sagt: „Erst zur Uni, dann neben die Schule.“"
+        "de": "Wang Ming sagt: „Erst zur Uni, dann zu einem Haus neben der Schule.“"
       },
       {
         "zh": "到 了 大学 ， 马克 下车 说 ： “ 明天 见 ！ ”",
@@ -1732,11 +1732,11 @@
     "sentences": [
       {
         "zh": "小月 的 班 来 了 一 个 新 同学 ， 叫 小红 。",
-        "de": "In Xiaoyues Klasse kommt eine neue Mitschülerin, sie heißt Anan."
+        "de": "In Xiaoyues Klasse kommt eine neue Mitschülerin, sie heißt Xiaohong."
       },
       {
         "zh": "小红 不 认识 别人 ， 下课 的 时候 一 个 人 坐 着 。",
-        "de": "Anan kennt niemanden und sitzt in der Pause allein."
+        "de": "Xiaohong kennt niemanden und sitzt in der Pause allein."
       },
       {
         "zh": "小月 走 到 她 旁边 说 ： “ 我们 一起 去 打球 吧 ！ ”",
@@ -1744,7 +1744,7 @@
       },
       {
         "zh": "小红 笑 了 ： “ 好 啊 ！ ”",
-        "de": "Anan lächelt: „Gern!“"
+        "de": "Xiaohong lächelt: „Gern!“"
       },
       {
         "zh": "她们 打 了 半天 球 ， 都 很 高兴 。",
@@ -1752,7 +1752,7 @@
       },
       {
         "zh": "回家 的 路上 ， 小红 说 ： “ 谢谢 你 ， 小月 。 ”",
-        "de": "Auf dem Heimweg sagt Anan: „Danke dir, Xiaoyue.“"
+        "de": "Auf dem Heimweg sagt Xiaohong: „Danke dir, Xiaoyue.“"
       },
       {
         "zh": "现在 她们 是 好 朋友 了 。",
@@ -1761,7 +1761,7 @@
     ],
     "questions": [
       {
-        "q": "Warum sitzt Anan allein?",
+        "q": "Warum sitzt Xiaohong allein?",
         "options": [
           "Sie ist krank",
           "Sie kennt niemanden",
@@ -1864,7 +1864,7 @@
       },
       {
         "zh": "桌子 上 有 电脑 、 书 和 一 个 杯子 。",
-        "de": "Auf dem Tisch liegen ein Computer, Bücher und eine Tasse."
+        "de": "Auf dem Tisch sind ein Computer, Bücher und eine Tasse."
       },
       {
         "zh": "床 旁边 有 一 个 书包 ， 是 她 上学 用 的 。",

@@ -36,12 +36,21 @@ export function mixQuestion(q: Question, key: string): Question {
   return { ...q, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) };
 }
 
-/** Satzzeichen hängen am Wort davor, damit sie nie allein eine Zeile beginnen. */
-export function groupTokens<W extends { p?: string }>(words: readonly W[]): W[][] {
+const OPENING = new Set(['“', '‘', '（', '《']);
+
+/**
+ * Satzzeichen hängen am Wort davor, damit sie nie allein eine Zeile beginnen. Öffnende wie „““ hängen am Wort danach:
+ * Die erste Hälfte von Anführungszeichen, Klammern und Titelzeichen steht im Chinesischen nie am Zeilenende.
+ * (GB/T 15834-2011, 5.1.3: https://www.w3.org/zh-hans/news/2013/translation-of-gb-t-15834-2011-part-5/)
+ */
+export function groupTokens<W extends { w: string; p?: string }>(words: readonly W[]): W[][] {
   const groups: W[][] = [];
+  let open = false; // Die letzte Gruppe wartet noch auf ihr Wort.
   for (const t of words) {
-    if (typeof t.p !== 'string' && groups.length) groups[groups.length - 1].push(t);
+    const opens = OPENING.has(t.w);
+    if (groups.length && (open || (typeof t.p !== 'string' && !opens))) groups[groups.length - 1].push(t);
     else groups.push([t]);
+    open = opens;
   }
   return groups;
 }

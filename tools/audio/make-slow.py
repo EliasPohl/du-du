@@ -14,6 +14,8 @@ Aufruf (aus dem Repo-Ordner; braucht Kokoro und das Zeitstempel-Modell aus fetch
 für `slowRamp`):
   python3 tools/audio/make-slow.py               # nur Neues oder Geändertes; speichert nach jedem Text
   python3 tools/audio/make-slow.py --max-min 8   # nach 8 Minuten aufhören (später weiterlaufen lassen)
+  python3 tools/audio/make-slow.py --only h5-    # nur Texte, deren id so beginnt
+Vier Prozesse sprechen gleichzeitig (--jobs). Neu gesprochen wird auch, wenn sich nur die Lesart geändert hat (phones.py).
 Schreibt assets/audio/<stimme>/l/*.ogg, assets/audio/<stimme>/slow.json, src/lib/audio-slow.ts und
 src/lib/audio-slow-ms.ts. Ob alles aktuell ist, prüft tools/check-audio.mjs.
 """
@@ -26,6 +28,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from multiprocessing import get_context
 
 import numpy as np
 import soundfile as sf
@@ -60,19 +63,24 @@ def text_key(sid, text):
     return hashlib.sha1(s.encode('utf8')).hexdigest()
 
 
+def pairs(s):
+    return [[w['w'], w.get('p', '')] for w in s['words']]
+
+
 class Slow:
-    def __init__(self, threads):
+    def __init__(self):
         self.ma = load('make_audio', 'make-audio.py')
-        self.ma.THREADS = threads
+        self.ma.THREADS = 1
         self.mt = load('make_timing', 'make-timing.py')
         self.eng = self.ma.Engine()
-        import sherpa_onnx
-        asr = self.mt.ASR
-        self.rec = sherpa_onnx.OfflineRecognizer.from_paraformer(
-            paraformer=asr + 'model.int8.onnx', tokens=asr + 'tokens.txt', num_threads=threads)
+        self.rec = None
+
+    def reading(self, text):
+        """Schlüssel der Lesart aller Sätze (phones.py)."""
+        return hashlib.sha1(''.join(self.eng.say(pairs(s))[-1] for s in text['sentences']).encode('utf8')).hexdigest()[:10]
 
     def sentence(self, sid, s):
-        x, sr, _, _ = self.eng.synth(sid, [[w['w'], w.get('p', '')] for w in s['words']], SPEED)
+        x, sr = self.eng.synth(sid, pairs(s), SPEED)
         assert sr == SR, sr
         if RAMP:
             # Kokoro beginnt Sätze schneller: den Anfang sanft dehnen, dann gleitend bis Faktor 1 (Elias, 23.12.).
@@ -89,6 +97,11 @@ class Slow:
         return np.concatenate([x, np.zeros(-len(x) % (SR // 1000), dtype=np.float32)])  # ganze ms: Zeiten ohne Rundung
 
     def timing(self, s, x):
+        if self.rec is None:
+            import sherpa_onnx
+            asr = self.mt.ASR
+            self.rec = sherpa_onnx.OfflineRecognizer.from_paraformer(
+                paraformer=asr + 'model.int8.onnx', tokens=asr + 'tokens.txt', num_threads=1)
         a = np.interp(np.arange(0, len(x), SR / 16000), np.arange(len(x)), x).astype(np.float32)
         st = self.rec.create_stream()
         st.accept_waveform(16000, a)
@@ -120,32 +133,15 @@ def save(spath, data):
         f.write('\n')
 
 
-def run_voice(v, texts, args, deadline, state):
-    vdir = os.path.join(OUT, v['id'])
-    spath = os.path.join(vdir, 'slow.json')
-    old = json.load(open(spath, encoding='utf8')) if os.path.exists(spath) else {}
-    data = {t['id']: old[t['id']] for t in texts if t['id'] in old}  # Übriges fällt weg
-    todo = [t for t in texts if data.get(t['id'], {}).get('key') != text_key(v['sid'], t)
-            or not os.path.exists(os.path.join(vdir, 'l', f"{t['id']}.ogg"))]
-    print(f"Stimme {v['id']}: {len(texts)} Texte, {len(todo)} neu zu sprechen", flush=True)
-    for n, t in enumerate(todo, 1):
-        if time.time() > deadline:
-            save(spath, data)
-            print(f"Stimme {v['id']}: Zeit um, {len(todo) - n + 1} Texte offen. Einfach noch einmal starten.")
-            return False
-        if 'slow' not in state:
-            state['slow'] = Slow(args.threads)
-        ms, ts = state['slow'].text(vdir, v['sid'], t)
-        data[t['id']] = {'key': text_key(v['sid'], t), 'ms': ms, 't': ts}
-        save(spath, data)  # nach jedem Text: ein abgebrochener Lauf macht dort weiter
-        if n % 10 == 0:
-            print(f"  {v['id']} {n}/{len(todo)}", flush=True)
-    ldir = os.path.join(vdir, 'l')
-    for f in os.listdir(ldir) if os.path.isdir(ldir) else []:
-        if f[:-4] not in data:
-            os.remove(os.path.join(ldir, f))
-    save(spath, data)
-    return True
+SLOW, DEADLINE = None, float('inf')
+
+
+def speak(job):
+    """Läuft in einem eigenen Prozess: spricht einen Text und gibt Dauer und Zeitmarken je Satz zurück."""
+    v, t = job
+    if time.time() > DEADLINE:
+        return v['id'], t, None
+    return v['id'], t, SLOW.text(os.path.join(OUT, v['id']), v['sid'], t)
 
 
 def write_index(texts):
@@ -182,22 +178,59 @@ def write_index(texts):
 
 
 def main():
+    global SLOW, DEADLINE
     ap = argparse.ArgumentParser()
-    ap.add_argument('--threads', type=int, default=4)
+    ap.add_argument('--jobs', type=int, default=os.cpu_count(), help='so viele Prozesse sprechen gleichzeitig')
     ap.add_argument('--voice', help='nur diese Stimme (id aus voice.json)')
+    ap.add_argument('--only', default='', help='nur Texte, deren id so beginnt (z. B. h5-)')
     ap.add_argument('--max-min', type=float, default=0, help='nach so vielen Minuten sauber aufhören (0 = nie)')
     args = ap.parse_args()
-    deadline = time.time() + args.max_min * 60 if args.max_min else float('inf')
+    if args.max_min:
+        DEADLINE = time.time() + args.max_min * 60
     texts = json.load(open(os.path.join(ROOT, 'assets', 'data', 'texts.json'), encoding='utf8'))['texts']
-    state, done = {}, True
+    SLOW = Slow()
+    reading = {t['id']: SLOW.reading(t) for t in texts}
+    sids = {v['id']: v['sid'] for v in CONF['voices']}
+    data, jobs = {}, []
+    path = lambda vid, *p: os.path.join(OUT, vid, *p)  # noqa: E731
     for v in CONF['voices']:
-        if not args.voice or v['id'] == args.voice:
-            done = run_voice(v, texts, args, deadline, state) and done
-    if done:
-        try:
-            write_index(texts)
-        except KeyError as e:
-            print(f'Index nicht geschrieben, Text {e} fehlt noch bei einer Stimme.')
+        if args.voice and v['id'] != args.voice:
+            continue
+        spath = path(v['id'], 'slow.json')
+        old = json.load(open(spath, encoding='utf8')) if os.path.exists(spath) else {}
+        data[v['id']] = {t['id']: old[t['id']] for t in texts if t['id'] in old}  # Übriges fällt weg
+        todo = [t for t in texts if old.get(t['id'], {}).get('key') != text_key(v['sid'], t)
+                or old[t['id']].get('reading') != reading[t['id']] or not os.path.exists(path(v['id'], 'l', f"{t['id']}.ogg"))]
+        jobs += [(v, t) for t in todo if t['id'].startswith(args.only)]
+        print(f"Stimme {v['id']}: {len(texts)} Texte, {len(todo)} neu zu sprechen", flush=True)
+    left = 0
+    if jobs:
+        # Zuerst neue und geänderte Texte (ohne sie schlägt check-audio.mjs fehl), dann die, bei denen nur die Lesart neu ist.
+        # Beide Stimmen einer Geschichte nacheinander: Ein Abbruch lässt nur wenige halb fertig.
+        jobs.sort(key=lambda j: (data[j[0]['id']].get(j[1]['id'], {}).get('key') == text_key(j[0]['sid'], j[1]), j[1]['id']))
+        SLOW.eng.plan([pairs(s) for _, t in jobs for s in t['sentences']])
+        with get_context('fork').Pool(min(args.jobs, len(jobs))) as pool:
+            for n, (vid, t, done) in enumerate(pool.imap_unordered(speak, jobs), 1):
+                if done is None:
+                    left += 1
+                    continue
+                data[vid][t['id']] = {'key': text_key(sids[vid], t), 'reading': reading[t['id']], 'ms': done[0], 't': done[1]}
+                save(path(vid, 'slow.json'), data[vid])  # nach jedem Text: Ein abgebrochener Lauf macht dort weiter
+                if n % 20 == 0:
+                    print(f'  {n}/{len(jobs)}', flush=True)
+    for vid, d in data.items():
+        for f in os.listdir(path(vid, 'l')) if os.path.isdir(path(vid, 'l')) else []:
+            if f[:-4] not in d:
+                os.remove(path(vid, 'l', f))
+        save(path(vid, 'slow.json'), d)
+    if left:
+        print(f'Zeit um, {left} Aufnahmen offen. Einfach noch einmal starten.')
+        return
+    try:
+        write_index(texts)
+        print('Fertig.')
+    except KeyError as e:
+        print(f'Index nicht geschrieben, Text {e} fehlt noch bei einer Stimme.')
 
 
 if __name__ == '__main__':

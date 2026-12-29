@@ -13,7 +13,7 @@ export const SOURCES: Source[] = [
   { title: 'Make Me a Hanzi', use: 'Strichfolge der Schriftzeichen', license: 'Strichformen aus Schriften von Arphic Technology, Arphic Public License', url: 'https://github.com/skishore/makemeahanzi' },
   { title: 'Unsere Fassung der Strichfolge', use: 'Im Dezember 2026 auf die Zeichen der App beschränkt und verpackt, frei zum Herunterladen', license: 'Arphic Public License', url: `${REPO}/assets/strokes` },
   { title: 'Kokoro v1.1-zh', use: 'Stimmen beim Vorlesen, am Computer erzeugt', license: 'Apache License 2.0', url: 'https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh' },
-  { title: 'Figtree und Noto Serif SC', use: 'Schriften, Noto Serif SC auf die Zeichen der App verkleinert', license: 'SIL Open Font License 1.1', url: 'https://openfontlicense.org' },
+  { title: 'Figtree und Noto Serif SC', use: 'Schriften, Figtree um einige Pinyin-Buchstaben ergänzt, Noto Serif SC verkleinert', license: 'SIL Open Font License 1.1', url: 'https://openfontlicense.org' },
   { title: 'Material Design Icons', use: 'Symbole', license: 'Apache License 2.0, © Pictogrammers', url: 'https://pictogrammers.com/docs/general/license/' },
 ];
 

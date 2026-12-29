@@ -1,9 +1,10 @@
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { useFonts } from 'expo-font';
 import { router, Stack, usePathname } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { Appearance, View } from 'react-native';
+import { Appearance, Platform, View } from 'react-native';
 import { prepareVoice } from '@/lib/speech';
 import { getState, useApp } from '@/lib/store';
 import { ErrorScreen } from '@/ui/error-screen';
@@ -21,6 +22,12 @@ function BackButton() {
 }
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
+
+/**
+ * Die Symbole laden auf dem Handy vor dem ersten Bild mit, sonst rücken Texte neben ihnen beim Start zur Seite und brechen neu um
+ * (Issue #134). Der Browser zeigt die Seite schon ohne sie, dort wären 1,3 MB eine spürbare Wartezeit.
+ */
+const ICON_FONT = Platform.OS === 'web' ? {} : MaterialCommunityIcons.font;
 
 /** Ohne Menü, auch am Laptop: Einstieg und Einführung sollen ungestört bleiben. */
 const CALM = ['/onboarding', '/tour'];
@@ -41,6 +48,7 @@ export default function RootLayout() {
     'Figtree-800': require('../../assets/fonts/Figtree-800.ttf'),
     'NotoSerifSC-500': require('../../assets/fonts/NotoSerifSC-500.ttf'),
     'NotoSerifSC-700': require('../../assets/fonts/NotoSerifSC-700.ttf'),
+    ...ICON_FONT,
   });
 
   useEffect(() => { prepareVoice(); }, []);
