@@ -297,8 +297,8 @@
     ],
     "sentences": [
       {
-        "zh": "马克 来 中国 已经 三 年 了 ， 他 的 汉语 进步 得 很 快 。",
-        "de": "Mark ist schon drei Jahre in China, sein Chinesisch wird schnell besser."
+        "zh": "马克 来 中国 已经 五 年 了 ， 他 的 汉语 进步 得 很 快 。",
+        "de": "Mark ist schon fünf Jahre in China, sein Chinesisch wird schnell besser."
       },
       {
         "zh": "刚 来 的 时候 ， 他 连 点菜 都 不 会 ， 只能 用 手 比划 。",
@@ -365,7 +365,7 @@
     "sentences": [
       {
         "zh": "小月 决定 毕业 前 参加 研究生 考试 ， 每天 学习 十 多 个 小时 。",
-        "de": "Xiaoyue will vor dem Abschluss die Masterprüfung machen und lernt jeden Tag über zehn Stunden."
+        "de": "Xiaoyue will vor dem Abschluss die Aufnahmeprüfung für den Master machen und lernt jeden Tag über zehn Stunden."
       },
       {
         "zh": "离 考试 越来越 近 ， 她 晚上 经常 睡不着 ， 吃饭 也 没有 胃口 。",
@@ -584,8 +584,8 @@
     },
     "sentences": [
       {
-        "zh": "爷爷 年轻 的 时候 ， 几乎 每天 早上 都 去 胡同 里 的 一 家 茶馆 。",
-        "de": "Als Opa jung war, ging er fast jeden Morgen in ein Teehaus in der Gasse."
+        "zh": "爷爷 刚 搬 到 北京 的 时候 ， 几乎 每天 早上 都 去 胡同 里 的 一 家 茶馆 。",
+        "de": "Als Opa neu in Peking war, ging er fast jeden Morgen in ein Teehaus in der Gasse."
       },
       {
         "zh": "那里 不仅 可以 喝茶 ， 还 可以 听 人 讲 故事 、 聊 新闻 。",
@@ -597,7 +597,7 @@
       },
       {
         "zh": "上 个 星期 ， 马克 在 网上 发现 城里 新 开 了 一 家 传统 茶馆 。",
-        "de": "Letzte Woche entdeckt Mark online ein neu eröffnetes traditionelles Teehaus in der Stadt."
+        "de": "Letzte Woche hat Mark online ein neu eröffnetes traditionelles Teehaus in der Stadt entdeckt."
       },
       {
         "zh": "他 请 爷爷 一起 去 ， 爷爷 一 进门 就 说 ： “ 这 味道 ， 跟 以前 一模一样 ！ ”",
@@ -726,8 +726,8 @@
     },
     "sentences": [
       {
-        "zh": "十 年 没 回 老家 ， 爸爸 这次 带 着 全家 回去 看看|kàn~kan 。",
-        "de": "Zehn Jahre war Papa nicht im Heimatdorf, diesmal fährt er mit der ganzen Familie hin."
+        "zh": "好几 年 没 回 老家 ， 爸爸 这次 带 着 全家 回去 看看|kàn~kan 。",
+        "de": "Mehrere Jahre war Papa nicht im Heimatdorf, diesmal fährt er mit der ganzen Familie hin."
       },
       {
         "zh": "他 记忆 中 的 村子|cūn~zi 又 穷 又 破 ， 下雨 的 时候 路上 全 是 泥 。",
@@ -812,7 +812,7 @@
         "de": "Sie nehmen den Schnellzug, von Peking nach Xi'an braucht er nur gut vier Stunden."
       },
       {
-        "zh": "车厢 里 又 干净 又 安静 ， 速度 最 快 的 时候 超过 三百 公里 。",
+        "zh": "车厢 里 又 干净 又 安静 ， 最 快 的 时候 时速 超过 三百 公里 。",
         "de": "Der Wagen ist sauber und ruhig, in der Spitze fährt er über dreihundert Kilometer pro Stunde."
       },
       {
@@ -829,11 +829,11 @@
       },
       {
         "zh": "晚上 ， 马克 带 父母 去 吃 当地 的 小吃 ， 妈妈 最 喜欢 羊肉 泡馍 。",
-        "de": "Abends führt Mark seine Eltern zu den lokalen Snacks, Mama mag die Lammsuppe mit Brot am liebsten."
+        "de": "Abends geht Mark mit seinen Eltern Spezialitäten der Stadt essen. Seiner Mutter schmeckt die Lammsuppe mit Brot am besten."
       },
       {
-        "zh": "回 德国|Dé~guó 以前 ， 父母 说 ， 中国 跟 他们 想象 的 完全 不 一样 。",
-        "de": "Vor der Rückkehr nach Deutschland sagen die Eltern, China sei ganz anders als gedacht."
+        "zh": "回 德国|Dé~guó 以前 ， 父母 说 ， 西安|Xī~ān 跟 北京 很 不 一样 ， 他们 明年 还 想 来 。",
+        "de": "Vor der Rückreise sagen die Eltern, Xi'an sei ganz anders als Peking, und nächstes Jahr wollten sie wiederkommen."
       }
     ],
     "questions": [
@@ -937,20 +937,20 @@
     "names": [
       "马克",
       "王明",
-      "丽丽"
+      "李静"
     ],
     "sentences": [
       {
-        "zh": "马克 和 丽丽 终于 要 结婚 了 ， 婚礼 决定 在 北京 举行 。",
-        "de": "Mark und Lili heiraten endlich, die Hochzeit soll in Peking stattfinden."
+        "zh": "马克 和 李静 终于 要 结婚 了 ， 婚礼 决定 在 北京 举行 。",
+        "de": "Mark und Li Jing heiraten endlich, die Hochzeit soll in Peking stattfinden."
       },
       {
         "zh": "两 个 家庭 的 习惯 不同 ， 准备 的 过程 中 出现 了 不少 分歧 。",
         "de": "Die Familien haben unterschiedliche Gewohnheiten, bei der Vorbereitung gibt es einige Meinungsverschiedenheiten."
       },
       {
-        "zh": "丽丽 的 父母 希望 办 得 热闹 一些 ， 请 很多 亲朋好友 。",
-        "de": "Lilis Eltern wünschen sich eine große Feier mit vielen Verwandten und Freunden."
+        "zh": "李静 的 父母 希望 办 得 热闹 一些 ， 请 很多 亲朋好友 。",
+        "de": "Li Jings Eltern wünschen sich eine große Feier mit vielen Verwandten und Freunden."
       },
       {
         "zh": "马克 的 父母 却 习惯 小 范围 的 婚礼 ， 只|zhǐ 请 最 亲近 的 人 。",
@@ -965,12 +965,12 @@
         "de": "Bei der Hochzeit trägt Mark ein rotes chinesisches Festgewand und liest auf Chinesisch einen Brief vor."
       },
       {
-        "zh": "信 里 他 感谢 丽丽 的 家人 ， 说 自己 在 中国 找到 了 第二 个 家 。",
-        "de": "Im Brief dankt er Lilis Familie und sagt, er habe in China ein zweites Zuhause gefunden."
+        "zh": "信 里 他 感谢 李静 的 家人 ， 说 自己 在 中国 找到 了 第二 个 家 。",
+        "de": "Im Brief dankt er Li Jings Familie und sagt, er habe in China ein zweites Zuhause gefunden."
       },
       {
-        "zh": "很多 客人 都 被 感动 了 ， 丽丽 的 妈妈 也 悄悄 擦 了 擦 眼泪 。",
-        "de": "Viele Gäste sind gerührt, auch Lilis Mutter wischt sich heimlich die Tränen ab."
+        "zh": "很多 客人 都 被 感动 了 ， 李静 的 妈妈 也 悄悄 擦 了 擦 眼泪 。",
+        "de": "Viele Gäste sind gerührt, auch Li Jings Mutter wischt sich heimlich die Tränen ab."
       }
     ],
     "questions": [
@@ -1233,8 +1233,8 @@
     },
     "sentences": [
       {
-        "zh": "爸爸 五十五 岁 那年 ， 突然 宣布 要 参加 城市 马拉松 。",
-        "de": "Mit fünfundfünfzig verkündet Papa plötzlich, beim Stadtmarathon mitzulaufen."
+        "zh": "爸爸 六十 岁 那年 ， 突然 宣布 要 参加 城市 马拉松 。",
+        "de": "Mit sechzig verkündet Papa plötzlich, beim Stadtmarathon mitzulaufen."
       },
       {
         "zh": "全家 人 都 以为 他 在 开玩笑 ， 因为 他 平时 连 楼梯 都 不 爱 爬 。",
@@ -1324,8 +1324,8 @@
         "de": "Nach und nach gewöhnen sich alle daran, und am Tisch wird wieder gelacht."
       },
       {
-        "zh": "爷爷 开始 讲 年轻 时 的 趣事 ， 爸爸 也 常常 分享 工作 中 的 见闻 。",
-        "de": "Opa erzählt lustige Erlebnisse aus seiner Jugend, Papa berichtet oft von der Arbeit."
+        "zh": "爷爷 开始 讲 年轻 时 的 趣事 ， 爸爸 也 常常 讲起 以前 在 医院 里 的 见闻 。",
+        "de": "Opa erzählt lustige Erlebnisse aus seiner Jugend, Papa oft Geschichten aus seiner Zeit im Krankenhaus."
       },
       {
         "zh": "大家 都 承认 ， 奶奶 的 办法 虽然 简单 ， 但是 非常 有效 。",
@@ -1376,7 +1376,7 @@
     "sentences": [
       {
         "zh": "除夕 晚上 ， 王 家 有 一 个 习惯 ： 每 个 人 说说|shuō~shuo 这 一 年 的 收获 。",
-        "de": "An Silvester haben die Wangs eine Gewohnheit: Jeder erzählt, was das Jahr ihm gebracht hat."
+        "de": "Am Vorabend des Frühlingsfests haben die Wangs einen Brauch: Jeder erzählt, was ihm das Jahr gebracht hat."
       },
       {
         "zh": "王明 说 ， 今年 最 大 的 收获 是 软件 上线 ， 虽然 辛苦 ， 但是 值得 。",
@@ -1384,7 +1384,7 @@
       },
       {
         "zh": "小月 通过 了 研究生 考试 ， 还 在 实习 中 学到 了 很多 东西|dōng~xi 。",
-        "de": "Xiaoyue hat die Masterprüfung bestanden und im Praktikum viel gelernt."
+        "de": "Xiaoyue hat die Aufnahmeprüfung für den Master bestanden und im Praktikum viel gelernt."
       },
       {
         "zh": "爸爸 骄傲 地 拿 出 了 半程 马拉松 的 奖牌 ， 大家 都 为 他 鼓掌 。",
@@ -1617,7 +1617,7 @@
       },
       {
         "zh": "后来 他 去 西医 那里 复查 ， 医生 也 认为 ， 改变 生活 习惯 才 是 根本 。",
-        "de": "Bei der Nachuntersuchung beim Schulmediziner hört er dasselbe: Entscheidend ist der Lebenswandel."
+        "de": "Bei der Nachuntersuchung beim Schulmediziner hört er dasselbe: Entscheidend ist, die Gewohnheiten zu ändern."
       },
       {
         "zh": "马克 总结 说 ： “ 中医 和 西医 说法 不同 ， 道理 其实 是 相通 的 。 ”",
@@ -1677,7 +1677,7 @@
       },
       {
         "zh": "如今 ， 每 年 有 上万 只 候鸟 在 这里 过冬 ， 其中 包括 珍贵 的 丹顶鹤 。",
-        "de": "Heute überwintern hier jedes Jahr Zehntausende Zugvögel, darunter seltene Mandschurenkraniche."
+        "de": "Heute überwintern hier jedes Jahr über zehntausend Zugvögel, darunter seltene Mandschurenkraniche."
       },
       {
         "zh": "观察 时 必须 保持 安静 ， 不能 靠 得 太 近 ， 否则 鸟 会 受到 惊吓 。",
@@ -1727,7 +1727,8 @@
       "de": "Ein Dialekt verschwindet"
     },
     "names": [
-      "小月"
+      "小月",
+      "王明"
     ],
     "glossary": {
       "方言": "Dialekt"
@@ -1742,8 +1743,8 @@
         "de": "Doch in Xiaoyues Generation versteht diesen Dialekt kaum noch jemand."
       },
       {
-        "zh": "有 一 次 ， 爷爷 用 方言 讲 了 一 个 笑话 ， 全家 只有 奶奶 一个人 笑 了 。",
-        "de": "Einmal erzählt Opa einen Witz im Dialekt, und nur Oma lacht."
+        "zh": "有 一 次 ， 爷爷 用 方言 讲 了 一 个 笑话 ， 小月 和 王明 都 没 听懂 ， 只有 奶奶 一个人 笑 了 。",
+        "de": "Einmal erzählt Opa einen Witz im Dialekt. Xiaoyue und Wang Ming verstehen ihn nicht, nur Oma lacht."
       },
       {
         "zh": "爷爷 叹 了 口 气 说 ： “ 等 我们 这些 老人 走 了 ， 这些 话 也 就 跟着 没 了 。 ”",
@@ -1891,8 +1892,8 @@
         "de": "In den Neunzigern tauchen „große Anschaffungen“ wie Fernseher und Waschmaschine auf."
       },
       {
-        "zh": "二零零八 年 那 一 页 ， 奶奶 用 红笔 写 着 ： 王明 考上 大学 ， 学费 五千 。",
-        "de": "Auf der Seite von 2008 steht in Rot: Wang Ming besteht die Aufnahmeprüfung, Studiengebühr 5000."
+        "zh": "二零一七 年 那 一 页 ， 奶奶 用 红笔 写 着 ： 王明 考上 大学 ， 学费 五千 。",
+        "de": "Auf der Seite von 2017 steht in Rot: Wang Ming besteht die Aufnahmeprüfung, Studiengebühr 5000."
       },
       {
         "zh": "王明 越 看 越 感动 ， 这些 数字 背后 ， 是 一个 家庭 几十 年 的 变化 。",
@@ -1912,7 +1913,7 @@
         "q": "Seit wann führt Oma die Bücher?",
         "options": [
           "Seit 1978",
-          "Seit 2008",
+          "Seit 2017",
           "Seit 1990"
         ],
         "answer": 0
@@ -1945,8 +1946,8 @@
     },
     "sentences": [
       {
-        "zh": "毕业 十五 年 后 ， 王明 应 邀 回到 母校 ， 给 高三 的 学生 做 一 次 讲座 。",
-        "de": "Fünfzehn Jahre nach dem Abschluss wird Wang Ming eingeladen, vor Abiturienten seiner alten Schule zu sprechen."
+        "zh": "毕业 十 年 后 ， 王明 应 邀 回到 母校 ， 给 高三 的 学生 做 一 次 讲座 。",
+        "de": "Zehn Jahre nach dem Abschluss wird Wang Ming eingeladen, vor Abiturienten seiner alten Schule zu sprechen."
       },
       {
         "zh": "走进 校门 ， 他 几乎 认不出 来 了 ： 旧 教学楼 拆 了 ， 操场 也 换 成 了 塑胶 跑道 。",
@@ -2038,7 +2039,7 @@
       },
       {
         "zh": "不过 ， 在 一个 施工 路段 ， 它 犹豫 了 很 久 ， 最后 由 远程 的 工作 人员 帮忙 才 通过 。",
-        "de": "An einer Baustelle zögert es jedoch lange und kommt erst mit Hilfe eines Fernbedieners vorbei."
+        "de": "An einer Baustelle zögert es jedoch lange und kommt erst mit Hilfe eines Mitarbeiters in der Zentrale vorbei."
       },
       {
         "zh": "下车 后 ， 马克 给 王明 发 消息 说 ： “ 技术 很 惊人 ， 但 我 还是 想念 北京 司机 的 聊天 。 ”",
@@ -2109,8 +2110,8 @@
         "de": "Abends grillen alle Mais am Lagerfeuer, ohne Handyempfang plaudern sie umso fröhlicher."
       },
       {
-        "zh": "爸爸 讲起 年轻 时 下乡 的 往事 ， 连 王明 都 是 第一 次 听说 。",
-        "de": "Papa erzählt von seiner Jugend auf dem Land, sogar Wang Ming hört das zum ersten Mal."
+        "zh": "爸爸 讲起 年轻 时 在 农村 当 医生 的 往事 ， 连 王明 都 是 第一 次 听说 。",
+        "de": "Papa erzählt, wie er als junger Arzt auf dem Land gearbeitet hat. Sogar Wang Ming hört das zum ersten Mal."
       },
       {
         "zh": "夜 里 ， 满天 的 星星 亮 得 让 人 不敢 相信 ， 妈妈 早 把 虫子 的 事 忘 在 了 脑后 。",

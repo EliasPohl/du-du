@@ -1,18 +1,31 @@
 #!/usr/bin/env node
-// Prüft, dass die verkleinerte Song-Schrift (assets/fonts/NotoSerifSC-*.ttf) jedes Zeichen der App enthält.
-// Fehlt eins, neu bauen: python3 tools/subset-hanzi-font.py <NotoSerifSC-500.ttf> <NotoSerifSC-700.ttf>
+// Prüft die beiden Schriften der App:
+// - Die verkleinerte Song-Schrift (assets/fonts/NotoSerifSC-*.ttf) enthält jedes chinesische Zeichen der App.
+//   Fehlt eins, neu bauen: python3 tools/subset-hanzi-font.py <NotoSerifSC-500.ttf> <NotoSerifSC-700.ttf>
+// - Figtree enthält jeden lateinischen Buchstaben, vor allem Pinyin mit Tonzeichen. Fehlt einer, nimmt Android für ihn die
+//   Systemschrift, und „wǒ“ steht in zwei Schriften da. Ergänzen: python3 tools/add-pinyin-letters.py
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fontChars } from './font-chars.mjs';
 
-const files = ['assets/data/vocab.json', 'assets/data/texts.json',
-  ...readdirSync('src', { recursive: true }).filter((f) => /\.tsx?$/.test(f) && !f.includes('__tests__')).map((f) => join('src', f))];
-const cjk = /[㐀-鿿]/u;
-const need = new Set();
-for (const f of files) for (const ch of readFileSync(f, 'utf8')) if (cjk.test(ch)) need.add(ch);
-const have = new Set(readFileSync('assets/fonts/hanzi-chars.txt', 'utf8'));
-const missing = [...need].filter((ch) => !have.has(ch));
-if (missing.length) {
-  console.error(`Schrift fehlt für ${missing.length} Zeichen: ${missing.join('')}`);
-  process.exit(1);
+const source = readdirSync('src', { recursive: true }).filter((f) => /\.tsx?$/.test(f) && !f.includes('__tests__')).map((f) => join('src', f));
+const texts = ['assets/data/vocab.json', 'assets/data/texts.json', ...source];
+const used = (wanted) => new Set(texts.flatMap((f) => [...readFileSync(f, 'utf8').normalize('NFC')].filter((ch) => wanted.test(ch))));
+
+let failed = false;
+function check(font, need, have) {
+  const missing = [...need].filter((ch) => !have.has(ch));
+  if (missing.length) {
+    console.error(`${font}: Schrift fehlt für ${missing.length} Zeichen: ${missing.join('')}`);
+    failed = true;
+  }
 }
-console.log(`Schrift ok: ${need.size} Zeichen enthalten.`);
+
+const hanzi = used(/[㐀-鿿]/u);
+check('NotoSerifSC', hanzi, new Set(readFileSync('assets/fonts/hanzi-chars.txt', 'utf8')));
+const letters = used(/\p{Script=Latin}/u);
+const files = readdirSync('assets/fonts').filter((f) => /^Figtree-.*\.ttf$/.test(f));
+for (const f of files) check(f, letters, fontChars(readFileSync(join('assets/fonts', f))));
+
+if (failed || !files.length) process.exit(1);
+console.log(`Schrift ok: ${hanzi.size} chinesische Zeichen und ${letters.size} Buchstaben enthalten.`);

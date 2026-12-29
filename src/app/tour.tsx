@@ -49,7 +49,7 @@ function ListenPicture() {
   const { c } = useTheme();
   return (
     <View style={{ gap: 18, alignItems: 'center' }}>
-      <Sentence words={[['我', 'wǒ'], ['叫', 'jiào'], ['王明', 'wáng míng']]} />
+      <Sentence words={[['我', 'wǒ'], ['叫', 'jiào'], ['王明', 'Wáng Míng']]} />
       <Row gap={10}>
         {['Pinyin', 'Deutsch', 'Langsam'].map((l, i) => (
           <View key={l} style={{ paddingHorizontal: 14, paddingVertical: 8, borderRadius: 12, backgroundColor: i === 2 ? c.ink : c.card }}>
@@ -64,7 +64,7 @@ function ListenPicture() {
 
 function SpeakPicture() {
   const { c } = useTheme();
-  const syl: [string, string, string, number][] = [['我', 'wǒ', c.jade, 100], ['叫', 'jiào', c.jade, 100], ['王', 'wáng', c.gold, 50], ['明', 'míng', c.jade, 100]];
+  const syl: [string, string, string, number][] = [['我', 'wǒ', c.jade, 100], ['叫', 'jiào', c.jade, 100], ['王', 'Wáng', c.gold, 50], ['明', 'Míng', c.jade, 100]];
   return (
     <View style={{ gap: 18, alignItems: 'center' }}>
       <View style={{ width: 104, height: 104, borderRadius: 52, backgroundColor: c.red, alignItems: 'center', justifyContent: 'center' }}>

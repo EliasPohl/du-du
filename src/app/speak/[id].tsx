@@ -2,18 +2,19 @@ import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { ExpoSpeechRecognitionModule, useSpeechRecognitionEvent } from 'expo-speech-recognition';
 import { useEffect, useRef, useState } from 'react';
-import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withTiming, FadeIn } from 'react-native-reanimated';
+import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import { Platform, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { sealChar, textById, TEXTS } from '@/lib/data';
 import { feedback, scoreAttempt, type Score, type SyllableStatus } from '@/lib/scoring';
 import { canHearMyself, discardRecording, RECORDING_FILE, startRecording, stopRecording, tidyRecordings } from '@/lib/mic-recorder';
+import { joinPinyin } from '@/lib/pinyin';
 import { unspokenSentences } from '@/lib/progress';
 import { speakSentence, stopSpeaking } from '@/lib/speech';
 import { actions, getState, useApp } from '@/lib/store';
 import { groupTokens, mixQuestion, wordsToReview } from '@/lib/textbank';
 import { isWord, type ReadingText } from '@/lib/types';
-import { Button, Card, Columns, EmptyState, Icon, PressableScale, ProgressBar, Row, Stamp, success, T } from '@/ui/kit';
+import { Appear, Button, Card, Columns, EmptyState, Icon, PressableScale, ProgressBar, Row, Stamp, success, T } from '@/ui/kit';
 import { useKeepAwakeWhile } from '@/ui/keep-awake';
 import { hasMouse, useLayout, useShortcuts } from '@/ui/layout';
 import { useStudyTime } from '@/ui/study-time';
@@ -263,7 +264,7 @@ function Speak({ text }: { text: ReadingText }) {
           <View key={k} style={{ flexDirection: 'row' }}>
           {g.map((t, j) => isWord(t) ? (
             <View key={j} style={{ alignItems: 'center', paddingHorizontal: 2 }}>
-              <Text style={{ fontSize: 15, color: c.soft, fontFamily: font[400] }}>{t.p.replace(/ /g, '')}</Text>
+              <Text style={{ fontSize: 15, color: c.soft, fontFamily: font[400] }}>{joinPinyin(t.p)}</Text>
               <Text style={{ fontSize: hz(32), lineHeight: hz(44), color: c.ink, fontFamily: zh[500] }}>{t.w}</Text>
             </View>
           ) : <Text key={j} style={{ fontSize: hz(32), lineHeight: hz(44), color: c.ink, alignSelf: 'flex-end', fontFamily: zh[500] }}>{t.w}</Text>)}
@@ -299,7 +300,7 @@ function Speak({ text }: { text: ReadingText }) {
         )}
 
         {score && fb && (
-          <Animated.View entering={FadeIn.duration(250)}><Card style={{ gap: 12 }}>
+          <Appear duration={250}><Card style={{ gap: 12 }}>
             <Row style={{ justifyContent: 'space-between' }}>
               <T size={24} weight="800">{fb.title}</T>
               <T size={24} weight="800" color={c.red}>{score.percent} %</T>
@@ -319,7 +320,7 @@ function Speak({ text }: { text: ReadingText }) {
               {canHearMyself() && <Button title="Mich anhören" icon="account-voice" kind="secondary" style={{ flex: 1 }} disabled={!recording} onPress={playMine} />}
               <Button title="Original" icon="volume-high" kind="secondary" style={{ flex: 1 }} onPress={() => playModel(true)} />
             </Row>
-          </Card></Animated.View>
+          </Card></Appear>
         )}
         </>} />
         {!wide && steps}
@@ -337,7 +338,7 @@ function DoneView({ char, title, level, added }: { char: string; title: string; 
   return (
     <View style={{ alignItems: 'center', gap: 14, paddingTop: 32 }}>
       <Stamp char={char} size={132} />
-      <Animated.View entering={FadeIn.delay(650).duration(400)} style={{ alignItems: 'center', gap: 10, alignSelf: 'stretch' }}>
+      <Appear delay={650} duration={400} style={{ alignItems: 'center', gap: 10, alignSelf: 'stretch' }}>
         <T variant="title" center style={{ marginTop: 12 }}>Siegel verdient</T>
         <T center color={c.soft}>Du hast „{title}“ gelesen und nachgesprochen.{added > 0 ? ` ${added === 1 ? 'Ein neues Wort ist' : `${added} neue Wörter sind`} jetzt in der Wiederholung.` : ''}</T>
         <T variant="label" color={c.red} center>HSK {level}: {got} von {atLevel.length} Siegeln</T>
@@ -346,7 +347,7 @@ function DoneView({ char, title, level, added }: { char: string; title: string; 
         )}
         <Button title="Zur Startseite" icon="home-outline" kind={added > 0 ? 'secondary' : 'primary'} style={{ alignSelf: 'stretch', marginTop: added > 0 ? 0 : 12 }}
           onPress={() => (router.canDismiss() ? router.dismissAll() : router.replace('/'))} />
-      </Animated.View>
+      </Appear>
     </View>
   );
 }

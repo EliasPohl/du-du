@@ -82,6 +82,14 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Karten überlappen nicht mehr:** Beim ersten Start auf einem Handy konnte die Karte einer HSK-Stufe über der nächsten liegen. Jetzt bekommt jede Karte sofort den Platz, den sie braucht, und die Symbole sind vom ersten Moment an da.
+- **Anführungszeichen beim Lesen:** Ein öffnendes Anführungszeichen steht jetzt immer in derselben Zeile wie das Wort danach, so wie in chinesischen Büchern.
+- **Die Stimme trifft jetzt die Töne:** Viele Wörter klangen anders, als es über den Zeichen steht, etwa „mā mā“ statt „mā ma“ oder „yī nián“ statt „yì nián“. Alle Sätze und Wörter sind neu aufgenommen, normal und langsam. (ADR 0005)
+- **Leicht gesprochene Silben:** In 听不懂, 是不是, 让一让 und ähnlichen Wörtern stehen 不 und 一 jetzt ohne Ton da, so wie man sie spricht. (ADR 0005)
+- **Geschichten Korrektur gelesen:** Alle 195 Geschichten sind noch einmal durchgesehen. 75 klingen jetzt natürlicher oder stimmen genauer, und die geänderten Sätze sind neu aufgenommen. Auch die Familie passt wieder zusammen: Mark heiratet die Frau, der er den Antrag gemacht hat.
+- **Pinyin richtig geschrieben:** Namen beginnen jetzt groß, „Wáng Míng“ statt „wángmíng“. Ein Apostroph trennt Silben, die man sonst falsch liest, wie in „kě’ài“ und „Xī’ān“.
+- **Lautschrift in einer Schrift:** Der Schrift der App fehlten Buchstaben wie ǐ, ǒ und ǔ, für die Android dann eine andere Schrift nimmt. Jetzt sind sie ergänzt, und jedes Wort sieht aus wie aus einem Guss.
+- **Aussprache berichtigt:** 看看, 试试, 看不见, 睡不着 und 一下子 haben jetzt die leicht gesprochene Silbe, die man wirklich hört.
 - **Bedeutung passt zur Aussprache:** Manche Zeichen haben zwei Aussprachen. Bei 一只猫 stand zu 只 „nur“, obwohl es hier das Zählwort für Tiere ist. Jetzt zeigt das Wort-Fenster an rund 60 Stellen die Bedeutung, die im Satz gemeint ist, und liest das Zeichen auch so vor. (ADR 0002)
 - **Wörterliste richtig ausgesprochen:** Fast 60 Wörter standen mit einer Aussprache da, die nicht zur Bedeutung passt, zum Beispiel 东西 als „Ost und West“ statt „Sache“. Pinyin, Bedeutung und Aufnahme stimmen jetzt überein, auch in den Geschichten.
 - **Nachsprechen zählt den richtigen Ton:** Bei Zeichen mit zwei Aussprachen und bei leicht gesprochenen Silben verglich Dúdu manchmal mit einem anderen Ton, als über dem Zeichen steht. Jetzt gilt immer das angezeigte Pinyin.
@@ -120,6 +128,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- **Aufnahmen kennen ihre Lesart:** Ändert sich eine Regel für die Aussprache, finden die Programme selbst, was neu gesprochen werden muss. Sie nutzen alle Prozessorkerne und sind dadurch viel schneller. (ADR 0005)
 - **Probelauf vor jeder APK:** Jede neue APK wird vor dem Ablegen im Android-Emulator installiert, über die vorige aktualisiert und ausprobiert (`tools/apk-starttest.py`). (ADR 0001)
 - **Werkzeug für langsame Aufnahmen:** `tools/audio/make-slow.py` dehnt die normalen Satzaufnahmen vorab, `check-audio.mjs` prüft, dass sie aktuell sind. APK-Budget 110 MB. (ADR 0005)
 - **Best-Practice-Recherche:** Abgleich mit Empfehlungen von Google, Expo und Duolingo und Studien zu älteren Nutzern, mit neun Vorschlägen (wissen/recherchen/2026-12-18-best-practices.md). Die alphabetische Wortreihenfolge wird jetzt beim Bauen berechnet statt bei jedem Start.

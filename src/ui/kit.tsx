@@ -2,7 +2,7 @@ import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
-import Animated, { Easing, useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLayout } from './layout';
 import { font, radius, touch, type, useTheme, zh, type TypeName, type Weight } from './theme';
@@ -339,6 +339,20 @@ export function Seal({ char = '读', size = 56, filled = true, dashed = false, c
       </View>
     </View>
   );
+}
+
+/**
+ * Blendet den Inhalt beim Erscheinen sanft ein, mit `rise` von etwas weiter unten. Bewusst nicht mit `entering` von Reanimated: Wächst
+ * der Inhalt während des Einblendens (ein Text bricht um), geht die neue Höhe dort auf dem Handy verloren und die Karte liegt über der
+ * nächsten (Issue #134). Hier ändern sich nur Deckkraft und Versatz, den Platz berechnet React Native selbst.
+ */
+export function Appear({ children, style, delay = 0, duration = 300, rise = 0 }: {
+  children: ReactNode; style?: StyleProp<ViewStyle>; delay?: number; duration?: number; rise?: number;
+}) {
+  const p = useSharedValue(0);
+  useEffect(() => { p.set(withDelay(delay, withTiming(1, { duration }))); }, [p, delay, duration]);
+  const look = useAnimatedStyle(() => ({ opacity: p.get(), transform: [{ translateY: (1 - p.get()) * rise }] }));
+  return <Animated.View style={[style, look]}>{children}</Animated.View>;
 }
 
 /** Stempel-Moment: das Siegel fällt aus der Höhe auf das Papier und federt nach (Signatur-Animation). */

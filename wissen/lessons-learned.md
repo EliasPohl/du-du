@@ -1,11 +1,31 @@
 ---
-stand: 2026-12-28
+stand: 2026-12-29
 sicherheit: belegt
 ---
 
 # Lessons Learned
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
+
+### Der Browser zeigt nicht, was beim ersten Start auf dem Handy passiert (29.12.2026)
+- **Unklar:** ob die Oberfläche auf einem Android-Gerät genauso aussieht wie im Browser. Fast alle Bilder und Tests kamen von dort.
+- **Jetzt bekannt:** Nein. Wächst eine Karte, während sie mit `entering` einblendet, behält Reanimated auf Android die alte Höhe, und die nächste Karte liegt darüber. Aufgefallen im Android-Emulator, als die Symbole erst nach dem ersten Bild luden und der Text daneben umbrach. (Belegt, zweimal gemessen, mit `Appear` weg)
+- **Worauf achten:** Einblenden nur mit `Appear` (`src/ui/kit.tsx`), die Lint-Regel lehnt `entering` ab. Der Starttest jeder APK (`tools/apk-starttest.py`) prüft, dass kein Text aus seiner Karte ragt.
+
+### Eine geduldete Abweichung war hundertfach ein Fehler (29.12.2026)
+- **Unklar:** ob die Aufnahmen so klingen, wie die Lautschrift es zeigt. Die Spracherkennung fand kaum Fehler, und Unterschiede beim leichten Ton galten als harmlos.
+- **Jetzt bekannt:** Zwei von drei Sätzen hatten mindestens eine Silbe im falschen Ton (mā mā, yī nián). Die Spracherkennung schreibt trotzdem die richtigen Zeichen, weil sie aus dem Zusammenhang rät. (Belegt, [ADR 0005](../docs/adr/0005-vorlese-stimme.md), Nachtrag 29.12.)
+- **Worauf achten:** Bevor eine Prüfung etwas duldet, zählen, wie oft es vorkommt, und ein paar Fälle anhören oder messen.
+
+### Der Browser verrät nicht, welche Buchstaben der Schrift fehlen (29.12.2026)
+- **Unklar:** ob die Schrift der App alle Pinyin-Buchstaben hat. Auf jedem Bild aus dem Browser sah alles richtig aus.
+- **Jetzt bekannt:** Nein. Figtree kennt ǐ, ǒ, ǔ, ǖ, ǘ, ǚ und ǜ nicht. Der Browser setzt sie aus Buchstabe und Tonzeichen zusammen, Android nimmt dafür zuerst eine andere Schrift, die den fertigen Buchstaben hat (Belegt, [Quelltext von Android](https://android.googlesource.com/platform/frameworks/minikin/+/android-9.0.0_r12/libs/minikin/FontCollection.cpp)). Auf einem echten Handy hat es noch niemand verglichen.
+- **Worauf achten:** Eine Schrift an ihrer Zeichenliste prüfen, nicht am Bild. `tools/check-font.mjs` liest sie jetzt für Buchstaben mit. Kommt eine neue Schriftdatei, danach `tools/add-pinyin-letters.py` aufrufen.
+
+### Geschichten einzeln geprüft passen nicht von selbst zusammen (29.12.2026)
+- **Unklar:** ob einzeln geschriebene und einzeln geprüfte Geschichten auch zusammenpassen.
+- **Jetzt bekannt:** Nein. Mark machte Anna einen Antrag und heiratete dann Lili, Papa bestand die Fahrprüfung, obwohl er schon in HSK 1 Auto fährt, und Opas Alter passte nicht zu den Jahren dazwischen. Aufgefallen ist es erst beim Lesen aller Geschichten hintereinander. (Belegt, Issue #134)
+- **Worauf achten:** Vor einer neuen Geschichte die anderen Geschichten mit denselben Figuren lesen. Neue Namen brauchen eine Zeile mit Pinyin in `tools/eigennamen.txt`. Ändert sich ein Titel, auch das Siegel-Zeichen prüfen (`SEAL_OVERRIDE` in `src/lib/data.ts`).
 
 ### Ein Zeichen, zwei Lesarten, eine Bedeutung (28.12.2026)
 - **Unklar:** ob die Bedeutungen in den Geschichten stimmen, seit die Wortliste geprüft ist.
@@ -76,17 +96,11 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Worauf achten:** Erst schauen, wie bekannte Apps ein Problem lösen, und das Vertraute nehmen. Neue Bedienideen nur, wenn es nichts Bekanntes gibt. Im Web scrollt eine `ScrollView` nur mit `style={{ flex: 1 }}` selbst; sonst meldet `onScroll` die volle Inhaltshöhe als Bildschirmhöhe.
 - Verweis: Issue #101, `src/ui/kit.tsx` (`ToTop`)
 
-### Entwickler-Verifizierung: 20 Geräte, nicht 50 (18.12.2026)
+### Entwickler-Verifizierung: Regeln ändern sich schneller als Notizen (29.12.2026)
 - **Unklar:** was ab 2027 für APKs außerhalb des Play Stores gilt.
-- **Jetzt bekannt:** Seit 30.09.2026 brauchen Apps auf zertifizierten Geräten in Brasilien, Indonesien, Singapur und Thailand einen verifizierten Entwickler, 2027 weltweit. Das kostenlose Konto für Hobby-Entwickler (nur E-Mail, kein Ausweis) erlaubt bis zu 20 Geräte; frühere Notizen nannten 50. (Belegt, [Android Developers Blog](https://developer.android.com/blog/posts/android-developer-verification-rolling-out-to-all-developers-on-play-console-and-android-developer-console))
-- **Worauf achten:** Zahlen zu Fristen und Grenzen immer frisch nachsehen, sie ändern sich schneller als Notizen.
+- **Jetzt bekannt:** Ab Januar 2027 prüft Google weltweit, wer hinter einer App steht, zuerst bei Apps aus sieben Stores, bis März 2027 bei weiteren, danach nach und nach bei jeder Installation. Einen Tag für Deutschland gibt es noch nicht. (Belegt, [Android Developers Blog 19.11.2026](https://developer.android.com/blog/posts/android-developer-verification-2027), [Zeitplan](https://developer.android.com/developer-verification/guides/distributor-resources)) Eine nicht angemeldete App lässt sich dann nur noch über den „erweiterten Weg“ in den Entwickleroptionen (einmalig, ein Tag Wartezeit) oder per ADB installieren und aktualisieren. (Belegt, [FAQ](https://developer.android.com/developer-verification/guides/faq)) Das kostenlose Hobby-Konto erlaubt wieder 50 Geräte, nimmt aber nur Paketnamen an, die es auf Android noch nie gab. (Belegt, [Hilfe](https://support.google.com/android-developer-console/answer/17131204?hl=en)) Für eine App, die schon verteilt ist, bleibt damit wohl nur ein volles Konto (einmalig 25 $, mit Ausweis). (Vermutung)
+- **Worauf achten:** Zahlen zu Fristen und Grenzen immer frisch nachsehen. Zum Anmelden braucht es eine APK mit einer Nachweis-Datei, signiert mit dem Schlüssel von EAS.
 - Verweis: [Recherche 18.12.](recherchen/2026-12-18-best-practices.md), [ADR 0001](../docs/adr/0001-expo-und-apk.md)
-
-### Eine Lint-Warnung versteckte einen Fehler (18.12.2026)
-- **Unklar:** warum ältere Safari-Versionen beim Vorlesen still blieben, obwohl es einen Rückfall auf die Gerätestimme gab.
-- **Jetzt bekannt:** Beim Umbau auf die Wort-Sammeldatei (#59) fiel der Aufruf `canPlayRecordings()` in `playAsset` weg. ESLint meldete den nun ungenutzten Import nur als Warnung, und Warnungen ließen `npm run check` grün. (Belegt, `git log -S"canPlayRecordings()" -- src/lib/speech.ts`)
-- **Worauf achten:** `npm run lint` läuft jetzt mit `--max-warnings 0`. Ein ungenutzter Import nach einem Umbau ist oft ein Hinweis auf verlorene Logik, nicht nur Aufräumarbeit.
-- Verweis: `src/lib/speech.ts`, `package.json` (Skript `lint`)
 
 ### Web-Version auf einem Unterpfad und auf dem iPhone (16.12.2026)
 - **Unklar:** was der Web-Export für GitHub Pages und Safari braucht.
@@ -99,12 +113,6 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Jetzt bekannt:** complete-hsk-vocabulary listet je Wort mehrere Lesarten in Wörterbuch-Reihenfolge, nicht nach Häufigkeit. Die erste zu nehmen war bei rund 300 Wörtern falsch. Jetzt: kein Eigenname > Lesart wie pinyin-pro > mit Ton > Bedeutungen; Partikeln fest neutral; kleine Vorzugsliste (只 zhǐ, 为 wèi …). (Belegt, `tools/__tests__/vocab.test.mjs`)
 - **Worauf achten:** bei neuen Daten Stichproben der häufigsten Wörter ansehen, nicht nur seltene.
 - Verweis: `tools/build-vocab.mjs` (`pickForm`)
-
-### Leere Expo-Umgebungsvariable bricht ab (15.12.2026)
-- **Unklar:** warum expo-doctor in CI ohne Befund mit Fehler endete.
-- **Jetzt bekannt:** `EXPO_OFFLINE: ''` ist ungültig, `expo config` endet mit Exit 7 („Invalid value for environment variable“). Werte nur `0`/`1`/`true`/`false`. (Belegt, lokal nachgestellt)
-- **Worauf achten:** Expo-Variablen nie leer setzen, sondern ausdrücklich `'0'`.
-- Verweis: `.github/workflows/ci.yml`, Issue #9
 
 ### Pinyin für ganze Sätze ist unzuverlässig (15.12.2026)
 - **Unklar:** warum 一直 als „yī zhí“, 了 als „liǎo“ und 得 als „dé“ erschien.
@@ -182,15 +190,3 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Unklar:** wie groß die App ist und warum.
 - **Jetzt bekannt:** Eine APK enthält die nativen Bibliotheken für alle vier Prozessortypen, zwei davon nur für Emulatoren. Das waren 53 von 112 MB. Der Play Store teilt das je Gerät auf, eine APK nicht. `expo-build-properties` mit `buildArchs` und `useLegacyPackaging` löst das. Nachmessen geht mit dem Workflow „APK-Größe messen“. (Belegt)
 - **Worauf achten:** Nach Änderungen an Paketen oder Assets die Größe nachmessen, nicht schätzen.
-
-### Auswahl-Zustand im Web: aria-checked statt accessibilityState (16.12.2026)
-- **Unklar:** warum Screenreader und Tests die gewählte Option nicht erkannten.
-- **Jetzt bekannt:** `accessibilityState` kommt im Web (react-native-web) nicht an, `aria-checked` schon, und RN versteht es auf dem Handy auch. (Belegt durch Playwright `toBeChecked`)
-- **Worauf achten:** Für neue Bedienelemente die `aria-*`-Props nutzen.
-
-### Männerstimme etwas weniger deutlich (16.12.2026)
-- **Unklar:** ob Stimme 60 so klar ist wie 57.
-- **Jetzt bekannt:** Die Spracherkennung stolpert bei Stimme 60 häufiger, vor allem bei 小月 am Satzanfang (13 statt 10 auffällige Sätze). Frau bleibt Standard. (Belegt, aber Spracherkennung ist nur ein Hinweis)
-- **Worauf achten:** Wenn Elias die Männerstimme mag, einzelne Sätze anhören; sonst eine andere Männerstimme vergleichen.
-
-Ältere Einträge (16.12.2026): [lessons-learned-archiv.md](lessons-learned-archiv.md)

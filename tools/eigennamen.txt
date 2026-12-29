@@ -1,0 +1,60 @@
+# Eigennamen in Pinyin, geschrieben nach den Regeln für Pinyin (GB/T 16159-2012): Namen beginnen groß, Familienname und
+# Vorname stehen getrennt (Wáng Míng), ebenso Lǎo und Xiǎo vor einem Familiennamen (Lǎo Zhāng). Ein Rufname ist ein Wort
+# (Xiǎoyuè). In assets/data/texts.json stehen sie noch klein, denn an der Schreibung dort hängt die Kennung der Aufnahmen.
+# Groß macht sie erst die App beim Laden (src/lib/data.ts).
+#
+# Aufbau: Wort = Pinyin. Mit ~ davor gilt die Zeile nur, wo die Geschichte das Wort als Namen führt (Feld names), weil es
+# sonst ein gewöhnliches Wort ist (年 Jahr, 王 König). Jeder Name einer Geschichte braucht hier eine Zeile, sonst bricht der Bau ab.
+
+# Familie Wang, Freunde und Nachbarn
+王明 = Wáng Míng
+小月 = Xiǎoyuè
+马克 = Mǎkè
+丽丽 = Lìlì
+李静 = Lǐ Jìng
+李强 = Lǐ Qiáng
+李爷爷 = Lǐ yéye
+~王 = Wáng
+~李 = Lǐ
+~周 = Zhōu
+~叶 = Yè
+
+# Weitere Personen
+小红 = Xiǎohóng
+~圆圆 = Yuányuan
+
+# Sagen und Geschichte
+木兰 = Mùlán
+花木兰 = Huā Mùlán
+牛郎 = Niúláng
+织女 = Zhīnǚ
+后羿 = Hòuyì
+嫦娥 = Cháng’é
+愚公 = Yúgōng
+叶公 = Yègōng
+叶公好龙 = Yègōnghàolóng
+屈原 = Qū Yuán
+王母娘娘 = Wángmǔ Niángniang
+~年 = Nián
+
+# Orte
+北京 = Běijīng
+中国人 = Zhōngguórén
+德国 = Déguó
+德语 = Déyǔ
+上海 = Shànghǎi
+广州 = Guǎngzhōu
+成都 = Chéngdū
+昆明 = Kūnmíng
+武汉 = Wǔhàn
+西安 = Xī’ān
+云南 = Yúnnán
+黄山 = Huángshān
+银河 = Yínhé
+天安门 = Tiān’ānmén
+故宫 = Gùgōng
+
+# Zeiten und Feste
+清朝 = Qīngcháo
+国庆节 = Guóqìngjié
+平安夜 = Píng’ānyè

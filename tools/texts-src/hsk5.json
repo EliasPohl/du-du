@@ -5,16 +5,17 @@
     "theme": "arbeit",
     "series": "wang",
     "title": {
-      "zh": "王明 辞职 了",
-      "de": "Wang Ming kündigt"
+      "zh": "李强 辞职 了",
+      "de": "Li Qiang kündigt"
     },
     "names": [
-      "王明"
+      "王明",
+      "李强"
     ],
     "sentences": [
       {
-        "zh": "王明 在 公司 工作 了 三 年 ， 最近 总是 觉得 很 累 。",
-        "de": "Wang Ming arbeitet seit drei Jahren in der Firma und fühlt sich in letzter Zeit ständig müde."
+        "zh": "王明 的 朋友 李强 在 公司 工作 了 三 年 ， 最近 总是 觉得 很 累 。",
+        "de": "Wang Mings Freund Li Qiang arbeitet seit drei Jahren in einer Firma und fühlt sich in letzter Zeit ständig müde."
       },
       {
         "zh": "他 一直 想 开 一 家 自己 的 咖啡馆 ， 可是 他 犹豫 了 很 久 。",
@@ -26,15 +27,15 @@
       },
       {
         "zh": "爸爸 听 了 以后 ， 没有 指责 他 ， 反而 鼓励 他 去 尝试 。",
-        "de": "Als Papa das hörte, machte er ihm keine Vorwürfe, sondern ermutigte ihn, es zu versuchen."
+        "de": "Als sein Vater das hörte, machte er ihm keine Vorwürfe, sondern ermutigte ihn, es zu versuchen."
       },
       {
         "zh": "爸爸 说 ： “ 年轻 的 时候 不 试 ， 老 了 一定 会 后悔 。 ”",
-        "de": "Papa sagte: „Wer es in jungen Jahren nicht versucht, bereut es im Alter bestimmt.“"
+        "de": "Der Vater sagte: „Wer es in jungen Jahren nicht versucht, bereut es im Alter bestimmt.“"
       },
       {
-        "zh": "王明 仔细 分析 了 市场 ， 又 向 银行 申请 了 一 笔 贷款 。",
-        "de": "Wang Ming analysierte sorgfältig den Markt und beantragte außerdem einen Kredit bei der Bank."
+        "zh": "李强 仔细 分析 了 市场 ， 又 向 银行 申请 了 一 笔 贷款 。",
+        "de": "Li Qiang analysierte sorgfältig den Markt und beantragte außerdem einen Kredit bei der Bank."
       },
       {
         "zh": "第二 天 ， 他 终于 下 了 决心 ， 向 主管 提出 辞职 。",
@@ -47,7 +48,7 @@
     ],
     "questions": [
       {
-        "q": "Wovon träumt Wang Ming?",
+        "q": "Wovon träumt Li Qiang?",
         "options": [
           "von einem eigenen Café",
           "von einer Weltreise",
@@ -56,7 +57,7 @@
         "answer": 0
       },
       {
-        "q": "Wie reagiert Papa?",
+        "q": "Wie reagiert sein Vater?",
         "options": [
           "Er ermutigt ihn.",
           "Er ist wütend.",
@@ -105,7 +106,7 @@
       },
       {
         "zh": "她们 带 了 一 盒 饼干 ， 礼貌 地 拜访 了 邻居 。",
-        "de": "Sie nahmen eine Schachtel Kekse mit und besuchten die Nachbarn höflich."
+        "de": "Sie nahmen eine Schachtel Kekse mit und statteten den Nachbarn einen höflichen Besuch ab."
       },
       {
         "zh": "邻居 很 客气 ， 答应 以后 九 点 以前 练 完 。",
@@ -226,8 +227,8 @@
         "de": "Mama ging sofort in den Supermarkt und kaufte viel Gemüse, Getränke und Batterien."
       },
       {
-        "zh": "爸爸 把 阳台 上 的 盆 都 搬 进 了 屋 里 。",
-        "de": "Papa trug alle Töpfe vom Balkon ins Haus."
+        "zh": "爸爸 把 阳台 上 的 花盆 都 搬 进 了 屋 里 。",
+        "de": "Papa trug alle Blumentöpfe vom Balkon in die Wohnung."
       },
       {
         "zh": "晚上 ， 风 越来越 大 ， 窗户 被 吹 得 一直 响 。",
@@ -306,8 +307,8 @@
         "de": "Der Meister ließ ihn zuerst die Schrift alter Meister nachahmen und jeden Tag eine Stunde üben."
       },
       {
-        "zh": "爸爸 练 得 很 认真 ， 写 坏 了 好几 本 本子 也 不 放弃 。",
-        "de": "Papa übte sehr gewissenhaft und gab nicht auf, auch wenn er mehrere Hefte verdarb."
+        "zh": "爸爸 练 得 很 认真 ， 写 满 了 好几 个 本子 ， 也 没有 放弃 。",
+        "de": "Papa übte sehr gewissenhaft, schrieb mehrere Hefte voll und gab nicht auf."
       },
       {
         "zh": "半 年 以后 ， 他 的 字 有 了 很 大 的 进步 。",
@@ -381,7 +382,7 @@
         "de": "Es stellte sich heraus, dass sie am Abend zuvor viele Meeresfrüchte gegessen hatte."
       },
       {
-        "zh": "医生 给 她 开 了 药 ， 提醒 她 以后 要 注重 饮食 。",
+        "zh": "医生 给 她 开 了 药 ， 提醒 她 以后 要 注意 饮食 。",
         "de": "Der Arzt verschrieb ihr Medikamente und erinnerte sie daran, künftig auf ihre Ernährung zu achten."
       },
       {
@@ -456,7 +457,7 @@
       },
       {
         "zh": "离开 的 时候 ， 他 在 商店 里 买 了 一 个 小 工艺品 ， 准备 送给 妈妈 。",
-        "de": "Beim Gehen kaufte er im Laden ein kleines Kunsthandwerk als Geschenk für seine Mutter."
+        "de": "Beim Gehen kaufte er im Laden ein kleines handgemachtes Andenken für seine Mutter."
       }
     ],
     "questions": [
@@ -472,7 +473,7 @@
       {
         "q": "Was kauft Mark?",
         "options": [
-          "ein kleines Kunsthandwerk",
+          "ein kleines handgemachtes Andenken",
           "ein Buch",
           "eine Postkarte"
         ],
@@ -562,51 +563,51 @@
     "theme": "verkehr",
     "series": "wang",
     "title": {
-      "zh": "爸爸 考 驾照",
-      "de": "Papa macht den Führerschein"
+      "zh": "妈妈 考 驾照",
+      "de": "Mama macht den Führerschein"
     },
     "names": [
       "王明"
     ],
     "sentences": [
       {
-        "zh": "爸爸 六十 岁 了 ， 突然 说 要 去 考 驾照 。",
-        "de": "Papa ist sechzig und sagte plötzlich, er wolle den Führerschein machen."
+        "zh": "妈妈 五十 多 岁 了 ， 突然 说 要 去 考 驾照 。",
+        "de": "Mama ist über fünfzig und sagte plötzlich, sie wolle den Führerschein machen."
       },
       {
-        "zh": "全家 人 都 很 震惊 ， 王明 问 他 为什么 。",
-        "de": "Die ganze Familie war verblüfft, und Wang Ming fragte ihn, warum."
+        "zh": "全家 人 都 很 震惊 ， 王明 问 她 为什么 。",
+        "de": "Die ganze Familie war verblüfft, und Wang Ming fragte sie, warum."
       },
       {
-        "zh": "爸爸 说 ， 他 想 开车 带 妈妈 去 草原 和 高原 旅游 。",
-        "de": "Papa sagte, er wolle mit Mama mit dem Auto ins Grasland und ins Hochland reisen."
+        "zh": "妈妈 说 ， 她 想 开车 带 爸爸 去 草原 和 高原 旅游 。",
+        "de": "Mama sagte, sie wolle mit Papa im Auto ins Grasland und ins Hochland reisen."
       },
       {
-        "zh": "一 开始 ， 爸爸 学 得 很 慢 ， 经常 紧张 得 出汗 。",
-        "de": "Anfangs lernte Papa sehr langsam und schwitzte oft vor Nervosität."
+        "zh": "一 开始 ， 妈妈 学 得 很 慢 ， 经常 紧张 得 出汗 。",
+        "de": "Anfangs lernte Mama sehr langsam und schwitzte oft vor Nervosität."
       },
       {
-        "zh": "教练 很 严厉 ， 可是 也 很 公正 ， 他 让 爸爸 一 步 一 步 地 练 。",
-        "de": "Der Fahrlehrer war streng, aber auch fair, und ließ Papa Schritt für Schritt üben."
+        "zh": "教练 很 严厉 ， 可是 也 很 公正 ， 他 让 妈妈 一 步 一 步 地 练 。",
+        "de": "Der Fahrlehrer war streng, aber auch fair, und ließ Mama Schritt für Schritt üben."
       },
       {
-        "zh": "爸爸 每天 都 去 练车 ， 从来 不 抱怨 辛苦 。",
-        "de": "Papa übte jeden Tag Fahren und beschwerte sich nie über die Mühe."
+        "zh": "妈妈 每天 都 去 练车 ， 从来 不 抱怨 辛苦 。",
+        "de": "Mama übte jeden Tag Fahren und beschwerte sich nie über die Mühe."
       },
       {
-        "zh": "三 个 月 以后 ， 他 终于 通过 了 考试 ， 拿到 了 驾照 。",
-        "de": "Nach drei Monaten bestand er endlich die Prüfung und bekam seinen Führerschein."
+        "zh": "三 个 月 以后 ， 她 终于 通过 了 考试 ， 拿到 了 驾照 。",
+        "de": "Nach drei Monaten bestand sie endlich die Prüfung und bekam ihren Führerschein."
       },
       {
-        "zh": "妈妈 笑 着 说 ： “ 你 真 是 我们 家 的 冠军 ！ ”",
-        "de": "Mama sagte lachend: „Du bist wirklich der Champion unserer Familie!“"
+        "zh": "爸爸 笑 着 说 ： “ 你 真 是 我们 家 的 冠军 ！ ”",
+        "de": "Papa sagte lachend: „Du bist wirklich der Champion unserer Familie!“"
       }
     ],
     "questions": [
       {
-        "q": "Warum will Papa den Führerschein?",
+        "q": "Warum will Mama den Führerschein?",
         "options": [
-          "um mit Mama zu reisen",
+          "um mit Papa zu reisen",
           "für die Arbeit",
           "um Wang Ming abzuholen"
         ],
@@ -642,8 +643,8 @@
     ],
     "sentences": [
       {
-        "zh": "马克 第一 次 来 北京 ， 王明 带 他 去 一 家 有名 的 餐厅 吃 烤鸭 。",
-        "de": "Mark war zum ersten Mal in Peking, und Wang Ming führte ihn in ein berühmtes Restaurant zum Entenessen."
+        "zh": "马克 刚 来 北京 的 时候 ， 王明 带 他 去 一 家 有名 的 餐厅 吃 烤鸭 。",
+        "de": "Als Mark gerade nach Peking gekommen war, führte ihn Wang Ming in ein berühmtes Restaurant zum Entenessen."
       },
       {
         "zh": "餐厅 门口 排 着 很 长 的 队 ， 他们 等候 了 半 个 小时 。",
@@ -705,13 +706,13 @@
       "de": "Das Café eröffnet"
     },
     "names": [
-      "王明",
+      "李强",
       "小月"
     ],
     "sentences": [
       {
-        "zh": "辞职 半 年 以后 ， 王明 的 咖啡馆 终于 开业 了 。",
-        "de": "Ein halbes Jahr nach der Kündigung eröffnet Wang Mings Café endlich."
+        "zh": "辞职 半 年 以后 ， 李强 的 咖啡馆 终于 开业 了 。",
+        "de": "Ein halbes Jahr nach der Kündigung eröffnet Li Qiangs Café endlich."
       },
       {
         "zh": "为了 节省 成本 ， 装修 和 装饰 都 是 他 自己 设计 的 。",
@@ -726,8 +727,8 @@
         "de": "Doch im ersten Monat kommen viel weniger Gäste als gedacht, Gewinn gibt es kaum."
       },
       {
-        "zh": "王明 有些 着急 ， 开始 怀疑 自己 的 选择 是否 正确 。",
-        "de": "Wang Ming wird unruhig und zweifelt, ob seine Entscheidung richtig war."
+        "zh": "李强 有些 着急 ， 开始 怀疑 自己 的 选择 是否 正确 。",
+        "de": "Li Qiang wird unruhig und zweifelt, ob seine Entscheidung richtig war."
       },
       {
         "zh": "小月 建议 他 在 网上 分享 咖啡 的 制作 过程 ， 吸引 年轻 顾客 。",
@@ -738,8 +739,8 @@
         "de": "Das Video wird sofort ein Hit, und das Café ist jeden Tag voll."
       },
       {
-        "zh": "王明 笑 着 说 ： “ 只要 不 放弃 ， 机会 总 会 来 的 。 ”",
-        "de": "Wang Ming lacht: „Wer nicht aufgibt, bekommt seine Chance.“"
+        "zh": "李强 笑 着 说 ： “ 只要 不 放弃 ， 机会 总 会 来 的 。 ”",
+        "de": "Li Qiang lacht: „Wer nicht aufgibt, bekommt seine Chance.“"
       }
     ],
     "questions": [
@@ -931,8 +932,8 @@
         "de": "Anfangs müssen sich alle erst daran gewöhnen."
       },
       {
-        "zh": "爸爸 每天 上班 要 坐 一 个 多 小时 的 车 ， 常常 抱怨 太 远 。",
-        "de": "Papa braucht über eine Stunde zur Arbeit und beschwert sich oft, es sei zu weit."
+        "zh": "妈妈 每天 上班 要 坐 一 个 多 小时 的 车 ， 常常 抱怨 太 远 。",
+        "de": "Mama braucht über eine Stunde zur Arbeit und beschwert sich oft, es sei zu weit."
       },
       {
         "zh": "可是 慢慢 地 ， 他们 发现 了 郊区 生活 的 好处 。",
@@ -947,8 +948,8 @@
         "de": "Mamas Tomaten wachsen besonders gut, die Nachbarn kommen sie bestaunen."
       },
       {
-        "zh": "现在 ， 连 爸爸 也 说 ： “ 搬 到 这里 ， 真 是 一 个 正确 的 决定 。 ”",
-        "de": "Inzwischen sagt sogar Papa: „Hierher zu ziehen war wirklich die richtige Entscheidung.“"
+        "zh": "现在 ， 连 妈妈 也 说 ： “ 搬 到 这里 ， 真 是 一 个 正确 的 决定 。 ”",
+        "de": "Inzwischen sagt sogar Mama: „Hierher zu ziehen war wirklich die richtige Entscheidung.“"
       }
     ],
     "questions": [
@@ -1058,7 +1059,7 @@
     "sentences": [
       {
         "zh": "元旦 那天 晚上 ， 全家 人 坐 在 客厅 里 ， 每 个 人 都 说 了 自己 的 新年 计划 。",
-        "de": "Am Neujahrsabend sitzt die Familie im Wohnzimmer, und jeder erzählt seine Vorsätze."
+        "de": "Am Abend des Neujahrstags sitzt die Familie im Wohnzimmer, und jeder erzählt seine Vorsätze."
       },
       {
         "zh": "爸爸 说 ， 他 要 戒 烟 ， 每天 坚持 锻炼 。",
@@ -1078,7 +1079,7 @@
       },
       {
         "zh": "大家 都 笑 了 ， 觉得 王明 的 计划 最 难 做到 。",
-        "de": "Alle lachen, sein Vorsatz sei am schwersten einzuhalten."
+        "de": "Alle lachen und finden, dass sein Vorsatz am schwersten einzuhalten ist."
       },
       {
         "zh": "为了 互相 监督 ， 他们 把 计划 写 在 纸 上 ， 贴 在 冰箱 上 。",
@@ -1145,7 +1146,7 @@
         "de": "Marks Eltern empfangen ihn herzlich, überall im Haus sind Lichter und kleine Geschenke."
       },
       {
-        "zh": "圣诞节 晚上 ， 全家 人 一起 吃 烤肉 、 唱歌 、 互相 赠送 礼物 。",
+        "zh": "平安夜 ， 全家 人 一起 吃 烤肉 、 唱歌 、 互相 赠送 礼物 。",
         "de": "Am Heiligabend isst die Familie Braten, singt und beschenkt sich gegenseitig."
       },
       {
@@ -1262,7 +1263,7 @@
     "names": [
       "马克",
       "王明",
-      "安娜"
+      "李静"
     ],
     "glossary": {
       "求婚": "Heiratsantrag machen",
@@ -1273,11 +1274,11 @@
     },
     "sentences": [
       {
-        "zh": "马克 和 女朋友 安娜 已经 恋爱 三 年 了 。",
-        "de": "Mark und seine Freundin Anna sind seit drei Jahren ein Paar."
+        "zh": "马克 和 女朋友 李静 已经 恋爱 三 年 了 。",
+        "de": "Mark und seine Freundin Li Jing sind seit drei Jahren ein Paar."
       },
       {
-        "zh": "他 打算 在 安娜 生日 那天 向 她 求婚 。",
+        "zh": "他 打算 在 李静 生日 那天 向 她 求婚 。",
         "de": "Er will ihr an ihrem Geburtstag einen Antrag machen."
       },
       {
@@ -1293,12 +1294,12 @@
         "de": "Am Abend, als die Musik einsetzt, holt Mark den Ring hervor."
       },
       {
-        "zh": "他 紧张 地 说 ： “ 安娜 ， 你 愿意 嫁 给 我 吗 ？ ”",
-        "de": "Nervös sagt er: „Anna, willst du mich heiraten?“"
+        "zh": "他 紧张 地 说 ： “ 李静 ， 你 愿意 嫁 给 我 吗 ？ ”",
+        "de": "Nervös sagt er: „Li Jing, willst du mich heiraten?“"
       },
       {
-        "zh": "安娜 感动 得 流 下 了 眼泪 ， 笑 着 点头 说 ： “ 我 愿意 ！ ”",
-        "de": "Anna kommen vor Rührung die Tränen, sie nickt lächelnd: „Ja, ich will!“"
+        "zh": "李静 感动 得 流 下 了 眼泪 ， 笑 着 点头 说 ： “ 我 愿意 ！ ”",
+        "de": "Li Jing kommen vor Rührung die Tränen, sie nickt lächelnd: „Ja, ich will!“"
       },
       {
         "zh": "周围 的 客人 都 为 他们 鼓掌 ， 王明 也 在 旁边 偷偷 地 擦 眼泪 。",
@@ -1320,7 +1321,7 @@
         "options": [
           "Wang Ming",
           "Xiaoyue",
-          "Annas Mutter"
+          "Li Jings Mutter"
         ],
         "answer": 0
       }
@@ -1517,7 +1518,7 @@
         "de": "Am Ende ruft der Flughafen an: Der Koffer ist da, er war einmal in Kunming."
       },
       {
-        "zh": "王明 笑 着 对 同事 说 ： “ 我 的 箱子 比 我 旅行 的 地方 还 多 。 ”",
+        "zh": "王明 笑 着 对 同事 说 ： “ 我 的 箱子 去 过 的 地方 比 我 还 多 。 ”",
         "de": "Wang Ming sagt lachend zu den Kollegen: „Mein Koffer ist weiter herumgekommen als ich.“"
       }
     ],
@@ -1585,8 +1586,8 @@
         "de": "Nach drei Monaten spielt sie ein Lieblingsstück aus ihrer Jugend ganz durch."
       },
       {
-        "zh": "爸爸 听 着 听 着 ， 说 ： “ 我们 就是 听 这 首 曲子 认识 的 。 ”",
-        "de": "Papa hört zu und sagt: „Bei diesem Stück haben wir uns kennengelernt.“"
+        "zh": "爸爸 听 着 听 着 ， 说 ： “ 我们 就是 因为 这 首 曲子 认识 的 。 ”",
+        "de": "Papa hört zu und sagt: „Durch dieses Stück haben wir uns kennengelernt.“"
       }
     ],
     "questions": [
@@ -1783,7 +1784,7 @@
       },
       {
         "zh": "于是 马克 重新 写 了 稿子 ， 讲 了 他 刚 来 时 把 “ 水饺 ” 说成 “ 睡觉 ” 的 笑话 。",
-        "de": "Mark schreibt neu und erzählt, wie er anfangs „Teigtaschen“ und „schlafen“ verwechselt hat."
+        "de": "Mark schreibt neu und erzählt, wie er anfangs „Teigtaschen“ (shuǐjiǎo) und „schlafen“ (shuìjiào) verwechselt hat."
       },
       {
         "zh": "比赛 那 天 ， 他 一 开口 ， 台下 的 观众 就 笑 了 起来 。",
@@ -1849,8 +1850,8 @@
         "de": "Die Anzahlung beträgt dreißig Prozent, also 900.000, der Rest wäre ein Bankkredit."
       },
       {
-        "zh": "他 算 了 一下 ， 如果 贷款 三十 年 ， 每 个 月 要 还|huán 一万 多 块 。",
-        "de": "Er rechnet: Bei dreißig Jahren Laufzeit wären es über 10.000 Yuan im Monat."
+        "zh": "他 算 了 一下 ， 如果 贷款 三十 年 ， 每 个 月 大约 要 还|huán 九千 块 。",
+        "de": "Er rechnet: Bei dreißig Jahren Laufzeit wären es rund 9.000 Yuan im Monat."
       },
       {
         "zh": "而 他 现在 租 的 房子 ， 每 个 月 只|zhǐ 需要 四千 块 。",
@@ -1900,46 +1901,47 @@
       "de": "Ein Hund aus dem Tierheim"
     },
     "names": [
-      "小月"
+      "小月",
+      "丽丽"
     ],
     "glossary": {},
     "sentences": [
       {
-        "zh": "小月 从小 就 想 养 一 只 狗 ， 可是 妈妈 一直 不 同意 。",
-        "de": "Xiaoyue wünscht sich seit ihrer Kindheit einen Hund, doch Mama ist dagegen."
+        "zh": "小月 的 朋友 丽丽 从小 就 想 养 一 只 狗 ， 可是 妈妈 一直 不 同意 。",
+        "de": "Xiaoyues Freundin Lili wünscht sich seit ihrer Kindheit einen Hund, doch ihre Mutter ist dagegen."
       },
       {
         "zh": "妈妈 的 理由 很 现实 ： 家里 没 人 有 时间 遛 狗 ， 而且 狗 会 把 家里 弄 脏 。",
-        "de": "Mamas Gründe sind praktisch: Niemand hat Zeit zum Gassigehen, und ein Hund macht alles schmutzig."
+        "de": "Die Gründe der Mutter sind praktisch: Niemand hat Zeit zum Gassigehen, und ein Hund macht alles schmutzig."
       },
       {
-        "zh": "为了 说服 妈妈 ， 小月 写 了 一 份 详细 的 “ 养狗 计划 ” 。",
-        "de": "Um Mama zu überzeugen, schreibt Xiaoyue einen genauen „Hundeplan“."
+        "zh": "为了 说服 妈妈 ， 丽丽 写 了 一 份 详细 的 “ 养狗 计划 ” 。",
+        "de": "Um ihre Mutter zu überzeugen, schreibt Lili einen genauen „Hundeplan“."
       },
       {
         "zh": "计划 里 写 着 ： 早上 她 负责 遛 狗 ， 晚上 爸爸 负责 ， 周末 她 给 狗 洗澡 。",
-        "de": "Darin steht: Morgens geht sie mit dem Hund, abends Papa, am Wochenende badet sie ihn."
+        "de": "Darin steht: Morgens geht sie mit dem Hund, abends ihr Vater, am Wochenende badet sie ihn."
       },
       {
         "zh": "她 还 去 宠物 店 打听 了 每 个 月 的 费用 ， 并且 表示 愿意 用 自己 的 零花钱 。",
         "de": "Sie erkundigt sich im Tiergeschäft nach den Kosten und will ihr Taschengeld beisteuern."
       },
       {
-        "zh": "妈妈 被 她 的 认真 打动 了 ， 但是 提出 一 个 条件 ： 先 去 朋友 家 帮忙 照顾 狗 一 个 月 。",
-        "de": "Mama ist gerührt, stellt aber eine Bedingung: erst einen Monat bei Freunden auf deren Hund aufpassen."
+        "zh": "妈妈 被 她 的 认真 打动 了 ， 但是 提出 一 个 条件 ： 先 去 小月 家 帮忙 照顾 狗 一 个 月 。",
+        "de": "Die Mutter ist gerührt, stellt aber eine Bedingung: Erst soll Lili einen Monat lang bei Xiaoyue helfen, deren Hund zu versorgen."
       },
       {
-        "zh": "这 一 个 月 ， 小月 每天 六 点 起床 ， 下雨 也 不 例外 。",
-        "de": "In diesem Monat steht Xiaoyue jeden Tag um sechs auf, auch bei Regen."
+        "zh": "这 一 个 月 ， 丽丽 每天 六 点 起床 ， 下雨 也 不 例外 。",
+        "de": "In diesem Monat steht Lili jeden Tag um sechs auf, auch bei Regen."
       },
       {
         "zh": "一 个 月 后 ， 妈妈 带 她 去 了 动物 保护 中心 ， 她们 一起 领养 了 一 只 小 黄 狗 。",
-        "de": "Danach fährt Mama mit ihr ins Tierheim, und gemeinsam adoptieren sie einen kleinen gelben Hund."
+        "de": "Danach fährt die Mutter mit ihr ins Tierheim, und gemeinsam adoptieren sie einen kleinen gelben Hund."
       }
     ],
     "questions": [
       {
-        "q": "Welche Bedingung stellt Mama?",
+        "q": "Welche Bedingung stellt die Mutter?",
         "options": [
           "Erst einen Monat einen fremden Hund betreuen",
           "Bessere Noten",
@@ -1989,7 +1991,7 @@
         "de": "Oma lässt sie es skeptisch einmal ausprobieren."
       },
       {
-        "zh": "送来 的 菜 确实 很 快 ， 可是 西红柿 有 两 个 已经 坏 了 ， 鱼 也 不 够 新鲜 。",
+        "zh": "菜 确实 送 得 很 快 ， 可是 西红柿 有 两 个 已经 坏 了 ， 鱼 也 不 够 新鲜 。",
         "de": "Die Lieferung kommt tatsächlich schnell, aber zwei Tomaten sind schlecht und der Fisch nicht frisch genug."
       },
       {
@@ -2075,7 +2077,7 @@
         "de": "Mark isst zum ersten Mal und weiß nicht, dass man die Blätter abmachen muss. Alle lachen."
       },
       {
-        "zh": "他 说 ： “ 在 德国 ， 我们 过 节 吃 蛋糕 ； 在 中国 ， 过 节 好像 总是 跟 历史 有 关系 。 ”",
+        "zh": "他 说 ： “ 在 德国 ， 我们 过|guò 节 吃 蛋糕 ； 在 中国 ， 过|guò 节 好像 总是 跟 历史 有 关系 。 ”",
         "de": "Er sagt: „In Deutschland essen wir zu Festen Kuchen, in China hat ein Fest anscheinend immer mit Geschichte zu tun.“"
       }
     ],

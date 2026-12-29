@@ -18,6 +18,7 @@ src/lib/mic-recorder.ts
 src/lib/mic-recorder.web.ts
 src/lib/order.ts
 src/lib/package-licenses.ts
+src/lib/pinyin.ts
 src/lib/progress.ts
 src/lib/reminder.ts
 src/lib/scoring.ts

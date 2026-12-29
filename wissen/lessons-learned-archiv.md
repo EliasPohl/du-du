@@ -1,11 +1,35 @@
 ---
-stand: 2026-12-18
+stand: 2026-12-29
 sicherheit: belegt
 ---
 
 # Lessons Learned (ältere Einträge)
 
 Fortsetzung von [lessons-learned.md](lessons-learned.md), gleiches Format, neueste oben.
+
+### Eine Lint-Warnung versteckte einen Fehler (18.12.2026)
+- **Unklar:** warum ältere Safari-Versionen beim Vorlesen still blieben, obwohl es einen Rückfall auf die Gerätestimme gab.
+- **Jetzt bekannt:** Beim Umbau auf die Wort-Sammeldatei (#59) fiel der Aufruf `canPlayRecordings()` in `playAsset` weg. ESLint meldete den nun ungenutzten Import nur als Warnung, und Warnungen ließen `npm run check` grün. (Belegt, `git log -S"canPlayRecordings()" -- src/lib/speech.ts`)
+- **Worauf achten:** `npm run lint` läuft jetzt mit `--max-warnings 0`. Ein ungenutzter Import nach einem Umbau ist oft ein Hinweis auf verlorene Logik, nicht nur Aufräumarbeit.
+- Verweis: `src/lib/speech.ts`, `package.json` (Skript `lint`)
+
+### Auswahl-Zustand im Web: aria-checked statt accessibilityState (16.12.2026)
+- **Unklar:** warum Screenreader und Tests die gewählte Option nicht erkannten.
+- **Jetzt bekannt:** `accessibilityState` kommt im Web (react-native-web) nicht an, `aria-checked` schon, und RN versteht es auf dem Handy auch. (Belegt durch Playwright `toBeChecked`)
+- **Worauf achten:** Für neue Bedienelemente die `aria-*`-Props nutzen.
+
+### Männerstimme etwas weniger deutlich (16.12.2026)
+- **Unklar:** ob Stimme 60 so klar ist wie 57.
+- **Jetzt bekannt:** Die Spracherkennung stolpert bei Stimme 60 häufiger, vor allem bei 小月 am Satzanfang (13 statt 10 auffällige Sätze). Frau bleibt Standard. (Belegt, aber Spracherkennung ist nur ein Hinweis)
+- **Worauf achten:** Wenn Elias die Männerstimme mag, einzelne Sätze anhören; sonst eine andere Männerstimme vergleichen.
+
+Ältere Einträge (16.12.2026): [lessons-learned-archiv.md](lessons-learned-archiv.md)
+
+### Leere Expo-Umgebungsvariable bricht ab (15.12.2026)
+- **Unklar:** warum expo-doctor in CI ohne Befund mit Fehler endete.
+- **Jetzt bekannt:** `EXPO_OFFLINE: ''` ist ungültig, `expo config` endet mit Exit 7 („Invalid value for environment variable“). Werte nur `0`/`1`/`true`/`false`. (Belegt, lokal nachgestellt)
+- **Worauf achten:** Expo-Variablen nie leer setzen, sondern ausdrücklich `'0'`.
+- Verweis: `.github/workflows/ci.yml`, Issue #9
 
 ### Ränder und 3D-Knöpfe wirken billig (16.12.2026)
 - **Unklar:** warum die App auch mit eigenem Charakter noch „nach KI“ aussah.

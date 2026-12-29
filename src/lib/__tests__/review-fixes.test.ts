@@ -85,4 +85,6 @@ describe('Stern', () => {
 it('Satzzeichen bleiben am Wort davor', () => {
   const g = groupTokens([{ w: '好', p: 'hǎo' }, { w: '，' }, { w: '我', p: 'wǒ' }]);
   expect(g.map((x) => x.map((t) => t.w).join(''))).toEqual(['好，', '我']);
+  const quote = groupTokens([{ w: '说', p: 'shuō' }, { w: '：' }, { w: '“' }, { w: '你好', p: 'nǐhǎo' }, { w: '！' }, { w: '”' }, { w: '她', p: 'tā' }]);
+  expect(quote.map((x) => x.map((t) => t.w).join(''))).toEqual(['说：', '“你好！”', '她']);
 });

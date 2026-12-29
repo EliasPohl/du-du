@@ -13,8 +13,9 @@ Ergebnis: assets/audio/<stimme>/**.ogg (Opus), assets/audio/<stimme>/manifest.js
 Wort-Aufnahmen werden zusätzlich zu einer Sammeldatei words.ogg je Stimme zusammengefügt (sprite.json:
 Start und Ende je Wort in ms). Nur die Sammeldatei kommt in die App; jede Einzeldatei wäre ein eigenes Modul
 im JS-Bundle (~285 Byte, ADR 0005 Nachtrag).
-Eine Stimme allein: --voice f (zwei Prozesse parallel sind etwas schneller).
-Ob alles aktuell ist, prüft tools/check-audio.mjs (läuft in content:check, ohne Modelle).
+Vier Prozesse sprechen gleichzeitig (--jobs), eine Stimme allein: --voice f. Ein abgebrochener Lauf macht dort weiter.
+Neu gesprochen wird, was sich im Text oder in der Lesart geändert hat (phones.py). Die Lesart steht als `reading` im manifest.
+Ob alles zum Text passt, prüft tools/check-audio.mjs (läuft in content:check, ohne Modelle).
 """
 import argparse
 import difflib
@@ -25,13 +26,16 @@ import re
 import subprocess
 import sys
 import tempfile
+from collections import ChainMap
+from concurrent.futures import ThreadPoolExecutor
+from multiprocessing import get_context
 
 import numpy as np
 import sherpa_onnx
 import soundfile as sf
 
 sys.path.insert(0, os.path.dirname(__file__))
-from phones import PhoneMap, load_lexicon, overrides  # noqa: E402
+from phones import PhoneMap, heard, load_lexicon, reading, reading_key, runs  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 MODELS = os.environ.get('DUDU_TTS_DIR', os.path.expanduser('~/.cache/dudu-tts'))
@@ -75,56 +79,80 @@ def items(voice):
 
 
 class Engine:
+    """Kokoro mit eigenen Wörterbüchern: Für jedes Satzstück steht darin genau, was gesprochen wird (phones.py)."""
+
     def __init__(self):
         self.lex = load_lexicon(KOKORO + 'lexicon-zh.txt')
         self.pmap = PhoneMap(self.lex)
-        self.cache = {}
         self.tmp = tempfile.mkdtemp(prefix='dudu-lex-')
+        self.said = {}  # Satz -> (Text, Einträge, Laute, Schlüssel der Lesart)
+        self.books = []  # Wörterbücher: Satzstück -> Laute
+        self.book_of = {}  # Satz -> Nummer des Wörterbuchs
+        self.loaded = {}
 
-    def tts(self, ov):
-        key = json.dumps(sorted(ov.items()), ensure_ascii=False)
-        if key not in self.cache:
-            lexfile = KOKORO + 'lexicon-zh.txt'
-            if ov:
-                lexfile = os.path.join(self.tmp, f'lex{len(self.cache)}.txt')
-                with open(KOKORO + 'lexicon-zh.txt', encoding='utf8') as src, open(lexfile, 'w', encoding='utf8') as dst:
-                    for line in src:
-                        if line.split(' ', 1)[0] not in ov:
-                            dst.write(line)
-                    for w, ph in ov.items():
-                        dst.write(w + ' ' + ' '.join(ph) + '\n')
+    def say(self, words):
+        k = json.dumps(words, ensure_ascii=False)
+        if k not in self.said:
+            said = reading(words, self.lex, self.pmap)
+            self.said[k] = (''.join(t for t, _ in said), runs(said), [x for _, ph in said for x in ph or []], reading_key(said))
+        return k, *self.said[k]
+
+    def plan(self, sentences):
+        """Verteilt Sätze auf möglichst wenige Wörterbücher, denn jedes kostet einmal Laden (knapp 2 s je Prozess)."""
+        new = {k: (txt, entries, want) for k, txt, entries, want, _ in map(self.say, sentences) if k not in self.book_of}
+        first = len(self.books)
+        for k, (_, entries, _) in new.items():
+            n = next((n for n in range(first, len(self.books)) if all(self.books[n].get(t, ph) == ph for t, ph in entries)), len(self.books))
+            if n == len(self.books):
+                self.books.append({})
+            self.books[n].update(entries)
+            self.book_of[k] = n
+        # Gegenprobe: Liest sherpa-onnx jeden Satz so, wie er gemeint ist? Sonst bekommt er ein Wörterbuch für sich.
+        for k, (txt, entries, want) in new.items():
+            if heard(txt, ChainMap(self.books[self.book_of[k]], self.lex)) != want:
+                self.book_of[k] = len(self.books)
+                self.books.append(dict(entries))
+                assert heard(txt, ChainMap(self.books[-1], self.lex)) == want, txt
+
+    def tts(self, n):
+        if n not in self.loaded:
+            lexfile = os.path.join(self.tmp, f'{os.getpid()}-{n}.txt')
+            with open(KOKORO + 'lexicon-zh.txt', encoding='utf8') as src, open(lexfile, 'w', encoding='utf8') as dst:
+                dst.writelines(line for line in src if line.split(' ', 1)[0] not in self.books[n])
+                dst.writelines(f"{t} {' '.join(ph)}\n" for t, ph in self.books[n].items())
             m = sherpa_onnx.OfflineTtsKokoroModelConfig(
                 model=KOKORO + 'model.onnx', voices=KOKORO + 'voices.bin', tokens=KOKORO + 'tokens.txt',
                 data_dir=KOKORO + 'espeak-ng-data', dict_dir=KOKORO + 'dict',
                 lexicon=KOKORO + 'lexicon-us-en.txt,' + lexfile)
-            cfg = sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(kokoro=m, num_threads=THREADS))
-            if len(self.cache) > 4:
-                self.cache.pop(next(iter(self.cache)))
-            self.cache[key] = sherpa_onnx.OfflineTts(cfg)
-        return self.cache[key]
+            if len(self.loaded) > 1:
+                self.loaded.pop(next(iter(self.loaded)))
+            self.loaded[n] = sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(
+                model=sherpa_onnx.OfflineTtsModelConfig(kokoro=m, num_threads=THREADS)))
+            os.remove(lexfile)
+        return self.loaded[n]
 
     def synth(self, sid, words, speed):
         """Spricht einen Satz: Samples (24 kHz, Stille vorn und hinten bis auf 80 ms gekürzt, Pegel angeglichen)."""
-        txt, ov = overrides(words, self.lex, self.pmap)
-        a = self.tts(ov).generate(txt, sid=sid, speed=float(speed))
+        k, txt, *_ = self.say(words)
+        if k not in self.book_of:
+            self.plan([words])
+        a = self.tts(self.book_of[k]).generate(txt, sid=sid, speed=float(speed))
         x = np.asarray(a.samples, dtype=np.float32)
         loud = np.flatnonzero(np.abs(x) > 0.01)
         pad = int(0.08 * a.sample_rate)
         if loud.size:
             x = x[max(0, loud[0] - pad):loud[-1] + pad]
         peak = float(np.max(np.abs(x))) or 1.0
-        return x * (0.89 / peak), a.sample_rate, txt, ov
+        return x * (0.89 / peak), a.sample_rate
 
     def render(self, sid, words, speed, bitrate, codec, path):
-        x, sr, txt, ov = self.synth(sid, words, speed)
-        a = type('A', (), {'sample_rate': sr})
+        x, sr = self.synth(sid, words, speed)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with tempfile.NamedTemporaryFile(suffix='.wav') as w:
-            sf.write(w.name, x, a.sample_rate)
+            sf.write(w.name, x, sr)
             subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', w.name, '-ac', '1', '-c:a', 'libopus',
                             '-b:a', bitrate, '-application', 'voip', '-frame_duration', str(FRAME_MS[codec]), '-map_metadata', '-1',
                             '-fflags', '+bitexact', '-flags:a', '+bitexact', path], check=True)
-        return txt, ov
 
 
 def verify(vid, entries, only=None):
@@ -157,21 +185,25 @@ def sprite_key(words):
     return hashlib.sha1(s.encode('utf8')).hexdigest()
 
 
-def build_sprite(v, entries):
-    """Fügt alle Wort-Aufnahmen einer Stimme zu words.ogg zusammen (nur wenn sich etwas geändert hat)."""
+def build_sprite(v, entries, spoken):
+    """Fügt alle Wort-Aufnahmen einer Stimme zu words.ogg zusammen (nur wenn sich etwas geändert hat oder neu gesprochen wurde)."""
     vdir = os.path.join(OUT, v['id'])
     words = [it for it in entries if it['key'].startswith('w/')]
     key = sprite_key(words)
     spath = os.path.join(vdir, 'sprite.json')
-    if os.path.exists(spath) and os.path.exists(os.path.join(vdir, 'words.ogg')):
+    if not spoken and os.path.exists(spath) and os.path.exists(os.path.join(vdir, 'words.ogg')):
         if json.load(open(spath, encoding='utf8')).get('key') == key:
             return
     sr = 24000
     gap = np.zeros(int(SPRITE_GAP_MS * sr / 1000), dtype=np.float32)
     parts, at, pos = [gap], {}, len(gap)
-    for it in words:
-        pcm = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', os.path.join(vdir, it['file']), '-f', 'f32le',
-                              '-ac', '1', '-ar', str(sr), '-'], check=True, capture_output=True).stdout
+
+    def decode(it):
+        return subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', os.path.join(vdir, it['file']), '-f', 'f32le',
+                               '-ac', '1', '-ar', str(sr), '-'], check=True, capture_output=True).stdout
+    with ThreadPoolExecutor(os.cpu_count()) as pool:
+        decoded = list(pool.map(decode, words))
+    for it, pcm in zip(words, decoded):
         x = np.frombuffer(pcm, dtype=np.float32)
         x = np.concatenate([x, np.zeros(-len(x) % (sr // 1000), dtype=np.float32)])  # ganze ms: Zeiten ohne Rundung
         at[it['key'][2:]] = [pos * 1000 // sr, (pos + len(x)) * 1000 // sr]
@@ -249,7 +281,7 @@ def recode(v, vdir, todo, old, args):
     for it in todo:
         o = old.get(it['key'], {})
         path = os.path.join(vdir, it['file'])
-        if (o.get('file') == it['file'] and os.path.exists(path)
+        if (o.get('file') == it['file'] and os.path.exists(path) and o.get('reading') == it['reading']
                 and o.get('hash') == item_hash(v['sid'], it['words'], it['speed'], bitrate, codec)):
             jobs.append((it, path))
         else:
@@ -278,61 +310,101 @@ def recode(v, vdir, todo, old, args):
     return rest
 
 
-def run_voice(v, args):
-    vdir = os.path.join(OUT, v['id'])
-    mpath = os.path.join(vdir, 'manifest.json')
-    old = json.load(open(mpath, encoding='utf8'))['items'] if os.path.exists(mpath) else {}
-    entries = items(v)
-    todo = [it for it in entries if args.all or old.get(it['key'], {}).get('hash') != it['hash']
-            or not os.path.exists(os.path.join(vdir, it['file']))]
-    if args.recode_from:
-        todo = recode(v, vdir, todo, old, args)
-    print(f"Stimme {v['id']} ({v['label']}): {len(entries)} Aufnahmen, {len(todo)} neu zu erzeugen", flush=True)
-    eng = Engine() if todo else None
-    forced = {}
-    for n, it in enumerate(todo, 1):
-        _, ov = eng.render(v['sid'], it['words'], it['speed'], it['bitrate'], it['codec'], os.path.join(vdir, it['file']))
-        if ov:
-            forced[it['key']] = ov
-        if n % 50 == 0:
-            print(f"  {v['id']} {n}/{len(todo)}", flush=True)
-    keep = {it['file'] for it in entries}
-    for sub in ('s', 'w'):
-        d = os.path.join(vdir, sub)
-        for f in (os.listdir(d) if os.path.isdir(d) else []):
-            if f'{sub}/{f}' not in keep:
-                os.remove(os.path.join(d, f))
-    os.makedirs(vdir, exist_ok=True)
-    with open(mpath, 'w', encoding='utf8') as f:
-        json.dump({'sid': v['sid'], 'items': {it['key']: {'hash': it['hash'], 'file': it['file']} for it in entries}},
-                  f, ensure_ascii=False, indent=1)
-        f.write('\n')
-    build_sprite(v, entries)
-    for k, ov in forced.items():
-        print('Lesart erzwungen', v['id'], k, {w: ' '.join(p) for w, p in ov.items()})
-    if args.verify:
-        verify(v['id'], entries, args.only)
+ENGINE = None
+
+
+def speak(job):
+    """Läuft in einem eigenen Prozess: spricht eine Aufnahme und meldet, welche fertig ist."""
+    vid, sid, it = job
+    ENGINE.render(sid, it['words'], it['speed'], it['bitrate'], it['codec'], os.path.join(OUT, vid, it['file']))
+    return vid, it['key']
+
+
+class Voice:
+    """Aufnahmen einer Stimme: was es gibt, was fehlt, und das manifest dazu."""
+
+    def __init__(self, v, args):
+        self.v, self.dir = v, os.path.join(OUT, v['id'])
+        self.path, self.tpath = os.path.join(self.dir, 'manifest.json'), os.path.join(self.dir, 'timing.json')
+        self.old = json.load(open(self.path, encoding='utf8'))['items'] if os.path.exists(self.path) else {}
+        self.timing = json.load(open(self.tpath, encoding='utf8')) if os.path.exists(self.tpath) else {}
+        self.entries = items(v)
+        for it in self.entries:
+            it['reading'] = ENGINE.say(it['words'])[-1]
+        todo = [it for it in self.entries if args.all or not os.path.exists(os.path.join(self.dir, it['file']))
+                or any(self.old.get(it['key'], {}).get(k) != it[k] for k in ('hash', 'reading'))]
+        if args.recode_from:
+            todo = recode(v, self.dir, todo, self.old, args)
+            self.timing = json.load(open(self.tpath, encoding='utf8')) if os.path.exists(self.tpath) else {}
+        self.todo = {it['key']: it for it in todo}
+        self.spoken = set()
+        print(f"Stimme {v['id']} ({v['label']}): {len(self.entries)} Aufnahmen, {len(todo)} neu zu erzeugen", flush=True)
+
+    def done(self, key):
+        self.spoken.add(key)
+        self.timing.pop(key, None)  # Zeitmarken gelten nur für die alte Aufnahme
+
+    def save(self):
+        os.makedirs(self.dir, exist_ok=True)
+        ready = {it['key']: {k: it[k] for k in ('hash', 'file', 'reading')} for it in self.entries
+                 if it['key'] not in self.todo or it['key'] in self.spoken}
+        data = {it['key']: ready.get(it['key']) or self.old.get(it['key']) for it in self.entries}
+        with open(self.path, 'w', encoding='utf8') as f:
+            json.dump({'sid': self.v['sid'], 'items': {k: x for k, x in data.items() if x}}, f, ensure_ascii=False, indent=1)
+            f.write('\n')
+        with open(self.tpath, 'w', encoding='utf8') as f:
+            json.dump(self.timing, f, ensure_ascii=False, indent=0, sort_keys=True)
+            f.write('\n')
+
+    def finish(self, args):
+        self.save()
+        keep = {it['file'] for it in self.entries}
+        for sub in ('s', 'w'):
+            d = os.path.join(self.dir, sub)
+            for f in (os.listdir(d) if os.path.isdir(d) else []):
+                if f'{sub}/{f}' not in keep:
+                    os.remove(os.path.join(d, f))
+        words = {k for k in self.todo if k.startswith('w/')}
+        if words <= self.spoken:  # sonst fehlen noch Wörter (--only): Die Sammeldatei entsteht im nächsten vollen Lauf.
+            build_sprite(self.v, self.entries, bool(words))
+        if args.verify:
+            verify(self.v['id'], self.entries, args.only)
 
 
 def main():
-    global THREADS
+    global THREADS, ENGINE
     ap = argparse.ArgumentParser()
     ap.add_argument('--verify', action='store_true')
-    ap.add_argument('--only', help='Gegenprüfung nur für Texte, deren id so beginnt (z. B. h5-)')
+    ap.add_argument('--only', help='nur Texte, deren id so beginnt (z. B. h5-): sprechen und gegenprüfen')
     ap.add_argument('--all', action='store_true', help='alles neu erzeugen')
     ap.add_argument('--voice', help='nur diese Stimme (id aus voice.json)')
     ap.add_argument('--recode-from', help='altes Format „codec,bitrate“: nur umkodieren, was sich sonst nicht geändert hat')
-    ap.add_argument('--threads', type=int, default=4)
+    ap.add_argument('--jobs', type=int, default=os.cpu_count(), help='so viele Prozesse sprechen gleichzeitig')
     args = ap.parse_args()
-    THREADS = args.threads
     ids = {v['id'] for v in CONF['voices']}
     for f in os.listdir(OUT) if os.path.isdir(OUT) else []:  # Reste alter Formate und Stimmen
         p = os.path.join(OUT, f)
         if f not in ids and not args.voice:
             subprocess.run(['rm', '-rf', p], check=True)
-    for v in CONF['voices']:
-        if not args.voice or v['id'] == args.voice:
-            run_voice(v, args)
+    ENGINE = Engine()
+    voices = {v['id']: Voice(v, args) for v in CONF['voices'] if not args.voice or v['id'] == args.voice}
+    jobs = [(vid, voice.v['sid'], it) for vid, voice in voices.items() for it in voice.todo.values()
+            if not args.only or it['key'].startswith(args.only)]
+    if jobs:
+        # Mehrere Prozesse mit je einem Faden sprechen etwa ein Drittel mehr als einer mit allen.
+        THREADS = 1
+        ENGINE.plan([it['words'] for _, _, it in jobs])
+        jobs.sort(key=lambda j: ENGINE.book_of[json.dumps(j[2]['words'], ensure_ascii=False)])
+        with get_context('fork').Pool(min(args.jobs, len(jobs))) as pool:
+            for n, (vid, key) in enumerate(pool.imap_unordered(speak, jobs), 1):
+                voices[vid].done(key)
+                if n % 100 == 0:
+                    for voice in voices.values():
+                        voice.save()
+                    print(f'  {n}/{len(jobs)}', flush=True)
+        THREADS = 4
+    for voice in voices.values():
+        voice.finish(args)
     write_index()
 
 

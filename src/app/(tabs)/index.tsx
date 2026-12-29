@@ -1,14 +1,13 @@
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { View } from 'react-native';
-import Animated, { FadeIn } from 'react-native-reanimated';
 import { sealChar, TEXTS, themeById } from '@/lib/data';
 import { currentStreak, dayKey } from '@/lib/days';
 import { dueCount } from '@/lib/srs';
 import { useApp } from '@/lib/store';
 import { pickNextText, seededRandom, shuffleText, textThemes } from '@/lib/textbank';
 import type { ReadingText } from '@/lib/types';
-import { Button, Columns, Hz, Icon, ListItem, PressableScale, ProgressBar, Row, Screen, Seal, T, useHeaderGap } from '@/ui/kit';
+import { Appear, Button, Columns, Hz, Icon, ListItem, PressableScale, ProgressBar, Row, Screen, Seal, T, useHeaderGap } from '@/ui/kit';
 import { WRITE_WITH } from '@/ui/layout';
 import { radius, useTheme } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
@@ -68,7 +67,7 @@ export default function Home() {
   return (
     <Screen>
       {/* Kopf: Gruß in Schriftzeichen, darunter Tagesziel als feine Linie */}
-      <Animated.View entering={FadeIn.duration(400)} style={{ gap: 14 }}>
+      <Appear duration={400} style={{ gap: 14 }}>
         <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start', paddingRight: headerGap }}>
           <View style={{ flex: 1 }}>
             <Hz size={40} bold>{g.zh}</Hz>
@@ -88,7 +87,7 @@ export default function Home() {
             {goalDone ? `Tagesziel geschafft: ${minutes} Minuten heute` : `Heute ${Math.min(minutes, goal)} von ${goal} Minuten`}
           </T>
         </View>
-      </Animated.View>
+      </Appear>
 
       <Columns ratio={1.6} left={/* Heutige Lektion als Seite auf dem Papier */ next && (
         <View style={{ backgroundColor: c.card, borderRadius: radius.l, padding: 22, gap: 6 }}>
