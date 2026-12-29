@@ -7,6 +7,11 @@ sicherheit: belegt
 
 Fortsetzung von [lessons-learned.md](lessons-learned.md), gleiches Format, neueste oben.
 
+### APK ohne Play Store ist doppelt so groß wie nötig (16.12.2026)
+- **Unklar:** wie groß die App ist und warum.
+- **Jetzt bekannt:** Eine APK enthält die nativen Bibliotheken für alle vier Prozessortypen, zwei davon nur für Emulatoren. Das waren 53 von 112 MB. Der Play Store teilt das je Gerät auf, eine APK nicht. `expo-build-properties` mit `buildArchs` und `useLegacyPackaging` löst das. Nachmessen geht mit dem Workflow „APK-Größe messen“. (Belegt)
+- **Worauf achten:** Nach Änderungen an Paketen oder Assets die Größe nachmessen, nicht schätzen.
+
 ### Eine Lint-Warnung versteckte einen Fehler (18.12.2026)
 - **Unklar:** warum ältere Safari-Versionen beim Vorlesen still blieben, obwohl es einen Rückfall auf die Gerätestimme gab.
 - **Jetzt bekannt:** Beim Umbau auf die Wort-Sammeldatei (#59) fiel der Aufruf `canPlayRecordings()` in `playAsset` weg. ESLint meldete den nun ungenutzten Import nur als Warnung, und Warnungen ließen `npm run check` grün. (Belegt, `git log -S"canPlayRecordings()" -- src/lib/speech.ts`)

@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Zwei Berührungen, bevor der Bildschirm nachkommt (29.12.2026)
+- **Unklar:** was passiert, wenn man schneller tippt oder schreibt, als das Handy zeichnet. Im Browser war alles grün, weil dort jedes Ereignis einzeln ankommt.
+- **Jetzt bekannt:** React Native reicht gestaute Berührungen in einem Rutsch weiter, und React zeichnet erst danach neu. Der zweite Tipp sieht noch den Stand vor dem ersten: Die Lektion ging doppelt auf, „Gewusst“ zählte zweimal, beim Schreiben fehlten Striche. (Belegt: im nachgebauten Handy und mit Tests, die vorher rot waren)
+- **Worauf achten:** Knöpfe nur über `PressableScale`, dort zählt ein Doppeltipp einmal. Wer beim Berühren weiterzählt, hält den Stand in einer Ref statt nur in `useState`. Im Test alle Ereignisse in einem `evaluate` schicken.
+- Verweis: Issue #142, `src/ui/kit.tsx` (`useOnce`), `src/ui/write-pad.tsx`, `e2e/tippen.spec.ts`
+
 ### Der Browser zeigt nicht, was beim ersten Start auf dem Handy passiert (29.12.2026)
 - **Unklar:** ob die Oberfläche auf einem Android-Gerät genauso aussieht wie im Browser. Fast alle Bilder und Tests kamen von dort.
 - **Jetzt bekannt:** Nein. Wächst eine Karte, während sie mit `entering` einblendet, behält Reanimated auf Android die alte Höhe, und die nächste Karte liegt darüber. Aufgefallen im Android-Emulator, als die Symbole erst nach dem ersten Bild luden und der Text daneben umbrach. (Belegt, zweimal gemessen, mit `Appear` weg)
@@ -185,8 +191,3 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Unklar:** ob eine offene Stimme (Kokoro) für Lernende gut genug ist.
 - **Jetzt bekannt:** Alle getesteten Stimmen wurden von einer Spracherkennung zu über 95 % richtig verstanden. Fehler entstehen bei Zeichen mit mehreren Lesarten, weil die Stimme ihr eigenes Wörterbuch nutzt. Unser Pinyin ins Wörterbuch der Stimme zu übertragen löst das; nur 20 von 272 Sätzen brauchten das. (Belegt)
 - **Worauf achten:** Nach jeder Textänderung `tools/audio/make-audio.py` laufen lassen; CI meldet es sonst. Gegenprüfung mit `--verify`.
-
-### APK ohne Play Store ist doppelt so groß wie nötig (16.12.2026)
-- **Unklar:** wie groß die App ist und warum.
-- **Jetzt bekannt:** Eine APK enthält die nativen Bibliotheken für alle vier Prozessortypen, zwei davon nur für Emulatoren. Das waren 53 von 112 MB. Der Play Store teilt das je Gerät auf, eine APK nicht. `expo-build-properties` mit `buildArchs` und `useLegacyPackaging` löst das. Nachmessen geht mit dem Workflow „APK-Größe messen“. (Belegt)
-- **Worauf achten:** Nach Änderungen an Paketen oder Assets die Größe nachmessen, nicht schätzen.

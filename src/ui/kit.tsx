@@ -1,6 +1,7 @@
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import * as Haptics from 'expo-haptics';
-import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
+import { NavigationContext } from 'expo-router/react-navigation';
+import { useContext, useEffect, useRef, useState, type ComponentProps, type ContextType, type ReactNode } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -36,6 +37,27 @@ export function Icon({ name, size = 24, color }: { name: IconName; size?: number
   return <MaterialCommunityIcons name={name} size={size} color={color ?? c.ink} />;
 }
 
+/** Ist der Bildschirm schon verlassen? Reiter zählen nicht mit: Beim Wischen sind kurz zwei zu sehen, und beide sollen reagieren. */
+const isLeft = (screen: ContextType<typeof NavigationContext>) => (screen?.getState().type === 'tab' ? screen.getParent() : screen)?.isFocused() === false;
+
+/** Handy: sobald es wieder Luft hat, also alles neu gezeichnet ist. Im Browser kommt jeder Klick einzeln an, da genügt die laufende Aufgabe. */
+const whenIdle = (then: () => void) => { if (Platform.OS === 'web') setTimeout(then, 0); else requestIdleCallback(then, { timeout: 500 }); };
+
+/**
+ * Wer doppelt tippt, meint einmal. Der zweite Tipp zählt nicht, solange auf den ersten noch nichts neu gezeichnet ist: Dann hängt am Knopf
+ * noch dieselbe Aktion. Er zählt auch nicht, wenn der erste schon weitergeblättert hat und nur das alte Bild noch dasteht. Sonst ginge
+ * eine Geschichte zweimal auf.
+ */
+function useOnce(onPress?: () => void) {
+  const screen = useContext(NavigationContext), ran = useRef<() => void>(undefined);
+  return onPress && (() => {
+    if (ran.current === onPress || isLeft(screen)) return;
+    ran.current = onPress;
+    whenIdle(() => { ran.current = undefined; });
+    onPress();
+  });
+}
+
 /**
  * Drückbare Fläche. Beim Drücken legt sich kurz eine leichte Tönung darüber (Material 3: Zustandsebene).
  * Kein Schrumpfen, keine Vibration: ruhig, aber sofort sichtbar. `quiet` lässt auch die Tönung weg, für Auswahlfelder,
@@ -51,6 +73,7 @@ export function PressableScale({ children, onPress, onLongPress, style, disabled
   quiet?: boolean;
 }) {
   const { c } = useTheme();
+  const press = useOnce(onPress);
   const p = useSharedValue(0);
   const layer = useAnimatedStyle(() => ({ opacity: p.get() * 0.06 }));
   const r = StyleSheet.flatten(style)?.borderRadius;
@@ -64,7 +87,7 @@ export function PressableScale({ children, onPress, onLongPress, style, disabled
       // Maus über dem Element: halbe Tönung, damit man sieht, was sich anklicken lässt (nur Web, Touch löst das nicht aus).
       onHoverIn={quiet ? undefined : () => { p.set(withTiming(0.6, { duration: 100 })); }}
       onHoverOut={quiet ? undefined : () => { p.set(withTiming(0, { duration: 160 })); }}
-      onPress={onPress} onLongPress={onLongPress}
+      onPress={press} onLongPress={onLongPress}
       style={style}>
       {children}
       {!quiet && <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: c.ink, borderRadius: r }, layer]} />}

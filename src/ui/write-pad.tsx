@@ -13,6 +13,9 @@ import { useTheme } from './theme';
 
 export interface PadResult { mistakes: number; hints: number }
 
+/** `miss`: Fehlversuche am aktuellen Strich. */
+const START = { done: 0, miss: 0, mistakes: 0, hints: 0 };
+
 /** Für ein neues Zeichen oder „Von vorn“ das Feld mit neuem `key` einbauen; es hält seinen Stand selbst. */
 export function WritePad({ data, size, template, onDone, onStroke }: {
   data: CharStrokes; size: number;
@@ -22,30 +25,31 @@ export function WritePad({ data, size, template, onDone, onStroke }: {
   onStroke?: (index: number) => void;
 }) {
   const { c } = useTheme();
-  const [done, setDone] = useState(0);
+  const [{ done, miss }, show] = useState(START);
+  // Der neueste Stand. Ist das Handy beschäftigt, kommen mehrere Striche auf einmal an, und React zeichnet erst danach neu.
+  const now = useRef(START);
   const [live, setLive] = useState<Pt[]>([]);
   const [wrong, setWrong] = useState<Pt[] | null>(null);
-  const [miss, setMiss] = useState(0); // Fehlversuche am aktuellen Strich
   const [message, setMessage] = useState<string | null>(null);
-  const [totals, setTotals] = useState<PadResult>({ mistakes: 0, hints: 0 });
   const points = useRef<Pt[]>([]);
   const total = data.medians.length;
+  const count = (change: Partial<typeof START>) => { now.current = { ...now.current, ...change }; show(now.current); };
 
   const finishStroke = (pts: Pt[]) => {
-    if (done >= total) return;
-    const r = matchStroke(pts, data.medians[done]);
+    const { done: index, miss: misses, mistakes, hints } = now.current;
+    if (index >= total) return;
+    const r = matchStroke(pts, data.medians[index]);
     if (r.ok) {
-      const next = done + 1;
-      setDone(next); setMiss(0); setWrong(null); setMessage(null);
+      const next = index + 1;
+      count({ done: next, miss: 0 }); setWrong(null); setMessage(null);
       onStroke?.(next);
-      if (next === total) { success(); onDone(totals); }
+      if (next === total) { success(); onDone({ mistakes, hints }); }
       return;
     }
-    const m = miss + 1;
-    setTotals({ mistakes: totals.mistakes + 1, hints: totals.hints + (m === HINT_AFTER ? 1 : 0) });
-    setMiss(m);
+    const m = misses + 1;
+    count({ miss: m, mistakes: mistakes + 1, hints: hints + (m === HINT_AFTER ? 1 : 0) });
     setWrong(pts);
-    setMessage(feedbackText(r.reason, matchesLater(pts, data.medians, done) >= 0));
+    setMessage(feedbackText(r.reason, matchesLater(pts, data.medians, index) >= 0));
   };
 
   // Eigene Touch-Steuerung statt PanResponder: der Strich gehört ganz dem Feld, nichts scrollt oder wischt mit.
