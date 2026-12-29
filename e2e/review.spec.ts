@@ -158,3 +158,21 @@ test('Wort-Fenster bleibt bei „Sehr groß“ auf kleinem Handy lesbar', async 
   await page.getByText('Schreiben üben').scrollIntoViewIfNeeded();
   await expect(page.getByText('Schreiben üben')).toBeInViewport();
 });
+
+// Nach der letzten Übung stand „Alles geschrieben, keine neuen Wörter“ statt des Lobs.
+test('Schreiben endet mit dem Lob', async ({ page }) => {
+  await start(page, { cards: { 十: card('十') } });
+  await page.goto('/write?w=%E5%8D%81');
+  await expect(page.getByTestId('write-message')).toHaveText('Strich 1 von 2');
+  const box = (await page.getByTestId('write-pad').boundingBox())!;
+  for (const [x0, y0, x1, y1] of [[0.11, 0.45, 0.91, 0.41], [0.45, 0.09, 0.5, 0.91]]) {
+    await page.mouse.move(box.x + x0 * box.width, box.y + y0 * box.height);
+    await page.mouse.down();
+    await page.mouse.move(box.x + x1 * box.width, box.y + y1 * box.height, { steps: 12 });
+    await page.mouse.up();
+    await page.waitForTimeout(300);
+  }
+  await expect(page.getByText('Ohne Fehler!')).toBeVisible();
+  await page.getByText('Fertig', { exact: true }).click();
+  await expect(page.getByText('Gut geschrieben!')).toBeVisible();
+});

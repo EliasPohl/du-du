@@ -66,7 +66,7 @@ export default function Write() {
     : Math.max(220, Math.min(Math.min(width, maxContentWidth) - 40, height - 430, 440)));
   useShortcuts({ Space: word ? () => speakWord(word) : undefined });
 
-  if (!word) {
+  if (!queue.length) {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: c.paper, padding: 20 }} edges={['bottom', 'left', 'right']}>
         <EmptyState icon="draw" title="Alles geschrieben" text="Für deine Stufe gibt es gerade keine neuen Wörter. Wähle eine andere Stufe oder schreibe ein Wort aus der Wortliste."
