@@ -82,6 +82,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Einzahl:** Bei 一 steht jetzt „1 Strich“ statt „1 Striche“.
 - **Karten überlappen nicht mehr:** Beim ersten Start auf einem Handy konnte die Karte einer HSK-Stufe über der nächsten liegen. Jetzt bekommt jede Karte sofort den Platz, den sie braucht, und die Symbole sind vom ersten Moment an da.
 - **Anführungszeichen beim Lesen:** Ein öffnendes Anführungszeichen steht jetzt immer in derselben Zeile wie das Wort danach, so wie in chinesischen Büchern.
 - **Die Stimme trifft jetzt die Töne:** Viele Wörter klangen anders, als es über den Zeichen steht, etwa „mā mā“ statt „mā ma“ oder „yī nián“ statt „yì nián“. Alle Sätze und Wörter sind neu aufgenommen, normal und langsam. (ADR 0005)
