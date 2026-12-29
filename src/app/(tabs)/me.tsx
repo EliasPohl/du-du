@@ -205,11 +205,12 @@ export default function Me() {
       <Section title="Über Dúdu">
         <ListItem icon="information-outline" title={`Version ${Updates.runtimeVersion ?? 'dev'}`}
           subtitle={Updates.updateId ? `Update ${Updates.updateId.slice(0, 8)}` : 'Kostenlos und Open Source'} />
-        <ListItem icon="shield-check-outline" iconBg={c.jadeBg} iconColor={c.jade} title={WEB ? 'Dein Lernstand bleibt in diesem Browser' : 'Deine Daten bleiben auf diesem Handy'}
-          subtitle={WEB ? 'Kein Konto, kein Tracking. Beim Nachsprechen hört die Spracherkennung deines Browsers zu.' : 'Kein Konto, kein Tracking'} />
+        <ListItem icon="shield-check-outline" iconBg={c.jadeBg} iconColor={c.jade} title={WEB ? 'Dein Lernstand bleibt in diesem Browser' : 'Dein Lernstand bleibt auf diesem Handy'}
+          subtitle={WEB ? 'Kein Konto, kein Tracking. Die Seite liegt bei GitHub. Beim Nachsprechen schickt der Browser deine Stimme an seinen Anbieter, zum Beispiel Google.'
+            : 'Kein Konto, kein Tracking. Beim Start fragt Dúdu beim Dienst Expo nach Updates. Beim Nachsprechen hilft die Spracherkennung des Handys, je nach Gerät über das Internet.'} />
+        <ListItem icon="book-information-variant" title="Quellen und Lizenzen" subtitle="Wörter, Zeichen, Stimmen, Schriften, Programm" onPress={() => router.push('/lizenzen')} />
       </Section>
       </>} />
-      <T variant="small" color={c.soft}>Vokabeln: complete-hsk-vocabulary (MIT), Deutsch: HanDeDict (CC BY-SA 2.0), Englisch: CC-CEDICT. Schriften: Figtree und Noto Serif SC (beide OFL).</T>
     </Screen>
   );
 }

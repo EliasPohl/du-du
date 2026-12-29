@@ -601,3 +601,16 @@ test('Sagen & Fabeln: Thema wählen und den Frosch im Brunnen öffnen', async ({
   await expect(page.getByText('Sagen & Fabeln').filter({ visible: true })).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('Ich: Quellen und Lizenzen mit aufklappbarem Lizenztext', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page);
+  await page.goto('/me');
+  await page.getByText('Quellen und Lizenzen').filter({ visible: true }).click();
+  await expect(page.getByText('HanDeDict', { exact: true })).toBeVisible();
+  await expect(page.getByText('Kokoro v1.1-zh')).toBeVisible();
+  await page.screenshot({ path: 'e2e/screens/lizenzen.png' });
+  await page.getByText('Arphic Public License', { exact: true }).click();
+  await expect(page.getByText(/ARPHIC PUBLIC LICENSE/)).toBeVisible();
+  expect(errors).toEqual([]);
+});

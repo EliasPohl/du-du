@@ -6,6 +6,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 ## Unveröffentlicht
 
 ### Neu
+- **Quellen und Lizenzen:** Unter „Ich“ steht jetzt vollständig, woher Wörter, Schriftzeichen, Stimmen, Schriften und Programmteile kommen, samt den Lizenztexten. Dazu sagt Dúdu genauer, wann es sich mit dem Internet verbindet.
 - **Dúdu am Laptop:** Unter eliaspohl.github.io/du-du passt sich die Web-Version jetzt an breite Bildschirme an: Menü links, zwei Spalten, die Erklärung eines Worts steht neben der Geschichte, das Schreibfeld ist groß genug für die Maus. Vorlesen, Nachsprechen und Wiederholen gehen auch mit der Tastatur, und in Chrome kannst du dich nach dem Nachsprechen selbst anhören. (ADR 0009)
 - **Download-Seite mit QR-Code:** Unter eliaspohl.github.io/du-du/app/ gibt es einen Knopf, der immer die neueste Android-App lädt, mit kurzer Anleitung zum Installieren. Die Adresse bleibt gleich und eignet sich darum für einen gedruckten QR-Code.
 - **Sagen & Fabeln:** Neues Thema beim Lesen mit 15 kurzen chinesischen Geschichten für HSK 2 bis 5, darunter der Frosch im Brunnen, der Alte, der Berge versetzte, die Frau im Mond und Mulan. Alle selbst nacherzählt, mit Quiz, Aufnahmen in beiden Stimmen und Mitlesen; bei Redewendungen erklärt die Geschichte, was man damit heute meint.

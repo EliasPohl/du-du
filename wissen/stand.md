@@ -8,6 +8,7 @@ sicherheit: belegt
 **Stand 25.12.2026** (Belegt, geprüft mit `npm run check` und `npm run e2e`)
 
 ## Fertig
+- Quellen und Lizenzen mit vollen Lizenztexten unter „Ich“ (29.12.). Kommt ein Paket dazu: Export mit `--source-maps`, dann `node tools/build-lizenzen.mjs <Ordner>`.
 - Alle Bildschirme: Einstieg mit HSK-Stufe, Lesen (Pinyin in drei Stufen, Vorlesen langsam und normal, Wortkarte),
   Nachsprechen mit Prozentzahl unter jedem Zeichen (vier Stufen, ADR 0003), Quiz, Wörterliste nach Stufe und Thema, Wiederholen (FSRS, zwei Knöpfe),
   Stand und Einstellungen.

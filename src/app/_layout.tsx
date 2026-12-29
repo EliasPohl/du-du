@@ -81,6 +81,7 @@ export default function RootLayout() {
           <Stack.Screen name="write" options={{ title: 'Schreiben', gestureEnabled: false }} />
           <Stack.Screen name="feedback" options={{ title: 'Feedback' }} />
           <Stack.Screen name="verlauf" options={{ title: 'Verlauf' }} />
+          <Stack.Screen name="lizenzen" options={{ title: 'Quellen und Lizenzen' }} />
         </Stack>
         <FeedbackTab />
       </View>
