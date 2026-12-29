@@ -119,12 +119,13 @@ export function StrokeOrder({ word, size: fixed }: { word: string; size?: number
 
   if (!chars.length) return null;
   const strokes = items?.reduce((n, it) => n + (it.data?.strokes.length ?? 0), 0) ?? 0;
+  const count = strokes ? `, ${strokes} ${strokes === 1 ? 'Strich' : 'Striche'}` : '';
   const size = fixed ?? (chars.length === 1 ? 132 : chars.length === 2 ? 112 : chars.length === 3 ? 92 : 72);
 
   return (
-    <View accessibilityLabel={`Strichfolge von ${word}${strokes ? `, ${strokes} Striche` : ''}`} testID="strichfolge" style={{ gap: 8 }}>
+    <View accessibilityLabel={`Strichfolge von ${word}${count}`} testID="strichfolge" style={{ gap: 8 }}>
       <Row gap={8} style={{ justifyContent: 'space-between' }}>
-        <T variant="label" color={c.soft}>Strichfolge{strokes ? `, ${strokes} Striche` : ''}</T>
+        <T variant="label" color={c.soft}>Strichfolge{count}</T>
         <IconButton icon="replay" label="Strichfolge nochmal zeigen" color={c.soft} onPress={play} />
       </Row>
       <Row gap={10} style={{ flexWrap: 'wrap' }}>
