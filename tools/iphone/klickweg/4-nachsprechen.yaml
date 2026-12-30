@@ -1,0 +1,33 @@
+appId: app.dudu.chinesisch
+name: 4 Nachsprechen
+---
+- launchApp:
+    permissions:
+      all: unset
+- openLink: 'dudu://speak/h1-wang-jia'
+- extendedWaitUntil:
+    visible: 'Antippen und sprechen'
+    timeout: 60000
+- takeScreenshot: 30-nachsprechen
+- tapOn: 'Anhören'
+- takeScreenshot: 31-anhoeren
+- tapOn:
+    id: 'mic'
+- takeScreenshot: 32-erste-frage
+- tapOn:
+    text: 'Erlauben|OK|Allow'
+    optional: true
+- takeScreenshot: 33-zweite-frage
+- tapOn:
+    text: 'Erlauben|OK|Allow'
+    optional: true
+- takeScreenshot: 34-aufnahme
+- tapOn:
+    id: 'mic'
+    optional: true
+- takeScreenshot: 35-nach-der-aufnahme
+- scrollUntilVisible:
+    element: 'Satz überspringen'
+    direction: DOWN
+- tapOn: 'Satz überspringen'
+- takeScreenshot: 36-naechster-satz

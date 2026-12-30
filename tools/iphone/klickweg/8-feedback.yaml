@@ -1,0 +1,20 @@
+appId: app.dudu.chinesisch
+name: 8 Feedback
+---
+- launchApp
+- openLink: 'dudu://feedback'
+- extendedWaitUntil:
+    visible:
+      id: 'feedback-text'
+    timeout: 60000
+- takeScreenshot: 70-feedback
+- tapOn:
+    id: 'feedback-text'
+- inputText: 'Das ist nur ein Test.'
+- takeScreenshot: 71-feedback-mit-tastatur
+- scrollUntilVisible:
+    element: 'Direkt ins Projekt .*'
+    direction: DOWN
+- takeScreenshot: 72-feedback-knoepfe
+- tapOn: 'Per Nachricht senden'
+- takeScreenshot: 73-teilen

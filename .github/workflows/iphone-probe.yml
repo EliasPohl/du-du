@@ -1,0 +1,135 @@
+name: iPhone-Probe
+
+# Baut die App für den iPhone-Simulator und klickt sie mit Maestro durch (tools/iphone/). Ergebnis sind Bilder und Protokolle.
+# Kein Apple-Konto nötig, es entsteht nichts zum Installieren. Für offene Repos sind die Macs von GitHub kostenlos.
+# Starten: Actions → „iPhone-Probe“ → Run workflow.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/project-thread-lz27p4']
+    paths: ['.github/workflows/iphone-probe.yml', 'tools/iphone/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iphone-probe
+  cancel-in-progress: true
+
+env:
+  CI: '1'
+  LANG: en_US.UTF-8
+
+jobs:
+  bauen:
+    name: App für den Simulator bauen
+    runs-on: macos-26
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v7
+      - name: Dieselbe App schon gebaut?
+        id: fertig
+        uses: actions/cache@v6
+        with:
+          path: build/app.tar
+          key: iphone-app-${{ hashFiles('package-lock.json', 'app.json', 'metro.config.js', 'src/**', 'assets/**') }}
+      - uses: actions/setup-node@v7
+        if: steps.fertig.outputs.cache-hit != 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - name: iPhone-Projekt erzeugen
+        if: steps.fertig.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p build/protokoll
+          ls -d /Applications/Xcode_*.app | sort -V
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)/Contents/Developer"
+          { xcodebuild -version; xcrun simctl list runtimes; xcrun simctl list devicetypes | grep -E 'iPhone|iPad' | tail -30; } | tee build/protokoll/mac.txt
+          npm ci
+          { npx expo prebuild --platform ios --no-install && cd ios && pod install; } 2>&1 | tee build/protokoll/projekt.txt
+          exit "${PIPESTATUS[0]}"
+      - name: Bauen
+        if: steps.fertig.outputs.cache-hit != 'true'
+        run: |
+          projekt=$(ls -d ios/*.xcworkspace | head -1)
+          xcodebuild -workspace "$projekt" -scheme "$(basename "$projekt" .xcworkspace)" -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
+            COMPILER_INDEX_STORE_ENABLE=NO > build/xcodebuild.log 2>&1 && ok=1
+          { grep -n -E 'error:|FAILED' build/xcodebuild.log | head -80; tail -80 build/xcodebuild.log; } > build/protokoll/xcodebuild.txt
+          [ -n "$ok" ] || { cat build/protokoll/xcodebuild.txt; exit 1; }
+          app=$(ls -d build/dd/Build/Products/Release-iphonesimulator/*.app | head -1)
+          du -sh "$app"
+          tar -cf build/app.tar -C "$(dirname "$app")" "$(basename "$app")"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: iphone-app
+          path: build/app.tar
+          retention-days: 1
+      - uses: actions/upload-artifact@v7
+        if: failure() || steps.fertig.outputs.cache-hit != 'true'
+        with:
+          name: ergebnis-bau
+          path: build/protokoll
+          retention-days: 7
+
+  klicken:
+    name: Durchklicken (${{ matrix.geraet }})
+    needs: bauen
+    runs-on: macos-26
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: iphone, geraet: 'iPhone 17' }
+          - { name: iphone-klein, geraet: 'iPhone SE (3rd generation)' }
+          - { name: ipad, geraet: 'iPad (A16)' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: iphone-app
+          path: build
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Maestro holen
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/maestro.zip" https://github.com/mobile-dev-inc/maestro/releases/download/cli-2.13.0/maestro.zip
+          shasum -a 256 "$RUNNER_TEMP/maestro.zip"
+          unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP" && echo "$RUNNER_TEMP/maestro/bin" >> "$GITHUB_PATH"
+      - name: Durchklicken
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)/Contents/Developer"
+          tar -xf build/app.tar -C build
+          tools/iphone/probe.sh "$(ls -d build/*.app | head -1)" '${{ matrix.geraet }}' "ergebnis/${{ matrix.name }}"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ergebnis-${{ matrix.name }}
+          path: ergebnis/${{ matrix.name }}
+          retention-days: 14
+
+  # Nur beim Entwickeln auf dem Arbeits-Branch: legt die Bilder dort ab, damit man sie ohne Browser ansehen kann.
+  ablegen:
+    name: Ergebnis auf den Branch legen
+    needs: [bauen, klicken]
+    if: always() && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: ergebnis-*
+          path: ${{ runner.temp }}/ergebnis
+      - run: |
+          mkdir -p "$RUNNER_TEMP/ergebnis" && rm -rf iphone-ergebnis && mkdir iphone-ergebnis && cp -R "$RUNNER_TEMP/ergebnis/." iphone-ergebnis/
+          find iphone-ergebnis -type d -name maestro -prune -exec rm -rf {} +
+          find iphone-ergebnis -name '*.log' -size +2M -exec sh -c 'tail -c 2000000 "$1" > "$1.kurz" && mv "$1.kurz" "$1"' _ {} \;
+          git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f iphone-ergebnis && git commit -qm 'iPhone-Probe: Ergebnis vom Lauf ${{ github.run_id }}' && git pull -q --rebase && git push

@@ -1,0 +1,22 @@
+appId: app.dudu.chinesisch
+name: 6 Wörter
+---
+- launchApp
+- openLink: 'dudu://words'
+- extendedWaitUntil:
+    visible: 'Alle Wörter.*'
+    timeout: 60000
+- tapOn: 'Wörter suchen'
+- inputText: 'mao'
+- takeScreenshot: 50-suche-mit-tastatur
+- tapOn:
+    text: '猫, .*'
+- extendedWaitUntil:
+    visible:
+      id: 'word-sheet'
+    timeout: 30000
+- takeScreenshot: 51-wort-aus-der-suche
+- tapOn: 'Schließen'
+- tapOn: 'Suche löschen'
+- tapOn: 'Alle Wörter.*'
+- takeScreenshot: 52-alle-woerter

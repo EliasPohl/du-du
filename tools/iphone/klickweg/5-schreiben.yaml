@@ -1,0 +1,25 @@
+appId: app.dudu.chinesisch
+name: 5 Schreiben
+---
+- launchApp
+- openLink: 'dudu://write?w=%E5%8D%81'
+- extendedWaitUntil:
+    visible:
+      id: 'write-pad'
+    timeout: 60000
+- takeScreenshot: 40-schreiben
+# 十 hat zwei Striche: einer quer, einer senkrecht. Die Seite darf dabei nicht rollen.
+- swipe:
+    from:
+      id: 'write-pad'
+      point: '12%, 50%'
+    direction: RIGHT
+    duration: 700
+- takeScreenshot: 41-erster-strich
+- swipe:
+    from:
+      id: 'write-pad'
+      point: '50%, 10%'
+    direction: DOWN
+    duration: 700
+- takeScreenshot: 42-zweiter-strich

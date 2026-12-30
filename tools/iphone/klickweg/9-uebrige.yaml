@@ -1,0 +1,12 @@
+appId: app.dudu.chinesisch
+name: 9 Übrige Seiten
+---
+- launchApp
+- openLink: 'dudu://lizenzen'
+- takeScreenshot: 80-lizenzen
+- launchApp
+- openLink: 'dudu://verlauf'
+- takeScreenshot: 81-verlauf
+- launchApp
+- openLink: 'dudu://lesson/gibt-es-nicht'
+- takeScreenshot: 82-geschichte-fehlt

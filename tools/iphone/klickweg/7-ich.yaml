@@ -1,0 +1,37 @@
+appId: app.dudu.chinesisch
+name: 7 Ich
+---
+- launchApp
+- openLink: 'dudu://me'
+- extendedWaitUntil:
+    visible: 'Meine HSK-Stufe'
+    timeout: 60000
+- scrollUntilVisible:
+    element: 'Tägliche Erinnerung.*'
+    direction: DOWN
+- takeScreenshot: 60-ich-lernen
+- tapOn: 'Tägliche Erinnerung.*'
+- takeScreenshot: 61-erinnerung-frage
+- tapOn:
+    text: 'Erlauben|Allow'
+    optional: true
+- takeScreenshot: 62-erinnerung-an
+- scrollUntilVisible:
+    element: 'Dunkel'
+    direction: DOWN
+- tapOn: 'Dunkel'
+- takeScreenshot: 63-dunkel
+- openLink: 'dudu://'
+- extendedWaitUntil:
+    visible: 'Lektion starten'
+    timeout: 30000
+- takeScreenshot: 64-startseite-dunkel
+- openLink: 'dudu://me'
+- scrollUntilVisible:
+    element: 'Hell'
+    direction: DOWN
+- tapOn: 'Hell'
+- scrollUntilVisible:
+    element: 'Quellen und Lizenzen.*'
+    direction: DOWN
+- takeScreenshot: 65-ich-unten

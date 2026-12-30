@@ -1,0 +1,54 @@
+#!/bin/bash
+# probe.sh <Dúdu.app> <Gerätetyp> <Ordner> : startet die App im iPhone-Simulator und klickt sie mit Maestro durch.
+# Läuft nur auf einem Mac (GitHub Actions, iphone-probe.yml). Gerätetyp wie bei Apple, zum Beispiel „iPhone 17“.
+set -uo pipefail
+app=$1; typ=$2; ziel=$3
+hier=$(cd "$(dirname "$0")" && pwd)
+mkdir -p "$ziel/bilder" && ziel=$(cd "$ziel" && pwd)
+kennung=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")
+programm=$(plutil -extract CFBundleExecutable raw "$app/Info.plist")
+
+# Ein frisches Gerät mit dem neuesten iOS, das dieser Mac kennt.
+read -r typ_id laufzeit < <(xcrun simctl list -j | python3 -c '
+import json, sys
+d = json.load(sys.stdin)
+typ = next((t["identifier"] for t in d["devicetypes"] if t["name"] == sys.argv[1]), "")
+ios = [r for r in d["runtimes"] if r["isAvailable"] and r["identifier"].startswith("com.apple.CoreSimulator.SimRuntime.iOS")]
+neu = max(ios, key=lambda r: [int(x) for x in r["version"].split(".")])["identifier"] if ios else ""
+print(typ, neu)' "$typ")
+[ -n "$typ_id" ] && [ -n "${laufzeit:-}" ] || { echo "::error::Gerät „$typ“ oder iOS fehlt auf diesem Mac."; exit 1; }
+id=$(xcrun simctl create "Probe" "$typ_id" "$laufzeit")
+echo "Gerät: $typ, $laufzeit, $id"
+
+# Auf Deutsch stellen. Das gilt erst nach einem Neustart des Geräts.
+xcrun simctl boot "$id" && xcrun simctl bootstatus "$id" -b > /dev/null
+xcrun simctl spawn "$id" defaults write -g AppleLanguages -array de-DE
+xcrun simctl spawn "$id" defaults write -g AppleLocale -string de_DE
+xcrun simctl shutdown "$id"; xcrun simctl boot "$id" && xcrun simctl bootstatus "$id" -b > /dev/null
+
+xcrun simctl install "$id" "$app" || exit 1
+xcrun simctl spawn "$id" log stream --style compact --predicate "process == \"$programm\"" > "$ziel/app.log" 2>&1 &
+mitschrift=$!
+xcrun simctl launch "$id" "$kennung"
+sleep 20
+xcrun simctl io "$id" screenshot "$ziel/bilder/00-erster-start.png"
+
+export MAESTRO_CLI_NO_ANALYTICS=true MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true MAESTRO_DISABLE_UPDATE_CHECK=true
+export MAESTRO_DRIVER_STARTUP_TIMEOUT=600000
+maestro --device "$id" --no-ansi test --format junit --output "$ziel/bericht.xml" --test-output-dir "$ziel/maestro" \
+  "$hier/klickweg" 2>&1 | tee "$ziel/maestro.txt"
+ergebnis=${PIPESTATUS[0]}
+# Wie sich die Startseite für VoiceOver liest.
+xcrun simctl terminate "$id" "$kennung"; xcrun simctl launch "$id" "$kennung" > /dev/null; sleep 10
+maestro --device "$id" --no-ansi hierarchy > "$ziel/hierarchie.json" 2> /dev/null
+
+xcrun simctl io "$id" screenshot "$ziel/bilder/99-ende.png"
+kill "$mitschrift" 2> /dev/null
+cp ~/Library/Logs/DiagnosticReports/"$programm"*.ips "$ziel/" 2> /dev/null && echo "::error::Die App ist abgestürzt, der Bericht liegt beim Ergebnis."
+
+# Alle Bilder an eine Stelle und klein genug zum Ansehen.
+find "$ziel/maestro" -name '*.png' -exec cp {} "$ziel/bilder/" \; 2> /dev/null
+for b in "$ziel"/bilder/*.png; do
+  sips -Z 1400 -s format jpeg -s formatOptions 75 "$b" --out "${b%.png}.jpg" > /dev/null && rm "$b"
+done
+exit "$ergebnis"
