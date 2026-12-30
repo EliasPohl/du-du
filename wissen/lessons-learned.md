@@ -7,10 +7,21 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Wer beim Start auf etwas wartet, braucht einen Ausweg (30.12.2026)
+- **Unklar:** warum die Web-Version auf einem nachgebauten iPhone weiß blieb, ohne Fehlermeldung.
+- **Jetzt bekannt:** `useFonts` meldet im Browser nie mehr „geladen“, wenn eine einzige Schrift fehlt oder länger als zwölf Sekunden braucht, sondern nur `error`. Wir lasen nur `loaded` und zeigten bis dahin nichts. Mit einer festgehaltenen Schrift lässt sich das im Browser nachstellen.
+- **Worauf achten:** Wo ein Bildschirm `null` zeigt, bis etwas geladen ist, muss er auch bei Fehler und nach kurzer Zeit weitergehen (`src/ui/fonts.ts`). Beim Testen die Schrift prüfen, die auf der Seite wirklich vorkommt: `document.fonts.check` meldet für unbenutzte Schriften „nein“.
+- Verweis: Issue #156, `e2e/app.spec.ts`
+
 ### „Ungenau“ heißt bei Android bis zu eine Stunde (30.12.2026)
 - **Unklar:** warum die Erinnerung im nachgebauten Handy zur eingestellten Uhrzeit nicht da war.
 - **Jetzt bekannt:** Ohne das Recht für genaue Wecker hat ein Wecker ab Android 12 ein Fenster von einer Stunde (`dumpsys alarm`). Mit `setWindow` sind es zehn Minuten, dafür wartet er im Tiefschlaf des Handys. Wecker überstehen ein Update der App.
 - **Worauf achten:** Was an einer Uhrzeit hängt, mit vorgestellter Uhr prüfen, auch direkt nach einem Update. Verweis: #153, ADR 0010
+
+### Wer eine Beschriftung ändert, ändert auch den Klickweg (30.12.2026)
+- **Unklar:** warum der Lauf auf den iPhones nach der Begrüßung stehen blieb, obwohl die App auf den Bildern richtig aussah.
+- **Jetzt bekannt:** Der Knopf heißt für die Vorlesefunktion jetzt „HSK 1. Anfang: …“, der Klickweg suchte weiter „HSK 1“. Das fiel erst nach einer Dreiviertelstunde auf dem Mac auf.
+- **Worauf achten:** Den Klickweg prüft jetzt `e2e/iphone-klickweg.spec.ts` im Browser. Erst wenn er dort durchläuft, einen Mac starten.
 
 ### Ein eigener Name ersetzt alles, was auf dem Knopf steht (30.12.2026)
 - **Unklar:** warum die Vorlesefunktion bei vielen Zeilen nur den Titel sagte.

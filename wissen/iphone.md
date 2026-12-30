@@ -37,8 +37,11 @@ geht ohne Mac und ohne Apple-Konto, denn für öffentliche Repos sind die Macs v
 Maestro liest, was auch VoiceOver liest. Ein Text im Klickweg muss die ganze Beschriftung treffen, sonst findet er nichts. Hinter der Tastatur
 gilt ein Knopf trotzdem als sichtbar, darum immer das Bild ansehen.
 
+`e2e/iphone-klickweg.spec.ts` geht denselben Weg bei jeder Prüfung im Browser. Ändert sich ein Text, den er antippt, wird der Test rot, und
+nicht erst der Lauf auf dem Mac nach einer Dreiviertelstunde. Was es nur auf dem iPhone gibt, steht im Klickweg unter `platform: iOS`.
+
 ## Was der Simulator gezeigt hat (30.12.2026, iOS 26.5)
-Vier Durchläufe auf iPhone 17, iPhone SE (3. Generation) und iPad (A16). Bilder in den Commits des Pull Requests zu Issue #149.
+Fünf Durchläufe auf iPhone 17, iPhone SE (3. Generation) und iPad (A16). Bilder in den Commits des Pull Requests zu Issue #149.
 
 | Stelle | Ergebnis |
 |---|---|
@@ -53,7 +56,8 @@ Vier Durchläufe auf iPhone 17, iPhone SE (3. Generation) und iPad (A16). Bilder
 | Zurück zu „Lesen“ | Auf dem iPhone 17 blieb die Seite nach etwa jedem fünften Wechsel von „Ich“ leer. Seit ein Tipp auf die Leiste springt, statt zu gleiten, in 180 Wechseln kein einziges Mal |
 | Feedback | Beide Knöpfe sind mit offener Tastatur erreichbar, „Teilen“ öffnet das Blatt des iPhones |
 | Erinnerung | Das iPhone fragt um Erlaubnis. Danach steht sofort „Erinnerung ist an“ da, und die Uhrzeit lässt sich wählen |
-| Web-Version in Safari | läuft, Vorlesen auch |
+| Web-Version in Safari | läuft, Vorlesen auch. Einmal blieb die Seite weiß, weil sie auf ihre Schriften wartete, seitdem behoben (Issue #156) |
+| Uhr und Akku im Dunkeln | bleiben nach „Dunkel“ manchmal schwarz und sind dann kaum zu lesen. Offen (Issue #157) |
 
 ## Was nur ein echtes iPhone zeigt
 Klang, Mikrofon, Spracherkennung, Stummschalter und Vibration. Die Spracherkennung meldet sich im Simulator von iOS 26.4 und 26.5 oft als nicht

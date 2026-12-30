@@ -16,6 +16,25 @@ async function onboard(page: Page, level = 'HSK 1') {
   await expect(page.getByText('Lektion starten')).toBeVisible();
 }
 
+// Auf einer langsamen Leitung blieb die Seite für immer weiß: Fehlt eine Schrift oder dauert sie zu lange, meldet expo-font sie nie als geladen.
+test('Startet auch, wenn eine Schrift fehlt', async ({ page }) => {
+  await page.route('**/NotoSerifSC-500*', (r) => r.abort());
+  await page.goto('/');
+  await expect(page.getByText('Wie gut kannst du schon Chinesisch?')).toBeVisible();
+});
+
+test('Wartet nur kurz auf langsame Schriften und setzt sie später ein', async ({ page }) => {
+  let deliver = () => {};
+  const slow = new Promise<void>((done) => { deliver = done; });
+  await page.route('**/NotoSerifSC-*', async (r) => { await slow; await r.continue(); });
+  await page.goto('/');
+  await expect(page.getByText('Wie gut kannst du schon Chinesisch?')).toBeVisible({ timeout: 10_000 });
+  const arrived = () => page.evaluate(() => document.fonts.check('1em "NotoSerifSC-700"', '读'));
+  expect(await arrived()).toBe(false);
+  deliver();
+  await expect.poll(arrived).toBe(true);
+});
+
 test('Onboarding führt zur heutigen Lektion', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('/');

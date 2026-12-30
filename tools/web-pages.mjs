@@ -14,9 +14,17 @@ const out = process.argv[2] ?? 'dist-pages';
 const base = (process.argv[3] ?? '/du-du').replace(/\/$/, '');
 const RED = '#b81f2d';
 
+/**
+ * Kommt der Programmcode nicht an, bliebe die Seite weiß: wenn das Netz kurz weg ist, oder wenn der Browser nach einer neuen Fassung noch
+ * die alte Seite aus seinem Speicher zeigt (bis zu zehn Minuten lang) und die Dateien dazu schon ersetzt sind. Darum einmal neu laden,
+ * höchstens einmal in der Minute.
+ */
+const RETRY = `<script>addEventListener('error',function(e){try{var n=Date.now();if(e.target.tagName==='SCRIPT'&&n-(sessionStorage.nochmal||0)>6e4){sessionStorage.nochmal=n;setTimeout(function(){location.reload()},1500)}}catch(x){}},true)</script>`;
+
 /** Fügt die PWA-Tags in den <head> ein (rein, getestet in tools/__tests__/web-pages.test.mjs). */
 export function injectHead(html, basePath) {
   const tags = [
+    RETRY,
     `<link rel="manifest" href="${basePath}/manifest.webmanifest">`,
     `<link rel="apple-touch-icon" href="${basePath}/apple-touch-icon.png">`,
     '<meta name="apple-mobile-web-app-capable" content="yes">',

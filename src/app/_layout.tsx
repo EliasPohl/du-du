@@ -1,5 +1,4 @@
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-import { useFonts } from 'expo-font';
 import { router, Stack, usePathname } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -9,6 +8,7 @@ import { prepareVoice } from '@/lib/speech';
 import { getState, useApp } from '@/lib/store';
 import { ErrorScreen } from '@/ui/error-screen';
 import { FeedbackTab } from '@/ui/feedback-tab';
+import { useFontsReady } from '@/ui/fonts';
 import { IconButton } from '@/ui/kit';
 import { useLayout } from '@/ui/layout';
 import { useReminderSync } from '@/ui/reminder';
@@ -47,7 +47,7 @@ export default function RootLayout() {
   const { c, dark } = useTheme();
   const { wide } = useLayout();
   const path = usePathname();
-  const [loaded] = useFonts({
+  const loaded = useFontsReady({
     'Figtree-400': require('../../assets/fonts/Figtree-400.ttf'),
     'Figtree-600': require('../../assets/fonts/Figtree-600.ttf'),
     'Figtree-700': require('../../assets/fonts/Figtree-700.ttf'),
