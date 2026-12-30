@@ -1,11 +1,16 @@
 ---
-stand: 2026-12-29
+stand: 2026-12-30
 sicherheit: belegt
 ---
 
 # Lessons Learned
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
+
+### Android macht für die Tastatur keinen Platz mehr (30.12.2026)
+- **Unklar:** ob ein Textfeld auf dem Handy gut zu bedienen ist. Der Browser zeigt keine Tastatur, das nachgebaute Handy hatte keine.
+- **Jetzt bekannt:** Seit Apps bis an den Rand zeichnen (`edgeToEdgeEnabled`), schiebt `adjustResize` nichts mehr hoch, die Knöpfe unter dem Feld liegen hinter der Tastatur. (Belegt)
+- **Worauf achten:** Seiten mit Textfeld über `Screen` bauen oder `useKeyboardHeight()` nutzen (`src/ui/use-keyboard.ts`) und einmal mit offener Tastatur ansehen.
 
 ### Zwei Berührungen, bevor der Bildschirm nachkommt (29.12.2026)
 - **Unklar:** was passiert, wenn man schneller tippt oder schreibt, als das Handy zeichnet. Im Browser war alles grün, weil dort jedes Ereignis einzeln ankommt.

@@ -7,6 +7,7 @@ import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withSpri
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLayout } from './layout';
 import { font, radius, touch, type, useTheme, zh, type TypeName, type Weight } from './theme';
+import { useKeyboardHeight } from './use-keyboard';
 
 // Bausteine der Oberfläche. Regeln dazu: wissen/gestaltung.md
 
@@ -99,10 +100,13 @@ export function Screen({ children, scroll = true, pad = true, edges = ['top', 'l
   children: ReactNode; scroll?: boolean; pad?: boolean; edges?: ('top' | 'bottom' | 'left' | 'right')[];
 }) {
   const { c } = useTheme();
+  const keyboard = useKeyboardHeight();
   const inner = <View style={[pad && { padding: 20, paddingBottom: 48 }, { gap: 24 }]}>{children}</View>;
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={edges}>
-      {scroll ? <ScrollView contentContainerStyle={{ flexGrow: 1 }}>{inner}</ScrollView> : <View style={{ flex: 1 }}>{inner}</View>}
+      {/* Ist die Tastatur offen, reicht ein Tippen auf einen Knopf, und das Leere darunter macht ihr Platz. */}
+      {scroll ? <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled">{inner}</ScrollView> : <View style={{ flex: 1 }}>{inner}</View>}
+      <View style={{ height: keyboard }} />
     </SafeAreaView>
   );
 }

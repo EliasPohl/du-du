@@ -82,6 +82,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Tastatur verdeckt keine Knöpfe mehr:** Auf kleinen Handys lag beim Feedback der untere Knopf hinter der Tastatur, und der erste Tipp auf einen Knopf schloss nur die Tastatur. Jetzt rückt der Inhalt nach oben, und jeder Tipp zählt.
 - **Doppelt getippt zählt einmal:** Wer schnell zweimal auf „Lektion starten“ tippte, öffnete die Geschichte doppelt und musste zweimal zurück. Jetzt geht sie einmal auf, und auch sonst wirkt ein Doppeltipp in der App wie ein einziger.
 - **Kein Strich geht verloren:** Beim Schreiben zählt jetzt jeder Strich, auch wenn du schnell schreibst und das Handy gerade beschäftigt ist.
 - **Ende der Schreibrunde:** Nach dem letzten Wort stand „Für deine Stufe gibt es gerade keine neuen Wörter“. Jetzt steht da, wie viele Wörter du geschrieben hast.
