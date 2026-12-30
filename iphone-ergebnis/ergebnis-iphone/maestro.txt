@@ -1,0 +1,7 @@
+
+Waiting for flows to complete...
+[Passed] Dauerlauf Uhr (5m 36s)
+[Failed] Dauerlauf Wischen (12m 40s) (Assertion is false: false is true)
+
+1/2 Flow Failed
+
