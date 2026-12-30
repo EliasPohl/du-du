@@ -37,4 +37,7 @@ name: 4 Nachsprechen
     element: 'Satz überspringen'
     direction: DOWN
 - tapOn: 'Satz überspringen'
+- extendedWaitUntil:
+    visible: 'In meiner Familie sind wir vier Personen\.'
+    timeout: 15000
 - takeScreenshot: 36-naechster-satz
