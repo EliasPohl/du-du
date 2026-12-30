@@ -3,7 +3,7 @@ import * as Updates from 'expo-updates';
 import { VOICES } from '@/lib/audio-index';
 import { speakSentence } from '@/lib/speech';
 import { useMemo, useState } from 'react';
-import { Platform, Switch, View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { LEVELS, levelsWithTexts, WORDS } from '@/lib/data';
 import { recentDays, tally } from '@/lib/progress';
 import { REMINDER_HOURS, reminderLabel } from '@/lib/reminder';
@@ -11,7 +11,7 @@ import { currentStreak, dayKey } from '@/lib/days';
 import { wordStatus } from '@/lib/srs';
 import { actions, useApp, type Appearance, type PinyinMode } from '@/lib/store';
 import { HistoryDays } from '@/ui/history';
-import { Card, Columns, Icon, ListItem, Row, Screen, Section, Segmented, T, type IconName } from '@/ui/kit';
+import { Card, Columns, Icon, ListItem, Row, Screen, Section, Segmented, SwitchItem, T, type IconName } from '@/ui/kit';
 import { TallyBar, TallyLegend, tallyText } from '@/ui/progress';
 import { askReminderPermission, confirmReminder, openNotificationSettings, reminderSupported } from '@/ui/reminder';
 import { useTheme } from '@/ui/theme';
@@ -120,9 +120,8 @@ function Reminder() {
   };
   return (
     <>
-      <ListItem icon="bell-outline" iconBg={c.goldBg} iconColor={c.gold} title="Tägliche Erinnerung" subtitle={reminderLabel(s.reminder, s.reminderHour)}
-        right={<Switch value={s.reminder} onValueChange={(v) => { void toggle(v); }}
-          trackColor={{ true: c.red, false: c.line }} thumbColor="#ffffff" accessibilityLabel="Tägliche Erinnerung" />} />
+      <SwitchItem icon="bell-outline" iconBg={c.goldBg} iconColor={c.gold} title="Tägliche Erinnerung" subtitle={reminderLabel(s.reminder, s.reminderHour)}
+        value={s.reminder} onChange={(v) => { void toggle(v); }} testID="reminder-switch" />
       {denied && (
         <ListItem icon="bell-off-outline" title="Benachrichtigungen sind aus" subtitle="In den Einstellungen des Handys für Dúdu erlauben"
           onPress={openNotificationSettings} />
@@ -181,9 +180,8 @@ export default function Me() {
         <Setting title="Wie langsam beim langsamen Vorlesen?">
           <Segmented options={SPEEDS} value={s.slowRate} onChange={(v) => actions.updateSettings({ slowRate: v })} />
         </Setting>
-        <ListItem icon="translate" title="Deutsche Übersetzung immer zeigen" subtitle="Sonst erst nach Antippen"
-          right={<Switch value={s.showTranslation} onValueChange={(v) => actions.updateSettings({ showTranslation: v })}
-            trackColor={{ true: c.red, false: c.line }} thumbColor="#ffffff" accessibilityLabel="Übersetzung immer zeigen" />} />
+        <SwitchItem icon="translate" title="Deutsche Übersetzung immer zeigen" subtitle="Sonst erst nach Antippen"
+          value={s.showTranslation} onChange={(v) => actions.updateSettings({ showTranslation: v })} />
       </Section>
 
       <Section title="Aussehen">

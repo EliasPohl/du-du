@@ -19,3 +19,12 @@ describe('Alle Reiter bleiben auf Android nebeneinander liegen', () => {
     expect(lies('node_modules/react-native-tab-view/lib/module/PagerViewAdapter.js')).not.toContain('offscreenPageLimit');
   });
 });
+
+// Beim Gleiten blieb auf dem iPhone manchmal eine Seite leer (Issue #149). Springt der Umblätterer, setzt tab-view die Markierung selbst.
+describe('Auf dem iPhone springt ein Tipp auf die Leiste zur Seite', () => {
+  it('und das Paket kennt die Einstellung noch', () => {
+    expect(lies('src/app/(tabs)/_layout.tsx')).toContain("animationEnabled: Platform.OS !== 'ios'");
+    expect(lies('node_modules/react-native-tab-view/lib/module/PagerViewAdapter.js'))
+      .toMatch(/setPageWithoutAnimation\(index\);\s+position\.setValue\(index\);/);
+  });
+});

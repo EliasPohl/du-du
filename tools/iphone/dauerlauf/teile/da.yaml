@@ -1,0 +1,15 @@
+appId: app.dudu.chinesisch
+---
+# Steht der Text TEXT nach dem Wechsel da? Wenn nicht: zählen, Bild machen, App neu starten und weiter.
+- extendedWaitUntil:
+    visible: ${TEXT}
+    timeout: 10000
+    optional: true
+- evalScript: ${output.wechsel = output.wechsel + 1}
+- runFlow:
+    when:
+      notVisible: ${TEXT}
+    commands:
+      - evalScript: ${output.leer = output.leer + 1}
+      - takeScreenshot: leer-${WEG}-${output.leer}-nach-${output.wechsel}
+      - runFlow: ../../klickweg/teile/start.yaml

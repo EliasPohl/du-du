@@ -1,0 +1,9 @@
+appId: app.dudu.chinesisch
+---
+# App neu starten und warten, bis die Startseite steht. Ein Verweis, der noch in den Aufbau der Reiter platzt, geht unter.
+- launchApp
+- extendedWaitUntil:
+    visible: 'Lektion starten'
+    timeout: 120000
+- waitForAnimationToEnd:
+    timeout: 3000

@@ -1,0 +1,42 @@
+appId: app.dudu.chinesisch
+name: 1 Einstieg
+---
+- launchApp:
+    clearState: true
+    permissions:
+      all: unset
+- extendedWaitUntil:
+    visible: 'Willkommen bei Dúdu'
+    timeout: 180000
+- takeScreenshot: 01-begruessung
+- tapOn: 'HSK 1'
+- scrollUntilVisible:
+    element: "Los geht's"
+    direction: DOWN
+    timeout: 60000
+- takeScreenshot: 02-begruessung-unten
+- tapOn: "Los geht's"
+- extendedWaitUntil:
+    visible: 'Einführung überspringen'
+    timeout: 60000
+- takeScreenshot: 03-einfuehrung-1
+- tapOn: 'Weiter'
+- takeScreenshot: 04-einfuehrung-2
+- tapOn: 'Weiter'
+- takeScreenshot: 05-einfuehrung-3
+- tapOn: 'Einführung überspringen'
+- extendedWaitUntil:
+    visible: 'Lektion starten'
+    timeout: 60000
+- takeScreenshot: 06-startseite
+# Beim ersten Verweis fragt das iPhone, ob es die App öffnen darf. probe.sh erlaubt es vorher, hier noch einmal zur Sicherheit.
+- openLink: 'dudu://me'
+- extendedWaitUntil:
+    visible: 'Mein Fortschritt|In .* öffnen.*'
+    timeout: 60000
+- tapOn:
+    text: 'Öffnen'
+    optional: true
+- extendedWaitUntil:
+    visible: 'Mein Fortschritt'
+    timeout: 60000

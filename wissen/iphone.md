@@ -1,0 +1,60 @@
+---
+stand: 2026-12-30
+sicherheit: gemischt
+---
+
+# iPhone und iPad: prüfen ohne eigenes Gerät
+
+Dúdu gibt es zum Installieren nur für Android. Auf dem iPhone läuft die Web-Version, und die App selbst lässt sich im Simulator prüfen. Das
+geht ohne Mac und ohne Apple-Konto, denn für öffentliche Repos sind die Macs von GitHub
+[kostenlos](https://docs.github.com/en/actions/reference/runners/github-hosted-runners). (Issue #149)
+
+## Durchlauf starten
+1. Bei GitHub unter Actions „iPhone-Probe“ wählen, „Run workflow“, Branch `develop`. Oder im Terminal:
+
+   ```bash
+   gh api -X POST repos/EliasPohl/du-du/actions/workflows/iphone-probe.yml/dispatches -f ref=develop
+   ```
+
+   Voreingestellt ist `klickweg`: jede Seite einmal, auf drei Geräten. Mit `-f 'inputs[wege]=dauerlauf'` wechselt nur das iPhone 17 die Reiter, dafür
+   über 200-mal. So findet man Fehler, die nur manchmal auftreten.
+2. Der Bau dauert beim ersten Mal rund 25 Minuten, danach rund 12. Er merkt sich den nativen Teil, bis sich Pakete, `app.json` oder `assets/` ändern.
+3. Das Durchklicken dauert je Gerät 12 bis 30 Minuten, der Dauerlauf etwa 45. Bilder und Protokolle hängen unten auf der Seite des Laufs als
+   „Artifacts“. Auf einem Arbeitsbranch legt der letzte Teil sie zusätzlich in den Ordner `iphone-ergebnis/`, weil Agenten in der Cloud an
+   „Artifacts“ nicht herankommen. Vor dem Pull Request löschen.
+
+**Kein Mac frei:** Bekommt ein Teil 15 Minuten lang keinen Mac, bricht GitHub ihn ab
+([Erfahrungen](https://devactivity.com/insights/overcoming-github-actions-macos-arm64-capacity-bottlenecks/)). Dann „Re-run failed jobs“, am besten eine Stunde später. Die gebaute App liegt einen Tag bereit.
+
+## Was wo steht
+| Datei | Inhalt |
+|---|---|
+| `.github/workflows/iphone-probe.yml` | baut die App für den Simulator und startet drei Geräte: iPhone 17, iPhone SE (kleinster Bildschirm), iPad (A16) |
+| `tools/iphone/probe.sh` | legt ein frisches Gerät auf Deutsch an, installiert, klickt durch, sammelt Bilder und Absturzberichte |
+| `tools/iphone/klickweg/` | der Klickweg für [Maestro](https://docs.maestro.dev/): 1 bis 9 die App, 10 das iPad quer, 11 die Web-Version in Safari |
+| `tools/iphone/dauerlauf/` | wechselt immer wieder die Reiter (Verweis, Tippen, frisch gestartet, Wischen) und zählt leere Seiten |
+
+Maestro liest, was auch VoiceOver liest. Ein Text im Klickweg muss die ganze Beschriftung treffen, sonst findet er nichts. Hinter der Tastatur
+gilt ein Knopf trotzdem als sichtbar, darum immer das Bild ansehen.
+
+## Was der Simulator gezeigt hat (30.12.2026, iOS 26.5)
+Vier Durchläufe auf iPhone 17, iPhone SE (3. Generation) und iPad (A16). Bilder in den Commits des Pull Requests zu Issue #149.
+
+| Stelle | Ergebnis |
+|---|---|
+| Start und Aufbau | startet ohne Absturz, Kopfzeile, Ränder und untere Leiste sitzen, auf dem iPad auch quer |
+| Vorlesen | spielt ab, die Markierung wandert Wort für Wort mit. Gehört hat es niemand |
+| Wort-Fenster, Strichfolge, Wiederholen, Schreiben | wie auf Android |
+| Verweise (`dudu://…`) | öffnen die richtige Seite, auch wenn die App vorher zu war |
+| Fragen nach Mikrofon und Mitteilungen | kommen auf Deutsch, mit unserem Grund darunter |
+| Nachsprechen | Dem Simulator fehlt die Spracherkennung. Die App zeigt den Weg zur Diktierfunktion |
+| Tastatur | lässt sich nach unten wegschieben. Vorher kam man nicht mehr an die untere Leiste |
+| Suchen | Im zweiten Durchlauf kam auf dem iPad von „mao“ nur „m“ an. Seit das Feld seinen Text selbst behält, kommt jeder schnell getippte Buchstabe an |
+| Zurück zu „Lesen“ | Auf dem iPhone 17 blieb die Seite nach etwa jedem fünften Wechsel von „Ich“ leer. Seit ein Tipp auf die Leiste springt, statt zu gleiten, in 180 Wechseln kein einziges Mal |
+| Feedback | Beide Knöpfe sind mit offener Tastatur erreichbar, „Teilen“ öffnet das Blatt des iPhones |
+| Erinnerung | Das iPhone fragt um Erlaubnis. Danach steht sofort „Erinnerung ist an“ da, und die Uhrzeit lässt sich wählen |
+| Web-Version in Safari | läuft, Vorlesen auch |
+
+## Was nur ein echtes iPhone zeigt
+Klang, Mikrofon, Spracherkennung, Stummschalter und Vibration. Die Spracherkennung meldet sich im Simulator von iOS 26.4 und 26.5 oft als nicht
+vorhanden, das ist ein [bekannter Fehler](https://developer.apple.com/forums/thread/840302).

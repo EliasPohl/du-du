@@ -1,0 +1,48 @@
+appId: com.apple.mobilesafari
+name: 11 Safari
+---
+# Dieselbe App als Web-Version im echten Safari. Der Browser am Computer (Chromium) verhält sich an vielen Stellen anders.
+- openLink: 'https://eliaspohl.github.io/du-du/'
+# Safari erklärt beim ersten Mal sein neues Menü und verdeckt damit auf dem iPhone die Seite.
+- extendedWaitUntil:
+    visible: 'Willkommen bei Dúdu|Schließen|Close'
+    timeout: 120000
+# Der Hinweis kommt mal vor, mal nach der Seite, darum mehrmals nachsehen.
+- repeat:
+    times: 3
+    commands:
+      - waitForAnimationToEnd:
+          timeout: 5000
+      - tapOn:
+          text: 'Schließen|Close'
+          optional: true
+- extendedWaitUntil:
+    visible: 'Willkommen bei Dúdu'
+    timeout: 60000
+- takeScreenshot: 95-safari-begruessung
+- tapOn: 'HSK 1'
+- scrollUntilVisible:
+    element: "Los geht's"
+    direction: DOWN
+    centerElement: true
+    timeout: 60000
+- tapOn: "Los geht's"
+- extendedWaitUntil:
+    visible: 'Einführung überspringen'
+    timeout: 60000
+- tapOn: 'Einführung überspringen'
+- extendedWaitUntil:
+    visible: 'Lektion starten'
+    timeout: 60000
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 96-safari-startseite
+- tapOn: 'Lektion starten'
+- extendedWaitUntil:
+    visible: 'Nachsprechen'
+    timeout: 60000
+- takeScreenshot: 97-safari-geschichte
+- tapOn: 'Vorlesen'
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: 98-safari-vorlesen

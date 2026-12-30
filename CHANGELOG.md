@@ -82,6 +82,9 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Auf dem iPhone besser bedienbar:** Beim Suchen und beim Feedback schiebst du die Tastatur jetzt nach unten weg, und sie verdeckt die letzten Treffer nicht mehr. Klappt das Nachsprechen nicht, steht dort der Weg zur Diktierfunktion statt eines Hinweises für Android.
+- **Suchen auf iPhone und iPad:** Beim schnellen Tippen gehen keine Buchstaben mehr verloren. Die Tastatur macht aus Pinyin keine deutschen Wörter mehr und beginnt klein. Im Browser kannst du nach „Suche löschen“ gleich weitertippen.
+- **Schalter leichter zu treffen:** Bei „Tägliche Erinnerung“ und „Deutsche Übersetzung immer zeigen“ reicht jetzt ein Tippen irgendwo in die Zeile. In der Web-Version ist der Knopf eingeschalteter Schalter weiß wie auf dem Handy, nicht mehr grün.
 - **Startseite reagiert immer auf Tippen:** Auf dem Handy ließ sich auf der Startseite manchmal nichts antippen, wenn man von einer anderen Seite zurückkam. Eine unsichtbare Seite lag darüber.
 - **Tastatur verdeckt keine Knöpfe mehr:** Auf kleinen Handys lag beim Feedback der untere Knopf hinter der Tastatur, und der erste Tipp auf einen Knopf schloss nur die Tastatur. Jetzt rückt der Inhalt nach oben, und jeder Tipp zählt.
 - **Doppelt getippt zählt einmal:** Wer schnell zweimal auf „Lektion starten“ tippte, öffnete die Geschichte doppelt und musste zweimal zurück. Jetzt geht sie einmal auf, und auch sonst wirkt ein Doppeltipp in der App wie ein einziger.
@@ -135,6 +138,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- **Dúdu auf dem iPhone ausprobiert:** Ein Mac von GitHub baut die App für das nachgebaute iPhone und iPad und klickt sie durch, ohne Apple-Konto und ohne Kosten. Heraus kommen Bilder jeder Seite. Dabei fiel auf, dass die Startseite dort manchmal leer blieb, das ist behoben. Einen Download für das iPhone gibt es damit nicht.
 - **Starttest springt durch alle Reiter:** Vor jedem Release prüft das nachgebaute Handy jetzt auch, ob die Startseite danach noch reagiert. Ein weiterer Test meldet sich, wenn ein neues Paket die Reparatur aufheben würde.
 - **Aufnahmen kennen ihre Lesart:** Ändert sich eine Regel für die Aussprache, finden die Programme selbst, was neu gesprochen werden muss. Sie nutzen alle Prozessorkerne und sind dadurch viel schneller. (ADR 0005)
 - **Probelauf vor jeder APK:** Jede neue APK wird vor dem Ablegen im Android-Emulator installiert, über die vorige aktualisiert und ausprobiert (`tools/apk-starttest.py`). (ADR 0001)

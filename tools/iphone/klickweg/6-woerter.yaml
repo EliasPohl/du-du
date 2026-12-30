@@ -1,0 +1,82 @@
+appId: app.dudu.chinesisch
+name: 6 Wörter
+---
+- runFlow: teile/start.yaml
+- openLink: 'dudu://words'
+- extendedWaitUntil:
+    visible: 'Wörter suchen'
+    timeout: 60000
+# Der Verweis muss auf „Wörter“ stehen bleiben. Beim ersten Durchlauf sprang das iPad auf die Startseite zurück.
+- waitForAnimationToEnd:
+    timeout: 5000
+- assertVisible: 'Wörter suchen'
+- tapOn: 'Wörter suchen'
+# Erst Buchstabe für Buchstabe, dann schnell: Beim zweiten Durchlauf kam auf dem iPad von „mao“ nur das „m“ an.
+- inputText: 'm'
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 50-suche-m
+- inputText: 'a'
+- waitForAnimationToEnd:
+    timeout: 3000
+- inputText: 'o'
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 51-suche-mao
+- tapOn: 'Suche löschen'
+- inputText: 'xiexie'
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 51-suche-schnell-1
+- assertVisible: '谢谢, .*'
+- tapOn: 'Suche löschen'
+- inputText: 'zhongguo'
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 51-suche-schnell-2
+- assertVisible: '中国, .*'
+- tapOn: 'Suche löschen'
+- inputText: 'mao'
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 51-suche-schnell-3
+- assertVisible: '19 Wörter'
+# Der letzte Treffer muss sich über die Tastatur schieben lassen. Gewischt wird nur oberhalb der Tastatur.
+- repeat:
+    times: 6
+    commands:
+      - swipe:
+          start: 50%, 48%
+          end: 50%, 14%
+- takeScreenshot: 52-letzter-treffer
+# Nach unten ziehen schließt die Tastatur.
+- swipe:
+    start: 50%, 30%
+    end: 50%, 95%
+    duration: 900
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 53-tastatur-weg
+# Erst jetzt antippen: Hinter der Tastatur träfe Maestro eine Taste.
+- scrollUntilVisible:
+    element: '猫, .*'
+    direction: UP
+    centerElement: true
+- tapOn: '猫, .*'
+- extendedWaitUntil:
+    visible:
+      id: 'word-sheet'
+    timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 55-wort-aus-der-suche
+- tapOn: 'Schließen'
+- runFlow: teile/start.yaml
+- tapOn: 'Wörter'
+- extendedWaitUntil:
+    visible: 'Alle Wörter.*'
+    timeout: 30000
+- tapOn: 'Alle Wörter.*'
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 54-alle-woerter

@@ -7,6 +7,24 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Was nur manchmal schiefgeht, braucht viele Versuche (30.12.2026)
+- **Unklar:** warum auf dem nachgebauten iPhone 17 die Startseite manchmal leer blieb, auf dem kleinen iPhone und dem iPad aber nie.
+- **Jetzt bekannt:** Der Umblätterer der Reiter (`react-native-pager-view` 9) verliert beim Gleiten manchmal eine Seite. Das ist ein [bekannter Fehler](https://github.com/callstack/react-native-pager-view/issues/1202), ab 10.0.1 behoben. Expo SDK 58 bleibt bei 9.0.7, darum springt ein Tipp auf dem iPhone jetzt, statt zu gleiten. (Belegt: vorher in zwei Durchläufen etwa bei jedem fünften Wechsel leer, jetzt bei keinem von 180)
+- **Worauf achten:** Einen seltenen Fehler erst zählen (180 Wechsel in einem Lauf), dann beheben und wieder zählen. Ein grüner Durchlauf beweist nichts. Beim Umstieg auf SDK 59 das Springen lassen: Mit 10.0.4 blieb beim Gleiten die Markierung in der Leiste stehen.
+- Verweis: [iphone.md](iphone.md), Issue #149, `src/app/(tabs)/_layout.tsx`
+
+### Ein iPhone prüfen, ohne eins zu haben (30.12.2026)
+- **Unklar:** wie sich Dúdu auf einem iPhone verhält. Niemand im Projekt hat eins, und einen Mac gibt es auch nicht.
+- **Jetzt bekannt:** GitHub stellt für öffentliche Repos kostenlos Macs bereit. Dort lässt sich die App ohne Apple-Konto für den Simulator bauen und mit Maestro durchklicken. Schon der erste Lauf fand zwei Fehler: Man wurde die Tastatur nicht mehr los, und beim Nachsprechen stand ein Hinweis, der nur für Android stimmte. (Belegt)
+- **Worauf achten:** Maestro nennt einen Knopf auch dann sichtbar, wenn er hinter der Tastatur liegt. Darum die Bilder ansehen und nicht nur auf Grün. Klang und Mikrofon prüft nur ein echtes Gerät.
+- Verweis: [iphone.md](iphone.md), Issue #149
+
+### Ein Textfeld behält seinen Text besser selbst (30.12.2026)
+- **Unklar:** warum auf dem nachgebauten iPad aus „mao“ nur „m“ wurde.
+- **Jetzt bekannt:** Schickt die App dem Feld jeden Buchstaben zurück (`value`), kommt auf dem iPhone und iPad bei schnellem Tippen die Antwort zu spät, und Buchstaben gehen verloren. Das ist ein [offener Fehler in React Native](https://github.com/facebook/react-native/issues/44157). `src/ui/search-field.tsx` behält den Text darum selbst, die App leert ihn nur noch. (Belegt: auf dem iPad in einem von zwei Durchläufen gesehen, mit dem neuen Feld kam bei vier schnell getippten Wörtern jeder Buchstabe an)
+- **Worauf achten:** Auf Android nicht `autoCorrect={false}` setzen, das schaltet dort alle Vorschläge der Tastatur ab. Ein Test mit langsamem Tippen findet den Fehler nicht.
+- Verweis: [iphone.md](iphone.md), Issue #149
+
 ### Eine Seite, die man nicht sieht, kann trotzdem oben liegen (30.12.2026)
 - **Unklar:** warum die Startseite im nachgebauten Handy manchmal auf keinen Tipp reagierte. In JavaScript war dabei alles richtig.
 - **Jetzt bekannt:** Der Umblätterer der Reiter (`react-native-pager-view` 9) hält auf Android nur die Seite daneben bereit. Springt man weiter, bleibt die alte manchmal unsichtbar über der neuen liegen, und React Native gibt jeden Tipp der obersten Ansicht. (Belegt: Baum der Ansichten aus `dumpsys activity`, im nachgebauten Handy nachgestellt)
@@ -152,26 +170,6 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Unklar:** warum `npx expo install` mit 403 scheitert.
 - **Jetzt bekannt:** api.expo.dev und cdp.expo.dev sind dort gesperrt. `npm install paket@~58` und `EXPO_OFFLINE=1` helfen. (Belegt)
 - **Worauf achten:** Versionen zum SDK passend wählen (`npm view paket@~58 version`).
-
-### Englische Wörterbuchbedeutungen sind unordentlich (15.12.2026)
-- **Unklar:** ob CC-CEDICT-Bedeutungen direkt anzeigbar sind.
-- **Jetzt bekannt:** Erste Bedeutungen sind oft Dialekt oder Umgangssprache („modem“ bei 猫). Deutsch aus HanDeDict plus `shortMeaning` und `tools/de-overrides.json` für Partikeln. (Belegt)
-- **Worauf achten:** neue Wörter stichprobenartig in der App ansehen.
-
-### Web-Export braucht eigenen Speicher (15.12.2026)
-- **Unklar:** warum der Web-Export an expo-sqlite scheitert.
-- **Jetzt bekannt:** Die Wasm-Datei fehlt im Web-Bundle. `src/lib/kv.web.ts` nutzt localStorage. (Belegt)
-- **Worauf achten:** Native Module für Web immer mit `.web.ts`-Variante absichern.
-
-### Standard-Zurück-Knopf ist zu klein (16.12.2026)
-- **Unklar:** warum Unterseiten schwer zu verlassen wirkten.
-- **Jetzt bekannt:** Der Kopfzeilen-Zurück-Knopf von Expo Router war nur 30×30 und hieß für Screenreader „(tabs), back“. Eigener `BackButton` mit 48 dp und Label „Zurück“. (Belegt, `e2e/ux.spec.ts`)
-- **Worauf achten:** Größen messen statt schätzen; der UX-Test prüft jede Unterseite.
-
-### Reanimated unter dem React Compiler (16.12.2026)
-- **Unklar:** warum `sv.value = …` als Lint-Fehler kam.
-- **Jetzt bekannt:** Die Regel react-hooks/immutability verbietet das Schreiben auf Hook-Werte. `sv.set(…)` nutzen. (Belegt)
-- **Worauf achten:** Animationen immer mit `.set()` und `.get()`.
 
 ### Gestaltung nur mit Bildern beurteilen (16.12.2026)
 - **Unklar:** ob die Oberfläche „gut genug“ ist, solange Tests grün sind.

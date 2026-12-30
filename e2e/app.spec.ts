@@ -195,6 +195,27 @@ test('Wortliste: Stufe folgt der Einstellung, Themen als Kacheln mit Stand', asy
   expect(errors).toEqual([]);
 });
 
+test('Suchfeld leert sich per Knopf und auf dem Weg zurück zur Übersicht', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page);
+  await page.goto('/words');
+  const field = page.getByLabel('Wörter suchen');
+  await field.pressSequentially('mao');
+  await expect(page.getByRole('button', { name: /^猫, māo/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Suche löschen' }).click();
+  await expect(field).toHaveValue('');
+  await expect(page.getByText('506 Wörter in HSK 1')).toBeVisible();
+  await page.keyboard.type('cha'); // ohne noch einmal ins Feld zu tippen
+  await expect(page.getByRole('button', { name: /^茶, chá/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Zurück zur Übersicht' }).click();
+  await expect(field).toHaveValue('');
+  await expect(page.getByText('506 Wörter in HSK 1')).toBeVisible();
+  // Pinyin bleibt, wie man es tippt: Die Tastatur verbessert nichts und beginnt nicht groß.
+  await expect(field).toHaveAttribute('autocapitalize', 'none');
+  await expect(field).toHaveAttribute('autocorrect', 'off');
+  expect(errors).toEqual([]);
+});
+
 test('Stand zeigt Wortschatz je Stufe und Verlauf', async ({ page }) => {
   const errors = watchErrors(page);
   await onboard(page);
@@ -206,6 +227,21 @@ test('Stand zeigt Wortschatz je Stufe und Verlauf', async ({ page }) => {
   await expect(page.getByText('Heute', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: /^茶, chá, am Lernen/ })).toBeVisible();
   await expect(page.getByText('1 von 506 gelernt')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('Ich: Ein Tippen irgendwo in die Zeile schaltet um, auch auf dem Schalter selbst', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page);
+  await page.goto('/me');
+  const row = page.getByRole('switch', { name: /^Deutsche Übersetzung immer zeigen/ });
+  await expect(row).not.toBeChecked();
+  await page.getByText('Deutsche Übersetzung immer zeigen').click();
+  await expect(row).toBeChecked();
+  const box = (await row.boundingBox())!;
+  expect(box.height).toBeGreaterThanOrEqual(48);
+  await page.mouse.click(box.x + box.width - 20, box.y + box.height / 2);
+  await expect(row).not.toBeChecked();
   expect(errors).toEqual([]);
 });
 

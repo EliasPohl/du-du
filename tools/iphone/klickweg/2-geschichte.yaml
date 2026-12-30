@@ -1,0 +1,27 @@
+appId: app.dudu.chinesisch
+name: 2 Geschichte
+---
+- runFlow: teile/start.yaml
+- tapOn: 'Lektion starten'
+- extendedWaitUntil:
+    visible: 'Nachsprechen'
+    timeout: 60000
+- takeScreenshot: 10-geschichte
+- tapOn:
+    id: 'inline-word'
+    index: 1
+- extendedWaitUntil:
+    visible:
+      id: 'word-sheet'
+    timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 11-wortfenster
+- tapOn: 'Schließen'
+- tapOn: 'Vorlesen'
+- takeScreenshot: 12-vorlesen
+- tapOn:
+    text: 'Pause'
+    optional: true
+- tapOn: 'Übersetzung von Satz 1 zeigen'
+- takeScreenshot: 13-uebersetzung

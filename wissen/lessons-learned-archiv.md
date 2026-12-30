@@ -7,6 +7,26 @@ sicherheit: belegt
 
 Fortsetzung von [lessons-learned.md](lessons-learned.md), gleiches Format, neueste oben.
 
+### Englische Wörterbuchbedeutungen sind unordentlich (15.12.2026)
+- **Unklar:** ob CC-CEDICT-Bedeutungen direkt anzeigbar sind.
+- **Jetzt bekannt:** Erste Bedeutungen sind oft Dialekt oder Umgangssprache („modem“ bei 猫). Deutsch aus HanDeDict plus `shortMeaning` und `tools/de-overrides.json` für Partikeln. (Belegt)
+- **Worauf achten:** neue Wörter stichprobenartig in der App ansehen.
+
+### Web-Export braucht eigenen Speicher (15.12.2026)
+- **Unklar:** warum der Web-Export an expo-sqlite scheitert.
+- **Jetzt bekannt:** Die Wasm-Datei fehlt im Web-Bundle. `src/lib/kv.web.ts` nutzt localStorage. (Belegt)
+- **Worauf achten:** Native Module für Web immer mit `.web.ts`-Variante absichern.
+
+### Standard-Zurück-Knopf ist zu klein (16.12.2026)
+- **Unklar:** warum Unterseiten schwer zu verlassen wirkten.
+- **Jetzt bekannt:** Der Kopfzeilen-Zurück-Knopf von Expo Router war nur 30×30 und hieß für Screenreader „(tabs), back“. Eigener `BackButton` mit 48 dp und Label „Zurück“. (Belegt, `e2e/ux.spec.ts`)
+- **Worauf achten:** Größen messen statt schätzen; der UX-Test prüft jede Unterseite.
+
+### Reanimated unter dem React Compiler (16.12.2026)
+- **Unklar:** warum `sv.value = …` als Lint-Fehler kam.
+- **Jetzt bekannt:** Die Regel react-hooks/immutability verbietet das Schreiben auf Hook-Werte. `sv.set(…)` nutzen. (Belegt)
+- **Worauf achten:** Animationen immer mit `.set()` und `.get()`.
+
 ### Web-Test: Rollen und Navigation (16.12.2026)
 - **Unklar:** warum E2E-Tests Siegel und Startseite nicht fanden.
 - **Jetzt bekannt:** `accessibilityRole="image"` heißt im Web `img`; nach Label suchen ist robuster. Die Startseite bleibt unsichtbar im DOM, daher Knöpfe über `testID` oder `filter({ visible: true })` wählen. `router.dismissAll()` tut nichts ohne Verlauf, darum vorher `canDismiss()` prüfen. (Belegt)

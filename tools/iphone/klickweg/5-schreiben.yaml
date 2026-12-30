@@ -1,0 +1,49 @@
+appId: app.dudu.chinesisch
+name: 5 Schreiben
+---
+- runFlow: teile/start.yaml
+- openLink: 'dudu://write?w=%E5%8D%81'
+- extendedWaitUntil:
+    visible:
+      id: 'write-pad'
+    timeout: 60000
+- takeScreenshot: 40-schreiben
+# 十 hat zwei Striche: einer quer, einer senkrecht. Die Seite darf dabei nicht rollen.
+- runFlow:
+    when:
+      true: ${TABLET == 'ja'}
+    commands:
+      - swipe:
+          start: 28%, 29%
+          end: 71%, 28%
+          duration: 700
+- runFlow:
+    when:
+      true: ${TABLET != 'ja'}
+    commands:
+      - swipe:
+          from:
+            id: 'write-pad'
+            point: '12%, 50%'
+          direction: RIGHT
+          duration: 700
+- takeScreenshot: 41-erster-strich
+- runFlow:
+    when:
+      true: ${TABLET == 'ja'}
+    commands:
+      - swipe:
+          start: 49%, 17%
+          end: 49%, 49%
+          duration: 700
+- runFlow:
+    when:
+      true: ${TABLET != 'ja'}
+    commands:
+      - swipe:
+          start: 50%, 30%
+          end: 50%, 60%
+          duration: 700
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 42-zweiter-strich

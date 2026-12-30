@@ -1,0 +1,17 @@
+# Reihenfolge der Wege. Bricht einer ab, laufen die übrigen trotzdem.
+flows:
+  - '[0-9]*.yaml'
+executionOrder:
+  continueOnFailure: true
+  flowsOrder:
+    - 1 Einstieg
+    - 2 Geschichte
+    - 3 Reiter
+    - 4 Nachsprechen
+    - 5 Schreiben
+    - 6 Wörter
+    - 7 Ich
+    - 8 Feedback
+    - 9 Übrige Seiten
+    - 10 Quer
+    - 11 Safari
