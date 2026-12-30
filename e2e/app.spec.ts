@@ -38,7 +38,7 @@ test('Lesen: Pinyin, Übersetzung, Wort-Popup mit deutscher Bedeutung', async ({
   // Wieder zuklappen: Das Symbol schaltet um.
   await page.getByRole('button', { name: 'Übersetzung von Satz 1 ausblenden' }).click();
   await expect(page.getByText('Ich heiße Wang Ming.')).toBeHidden();
-  await page.getByRole('button', { name: '猫, māo', exact: true }).click();
+  await page.getByRole('button', { name: '猫, māo, neues Wort', exact: true }).click();
   await expect(page.getByText('Katze', { exact: true })).toBeVisible();
   await expect(page.getByText(/HSK 2, neu/)).toBeVisible();
   await page.screenshot({ path: 'e2e/screens/lesson-word.png' });
@@ -50,7 +50,7 @@ test('Wort-Fenster zeichnet die Strichfolge', async ({ page }) => {
   await onboard(page);
   await page.goto('/lesson/h1-wang-jia'); // feste Geschichte, der Vorschlag auf der Startseite ist zufällig
   await expect(page.getByText('王明的家').filter({ visible: true })).toBeVisible();
-  await page.getByRole('button', { name: '猫, māo', exact: true }).click();
+  await page.getByRole('button', { name: '猫, māo, neues Wort', exact: true }).click();
   const so = page.getByTestId('strichfolge');
   await expect(so).toBeVisible();
   await expect(page.getByText('Strichfolge, 11 Striche')).toBeVisible();
@@ -149,6 +149,7 @@ test('Wörter: Suche auf Deutsch, Themenfilter, Merken und Wiederholen', async (
   await page.getByText('Aufdecken', { exact: true }).click();
   await expect(page.getByText('māo')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Noch einmal anhören' })).toBeVisible();
+  await page.waitForTimeout(350); // sonst zählt es noch zum Tipp auf „Aufdecken“
   await page.getByText('Gewusst').click();
   await expect(page.getByText('Alles wiederholt!')).toBeVisible();
   // Stern zurücknehmen entfernt das Wort wieder aus „Meine“.
@@ -292,6 +293,7 @@ test('Wiederholen: vor und zurück springen, Übersprungene bleiben fällig', as
   await page.getByRole('button', { name: 'Vorheriges Wort' }).click();
   await expect(page.getByText('1 von 2')).toBeVisible();
   await page.getByText('Aufdecken', { exact: true }).click();
+  await page.waitForTimeout(350); // sonst zählt es noch zum Tipp auf „Aufdecken“
   await page.getByText('Gewusst').click();
   await expect(page.getByText('2 von 2')).toBeVisible();
   await page.getByRole('button', { name: 'Vorheriges Wort' }).click();

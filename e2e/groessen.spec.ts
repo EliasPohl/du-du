@@ -1,0 +1,60 @@
+// Alles, womit es weitergeht, ist ohne Rollen zu sehen: auf kleinen und großen Handys und auf Tablets (Issue #151).
+// Breite und Höhe ohne Statusleiste und Navigationsleiste. Ab 1000 zeigt der Browser die Laptop-Ansicht, die prüft e2e/laptop.spec.ts.
+import { expect, test, type Locator, type Page } from '@playwright/test';
+
+const SIZES = [['kleines Handy', 360, 568], ['großes Handy', 412, 846], ['Tablet hochkant', 800, 1280], ['Tablet quer', 960, 600]] as const;
+const card = (hanzi: string) => ({
+  hanzi, fromText: 'h3-xue-you-yong',
+  card: { due: '2026-01-01T00:00:00Z', stability: 5, difficulty: 5, elapsed_days: 1, scheduled_days: 3, learning_steps: 0, reps: 3, lapses: 0, state: 2, last_review: '2025-12-28T00:00:00Z' },
+});
+
+/** Ganz im Bild, und nichts anderes liegt darüber. */
+async function free(el: Locator) {
+  await expect(el).toBeInViewport({ ratio: 1 });
+  const covered = await el.evaluate((node) => {
+    const r = node.getBoundingClientRect();
+    return [[0.5, 0.5], [0.5, 0.05], [0.5, 0.95], [0.05, 0.5], [0.95, 0.5]].filter(([x, y]) => {
+      const hit = document.elementFromPoint(r.left + x * r.width, r.top + y * r.height);
+      return !hit || !(node.contains(hit) || hit.contains(node));
+    });
+  });
+  expect(covered, 'verdeckte Stellen').toEqual([]);
+}
+const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
+
+for (const [name, width, height] of SIZES) {
+  test.describe(`${name}: ${width} × ${height}`, () => {
+    test.use({ viewport: { width, height } });
+    test.beforeEach(async ({ page }) => {
+      await page.addInitScript((s) => localStorage.setItem('dudu.state.v1', s), JSON.stringify({
+        settings: { level: 3, tourSeen: true }, progress: {}, cards: { 紧张: card('紧张'), 游泳: card('游泳') }, starred: [],
+      }));
+    });
+
+    test('Wiederholen: Knöpfe stehen immer im Bild und springen nicht', async ({ page }) => {
+      await page.goto('/review');
+      const reveal = button(page, 'Aufdecken');
+      await free(reveal);
+      const { y } = (await reveal.boundingBox())!;
+      await reveal.click();
+      await expect(page.getByText('In der ersten Stunde ist Xiaoyue furchtbar nervös', { exact: false })).toBeVisible();
+      await free(button(page, 'Nochmal'));
+      await free(button(page, 'Gewusst'));
+      if (height < 1000) expect(Math.abs((await button(page, 'Gewusst').boundingBox())!.y - y)).toBeLessThan(2);
+    });
+
+    // Ein Wort mit einem Zeichen, mit zweien und mit dreien, dazu eine Runde mit Fortschritt und Überspringen.
+    for (const path of ['/write?w=游', '/write?w=紧张', '/write?w=图书馆', '/write']) {
+      test(`Schreiben (${path}): Feld, Hinweis und Knöpfe passen ins Bild`, async ({ page }) => {
+        await page.goto(path);
+        const pad = page.getByTestId('write-pad');
+        await free(pad);
+        await free(page.getByTestId('write-message'));
+        for (const n of ['Vorführen', 'Von vorn']) await free(button(page, n));
+        const box = (await pad.boundingBox())!;
+        expect(box.width).toBeCloseTo(box.height, 0);
+        expect(box.width).toBeGreaterThanOrEqual(height < 600 ? 170 : 300);
+      });
+    }
+  });
+}

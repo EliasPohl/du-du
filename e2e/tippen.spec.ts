@@ -39,9 +39,22 @@ test('Ein verspäteter Tipp auf den Bildschirm von vorher tut nichts', async ({ 
   await expect(page.getByTestId('inline-word')).toHaveCount(0);
 });
 
+// „Gewusst“ steht dort, wo eben noch „Aufdecken“ stand (Issue #151).
+test('Wiederholen: Doppelt auf „Aufdecken“ getippt bewertet noch nichts', async ({ page }) => {
+  await start(page, '/review', ['猫', '家']);
+  const box = (await page.getByRole('button', { name: 'Aufdecken', exact: true }).boundingBox())!;
+  await page.mouse.dblclick(box.x + box.width * 0.75, box.y + box.height / 2);
+  await expect(page.getByRole('button', { name: 'Gewusst' })).toBeVisible();
+  await page.waitForTimeout(350);
+  await expect(page.getByText('1 von 2')).toBeVisible();
+  await page.getByRole('button', { name: 'Gewusst' }).click();
+  await expect(page.getByText('2 von 2')).toBeVisible();
+});
+
 test('Wiederholen: Doppelt getippt zählt ein Wort nur einmal', async ({ page }) => {
   await start(page, '/review', ['猫', '家']);
   await page.getByRole('button', { name: 'Aufdecken', exact: true }).click();
+  await page.waitForTimeout(350); // sonst zählt es noch zum Tipp auf „Aufdecken“
   await page.getByRole('button', { name: 'Gewusst' }).evaluate(twice);
   await expect(page.getByText('2 von 2')).toBeVisible();
   const cards = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)!).cards, KEY);
