@@ -7,24 +7,29 @@ name: 7 Ich
 - extendedWaitUntil:
     visible: 'Mein Fortschritt'
     timeout: 60000
-- scrollUntilVisible:
-    element: 'Tägliche Erinnerung.*'
-    direction: DOWN
-    centerElement: true
-- takeScreenshot: 60-ich-lernen
-# Die ganze Zeile schaltet um, darum trifft auch ein Tipp auf die Schrift.
-- tapOn: 'Tägliche Erinnerung.*'
-- extendedWaitUntil:
-    visible: 'Erlauben|Allow'
-    timeout: 15000
-    optional: true
-- takeScreenshot: 61-erinnerung-frage
-- tapOn:
-    text: 'Erlauben|Allow'
-    optional: true
-- waitForAnimationToEnd:
-    timeout: 5000
-- takeScreenshot: 62-erinnerung-an
+# Eine Erinnerung kann nur das Handy schicken, darum gibt es den Schalter im Browser nicht.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: 'Tägliche Erinnerung.*'
+          direction: DOWN
+          centerElement: true
+      - takeScreenshot: 60-ich-lernen
+      # Die ganze Zeile schaltet um, darum trifft auch ein Tipp auf die Schrift.
+      - tapOn: 'Tägliche Erinnerung.*'
+      - extendedWaitUntil:
+          visible: 'Erlauben|Allow'
+          timeout: 15000
+          optional: true
+      - takeScreenshot: 61-erinnerung-frage
+      - tapOn:
+          text: 'Erlauben|Allow'
+          optional: true
+      - waitForAnimationToEnd:
+          timeout: 5000
+      - takeScreenshot: 62-erinnerung-an
 - scrollUntilVisible:
     element: 'Dunkel'
     direction: DOWN

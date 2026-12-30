@@ -9,7 +9,7 @@ name: 1 Einstieg
     visible: 'Willkommen bei Dúdu'
     timeout: 180000
 - takeScreenshot: 01-begruessung
-- tapOn: 'HSK 1'
+- tapOn: 'HSK 1.*'
 - scrollUntilVisible:
     element: "Los geht's"
     direction: DOWN
