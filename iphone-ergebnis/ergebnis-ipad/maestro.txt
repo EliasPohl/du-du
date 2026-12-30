@@ -1,0 +1,19 @@
+
+Requested 1 shards, but it cannot be higher than the number of flows (0). Will use 1 shards instead.
+
+Waiting for flows to complete...
+[Passed] 1 Einstieg (1m 45s)
+[Passed] 2 Geschichte (40s)
+[Failed] 3 Reiter (45s) (Assertion is false: "Wörter suchen" is visible)
+[Passed] 4 Nachsprechen (29s)
+[Passed] 5 Schreiben (24s)
+WARNING: GL pipe is running in software mode (Renderer ID=0x1020400)
+[Passed] 6 Wörter (1m 45s)
+[Passed] 7 Ich (51s)
+[Passed] 8 Feedback (57s)
+[Passed] 9 Übrige Seiten (30s)
+[Passed] 10 Quer (28s)
+[Passed] 11 Safari (1m 45s)
+
+1/11 Flow Failed
+

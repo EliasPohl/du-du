@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="Probe - iOS 26.5 - 3D6CC540-D09C-45C7-AD4C-EC5A41C84C82" tests="11" failures="1" time="818.431" timestamp="2026-12-30T20:26:45">
+    <testcase id="1 Einstieg" name="1 Einstieg" classname="1 Einstieg" file="tools/iphone/klickweg/1-einstieg.yaml" time="166.207" timestamp="2026-12-30T20:26:46" status="SUCCESS"/>
+    <testcase id="2 Geschichte" name="2 Geschichte" classname="2 Geschichte" file="tools/iphone/klickweg/2-geschichte.yaml" time="61.077" timestamp="2026-12-30T20:29:32" status="SUCCESS"/>
+    <testcase id="3 Reiter" name="3 Reiter" classname="3 Reiter" file="tools/iphone/klickweg/3-reiter.yaml" time="40.391" timestamp="2026-12-30T20:30:33" status="SUCCESS"/>
+    <testcase id="4 Nachsprechen" name="4 Nachsprechen" classname="4 Nachsprechen" file="tools/iphone/klickweg/4-nachsprechen.yaml" time="41.738" timestamp="2026-12-30T20:31:13" status="SUCCESS"/>
+    <testcase id="5 Schreiben" name="5 Schreiben" classname="5 Schreiben" file="tools/iphone/klickweg/5-schreiben.yaml" time="40.443" timestamp="2026-12-30T20:31:55" status="SUCCESS"/>
+    <testcase id="6 Wörter" name="6 Wörter" classname="6 Wörter" file="tools/iphone/klickweg/6-woerter.yaml" time="148.773" timestamp="2026-12-30T20:32:36" status="SUCCESS"/>
+    <testcase id="7 Ich" name="7 Ich" classname="7 Ich" file="tools/iphone/klickweg/7-ich.yaml" time="71.677" timestamp="2026-12-30T20:35:04" status="SUCCESS"/>
+    <testcase id="8 Feedback" name="8 Feedback" classname="8 Feedback" file="tools/iphone/klickweg/8-feedback.yaml" time="51.1" timestamp="2026-12-30T20:36:16" status="SUCCESS"/>
+    <testcase id="9 Übrige Seiten" name="9 Übrige Seiten" classname="9 Übrige Seiten" file="tools/iphone/klickweg/9-uebrige.yaml" time="38.915" timestamp="2026-12-30T20:37:07" status="SUCCESS"/>
+    <testcase id="10 Quer" name="10 Quer" classname="10 Quer" file="tools/iphone/klickweg/10-quer.yaml" time="1.334" timestamp="2026-12-30T20:37:46" status="SUCCESS"/>
+    <testcase id="11 Safari" name="11 Safari" classname="11 Safari" file="tools/iphone/klickweg/11-safari.yaml" time="156.351" timestamp="2026-12-30T20:37:48" status="ERROR">
+      <failure>Unknown error</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

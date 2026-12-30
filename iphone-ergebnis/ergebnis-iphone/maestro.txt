@@ -1,0 +1,19 @@
+
+Requested 1 shards, but it cannot be higher than the number of flows (0). Will use 1 shards instead.
+
+Waiting for flows to complete...
+[Passed] 1 Einstieg (2m 46s)
+WARNING: GL pipe is running in software mode (Renderer ID=0x1020400)
+[Passed] 2 Geschichte (1m 1s)
+[Passed] 3 Reiter (40s)
+[Passed] 4 Nachsprechen (42s)
+[Passed] 5 Schreiben (40s)
+[Passed] 6 Wörter (2m 29s)
+[Passed] 7 Ich (1m 12s)
+[Passed] 8 Feedback (51s)
+[Passed] 9 Übrige Seiten (39s)
+[Passed] 10 Quer (1s)
+[Failed] 11 Safari (2m 36s)
+
+1/11 Flow Failed
+
