@@ -24,10 +24,23 @@ name: 6 Wörter
     timeout: 3000
 - takeScreenshot: 51-suche-mao
 - tapOn: 'Suche löschen'
+- inputText: 'xiexie'
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 51-suche-schnell-1
+- assertVisible: '谢谢, .*'
+- tapOn: 'Suche löschen'
+- inputText: 'zhongguo'
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 51-suche-schnell-2
+- assertVisible: '中国, .*'
+- tapOn: 'Suche löschen'
 - inputText: 'mao'
 - waitForAnimationToEnd:
     timeout: 3000
-- takeScreenshot: 51-suche-schnell
+- takeScreenshot: 51-suche-schnell-3
+- assertVisible: '19 Wörter'
 # Der letzte Treffer muss sich über die Tastatur schieben lassen. Gewischt wird nur oberhalb der Tastatur.
 - repeat:
     times: 6

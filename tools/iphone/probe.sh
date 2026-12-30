@@ -1,8 +1,8 @@
 #!/bin/bash
-# probe.sh <Dúdu.app> <Gerätetyp> <Ordner> : startet die App im iPhone-Simulator und klickt sie mit Maestro durch.
+# probe.sh <Dúdu.app> <Gerätetyp> <Ordner> [Wege] : startet die App im iPhone-Simulator und klickt sie mit Maestro durch.
 # Läuft nur auf einem Mac (GitHub Actions, iphone-probe.yml). Gerätetyp wie bei Apple, zum Beispiel „iPhone 17“.
 set -uo pipefail
-app=$1; typ=$2; ziel=$3
+app=$1; typ=$2; ziel=$3; wege=${4:-klickweg}
 hier=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$ziel/bilder" && ziel=$(cd "$ziel" && pwd)
 kennung=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")
@@ -45,7 +45,7 @@ export MAESTRO_CLI_NO_ANALYTICS=true MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=
 export MAESTRO_DRIVER_STARTUP_TIMEOUT=600000
 [[ $typ == iPad* ]] && tablet=ja || tablet=nein
 maestro --device "$id" --no-ansi test -e TABLET="$tablet" --format junit --output "$ziel/bericht.xml" --test-output-dir "$ziel/maestro" \
-  "$hier/klickweg" 2>&1 | tee "$ziel/maestro.txt"
+  "$hier/$wege" 2>&1 | tee "$ziel/maestro.txt"
 ergebnis=${PIPESTATUS[0]}
 # Wie sich die Startseite für VoiceOver liest.
 xcrun simctl terminate "$id" "$kennung"; xcrun simctl launch "$id" "$kennung" > /dev/null; sleep 10

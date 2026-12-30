@@ -58,7 +58,9 @@ export default function TabsLayout() {
       tabBarPosition="bottom"
       // Am Laptop steht das Menü links (side-nav.tsx).
       tabBar={(props) => (wide ? null : <TabBar {...props} />)}
-      screenOptions={{ swipeEnabled: Platform.OS !== 'web' || touchWeb, lazy: true, lazyPreloadDistance: 1, sceneStyle: { backgroundColor: c.paper } }}>
+      // Versuch auf dem iPhone (iphone-probe.yml): Bleibt die Startseite auch leer, wenn die Reiter ohne Bewegung wechseln?
+      screenOptions={{ swipeEnabled: Platform.OS !== 'web' || touchWeb, animationEnabled: process.env.EXPO_PUBLIC_PROBE !== 'sprung',
+        lazy: true, lazyPreloadDistance: 1, sceneStyle: { backgroundColor: c.paper } }}>
       <TopTabs.Screen name="index" options={{ title: 'Lesen' }} />
       <TopTabs.Screen name="words" options={{ title: 'Wörter' }} />
       <TopTabs.Screen name="schreiben" options={{ title: 'Schreiben' }} />

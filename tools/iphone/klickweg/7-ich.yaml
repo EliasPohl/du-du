@@ -12,9 +12,8 @@ name: 7 Ich
     direction: DOWN
     centerElement: true
 - takeScreenshot: 60-ich-lernen
-# Nur der Schalter reagiert, nicht die Schrift daneben.
-- tapOn:
-    id: 'reminder-switch'
+# Die ganze Zeile schaltet um, darum trifft auch ein Tipp auf die Schrift.
+- tapOn: 'Tägliche Erinnerung.*'
 - extendedWaitUntil:
     visible: 'Erlauben|Allow'
     timeout: 15000

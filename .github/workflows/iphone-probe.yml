@@ -22,9 +22,14 @@ env:
 
 jobs:
   bauen:
-    name: App für den Simulator bauen
+    name: App für den Simulator bauen (Reiter ${{ matrix.reiter }})
     runs-on: macos-26
     timeout-minutes: 80
+    # Versuch: dieselbe App mit dem jetzigen Baustein für die Reiter und mit der Fassung, in der die leere Seite behoben sein soll.
+    strategy:
+      fail-fast: false
+      matrix:
+        reiter: ['9.0.7', '10.0.4']
     steps:
       - uses: actions/checkout@v7
       # Der native Teil hängt nur an Paketen, app.json und den Dateien in assets/. Ist er schon gebaut, reicht es, das JavaScript neu zu packen:
@@ -34,13 +39,14 @@ jobs:
         uses: actions/cache@v6
         with:
           path: build/app.tar
-          key: iphone-nativ-${{ hashFiles('package-lock.json', 'app.json', 'assets/**') }}
-          restore-keys: iphone-app-
+          key: iphone-nativ-${{ matrix.reiter != '9.0.7' && matrix.reiter || '' }}${{ hashFiles('package-lock.json', 'app.json', 'assets/**') }}
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      - if: matrix.reiter != '9.0.7'
+        run: npm install --no-save react-native-pager-view@${{ matrix.reiter }} && grep '"version"' node_modules/react-native-pager-view/package.json
       - name: iPhone-Projekt erzeugen
         if: steps.fertig.outputs.cache-matched-key == ''
         run: |
@@ -73,20 +79,31 @@ jobs:
           tar -cf build/app-fertig.tar -C build/neu "$(basename "$app")"
           mkdir -p build/protokoll && echo 'Nativer Teil aus dem Speicher, JavaScript neu gepackt.' > build/protokoll/mac.txt
       - run: '[ -f build/app-fertig.tar ] || cp build/app.tar build/app-fertig.tar'
+      - name: Fassung ohne Bewegung beim Wechsel packen
+        if: matrix.reiter == '9.0.7'
+        run: |
+          mkdir build/sprung && tar -xf build/app.tar -C build/sprung
+          app=$(ls -d build/sprung/*.app)
+          rm -rf "$app/main.jsbundle" "$app/assets"
+          EXPO_PUBLIC_PROBE=sprung npx expo export:embed --platform ios --dev false --minify false --bytecode --reset-cache \
+            --entry-file node_modules/expo-router/entry.js --bundle-output "$app/main.jsbundle" --assets-dest "$app"
+          tar -cf build/app-sprung.tar -C build/sprung "$(basename "$app")"
       - uses: actions/upload-artifact@v7
         with:
-          name: iphone-app
-          path: build/app-fertig.tar
+          name: iphone-app-${{ matrix.reiter }}
+          path: |
+            build/app-fertig.tar
+            build/app-sprung.tar
           retention-days: 1
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: ergebnis-bau
+          name: ergebnis-bau-${{ matrix.reiter }}
           path: build/protokoll
           retention-days: 7
 
   klicken:
-    name: Durchklicken (${{ matrix.geraet }})
+    name: Durchklicken (${{ matrix.name }})
     needs: bauen
     runs-on: macos-26
     timeout-minutes: 70
@@ -94,14 +111,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: iphone, geraet: 'iPhone 17' }
-          - { name: iphone-klein, geraet: 'iPhone SE (3rd generation)' }
-          - { name: ipad, geraet: 'iPad (A16)' }
+          - { name: ipad, geraet: 'iPad (A16)', reiter: '9.0.7', app: app-fertig, wege: klickweg }
+          - { name: dauer-jetzt, geraet: 'iPhone 17', reiter: '9.0.7', app: app-fertig, wege: dauerlauf }
+          - { name: dauer-sprung, geraet: 'iPhone 17', reiter: '9.0.7', app: app-sprung, wege: dauerlauf }
+          - { name: dauer-neu, geraet: 'iPhone 17', reiter: '10.0.4', app: app-fertig, wege: dauerlauf }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
-          name: iphone-app
+          name: iphone-app-${{ matrix.reiter }}
           path: build
       - uses: actions/setup-java@v6
         with:
@@ -115,8 +133,8 @@ jobs:
       - name: Durchklicken
         run: |
           sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)/Contents/Developer"
-          tar -xf build/app-fertig.tar -C build
-          tools/iphone/probe.sh "$(ls -d build/*.app | head -1)" '${{ matrix.geraet }}' "ergebnis/${{ matrix.name }}"
+          tar -xf 'build/${{ matrix.app }}.tar' -C build
+          tools/iphone/probe.sh "$(ls -d build/*.app | head -1)" '${{ matrix.geraet }}' "ergebnis/${{ matrix.name }}" '${{ matrix.wege }}'
       - uses: actions/upload-artifact@v7
         if: always()
         with:

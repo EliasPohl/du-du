@@ -1,0 +1,57 @@
+appId: app.dudu.chinesisch
+name: Dauerlauf Reiter
+---
+# Wechselt viele Male zwischen dem ersten und dem letzten Reiter. Am 30.12.2026 blieb die Startseite dabei auf dem iPhone 17 einmal leer:
+# Der Baustein für die Reiter verlor ihren Inhalt. Jede leere Seite wird gezählt und als Bild „leer-…“ abgelegt.
+- evalScript: ${output.leer = 0}
+- evalScript: ${output.wechsel = 0}
+- runFlow: ../klickweg/1-einstieg.yaml
+- runFlow: ../klickweg/teile/start.yaml
+# 1. Hell und dunkel im Wechsel, danach sofort zur Startseite: So war es beim ersten Mal.
+- openLink: 'dudu://me'
+- extendedWaitUntil:
+    visible: 'Mein Fortschritt'
+    timeout: 30000
+- repeat:
+    times: 25
+    commands:
+      - scrollUntilVisible:
+          element: 'Dunkel'
+          direction: DOWN
+          centerElement: true
+      - tapOn: 'Dunkel'
+      - openLink: 'dudu://'
+      - runFlow:
+          file: teile/da.yaml
+          env: { TEXT: 'Lektion starten', WEG: 'dunkel' }
+      - openLink: 'dudu://me'
+      - runFlow:
+          file: teile/da.yaml
+          env: { TEXT: 'Mein Fortschritt|Dunkel', WEG: 'ich' }
+      - scrollUntilVisible:
+          element: 'Hell'
+          direction: DOWN
+          centerElement: true
+      - tapOn: 'Hell'
+      - openLink: 'dudu://'
+      - runFlow:
+          file: teile/da.yaml
+          env: { TEXT: 'Lektion starten', WEG: 'hell' }
+      - openLink: 'dudu://me'
+      - runFlow:
+          file: teile/da.yaml
+          env: { TEXT: 'Mein Fortschritt|Dunkel', WEG: 'ich' }
+# 2. Nur tippen.
+- repeat:
+    times: 40
+    commands:
+      - tapOn: 'Lesen'
+      - runFlow:
+          file: teile/da.yaml
+          env: { TEXT: 'Lektion starten', WEG: 'tippen' }
+      - tapOn: 'Ich'
+      - runFlow:
+          file: teile/da.yaml
+          env: { TEXT: 'Mein Fortschritt|Dunkel', WEG: 'tippen-ich' }
+- takeScreenshot: ende-leer-${output.leer}-von-${output.wechsel}
+- assertTrue: ${output.leer == 0}

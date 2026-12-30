@@ -7,11 +7,15 @@ name: 11 Safari
 - extendedWaitUntil:
     visible: 'Willkommen bei Dúdu|Schließen|Close'
     timeout: 120000
-- waitForAnimationToEnd:
-    timeout: 5000
-- tapOn:
-    text: 'Schließen|Close'
-    optional: true
+# Der Hinweis kommt mal vor, mal nach der Seite, darum mehrmals nachsehen.
+- repeat:
+    times: 3
+    commands:
+      - waitForAnimationToEnd:
+          timeout: 5000
+      - tapOn:
+          text: 'Schließen|Close'
+          optional: true
 - extendedWaitUntil:
     visible: 'Willkommen bei Dúdu'
     timeout: 60000
