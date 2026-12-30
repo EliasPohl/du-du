@@ -83,6 +83,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 
 ### Behoben
 - **Auf dem iPhone besser bedienbar:** Beim Suchen und beim Feedback schiebst du die Tastatur jetzt nach unten weg, und sie verdeckt die letzten Treffer nicht mehr. Klappt das Nachsprechen nicht, steht dort der Weg zur Diktierfunktion statt eines Hinweises für Android.
+- **Suchen auf iPhone und iPad:** Beim schnellen Tippen gehen keine Buchstaben mehr verloren. Die Tastatur macht aus Pinyin keine deutschen Wörter mehr und beginnt klein.
 - **Schalter leichter zu treffen:** Bei „Tägliche Erinnerung“ und „Deutsche Übersetzung immer zeigen“ reicht jetzt ein Tippen irgendwo in die Zeile. In der Web-Version ist der Knopf eingeschalteter Schalter weiß wie auf dem Handy, nicht mehr grün.
 - **Startseite reagiert immer auf Tippen:** Auf dem Handy ließ sich auf der Startseite manchmal nichts antippen, wenn man von einer anderen Seite zurückkam. Eine unsichtbare Seite lag darüber.
 - **Tastatur verdeckt keine Knöpfe mehr:** Auf kleinen Handys lag beim Feedback der untere Knopf hinter der Tastatur, und der erste Tipp auf einen Knopf schloss nur die Tastatur. Jetzt rückt der Inhalt nach oben, und jeder Tipp zählt.

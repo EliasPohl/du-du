@@ -1,6 +1,6 @@
 import { router, useFocusEffect, useScrollToTop } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BackHandler, FlatList, Text, TextInput, View } from 'react-native';
+import { BackHandler, FlatList, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { EXTRA_WORDS, LEVELS, meaningOf, myWords, THEMES, themeById, WORDS, WORDS_ABC } from '@/lib/data';
 import { tally, tallyByTheme, type Tally } from '@/lib/progress';
@@ -10,7 +10,8 @@ import { dueCount, wordStatus } from '@/lib/srs';
 import { actions, useApp } from '@/lib/store';
 import { Button, Chip, EmptyState, Icon, IconButton, PressableScale, Row, Segmented, T, ToTop, useHeaderGap, type IconName } from '@/ui/kit';
 import { useLayout } from '@/ui/layout';
-import { font, useTheme, zh } from '@/ui/theme';
+import { SearchField } from '@/ui/search-field';
+import { useTheme, zh } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
 import { TallyBar, TallyLegend, tallyText, type StatusFilter } from '@/ui/progress';
 import { useNow } from '@/ui/use-now';
@@ -124,13 +125,7 @@ export default function Words() {
       </Row>
       {/* Am Laptop stehen Suche und Stufe nebeneinander. */}
       <View style={wide ? { flexDirection: 'row', alignItems: 'flex-end', gap: 24 } : { gap: 12 }}>
-      <View style={[{ flexDirection: 'row', alignItems: 'center', backgroundColor: c.card, borderRadius: 16, paddingLeft: 14 }, wide && { flex: 1 }]}>
-        <Icon name="magnify" color={c.soft} />
-        <TextInput value={query} onChangeText={setQuery} placeholder="Suchen: 猫, mao, Katze" accessibilityLabel="Wörter suchen"
-          placeholderTextColor={c.soft} returnKeyType="search"
-          style={{ flex: 1, paddingHorizontal: 10, minHeight: 52, fontSize: 18, color: c.ink, fontFamily: font[400] }} />
-        {!!query && <IconButton icon="close-circle" label="Suche löschen" color={c.soft} onPress={() => setQuery('')} />}
-      </View>
+      <SearchField value={query} onChange={setQuery} label="Wörter suchen" style={wide && { flex: 1 }} />
       <View style={[{ gap: 6 }, wide && { flex: 1 }]}>
         <Row style={{ justifyContent: 'space-between' }}>
           <T variant="small" color={c.soft}>HSK-Stufe</T>

@@ -195,6 +195,27 @@ test('Wortliste: Stufe folgt der Einstellung, Themen als Kacheln mit Stand', asy
   expect(errors).toEqual([]);
 });
 
+test('Suchfeld leert sich per Knopf und auf dem Weg zurück zur Übersicht', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page);
+  await page.goto('/words');
+  const field = page.getByLabel('Wörter suchen');
+  await field.pressSequentially('mao');
+  await expect(page.getByRole('button', { name: /^猫, māo/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Suche löschen' }).click();
+  await expect(field).toHaveValue('');
+  await expect(page.getByText('506 Wörter in HSK 1')).toBeVisible();
+  await field.pressSequentially('cha');
+  await expect(page.getByRole('button', { name: /^茶, chá/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Zurück zur Übersicht' }).click();
+  await expect(field).toHaveValue('');
+  await expect(page.getByText('506 Wörter in HSK 1')).toBeVisible();
+  // Pinyin bleibt, wie man es tippt: Die Tastatur verbessert nichts und beginnt nicht groß.
+  await expect(field).toHaveAttribute('autocapitalize', 'none');
+  await expect(field).toHaveAttribute('autocorrect', 'off');
+  expect(errors).toEqual([]);
+});
+
 test('Stand zeigt Wortschatz je Stufe und Verlauf', async ({ page }) => {
   const errors = watchErrors(page);
   await onboard(page);

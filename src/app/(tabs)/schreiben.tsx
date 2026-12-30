@@ -3,14 +3,15 @@
 // sonst zum nächsten Tab wischen.
 import { router, useScrollToTop } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
-import { ScrollView, Text, TextInput, View, type ScrollViewInstance } from 'react-native';
+import { ScrollView, Text, View, type ScrollViewInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LEVELS, meaningOf, myWords, THEMES, themeById, WORDS, WORDS_ABC } from '@/lib/data';
 import { searchWords } from '@/lib/search';
 import { useApp } from '@/lib/store';
-import { Button, EmptyState, Icon, IconButton, ListItem, PressableScale, Row, Segmented, T, ToTop } from '@/ui/kit';
+import { Button, EmptyState, Icon, ListItem, PressableScale, Row, Segmented, T, ToTop } from '@/ui/kit';
 import { WRITE_WITH } from '@/ui/layout';
-import { font, radius, useTheme, zh } from '@/ui/theme';
+import { SearchField } from '@/ui/search-field';
+import { radius, useTheme, zh } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
 import { ThemeSheet } from '@/ui/theme-sheet';
 
@@ -115,13 +116,7 @@ export default function Schreiben() {
 
       <View style={{ gap: 10 }}>
         <T variant="heading">Wort aussuchen</T>
-        <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: c.card, borderRadius: 16, paddingLeft: 14 }}>
-          <Icon name="magnify" color={c.soft} />
-          <TextInput value={query} onChangeText={(t) => { setQuery(t); setShown(PAGE); }} placeholder="Suchen: 猫, mao, Katze" accessibilityLabel="Wort zum Schreiben suchen"
-            placeholderTextColor={c.soft} returnKeyType="search"
-            style={{ flex: 1, paddingHorizontal: 10, minHeight: 52, fontSize: 18, color: c.ink, fontFamily: font[400] }} />
-          {!!query && <IconButton icon="close-circle" label="Suche löschen" color={c.soft} onPress={() => setQuery('')} />}
-        </View>
+        <SearchField value={query} onChange={(t) => { setQuery(t); setShown(PAGE); }} label="Wort zum Schreiben suchen" />
         {!query.trim() && (
           <>
             <Segmented options={LEVELS.map((l) => ({ value: l as number, label: String(l), a11y: `HSK ${l}` }))} value={level}
