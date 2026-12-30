@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="Probe - iOS 26.5 - C8078DAD-57FA-43C6-9F7B-12D03034FA6A" tests="1" failures="0" time="668.589" timestamp="2026-12-30T18:20:42">
+    <testcase id="Dauerlauf Uhr" name="Dauerlauf Uhr" classname="Dauerlauf Uhr" file="tools/iphone/dauerlauf/2-uhr.yaml" time="667.342" timestamp="2026-12-30T18:20:43" status="SUCCESS"/>
+  </testsuite>
+</testsuites>
