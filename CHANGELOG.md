@@ -82,6 +82,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Startseite reagiert immer auf Tippen:** Auf dem Handy ließ sich auf der Startseite manchmal nichts antippen, wenn man von einer anderen Seite zurückkam. Eine unsichtbare Seite lag darüber.
 - **Tastatur verdeckt keine Knöpfe mehr:** Auf kleinen Handys lag beim Feedback der untere Knopf hinter der Tastatur, und der erste Tipp auf einen Knopf schloss nur die Tastatur. Jetzt rückt der Inhalt nach oben, und jeder Tipp zählt.
 - **Doppelt getippt zählt einmal:** Wer schnell zweimal auf „Lektion starten“ tippte, öffnete die Geschichte doppelt und musste zweimal zurück. Jetzt geht sie einmal auf, und auch sonst wirkt ein Doppeltipp in der App wie ein einziger.
 - **Kein Strich geht verloren:** Beim Schreiben zählt jetzt jeder Strich, auch wenn du schnell schreibst und das Handy gerade beschäftigt ist.
@@ -134,6 +135,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- **Starttest springt durch alle Reiter:** Vor jedem Release prüft das nachgebaute Handy jetzt auch, ob die Startseite danach noch reagiert. Ein weiterer Test meldet sich, wenn ein neues Paket die Reparatur aufheben würde.
 - **Aufnahmen kennen ihre Lesart:** Ändert sich eine Regel für die Aussprache, finden die Programme selbst, was neu gesprochen werden muss. Sie nutzen alle Prozessorkerne und sind dadurch viel schneller. (ADR 0005)
 - **Probelauf vor jeder APK:** Jede neue APK wird vor dem Ablegen im Android-Emulator installiert, über die vorige aktualisiert und ausprobiert (`tools/apk-starttest.py`). (ADR 0001)
 - **Werkzeug für langsame Aufnahmen:** `tools/audio/make-slow.py` dehnt die normalen Satzaufnahmen vorab, `check-audio.mjs` prüft, dass sie aktuell sind. APK-Budget 110 MB. (ADR 0005)

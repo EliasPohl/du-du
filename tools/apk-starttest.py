@@ -1,10 +1,11 @@
 """Starttest für die fertige APK im Android-Emulator (nur Werkzeug, läuft in GitHub Actions).
 
 Installiert auf Wunsch erst eine ältere APK und dann die neue darüber (wie auf dem echten Handy), geht durch
-Einstieg und erste Geschichte, spielt sie vor und prüft, dass die App nicht abstürzt.
+Einstieg und erste Geschichte, spielt sie vor, springt durch alle Reiter und prüft, dass die App nicht abstürzt.
 Aufruf: python3 tools/apk-starttest.py neu.apk [--vorher alt.apk] [--bilder ordner]
 """
 import argparse
+import json
 import pathlib
 import re
 import subprocess
@@ -80,6 +81,25 @@ def tippe(text, **kw):
     adb('shell', 'input', 'tap', str(x), str(y))
 
 
+def reiter_durch():
+    """Scrollt die Startseite, springt hinter einer anderen Seite durch die Reiter und zurück. Danach muss die Startseite noch reagieren:
+    Früher lag eine unsichtbare Seite über ihr und fing jeden Tipp ab (Issue #147). Auf anderen Wegen passierte es nur manchmal."""
+    app = json.loads((pathlib.Path(__file__).parent.parent / 'app.json').read_text(encoding='utf8'))['expo']
+    schema = app['scheme'] + ('-test' if PAKET.endswith('.test') else '')
+    warte_auf('Lektion starten')
+    time.sleep(3)
+    adb('shell', 'input', 'swipe', '400', '1100', '400', '300', '700')
+    time.sleep(2)
+    for seite in ('words', 'schreiben', 'me', 'review', ''):
+        adb('shell', f"am start -W -a android.intent.action.VIEW -d '{schema}://{seite}' {PAKET}")
+        time.sleep(4)
+    tippe('Lektion starten')
+    try:
+        warte_auf('Nachsprechen', sekunden=30)
+    except SystemExit as e:
+        raise SystemExit(f'FEHLER: Die Startseite reagiert nach dem Wechsel der Reiter nicht auf Tippen. {e}') from None
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('apk')
@@ -132,6 +152,9 @@ def main():
             raise SystemExit('FEHLER: Vorlesen startet keine Wiedergabe.')
         bild('3-vorlesen')
         print('ok: Vorlesen spielt')
+        starte()
+        reiter_durch()
+        print('ok: Startseite reagiert nach dem Wechsel der Reiter')
         for _ in range(3):
             starte()
             warte_auf('Lektion starten')

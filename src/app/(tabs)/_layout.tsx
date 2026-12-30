@@ -2,6 +2,7 @@ import { TopTabs, type MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
 import { Animated, Platform, Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLayout } from '@/ui/layout';
+import '@/ui/pager';
 import { TABS } from '@/ui/side-nav';
 import { font, useTheme, zh } from '@/ui/theme';
 
