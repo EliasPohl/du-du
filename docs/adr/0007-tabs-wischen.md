@@ -22,3 +22,4 @@ Elias möchte zwischen Lesen, Wörter und Stand wischen können. Die bisherige T
 
 ## Lessons Learned
 - Mit `runtimeVersion: appVersion` muss man bei jedem nativen Paket daran denken, die Version zu erhöhen. `fingerprint` macht das automatisch.
+- Nachtrag 30.12.2026: Auf dem iPhone springt ein Tipp auf die Leiste direkt zur Seite (`animationEnabled`), wie in anderen iPhone-Apps. Beim Gleiten blieb „Lesen“ dort manchmal leer ([iphone.md](../../wissen/iphone.md), Issue #149). Gewischt wird weiter, auf Android gleitet es wie bisher.

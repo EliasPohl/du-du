@@ -58,8 +58,10 @@ export default function TabsLayout() {
       tabBarPosition="bottom"
       // Am Laptop steht das Menü links (side-nav.tsx).
       tabBar={(props) => (wide ? null : <TabBar {...props} />)}
-      // Versuch auf dem iPhone (iphone-probe.yml): Bleibt die Startseite auch leer, wenn die Reiter ohne Bewegung wechseln?
-      screenOptions={{ swipeEnabled: Platform.OS !== 'web' || touchWeb, animationEnabled: process.env.EXPO_PUBLIC_PROBE !== 'sprung',
+      // Auf dem iPhone springt ein Tipp auf die Leiste zur Seite, statt zu gleiten, wie in anderen iPhone-Apps. Beim Gleiten verlor der
+      // Umblätterer (react-native-pager-view vor 10.0.1) manchmal eine Seite, sie blieb dann leer (Issue #149). Mit 10.0.4 passiert das
+      // nicht mehr, dafür blieb die Markierung in der Leiste stehen. Darum so lassen.
+      screenOptions={{ swipeEnabled: Platform.OS !== 'web' || touchWeb, animationEnabled: Platform.OS !== 'ios',
         lazy: true, lazyPreloadDistance: 1, sceneStyle: { backgroundColor: c.paper } }}>
       <TopTabs.Screen name="index" options={{ title: 'Lesen' }} />
       <TopTabs.Screen name="words" options={{ title: 'Wörter' }} />
