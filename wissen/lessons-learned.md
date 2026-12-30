@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Beim Schreiben liegt selten nur ein Finger auf dem Glas (30.12.2026)
+- **Unklar:** ob man am Tablet schreiben kann, während die Hand aufliegt. Alle Tests schrieben mit der Maus, und die hat nur eine Berührung.
+- **Jetzt bekannt:** Nein, der Strich sprang zwischen Finger und Hand hin und her. `onResponderMove` kommt für jede Berührung auf dem Bildschirm, auch für eine neben dem Feld, und `locationX` gehört der ersten, die sich geändert hat. Und im Browser schob schon ein einzelner Finger die Seite weg, sobald sie auf einem kleinen Handy scrollen konnte.
+- **Worauf achten:** Wer einem Finger folgt, merkt sich dessen `identifier` und sucht ihn in `changedTouches`. Felder zum Zeichnen brauchen im Browser `touchAction: 'none'`. Mehrere Berührungen spielt `e2e/robust.spec.ts` nach. Liegt die Hand auf einem Knopf, geht das Schreiben weiter nicht: Dann gehört die Geste dem Knopf.
+- Verweis: Issue #159, `src/ui/write-pad.tsx`
+
 ### Auf dem iPhone entscheidet der oberste Bildschirm über die Uhr (30.12.2026)
 - **Unklar:** warum Uhr und Akku nach „Dunkel“ mal weiß und mal schwarz waren.
 - **Jetzt bekannt:** `<StatusBar>` wirkt auf dem iPhone nicht, sobald `react-native-screens` die Bildschirme zeichnet. Ohne eigene Angabe nimmt dessen Bildschirm je nach Zeitpunkt die Farbe der App oder die des Systems. Mit `statusBarStyle` in den `screenOptions` steht sie fest.
