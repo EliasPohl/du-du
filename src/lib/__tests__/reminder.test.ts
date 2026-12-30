@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { reminderConfirmText, reminderContent, reminderLabel, reminderTimes, REMINDER_DAYS } from '../reminder';
+import { DAILY, reminderConfirmText, reminderContent, reminderId, reminderLabel, reminderTimes, REMINDER_DAYS } from '../reminder';
 
 const at = (d: string, h: number, m = 0) => { const [y, mo, da] = d.split('-').map(Number); return new Date(y, mo - 1, da, h, m); };
 
@@ -25,6 +25,12 @@ describe('Tägliche Erinnerung', () => {
   it('über Monats- und Jahresgrenzen', () => {
     const t = reminderTimes(at('2026-12-30', 21), 8, false, 3);
     expect(t).toEqual([at('2026-12-31', 8), at('2027-01-01', 8)]);
+  });
+
+  it('jeder Tag hat eine eigene Kennung, der Teil vor dem @ bleibt gleich', () => {
+    const ids = reminderTimes(at('2026-12-30', 21), 8, false, 4).map(reminderId);
+    expect(ids).toEqual(['erinnerung@2026-12-31', 'erinnerung@2027-01-01', 'erinnerung@2027-01-02']);
+    expect(new Set(ids.map((id) => id.split('@')[0]))).toEqual(new Set([DAILY]));
   });
 
   it('Text wechselt täglich und ist am selben Tag gleich', () => {

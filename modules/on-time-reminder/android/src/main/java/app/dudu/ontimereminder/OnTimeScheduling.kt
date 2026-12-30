@@ -40,7 +40,9 @@ internal class OnTimeScheduling(
     val request = synchronized(LOCK) {
       expo.getScheduledNotification(identifier)?.also { if (it.trigger is DateTrigger) removeScheduledNotifications(listOf(identifier)) }
     } ?: return
-    if (request.trigger is DateTrigger) NotificationsService.receive(context, Notification(request)) else expo.triggerNotification(identifier)
+    if (request.trigger !is DateTrigger) return expo.triggerNotification(identifier)
+    // Angezeigt wird sie unter dem Teil vor dem @ (reminderId in src/lib/reminder.ts): Die neue ersetzt in der Leiste die vom Vortag.
+    NotificationsService.receive(context, Notification(NotificationRequest(identifier.substringBefore('@'), request.content, request.trigger)))
   }
 
   /** Nach einem Neustart und nach einem Update sind alle Wecker weg. */

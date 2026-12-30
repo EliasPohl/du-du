@@ -16,6 +16,9 @@ Im nachgebauten Handy kam die Erinnerung für 21 Uhr erst um 22 Uhr. `expo-notif
   Speichern macht weiter Expo.
 - **Nur ein Empfänger in der App:** `plugins/on-time-reminder.js` nimmt den von Expo heraus. Wecker überstehen ein Update der App. Die aus
   einer älteren Fassung kämen sonst noch beim alten Empfänger an, und die Erinnerung erschiene doppelt (so gesehen im ersten Versuch).
+- **Nie ein Stapel:** Wer ein paar Tage Pause macht, fand für jeden Tag eine eigene Erinnerung in der Leiste. Jetzt steht die neue an der
+  Stelle der alten, denn der Baustein zeigt sie unter dem Teil der Kennung vor dem @ (`erinnerung@2026-12-31`). Wer die App öffnet, nimmt
+  sie weg (`src/ui/reminder.ts`). Auf dem iPhone geht nur das Wegnehmen, dort fasst das System die Meldungen selbst zusammen.
 - **Nur einzelne Termine** (`DATE`). Etwas anderes plant die App nicht (`src/ui/reminder.ts`).
 - Vor Android 12 plant Expo schon auf die Minute genau, dort ändert sich nichts. Auf dem iPhone auch nicht.
 

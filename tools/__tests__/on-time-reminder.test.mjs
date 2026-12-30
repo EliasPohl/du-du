@@ -24,6 +24,12 @@ describe('Baustein für pünktliche Erinnerungen', () => {
     expect(ours.actions).toContain(/NOTIFICATION_EVENT_ACTION = "([^"]+)"/.exec(service)[1]);
     expect(service).toMatch(/queryBroadcastReceivers\(searchIntent, 0\)\.firstOrNull\(\)/);
   });
+  it('zeigt die neue Erinnerung an der Stelle der alten: Expo nimmt die Kennung als Platz in der Leiste', () => {
+    const present = readFileSync(`${EXPO}java/expo/modules/notifications/service/delegates/ExpoPresentationDelegate.kt`, 'utf8');
+    expect(present).toContain('val tag = request.identifier');
+    const ours = readFileSync('modules/on-time-reminder/android/src/main/java/app/dudu/ontimereminder/OnTimeScheduling.kt', 'utf8');
+    expect(ours).toContain("NotificationRequest(identifier.substringBefore('@')");
+  });
   it('nimmt den Empfänger von Expo aus der App, sonst erscheint die Erinnerung nach einem Update doppelt', async () => {
     const config = require('../../plugins/on-time-reminder')({ name: 'Test', slug: 'test' });
     const manifest = { manifest: { $: {}, application: [{ $: { 'android:name': '.MainApplication' } }] } };

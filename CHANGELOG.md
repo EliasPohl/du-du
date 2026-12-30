@@ -83,6 +83,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 
 ### Behoben
 - **Erinnerung kommt pünktlicher:** Auf Android durfte sie bis zu eine Stunde zu spät kommen. Jetzt sind es höchstens zehn Minuten. Nur wenn das Handy lange still liegt, kann es noch länger dauern. (ADR 0010)
+- **Nur eine Erinnerung:** Nach ein paar Tagen Pause warteten mehrere gleiche Erinnerungen in der Leiste des Handys. Jetzt bleibt nur die neueste, und sie verschwindet, sobald man die App öffnet. (ADR 0010)
 - **Große Schrift:** Wer die Schrift im Handy auf die größte Stufe stellt, sieht jetzt überall den ganzen Text. Was nebeneinander keinen Platz mehr hat, steht untereinander.
 - **Wiederholen auf kleinen Handys:** „Nochmal“ und „Gewusst“ stehen jetzt immer unten im Bild, statt unter dem Rand zu verschwinden. Ein Doppeltipp auf „Aufdecken“ bewertet die Karte nicht mehr aus Versehen.
 - **Schreiben auf kleinen Handys:** Der Hinweis unter dem Feld ist wieder ganz zu sehen. Das Feld wird so groß, wie der Platz es erlaubt. Auf dem quer gehaltenen Tablet stehen Wort und Knöpfe daneben.
