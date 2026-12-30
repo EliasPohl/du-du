@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="Probe - iOS 26.5 - 9DD2E9A9-DA70-460A-9F98-C1752C6B4AE9" tests="1" failures="1" time="199.844" timestamp="2026-12-30T11:57:39">
+    <testcase id="Dauerlauf Reiter" name="Dauerlauf Reiter" classname="Dauerlauf Reiter" file="tools/iphone/dauerlauf/1-reiter.yaml" time="199.615" timestamp="2026-12-30T11:57:39" status="ERROR">
+      <failure>No visible element found: "Dunkel"</failure>
+    </testcase>
+  </testsuite>
+</testsuites>
