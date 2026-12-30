@@ -30,4 +30,6 @@ Im nachgebauten Handy kam die Erinnerung für 21 Uhr erst um 22 Uhr. `expo-notif
 
 ## Folgen
 - Der Baustein kommt nur mit einer neuen APK aufs Handy, nicht mit einem Update über Expo. Auf einem echten Handy ist er noch nicht geprüft.
+- **Gemessen im nachgebauten Handy** (Android 14, Uhr vorgestellt): Die Erinnerung für 20 Uhr kam spätestens um 20:10 Uhr und genau
+  einmal. Nach einem nachgestellten Neustart sind alle Wecker wieder da.
 - `tools/__tests__/on-time-reminder.test.mjs` prüft nach jedem Update von Expo, dass der eigene Empfänger noch vor dem von Expo steht.
