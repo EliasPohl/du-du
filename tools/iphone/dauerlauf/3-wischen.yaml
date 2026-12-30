@@ -1,0 +1,45 @@
+appId: app.dudu.chinesisch
+name: Dauerlauf Wischen
+---
+# Tippt auf „Lesen“ und wischt dann zu „Wörter“. Auf dem iPad blieb die Startseite dabei am 30.12.2026 einmal stehen. Mal kommt das Wischen
+# sofort nach dem Tippen, mal zwei Sekunden später: So zeigt sich, ob es am Tempo liegt. Jedes Wischen ohne Wirkung wird gezählt und als Bild
+# „wischen-…“ abgelegt, danach folgt ein zweiter Versuch.
+- evalScript: ${output.runde = 0}
+- evalScript: ${output.sofort = 0}
+- evalScript: ${output.spaeter = 0}
+- evalScript: ${output.nochmal = 0}
+- runFlow: ../klickweg/1-einstieg.yaml
+- runFlow: ../klickweg/teile/start.yaml
+- repeat:
+    times: 25
+    commands:
+      - evalScript: ${output.runde = output.runde + 1}
+      - tapOn: 'Ich'
+      - extendedWaitUntil:
+          visible: 'Mein Fortschritt'
+          timeout: 30000
+      - tapOn: 'Lesen'
+      - extendedWaitUntil:
+          visible: 'Lektion starten'
+          timeout: 30000
+      - swipe: { start: '90%,60%', end: '10%,60%' }
+      - runFlow:
+          file: teile/gewischt.yaml
+          env: { WANN: 'sofort' }
+      - evalScript: ${output.sofort = output.sofort + output.fehlt}
+      - tapOn: 'Ich'
+      - extendedWaitUntil:
+          visible: 'Mein Fortschritt'
+          timeout: 30000
+      - tapOn: 'Lesen'
+      - extendedWaitUntil:
+          visible: 'Diesen Text gibt es nicht'
+          timeout: 2000
+          optional: true
+      - swipe: { start: '90%,60%', end: '10%,60%' }
+      - runFlow:
+          file: teile/gewischt.yaml
+          env: { WANN: 'spaeter' }
+      - evalScript: ${output.spaeter = output.spaeter + output.fehlt}
+- takeScreenshot: ende-wischen-sofort-${output.sofort}-spaeter-${output.spaeter}-nochmal-${output.nochmal}-von-${output.runde}
+- assertTrue: ${output.sofort + output.spaeter == 0}

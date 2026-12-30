@@ -1,0 +1,25 @@
+appId: app.dudu.chinesisch
+---
+# Steht nach dem Wischen die Seite „Wörter“ da? Wenn nicht: Bild machen und noch einmal wischen. Danach steht in output.fehlt 0 oder 1.
+- evalScript: ${output.fehlt = 0}
+- extendedWaitUntil:
+    visible: 'Wörter suchen'
+    timeout: 5000
+    optional: true
+- runFlow:
+    when:
+      notVisible: 'Wörter suchen'
+    commands:
+      - evalScript: ${output.fehlt = 1}
+      - takeScreenshot: wischen-${output.runde}-${WANN}
+      - swipe: { start: '90%,60%', end: '10%,60%' }
+      - extendedWaitUntil:
+          visible: 'Wörter suchen'
+          timeout: 5000
+          optional: true
+      - runFlow:
+          when:
+            notVisible: 'Wörter suchen'
+          commands:
+            - evalScript: ${output.nochmal = output.nochmal + 1}
+            - takeScreenshot: wischen-${output.runde}-${WANN}-zweites-mal

@@ -16,10 +16,11 @@ geht ohne Mac und ohne Apple-Konto, denn für öffentliche Repos sind die Macs v
    gh api -X POST repos/EliasPohl/du-du/actions/workflows/iphone-probe.yml/dispatches -f ref=develop
    ```
 
-   Voreingestellt ist `klickweg`: jede Seite einmal, auf drei Geräten. Mit `-f 'inputs[wege]=dauerlauf'` wechselt nur das iPhone 17 die Reiter und die
-   Farben, dafür über 200-mal. So findet man Fehler, die nur manchmal auftreten.
+   Voreingestellt ist `klickweg`: jede Seite einmal, auf drei Geräten. Mit `-f 'inputs[wege]=dauerlauf'` wechseln Reiter und Farben über 200-mal,
+   so findet man Fehler, die nur manchmal auftreten. Einzelne Wege gehen auch (`-f 'inputs[wege]=dauerlauf/3-wischen.yaml'`), und mit
+   `-f 'inputs[geraet]=iPad (A16)'` nur ein Gerät.
 2. Der Bau dauert beim ersten Mal rund 25 Minuten, danach rund 12. Er merkt sich den nativen Teil, bis sich Pakete, `app.json` oder `assets/` ändern.
-3. Das Durchklicken dauert je Gerät 12 bis 30 Minuten, der Dauerlauf knapp eine Stunde. Bilder und Protokolle hängen unten auf der Seite des Laufs als
+3. Das Durchklicken dauert je Gerät 12 bis 30 Minuten, der ganze Dauerlauf gut eine Stunde. Bilder und Protokolle hängen unten auf der Seite des Laufs als
    „Artifacts“. Auf einem Arbeitsbranch legt der letzte Teil sie zusätzlich in den Ordner `iphone-ergebnis/`, weil Agenten in der Cloud an
    „Artifacts“ nicht herankommen. Vor dem Pull Request löschen.
 
@@ -32,7 +33,7 @@ geht ohne Mac und ohne Apple-Konto, denn für öffentliche Repos sind die Macs v
 | `.github/workflows/iphone-probe.yml` | baut die App für den Simulator und startet drei Geräte: iPhone 17, iPhone SE (kleinster Bildschirm), iPad (A16) |
 | `tools/iphone/probe.sh` | legt ein frisches Gerät auf Deutsch an, installiert, klickt durch, sammelt Bilder und Absturzberichte |
 | `tools/iphone/klickweg/` | der Klickweg für [Maestro](https://docs.maestro.dev/): 1 bis 9 die App, 10 das iPad quer, 11 die Web-Version in Safari |
-| `tools/iphone/dauerlauf/` | 1 wechselt immer wieder die Reiter und zählt leere Seiten, 2 wechselt zwischen Hell und Dunkel |
+| `tools/iphone/dauerlauf/` | 1 wechselt immer wieder die Reiter und zählt leere Seiten, 2 wechselt zwischen Hell und Dunkel, 3 wischt 50-mal von „Lesen“ zu „Wörter“ |
 | `tools/iphone/uhr.py` | misst nach jedem Lauf auf jedem Bild, ob man Uhr und Akku oben lesen kann. Die Liste steht in `uhr.txt` |
 
 Maestro liest, was auch VoiceOver liest. Ein Text im Klickweg muss die ganze Beschriftung treffen, sonst findet er nichts. Hinter der Tastatur

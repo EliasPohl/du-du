@@ -7,12 +7,20 @@ on:
   workflow_dispatch:
     inputs:
       wege:
-        description: Was soll geprüft werden?
-        type: choice
+        # klickweg: jede Seite einmal. dauerlauf: Reiter, Farben und Wischen, viele Male, gut eine Stunde je Gerät.
+        # Auch einzelne Dateien gehen, mit Leerzeichen getrennt: „dauerlauf/2-uhr.yaml dauerlauf/3-wischen.yaml“.
+        description: Was soll geprüft werden? (klickweg, dauerlauf oder einzelne Dateien daraus)
+        type: string
         default: klickweg
+      geraet:
+        description: Auf welchem Gerät?
+        type: choice
+        default: alle
         options:
-          - klickweg # jede Seite einmal, auf zwei iPhones und einem iPad
-          - dauerlauf # nur die Reiter und die Farben, viele Male, auf dem iPhone 17
+          - alle
+          - iPhone 17
+          - iPhone SE (3rd generation)
+          - iPad (A16)
 
 permissions:
   contents: read
@@ -93,15 +101,13 @@ jobs:
     name: Durchklicken (${{ matrix.geraet }})
     needs: bauen
     runs-on: macos-26
-    timeout-minutes: 70
+    timeout-minutes: 110
     strategy:
       fail-fast: false
       # Nacheinander: Bekommt ein Auftrag 15 Minuten lang keinen Mac, bricht GitHub ihn ab. Gleichzeitig gab es oft nur für einen von dreien einen.
       max-parallel: 1
       matrix:
-        include: >-
-          ${{ fromJSON(inputs.wege == 'dauerlauf' && '[{ "name": "dauerlauf", "geraet": "iPhone 17" }]'
-          || '[{ "name": "iphone", "geraet": "iPhone 17" }, { "name": "iphone-klein", "geraet": "iPhone SE (3rd generation)" }, { "name": "ipad", "geraet": "iPad (A16)" }]') }}
+        geraet: ${{ fromJSON(inputs.geraet == 'alle' && '["iPhone 17", "iPhone SE (3rd generation)", "iPad (A16)"]' || format('["{0}"]', inputs.geraet)) }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
@@ -118,15 +124,20 @@ jobs:
           echo "ccc536679ed35e3a84b7e9e5c364f2371204c291fb331fec8c00e3e496dda5ff  $RUNNER_TEMP/maestro.zip" | shasum -a 256 -c -
           unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP" && echo "$RUNNER_TEMP/maestro/bin" >> "$GITHUB_PATH"
       - name: Durchklicken
+        env:
+          GERAET: ${{ matrix.geraet }}
+          WEGE: ${{ inputs.wege }}
         run: |
+          case $GERAET in *SE*) name=iphone-klein;; iPad*) name=ipad;; *) name=iphone;; esac
+          echo "NAME=$name" >> "$GITHUB_ENV"
           sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)/Contents/Developer"
           tar -xf build/app-fertig.tar -C build
-          tools/iphone/probe.sh "$(ls -d build/*.app | head -1)" '${{ matrix.geraet }}' "ergebnis/${{ matrix.name }}" '${{ inputs.wege }}'
+          tools/iphone/probe.sh "$(ls -d build/*.app | head -1)" "$GERAET" "ergebnis/$name" "$WEGE"
       - uses: actions/upload-artifact@v7
-        if: always()
+        if: always() && env.NAME
         with:
-          name: ergebnis-${{ matrix.name }}
-          path: ergebnis/${{ matrix.name }}
+          name: ergebnis-${{ env.NAME }}
+          path: ergebnis/${{ env.NAME }}
           retention-days: 14
 
   ablegen:
