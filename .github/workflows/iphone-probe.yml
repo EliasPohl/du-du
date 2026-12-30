@@ -77,10 +77,21 @@ jobs:
           tar -cf build/app-fertig.tar -C build/neu "$(basename "$app")"
           mkdir -p build/protokoll && echo 'Nativer Teil aus dem Speicher, JavaScript neu gepackt.' > build/protokoll/mac.txt
       - run: '[ -f build/app-fertig.tar ] || cp build/app.tar build/app-fertig.tar'
+      - name: Zum Vergleich auch die alte Fassung packen
+        run: |
+          git fetch -q --depth=1 origin develop && git show FETCH_HEAD:src/app/_layout.tsx > src/app/_layout.tsx
+          if grep -q statusBarStyle src/app/_layout.tsx; then echo 'Das ist nicht die alte Fassung.'; exit 1; fi
+          mkdir build/alt && tar -xf build/app-fertig.tar -C build/alt
+          app=$(ls -d build/alt/*.app)
+          rm -rf "$app/main.jsbundle" "$app/assets"
+          npx expo export:embed --platform ios --dev false --minify false --bytecode --entry-file node_modules/expo-router/entry.js \
+            --bundle-output "$app/main.jsbundle" --assets-dest "$app"
+          tar -cf build/app-vorher.tar -C build/alt "$(basename "$app")"
+          git checkout src/app/_layout.tsx
       - uses: actions/upload-artifact@v7
         with:
           name: iphone-app
-          path: build/app-fertig.tar
+          path: build/app-*.tar
           retention-days: 1
       - uses: actions/upload-artifact@v7
         if: always()
@@ -97,9 +108,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: >-
-          ${{ fromJSON(inputs.wege == 'dauerlauf' && '[{ "name": "dauerlauf", "geraet": "iPhone 17" }]'
-          || '[{ "name": "iphone", "geraet": "iPhone 17" }, { "name": "iphone-klein", "geraet": "iPhone SE (3rd generation)" }, { "name": "ipad", "geraet": "iPad (A16)" }]') }}
+        include:
+          - { name: uhr-vorher, geraet: 'iPhone 17', app: app-vorher, wege: dauerlauf/2-uhr.yaml }
+          - { name: uhr-jetzt, geraet: 'iPhone 17', app: app-fertig, wege: dauerlauf/2-uhr.yaml }
+          - { name: iphone-klein, geraet: 'iPhone SE (3rd generation)', app: app-fertig, wege: klickweg }
+          - { name: ipad, geraet: 'iPad (A16)', app: app-fertig, wege: klickweg }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
@@ -118,8 +131,8 @@ jobs:
       - name: Durchklicken
         run: |
           sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)/Contents/Developer"
-          tar -xf build/app-fertig.tar -C build
-          tools/iphone/probe.sh "$(ls -d build/*.app | head -1)" '${{ matrix.geraet }}' "ergebnis/${{ matrix.name }}" '${{ inputs.wege }}'
+          tar -xf build/${{ matrix.app }}.tar -C build
+          tools/iphone/probe.sh "$(ls -d build/*.app | head -1)" '${{ matrix.geraet }}' "ergebnis/${{ matrix.name }}" '${{ matrix.wege }}'
       - uses: actions/upload-artifact@v7
         if: always()
         with:
