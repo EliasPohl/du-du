@@ -3,9 +3,18 @@ name: 11 Safari
 ---
 # Dieselbe App als Web-Version im echten Safari. Der Browser am Computer (Chromium) verhält sich an vielen Stellen anders.
 - openLink: 'https://eliaspohl.github.io/du-du/'
+# Safari erklärt beim ersten Mal sein neues Menü und verdeckt damit auf dem iPhone die Seite.
+- extendedWaitUntil:
+    visible: 'Willkommen bei Dúdu|Schließen|Close'
+    timeout: 120000
+- waitForAnimationToEnd:
+    timeout: 5000
+- tapOn:
+    text: 'Schließen|Close'
+    optional: true
 - extendedWaitUntil:
     visible: 'Willkommen bei Dúdu'
-    timeout: 120000
+    timeout: 60000
 - takeScreenshot: 95-safari-begruessung
 - tapOn: 'HSK 1'
 - scrollUntilVisible:

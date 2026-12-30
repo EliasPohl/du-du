@@ -9,17 +9,41 @@ name: 5 Schreiben
     timeout: 60000
 - takeScreenshot: 40-schreiben
 # 十 hat zwei Striche: einer quer, einer senkrecht. Die Seite darf dabei nicht rollen.
-- swipe:
-    from:
-      id: 'write-pad'
-      point: '12%, 50%'
-    direction: RIGHT
-    duration: 700
+- runFlow:
+    when:
+      true: ${TABLET == 'ja'}
+    commands:
+      - swipe:
+          start: 28%, 29%
+          end: 71%, 28%
+          duration: 700
+- runFlow:
+    when:
+      true: ${TABLET != 'ja'}
+    commands:
+      - swipe:
+          from:
+            id: 'write-pad'
+            point: '12%, 50%'
+          direction: RIGHT
+          duration: 700
 - takeScreenshot: 41-erster-strich
-- swipe:
-    from:
-      id: 'write-pad'
-      point: '50%, 10%'
-    direction: DOWN
-    duration: 700
+- runFlow:
+    when:
+      true: ${TABLET == 'ja'}
+    commands:
+      - swipe:
+          start: 49%, 17%
+          end: 49%, 49%
+          duration: 700
+- runFlow:
+    when:
+      true: ${TABLET != 'ja'}
+    commands:
+      - swipe:
+          start: 50%, 30%
+          end: 50%, 60%
+          duration: 700
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: 42-zweiter-strich

@@ -35,7 +35,7 @@ with open(sys.argv[1], "wb") as f:
 xcrun simctl boot "$id" && xcrun simctl bootstatus "$id" -b > /dev/null
 
 xcrun simctl install "$id" "$app" || exit 1
-xcrun simctl spawn "$id" log stream --style compact --predicate "process == \"$programm\"" > "$ziel/app.log" 2>&1 &
+xcrun simctl spawn "$id" log stream --style compact --predicate "process == \"$programm\" AND NOT (subsystem BEGINSWITH \"com.apple.dt\")" > "$ziel/app.log" 2>&1 &
 mitschrift=$!
 xcrun simctl launch "$id" "$kennung"
 sleep 20

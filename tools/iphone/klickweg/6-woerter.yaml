@@ -11,20 +11,24 @@ name: 6 Wörter
     timeout: 5000
 - assertVisible: 'Wörter suchen'
 - tapOn: 'Wörter suchen'
-- inputText: 'mao'
-- takeScreenshot: 50-suche-mit-tastatur
-- tapOn:
-    text: '猫, .*'
-- extendedWaitUntil:
-    visible:
-      id: 'word-sheet'
-    timeout: 30000
+# Erst Buchstabe für Buchstabe, dann schnell: Beim zweiten Durchlauf kam auf dem iPad von „mao“ nur das „m“ an.
+- inputText: 'm'
 - waitForAnimationToEnd:
     timeout: 3000
-- takeScreenshot: 51-wort-aus-der-suche
-- tapOn: 'Schließen'
-# 15 Treffer: Der letzte muss sich über die Tastatur schieben lassen. Gewischt wird nur oberhalb der Tastatur.
-- tapOn: 'Wörter suchen'
+- takeScreenshot: 50-suche-m
+- inputText: 'a'
+- waitForAnimationToEnd:
+    timeout: 3000
+- inputText: 'o'
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 51-suche-mao
+- tapOn: 'Suche löschen'
+- inputText: 'mao'
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 51-suche-schnell
+# Der letzte Treffer muss sich über die Tastatur schieben lassen. Gewischt wird nur oberhalb der Tastatur.
 - repeat:
     times: 6
     commands:
@@ -40,6 +44,20 @@ name: 6 Wörter
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: 53-tastatur-weg
+# Erst jetzt antippen: Hinter der Tastatur träfe Maestro eine Taste.
+- scrollUntilVisible:
+    element: '猫, .*'
+    direction: UP
+    centerElement: true
+- tapOn: '猫, .*'
+- extendedWaitUntil:
+    visible:
+      id: 'word-sheet'
+    timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 55-wort-aus-der-suche
+- tapOn: 'Schließen'
 - runFlow: teile/start.yaml
 - tapOn: 'Wörter'
 - extendedWaitUntil:

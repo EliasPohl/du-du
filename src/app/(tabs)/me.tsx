@@ -122,7 +122,7 @@ function Reminder() {
     <>
       <ListItem icon="bell-outline" iconBg={c.goldBg} iconColor={c.gold} title="Tägliche Erinnerung" subtitle={reminderLabel(s.reminder, s.reminderHour)}
         right={<Switch value={s.reminder} onValueChange={(v) => { void toggle(v); }}
-          trackColor={{ true: c.red, false: c.line }} thumbColor="#ffffff" accessibilityLabel="Tägliche Erinnerung" />} />
+          trackColor={{ true: c.red, false: c.line }} thumbColor="#ffffff" accessibilityLabel="Tägliche Erinnerung" testID="reminder-switch" />} />
       {denied && (
         <ListItem icon="bell-off-outline" title="Benachrichtigungen sind aus" subtitle="In den Einstellungen des Handys für Dúdu erlauben"
           onPress={openNotificationSettings} />
