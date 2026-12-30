@@ -12,7 +12,7 @@ on:
         default: klickweg
         options:
           - klickweg # jede Seite einmal, auf zwei iPhones und einem iPad
-          - dauerlauf # nur die Reiter, viele Male, auf dem iPhone 17
+          - dauerlauf # nur die Reiter und die Farben, viele Male, auf dem iPhone 17
 
 permissions:
   contents: read

@@ -1,0 +1,49 @@
+appId: app.dudu.chinesisch
+name: Dauerlauf Uhr
+---
+# Wechselt viele Male zwischen „Hell“ und „Dunkel“ und fotografiert danach die Leiste mit Uhr und Akku. Bis zum 30.12.2026 blieb die Uhr
+# dabei oft schwarz auf Dunkel. Ob man sie lesen kann, misst tools/iphone/uhr.py nach dem Lauf auf jedem Bild. (Issue #157)
+- evalScript: ${output.runde = 0}
+- runFlow: ../klickweg/1-einstieg.yaml
+- runFlow: ../klickweg/teile/start.yaml
+- openLink: 'dudu://me'
+- extendedWaitUntil:
+    visible: 'Mein Fortschritt'
+    timeout: 30000
+- repeat:
+    times: 15
+    commands:
+      - evalScript: ${output.runde = output.runde + 1}
+      - scrollUntilVisible:
+          element: 'Dunkel'
+          direction: DOWN
+          centerElement: true
+      - tapOn: 'Dunkel'
+      - takeScreenshot: uhr-${output.runde}-dunkel
+      - openLink: 'dudu://'
+      - extendedWaitUntil:
+          visible: 'Lektion starten'
+          timeout: 30000
+      - takeScreenshot: uhr-${output.runde}-dunkel-startseite
+      - openLink: 'dudu://me'
+      - extendedWaitUntil:
+          visible: 'Mein Fortschritt|Dunkel'
+          timeout: 30000
+      - scrollUntilVisible:
+          element: 'Hell'
+          direction: DOWN
+          centerElement: true
+      - tapOn: 'Hell'
+      - takeScreenshot: uhr-${output.runde}-hell
+# Frisch gestartet, mit gespeichertem „Dunkel“.
+- scrollUntilVisible:
+    element: 'Dunkel'
+    direction: DOWN
+    centerElement: true
+- tapOn: 'Dunkel'
+- repeat:
+    times: 5
+    commands:
+      - evalScript: ${output.runde = output.runde + 1}
+      - runFlow: ../klickweg/teile/start.yaml
+      - takeScreenshot: uhr-${output.runde}-start-dunkel

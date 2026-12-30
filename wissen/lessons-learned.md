@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Auf dem iPhone entscheidet der oberste Bildschirm über die Uhr (30.12.2026)
+- **Unklar:** warum Uhr und Akku nach „Dunkel“ mal weiß und mal schwarz waren.
+- **Jetzt bekannt:** `<StatusBar>` wirkt auf dem iPhone nicht, sobald `react-native-screens` die Bildschirme zeichnet. Ohne eigene Angabe nimmt dessen Bildschirm je nach Zeitpunkt die Farbe der App oder die des Systems. Mit `statusBarStyle` in den `screenOptions` steht sie fest.
+- **Worauf achten:** Wer „Dunkel“ prüft, muss das Gerät auf Hell stehen lassen und auch oben auf die Leiste sehen. `tools/iphone/uhr.py` misst das jetzt nach jedem Lauf.
+- Verweis: Issue #157
+
 ### Wer beim Start auf etwas wartet, braucht einen Ausweg (30.12.2026)
 - **Unklar:** warum die Web-Version auf einem nachgebauten iPhone weiß blieb, ohne Fehlermeldung.
 - **Jetzt bekannt:** `useFonts` meldet im Browser nie mehr „geladen“, wenn eine einzige Schrift fehlt oder länger als zwölf Sekunden braucht, sondern nur `error`. Wir lasen nur `loaded` und zeigten bis dahin nichts. Mit einer festgehaltenen Schrift lässt sich das im Browser nachstellen.

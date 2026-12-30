@@ -65,8 +65,14 @@ xcrun simctl io "$id" screenshot "$ziel/bilder/99-ende.png"
 kill "$mitschrift" 2> /dev/null
 cp ~/Library/Logs/DiagnosticReports/"$programm"*.ips "$ziel/" 2> /dev/null && echo "::error::Die App ist abgestürzt, der Bericht liegt beim Ergebnis."
 
-# Alle Bilder an eine Stelle und klein genug zum Ansehen.
+# Alle Bilder an eine Stelle.
 find "$ziel/maestro" -name '*.png' -exec cp {} "$ziel/bilder/" \; 2> /dev/null
+# Kann man Uhr und Akku auf jedem Bild lesen? (Issue #157)
+if ! python3 "$hier/uhr.py" "$ziel/bilder" | tee "$ziel/uhr.txt"; then
+  echo '::error::Uhr und Akku oben sind auf manchen Bildern nicht zu lesen, die Liste steht in uhr.txt.'
+  [ "$ergebnis" -ne 0 ] || ergebnis=1
+fi
+# Klein genug zum Ansehen.
 for b in "$ziel"/bilder/*.png; do
   sips -Z 1400 -s format jpeg -s formatOptions 75 "$b" --out "${b%.png}.jpg" > /dev/null && rm "$b"
 done

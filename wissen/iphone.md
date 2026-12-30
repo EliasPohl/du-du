@@ -16,10 +16,10 @@ geht ohne Mac und ohne Apple-Konto, denn für öffentliche Repos sind die Macs v
    gh api -X POST repos/EliasPohl/du-du/actions/workflows/iphone-probe.yml/dispatches -f ref=develop
    ```
 
-   Voreingestellt ist `klickweg`: jede Seite einmal, auf drei Geräten. Mit `-f 'inputs[wege]=dauerlauf'` wechselt nur das iPhone 17 die Reiter, dafür
-   über 200-mal. So findet man Fehler, die nur manchmal auftreten.
+   Voreingestellt ist `klickweg`: jede Seite einmal, auf drei Geräten. Mit `-f 'inputs[wege]=dauerlauf'` wechselt nur das iPhone 17 die Reiter und die
+   Farben, dafür über 200-mal. So findet man Fehler, die nur manchmal auftreten.
 2. Der Bau dauert beim ersten Mal rund 25 Minuten, danach rund 12. Er merkt sich den nativen Teil, bis sich Pakete, `app.json` oder `assets/` ändern.
-3. Das Durchklicken dauert je Gerät 12 bis 30 Minuten, der Dauerlauf etwa 45. Bilder und Protokolle hängen unten auf der Seite des Laufs als
+3. Das Durchklicken dauert je Gerät 12 bis 30 Minuten, der Dauerlauf knapp eine Stunde. Bilder und Protokolle hängen unten auf der Seite des Laufs als
    „Artifacts“. Auf einem Arbeitsbranch legt der letzte Teil sie zusätzlich in den Ordner `iphone-ergebnis/`, weil Agenten in der Cloud an
    „Artifacts“ nicht herankommen. Vor dem Pull Request löschen.
 
@@ -32,7 +32,8 @@ geht ohne Mac und ohne Apple-Konto, denn für öffentliche Repos sind die Macs v
 | `.github/workflows/iphone-probe.yml` | baut die App für den Simulator und startet drei Geräte: iPhone 17, iPhone SE (kleinster Bildschirm), iPad (A16) |
 | `tools/iphone/probe.sh` | legt ein frisches Gerät auf Deutsch an, installiert, klickt durch, sammelt Bilder und Absturzberichte |
 | `tools/iphone/klickweg/` | der Klickweg für [Maestro](https://docs.maestro.dev/): 1 bis 9 die App, 10 das iPad quer, 11 die Web-Version in Safari |
-| `tools/iphone/dauerlauf/` | wechselt immer wieder die Reiter (Verweis, Tippen, frisch gestartet, Wischen) und zählt leere Seiten |
+| `tools/iphone/dauerlauf/` | 1 wechselt immer wieder die Reiter und zählt leere Seiten, 2 wechselt zwischen Hell und Dunkel |
+| `tools/iphone/uhr.py` | misst nach jedem Lauf auf jedem Bild, ob man Uhr und Akku oben lesen kann. Die Liste steht in `uhr.txt` |
 
 Maestro liest, was auch VoiceOver liest. Ein Text im Klickweg muss die ganze Beschriftung treffen, sonst findet er nichts. Hinter der Tastatur
 gilt ein Knopf trotzdem als sichtbar, darum immer das Bild ansehen.
@@ -56,8 +57,8 @@ Fünf Durchläufe auf iPhone 17, iPhone SE (3. Generation) und iPad (A16). Bilde
 | Zurück zu „Lesen“ | Auf dem iPhone 17 blieb die Seite nach etwa jedem fünften Wechsel von „Ich“ leer. Seit ein Tipp auf die Leiste springt, statt zu gleiten, in 180 Wechseln kein einziges Mal |
 | Feedback | Beide Knöpfe sind mit offener Tastatur erreichbar, „Teilen“ öffnet das Blatt des iPhones |
 | Erinnerung | Das iPhone fragt um Erlaubnis. Danach steht sofort „Erinnerung ist an“ da, und die Uhrzeit lässt sich wählen |
-| Web-Version in Safari | läuft, Vorlesen auch. Einmal blieb die Seite weiß, weil sie auf ihre Schriften wartete, seitdem behoben (Issue #156) |
-| Uhr und Akku im Dunkeln | bleiben nach „Dunkel“ manchmal schwarz und sind dann kaum zu lesen. Offen (Issue #157) |
+| Web-Version in Safari | läuft, Vorlesen auch. Einmal blieb die Seite weiß, vermutlich weil sie ohne Ende auf ihre Schriften wartete. Das ist behoben (Issue #156) |
+| Uhr und Akku im Dunkeln | waren nach „Dunkel“ auf vier von acht Geräten schwarz und kaum zu lesen. Seit jeder Bildschirm die Farbe selbst nennt, ERGEBNIS (Issue #157) |
 
 ## Was nur ein echtes iPhone zeigt
 Klang, Mikrofon, Spracherkennung, Stummschalter und Vibration. Die Spracherkennung meldet sich im Simulator von iOS 26.4 und 26.5 oft als nicht
