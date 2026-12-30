@@ -82,6 +82,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Web-Version bleibt nicht mehr weiß:** Bei langsamer Verbindung blieb die Seite beim ersten Öffnen manchmal für immer leer. Jetzt wartet sie höchstens drei Sekunden auf ihre Schriften und setzt sie später ein. Kommt die App selbst nicht an, lädt die Seite einmal neu.
 - **Erinnerung kommt pünktlicher:** Auf Android durfte sie bis zu eine Stunde zu spät kommen. Jetzt sind es höchstens zehn Minuten. Nur wenn das Handy lange still liegt, kann es noch länger dauern. (ADR 0010)
 - **Nur eine Erinnerung:** Nach ein paar Tagen Pause warteten mehrere gleiche Erinnerungen in der Leiste des Handys. Jetzt bleibt nur die neueste, und sie verschwindet, sobald man die App öffnet. (ADR 0010)
 - **Große Schrift:** Wer die Schrift im Handy auf die größte Stufe stellt, sieht jetzt überall den ganzen Text. Was nebeneinander keinen Platz mehr hat, steht untereinander.

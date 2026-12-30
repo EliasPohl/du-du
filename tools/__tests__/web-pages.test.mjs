@@ -14,6 +14,25 @@ describe('web-pages', () => {
     expect(out.indexOf('manifest')).toBeLessThan(out.indexOf('</head>'));
   });
 
+  it('lädt einmal neu, wenn der Programmcode nicht ankommt, aber nicht immer wieder', () => {
+    const code = /<script>(.*?)<\/script>/.exec(injectHead(html, '/du-du'))[1];
+    const storage = {};
+    let onError;
+    let reloads = 0;
+    let now = 1_000_000;
+    new Function('addEventListener', 'sessionStorage', 'setTimeout', 'location', 'Date', code)(
+      (_, listener) => { onError = listener; }, storage, (run) => run(), { reload: () => { reloads += 1; } }, { now: () => now });
+    onError({ target: { tagName: 'IMG' } });
+    onError({ target: {} }); // ein Fehler im Programm selbst, kein fehlendes Skript
+    expect(reloads).toBe(0);
+    onError({ target: { tagName: 'SCRIPT' } });
+    onError({ target: { tagName: 'SCRIPT' } });
+    expect(reloads).toBe(1);
+    now += 61_000;
+    onError({ target: { tagName: 'SCRIPT' } });
+    expect(reloads).toBe(2);
+  });
+
   it('setzt viewport-fit nur einmal und bricht ohne head ab', () => {
     const twice = injectHead(injectHead(html, '/du-du').replace(/<link[^>]*>|<meta name="(apple|mobile|theme)[^>]*>/g, ''), '/du-du');
     expect(twice.match(/viewport-fit/g)).toHaveLength(1);
