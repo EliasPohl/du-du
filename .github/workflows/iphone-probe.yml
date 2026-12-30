@@ -128,7 +128,8 @@ jobs:
   ablegen:
     name: Ergebnis auf den Branch legen
     needs: [bauen, klicken]
-    if: always() && github.event_name == 'push'
+    # „cancelled“ heißt meist: GitHub hatte 15 Minuten lang keinen Mac frei. Dann gibt es nichts abzulegen.
+    if: always() && github.event_name == 'push' && needs.bauen.result != 'cancelled'
     runs-on: ubuntu-latest
     permissions:
       contents: write
