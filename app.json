@@ -64,6 +64,7 @@
           "color": "#b81f2d"
         }
       ],
+      "./plugins/on-time-reminder",
       "expo-updates",
       [
         "expo-build-properties",

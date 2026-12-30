@@ -7,6 +7,11 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### „Ungenau“ heißt bei Android bis zu eine Stunde (30.12.2026)
+- **Unklar:** warum die Erinnerung im nachgebauten Handy zur eingestellten Uhrzeit nicht da war.
+- **Jetzt bekannt:** Ohne das Recht für genaue Wecker hat ein Wecker ab Android 12 ein Fenster von einer Stunde (`dumpsys alarm`). Mit `setWindow` sind es zehn Minuten, dafür wartet er im Tiefschlaf des Handys. Wecker überstehen ein Update der App.
+- **Worauf achten:** Was an einer Uhrzeit hängt, mit vorgestellter Uhr prüfen, auch direkt nach einem Update. Verweis: #153, ADR 0010
+
 ### Ein eigener Name ersetzt alles, was auf dem Knopf steht (30.12.2026)
 - **Unklar:** warum die Vorlesefunktion bei vielen Zeilen nur den Titel sagte.
 - **Jetzt bekannt:** `accessibilityLabel` an einem Knopf ersetzt auf Android den ganzen Inhalt, auch Untertitel und Lernstand. Der Name muss darum alles nennen (`spoken()` in `src/ui/kit.tsx`).
@@ -155,39 +160,7 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Worauf achten:** bei neuen Daten Stichproben der häufigsten Wörter ansehen, nicht nur seltene.
 - Verweis: `tools/build-vocab.mjs` (`pickForm`)
 
-### Pinyin für ganze Sätze ist unzuverlässig (15.12.2026)
-- **Unklar:** warum 一直 als „yī zhí“, 了 als „liǎo“ und 得 als „dé“ erschien.
-- **Jetzt bekannt:** pinyin-pro zerlegt den ganzen Satz selbst und liegt dabei bei Partikeln und Sandhi daneben. Besser: Pinyin je vorgegebenem Wort, mehrsilbige Wörter aus dem Wörterbuch (richtige neutrale Töne), 一/不 mit dem Folgewort, Partikeln fest neutral. (Belegt, `tools/__tests__/pinyin.test.mjs`)
-- **Worauf achten:** neue Mehrklang-Zeichen (z. B. 行, 长, 还) in neuen Texten stichprobenartig prüfen.
-- Verweis: `tools/build-texts.mjs` (`wordPinyin`)
-
-### Abdeckungsschwelle deckt falsche Annahmen auf (15.12.2026)
-- **Unklar:** ob die neuen Tests nur Zahlen füllen.
-- **Jetzt bekannt:** Sie fanden sofort zwei falsche Annahmen: 猫 ist HSK 2 (nicht 1), Sätze heißen `words`, nicht `tokens`. (Belegt)
-- **Worauf achten:** Datenformate in `src/lib/types.ts` nachsehen, nicht aus dem Gedächtnis.
-- Verweis: `src/lib/__tests__/data.test.ts`
-
-### GitHub Actions starten nicht bei Billing-Problem (15.12.2026)
-- **Unklar:** warum alle Jobs ohne Log scheitern.
-- **Jetzt bekannt:** Die Annotation des Check-Runs nennt den Grund („recent account payments have failed or your spending limit…“). Logs gibt es dann nicht. (Belegt)
-- **Worauf achten:** bei leerem Log zuerst `gh api repos/<repo>/check-runs/<job>/annotations` lesen.
-
-### Cloud-Umgebung: Expo-Server gesperrt (15.12.2026)
-- **Unklar:** warum `npx expo install` mit 403 scheitert.
-- **Jetzt bekannt:** api.expo.dev und cdp.expo.dev sind dort gesperrt. `npm install paket@~58` und `EXPO_OFFLINE=1` helfen. (Belegt)
-- **Worauf achten:** Versionen zum SDK passend wählen (`npm view paket@~58 version`).
-
 ### Gestaltung nur mit Bildern beurteilen (16.12.2026)
 - **Unklar:** ob die Oberfläche „gut genug“ ist, solange Tests grün sind.
 - **Jetzt bekannt:** Grüne Tests sagen nichts über Wirkung. Elias empfand die App als „gevibed“. Erst die Bildschirmfotos zeigten Emoji als Knöpfe, abgeschnittene Knöpfe auf 360 dp und Satzzeichen allein am Zeilenanfang. (Belegt)
 - **Worauf achten:** Vor jedem PR mit sichtbarer Änderung `node tools/screens.mjs` laufen lassen und hell, dunkel, 360 dp und große Schrift ansehen; Einblende-Animationen abwarten (1,6 s).
-
-### Baukasten-Merkmale erkennen (16.12.2026)
-- **Unklar:** warum die App nach dem ersten Feinschliff noch „gewöhnlich“ wirkte.
-- **Jetzt bekannt:** Etiketten in Großbuchstaben, Aufzählungen mit „·“, gleiche Kästen nebeneinander und Schriftzeichen in der Systemschrift sind typische Merkmale schnell gebauter Apps. Erst Song-Schrift und das Siegel als durchgehender Gedanke gaben der App Charakter. (Vermutung, bis Elias es auf dem Handy bestätigt)
-- **Worauf achten:** vor dem Bau einen Gedanken aus der Sache wählen und nur dort mutig sein.
-
-### Schrift für Schriftzeichen verkleinern (16.12.2026)
-- **Unklar:** ob eine chinesische Schrift die App zu groß macht.
-- **Jetzt bekannt:** Noto Serif SC hat 14,8 MB je Stärke. Auf die 1.811 Zeichen der App verkleinert sind es rund 690 KB. (Belegt)
-- **Worauf achten:** Nach neuen Texten oder Wörtern meldet `content:check` fehlende Zeichen. Dann `tools/subset-hanzi-font.py` neu laufen lassen.

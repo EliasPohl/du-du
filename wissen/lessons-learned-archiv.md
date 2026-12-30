@@ -7,6 +7,38 @@ sicherheit: belegt
 
 Fortsetzung von [lessons-learned.md](lessons-learned.md), gleiches Format, neueste oben.
 
+### Pinyin für ganze Sätze ist unzuverlässig (15.12.2026)
+- **Unklar:** warum 一直 als „yī zhí“, 了 als „liǎo“ und 得 als „dé“ erschien.
+- **Jetzt bekannt:** pinyin-pro zerlegt den ganzen Satz selbst und liegt dabei bei Partikeln und Sandhi daneben. Besser: Pinyin je vorgegebenem Wort, mehrsilbige Wörter aus dem Wörterbuch (richtige neutrale Töne), 一/不 mit dem Folgewort, Partikeln fest neutral. (Belegt, `tools/__tests__/pinyin.test.mjs`)
+- **Worauf achten:** neue Mehrklang-Zeichen (z. B. 行, 长, 还) in neuen Texten stichprobenartig prüfen.
+- Verweis: `tools/build-texts.mjs` (`wordPinyin`)
+
+### Abdeckungsschwelle deckt falsche Annahmen auf (15.12.2026)
+- **Unklar:** ob die neuen Tests nur Zahlen füllen.
+- **Jetzt bekannt:** Sie fanden sofort zwei falsche Annahmen: 猫 ist HSK 2 (nicht 1), Sätze heißen `words`, nicht `tokens`. (Belegt)
+- **Worauf achten:** Datenformate in `src/lib/types.ts` nachsehen, nicht aus dem Gedächtnis.
+- Verweis: `src/lib/__tests__/data.test.ts`
+
+### GitHub Actions starten nicht bei Billing-Problem (15.12.2026)
+- **Unklar:** warum alle Jobs ohne Log scheitern.
+- **Jetzt bekannt:** Die Annotation des Check-Runs nennt den Grund („recent account payments have failed or your spending limit…“). Logs gibt es dann nicht. (Belegt)
+- **Worauf achten:** bei leerem Log zuerst `gh api repos/<repo>/check-runs/<job>/annotations` lesen.
+
+### Cloud-Umgebung: Expo-Server gesperrt (15.12.2026)
+- **Unklar:** warum `npx expo install` mit 403 scheitert.
+- **Jetzt bekannt:** api.expo.dev und cdp.expo.dev sind dort gesperrt. `npm install paket@~58` und `EXPO_OFFLINE=1` helfen. (Belegt)
+- **Worauf achten:** Versionen zum SDK passend wählen (`npm view paket@~58 version`).
+
+### Baukasten-Merkmale erkennen (16.12.2026)
+- **Unklar:** warum die App nach dem ersten Feinschliff noch „gewöhnlich“ wirkte.
+- **Jetzt bekannt:** Etiketten in Großbuchstaben, Aufzählungen mit „·“, gleiche Kästen nebeneinander und Schriftzeichen in der Systemschrift sind typische Merkmale schnell gebauter Apps. Erst Song-Schrift und das Siegel als durchgehender Gedanke gaben der App Charakter. (Vermutung, bis Elias es auf dem Handy bestätigt)
+- **Worauf achten:** vor dem Bau einen Gedanken aus der Sache wählen und nur dort mutig sein.
+
+### Schrift für Schriftzeichen verkleinern (16.12.2026)
+- **Unklar:** ob eine chinesische Schrift die App zu groß macht.
+- **Jetzt bekannt:** Noto Serif SC hat 14,8 MB je Stärke. Auf die 1.811 Zeichen der App verkleinert sind es rund 690 KB. (Belegt)
+- **Worauf achten:** Nach neuen Texten oder Wörtern meldet `content:check` fehlende Zeichen. Dann `tools/subset-hanzi-font.py` neu laufen lassen.
+
 ### Englische Wörterbuchbedeutungen sind unordentlich (15.12.2026)
 - **Unklar:** ob CC-CEDICT-Bedeutungen direkt anzeigbar sind.
 - **Jetzt bekannt:** Erste Bedeutungen sind oft Dialekt oder Umgangssprache („modem“ bei 猫). Deutsch aus HanDeDict plus `shortMeaning` und `tools/de-overrides.json` für Partikeln. (Belegt)

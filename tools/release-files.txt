@@ -34,6 +34,8 @@ src/lib/timing.ts
 src/lib/types.ts
 src/lib/writing.ts
 src/ui/
+modules/
+plugins/
 assets/
 app.json
 eas.json

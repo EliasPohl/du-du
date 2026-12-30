@@ -5,7 +5,7 @@ import { AndroidImportance } from 'expo-notifications';
 import { useEffect } from 'react';
 import { Linking, Platform } from 'react-native';
 import { dayKey } from '@/lib/days';
-import { reminderConfirmText, reminderContent, reminderTimes } from '@/lib/reminder';
+import { DAILY, reminderConfirmText, reminderContent, reminderId, reminderTimes } from '@/lib/reminder';
 import { useApp } from '@/lib/store';
 import { useNow } from './use-now';
 
@@ -57,10 +57,17 @@ async function sync(on: boolean, hour: number, learnedToday: boolean) {
   await ensureChannel();
   for (const date of reminderTimes(new Date(), hour, learnedToday)) {
     await Notifications.scheduleNotificationAsync({
+      identifier: reminderId(date),
       content: reminderContent(date),
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date, channelId: CHANNEL },
     });
   }
+}
+
+/** Nimmt die tägliche Erinnerung aus der Leiste. Die Bestätigung beim Einschalten bleibt stehen. */
+async function clearShown() {
+  const shown = (await Notifications.getPresentedNotificationsAsync()).map((n) => n.request.identifier);
+  await Promise.all(shown.filter((id) => id.startsWith(DAILY)).map((id) => Notifications.dismissNotificationAsync(id)));
 }
 
 /** Plant die Erinnerungen neu, sobald sich Schalter, Uhrzeit oder der letzte Lerntag ändern (einmal im Wurzel-Layout). */
@@ -69,7 +76,10 @@ export function useReminderSync() {
   const hour = useApp((s) => s.settings.reminderHour);
   const lastDay = useApp((s) => s.progress.lastDay);
   // Mit Tag im Schlüssel: Bleibt die App über Nacht offen, wird am neuen Tag und nach dem Lernen neu geplant.
-  const today = dayKey(useNow());
+  const now = useNow();
+  const today = dayKey(now);
   const learnedToday = lastDay === today;
   useEffect(() => { sync(on, hour, learnedToday).catch(() => {}); }, [on, hour, learnedToday, today]);
+  // Wer die App öffnet oder zu ihr zurückkommt, braucht den Hinweis in der Leiste nicht mehr.
+  useEffect(() => { clearShown().catch(() => {}); }, [now]);
 }

@@ -2,6 +2,8 @@
 // Vorbild Duolingo, aber sparsam („protect the channel“): höchstens eine am Tag, keine, wenn heute schon gelernt
 // wurde, und nur für die nächsten Tage. Wer die App eine Woche nicht öffnet, bekommt keine weiteren Nachrichten.
 
+import { dayKey } from './days';
+
 /** Wählbare Uhrzeiten (volle Stunden). */
 export const REMINDER_HOURS = [8, 12, 18, 20] as const;
 export const DEFAULT_REMINDER_HOUR = 18;
@@ -21,6 +23,13 @@ export function reminderTimes(now: Date, hour: number, learnedToday: boolean, da
   }
   return out;
 }
+
+/**
+ * Kennung der täglichen Erinnerung. In der Leiste von Android zählt nur der Teil vor dem @ (modules/on-time-reminder): Die neue ersetzt
+ * die vom Vortag. Sonst wartet nach ein paar Tagen Pause ein ganzer Stapel.
+ */
+export const DAILY = 'erinnerung';
+export const reminderId = (day: Date): string => `${DAILY}@${dayKey(day)}`;
 
 const TEXTS = [
   'Eine kurze Geschichte wartet auf dich.',
