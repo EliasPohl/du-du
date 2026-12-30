@@ -25,7 +25,7 @@ interface Commands {
   waitForAnimationToEnd: { timeout?: number } | null;
   takeScreenshot: string;
   repeat: { times: number; commands: Step[] };
-  runFlow: string | { when: { platform?: string; true?: string }; commands: Step[] };
+  runFlow: string | { when: { platform?: string; true?: string; notVisible?: string }; commands: Step[] };
 }
 type Step = keyof Commands | Partial<Commands>;
 
@@ -141,6 +141,7 @@ async function run(page: Page, list: Step[], tablet: boolean): Promise<void> {
     runFlow: async (o) => {
       if (typeof o === 'string') return run(page, steps(o), tablet);
       if (o.when.platform) { expect(o.when.platform).toBe('iOS'); return; }
+      if (o.when.notVisible) { if (!(await find(page, target(o.when.notVisible), 700))) await run(page, o.commands, tablet); return; }
       const want = /^\$\{TABLET (==|!=) 'ja'\}$/.exec(o.when.true ?? '')![1] === '==';
       if (want === tablet) await run(page, o.commands, tablet);
     },

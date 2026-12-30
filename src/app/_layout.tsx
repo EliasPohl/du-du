@@ -84,6 +84,9 @@ export default function RootLayout() {
           headerStyle: { backgroundColor: c.paper }, headerTintColor: c.ink, headerShadowVisible: false,
           headerTitleStyle: { fontFamily: font[700], fontSize: titleSize() }, headerBackButtonDisplayMode: 'minimal',
           contentStyle: { backgroundColor: c.paper }, animation: 'slide_from_right',
+          // Auf dem iPhone entscheidet der oberste Bildschirm über Uhr und Akku, <StatusBar> gilt dort nicht. Ohne Angabe nimmt er mal die
+          // Farbe der App, mal die des Systems, und die Uhr stand schwarz auf Dunkel (Issue #157).
+          statusBarStyle: Platform.OS === 'ios' ? (dark ? 'light' : 'dark') : undefined,
           headerLeft: () => <BackButton />,
         }}>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />

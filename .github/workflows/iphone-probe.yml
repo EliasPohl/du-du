@@ -12,7 +12,7 @@ on:
         default: klickweg
         options:
           - klickweg # jede Seite einmal, auf zwei iPhones und einem iPad
-          - dauerlauf # nur die Reiter, viele Male, auf dem iPhone 17
+          - dauerlauf # nur die Reiter und die Farben, viele Male, auf dem iPhone 17
 
 permissions:
   contents: read
@@ -96,6 +96,8 @@ jobs:
     timeout-minutes: 70
     strategy:
       fail-fast: false
+      # Nacheinander: Bekommt ein Auftrag 15 Minuten lang keinen Mac, bricht GitHub ihn ab. Gleichzeitig gab es oft nur für einen von dreien einen.
+      max-parallel: 1
       matrix:
         include: >-
           ${{ fromJSON(inputs.wege == 'dauerlauf' && '[{ "name": "dauerlauf", "geraet": "iPhone 17" }]'

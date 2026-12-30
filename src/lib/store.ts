@@ -39,6 +39,8 @@ export interface AppState {
 }
 
 const KEY = 'dudu.state.v1';
+/** Hier landet ein Lernstand, der sich nicht entziffern ließ, bevor ein neuer an seine Stelle tritt. */
+const ASIDE = `${KEY}.unlesbar`;
 
 const initial: AppState = {
   settings: { level: null, pinyin: 'all', fontScale: 1, slowRate: 0.7, voice: 'f', showTranslation: false, dailyGoalMin: 10, tourSeen: false, reminder: false, reminderHour: 18, appearance: 'system' },
@@ -47,30 +49,48 @@ const initial: AppState = {
   starred: [],
 };
 
-function load(): AppState {
+/** Lernkarten aus dem Speicher. Eine kaputte fällt weg, die anderen bleiben. */
+function reviveCards(raw: Record<string, WordCard> = {}): Record<string, WordCard> {
+  return Object.fromEntries(Object.entries(raw).flatMap(([hanzi, old]) => {
+    try {
+      const card = reviveCard(old);
+      return Number.isNaN(card.card.due.getTime()) ? [] : [[hanzi, card]];
+    } catch { return []; }
+  }));
+}
+
+/**
+ * Der gespeicherte Stand lässt sich gerade nicht lesen, etwa weil auf dem Handy kein Platz mehr ist. Bis das wieder geht, wird nichts
+ * darüber geschrieben, sonst wäre aller Fortschritt weg.
+ */
+let unread = false;
+
+/** Der gespeicherte Stand. null: Es gibt keinen, oder er lässt sich nicht lesen. */
+function load(): AppState | null {
+  const raw = kv.get(KEY);
+  unread = raw === undefined;
+  if (!raw) return null;
   try {
-    const raw = kv.get(KEY);
-    if (!raw) return initial;
     const parsed = JSON.parse(raw) as Partial<AppState>;
-    const cards: Record<string, WordCard> = {};
-    for (const [k, v] of Object.entries(parsed.cards ?? {})) cards[k] = reviveCard(v);
     return {
       settings: { ...initial.settings, ...parsed.settings },
       progress: { ...initial.progress, ...parsed.progress },
-      cards,
+      cards: reviveCards(parsed.cards),
       starred: parsed.starred ?? [],
     };
   } catch {
-    return initial;
+    kv.set(ASIDE, raw);
+    return null;
   }
 }
 
-let state: AppState = load();
+let state: AppState = load() ?? initial;
 const listeners = new Set<() => void>();
 
 function set(next: AppState) {
-  state = next;
-  kv.set(KEY, JSON.stringify(state));
+  // Ging das Lesen beim Start nicht, geht es vielleicht jetzt. Dann gilt wieder der alte Stand und nicht der leere, mit dem die App lief.
+  state = (unread && load()) || next;
+  if (!unread) kv.set(KEY, JSON.stringify(state));
   listeners.forEach((l) => l());
 }
 
@@ -144,7 +164,10 @@ export const actions = {
     const written = { ...state.progress.written, [hanzi]: (state.progress.written[hanzi] ?? 0) + 1 };
     set({ ...state, progress: { ...touch(state), written } });
   },
+  /** Löscht alles auf diesem Gerät, auch einen Lernstand, der sich nicht lesen ließ. */
   reset() {
+    kv.set(ASIDE, '');
+    unread = false;
     set(initial);
   },
 };

@@ -16,6 +16,12 @@ name: 11 Safari
       - tapOn:
           text: 'Schließen|Close'
           optional: true
+# Auf dem kleinen iPhone bleibt nach dem Hinweis manchmal die leere Startseite von Safari stehen. Dann noch einmal hingehen.
+- runFlow:
+    when:
+      notVisible: 'Willkommen bei Dúdu'
+    commands:
+      - openLink: 'https://eliaspohl.github.io/du-du/'
 - extendedWaitUntil:
     visible: 'Willkommen bei Dúdu'
     timeout: 60000
