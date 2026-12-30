@@ -2,10 +2,10 @@ import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import * as Haptics from 'expo-haptics';
 import { NavigationContext } from 'expo-router/react-navigation';
 import { useContext, useEffect, useRef, useState, type ComponentProps, type ContextType, type ReactNode } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useLayout } from './layout';
+import { hyphens, lineFor, MAX_SCALE, useLargeText, useLayout } from './layout';
 import { font, radius, touch, type, useTheme, zh, type TypeName, type Weight } from './theme';
 import { useKeyboardHeight } from './use-keyboard';
 
@@ -33,9 +33,10 @@ export function Columns({ left, right, ratio = 1, gap = 24 }: { left: ReactNode;
 }
 
 export type IconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
+/** Für die Vorlesefunktion unsichtbar: Was ein Symbol sagt, steht im Text daneben oder im Namen des Knopfs. */
 export function Icon({ name, size = 24, color }: { name: IconName; size?: number; color?: string }) {
   const { c } = useTheme();
-  return <MaterialCommunityIcons name={name} size={size} color={color ?? c.ink} />;
+  return <MaterialCommunityIcons aria-hidden name={name} size={size} color={color ?? c.ink} />;
 }
 
 /** Ist der Bildschirm schon verlassen? Reiter zählen nicht mit: Beim Wischen sind kurz zwei zu sehen, und beide sollen reagieren. */
@@ -64,7 +65,7 @@ function useOnce(onPress?: () => void) {
  * Kein Schrumpfen, keine Vibration: ruhig, aber sofort sichtbar. `quiet` lässt auch die Tönung weg, für Auswahlfelder,
  * deren Markierung selbst schon die Rückmeldung ist (Segmented, ToggleBar).
  */
-export function PressableScale({ children, onPress, onLongPress, style, disabled, label, role = 'button', testID, checked, selected, quiet }: {
+export function PressableScale({ children, onPress, onLongPress, style, disabled, label, role = 'button', testID, checked, selected, quiet, touchOnly }: {
   children: ReactNode; onPress?: () => void; onLongPress?: () => void; style?: StyleProp<ViewStyle>;
   disabled?: boolean; label?: string; role?: 'button' | 'link' | 'tab' | 'radio' | 'checkbox' | 'switch'; testID?: string;
   /** Für Auswahlfelder: Screenreader sagen „ausgewählt“. */
@@ -72,6 +73,8 @@ export function PressableScale({ children, onPress, onLongPress, style, disabled
   /** Für Menüpunkte (role „tab“). */
   selected?: boolean;
   quiet?: boolean;
+  /** Nur für den Finger: Die Vorlesefunktion liest den Inhalt einzeln vor, statt ihn hinter einer Taste zu verstecken. */
+  touchOnly?: boolean;
 }) {
   const { c } = useTheme();
   const press = useOnce(onPress);
@@ -80,7 +83,7 @@ export function PressableScale({ children, onPress, onLongPress, style, disabled
   const r = StyleSheet.flatten(style)?.borderRadius;
   return (
     <Pressable
-      accessibilityRole={role} accessibilityLabel={label} testID={testID}
+      accessible={!touchOnly} tabIndex={touchOnly ? -1 : undefined} accessibilityRole={touchOnly ? undefined : role} accessibilityLabel={label} testID={testID}
       aria-checked={checked} aria-selected={selected} aria-disabled={disabled}
       disabled={disabled}
       onPressIn={quiet ? undefined : () => { p.set(withTiming(1, { duration: 60 })); }}
@@ -112,20 +115,58 @@ export function Screen({ children, scroll = true, pad = true, edges = ['top', 'l
   );
 }
 
+/** Leiste am unteren Rand für das, womit es weitergeht: bleibt stehen, während der Inhalt darüber rollt. */
+export function BottomBar({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
+  const { c } = useTheme();
+  return (
+    <Row gap={8} style={[{ padding: 12, backgroundColor: c.paper, shadowColor: c.shadow, shadowOpacity: 0.08, shadowRadius: 12, shadowOffset: { width: 0, height: -4 }, elevation: 8 }, style]}>
+      {children}
+    </Row>
+  );
+}
+
+/** Überschriften, damit man mit der Vorlesefunktion von einer zur nächsten springen kann. Die Ebene gibt es nur im Browser. */
+const HEADING: Partial<Record<TypeName, object>> = Object.fromEntries(([['display', 1], ['title', 2], ['heading', 2]] as const)
+  .map(([variant, level]) => [variant, { role: 'heading', ...(Platform.OS === 'web' && { 'aria-level': level }) }]));
+/** Im Browser: Hier steht Chinesisch. Sonst liest eine deutsche Stimme die Zeichen vor. */
+export const CHINESE = Platform.OS === 'web' ? { lang: 'zh-Hans' } : {};
+
 type WeightStr = '400' | '500' | '600' | '700' | '800';
-export function T({ children, size, weight, variant = 'body', color, center, style, lines }: {
+export function T({ children, size, weight, variant = 'body', color, center, style, lines, heading = true, hyphenate }: {
   children: ReactNode; size?: number; weight?: WeightStr; variant?: TypeName;
   color?: string; center?: boolean; style?: StyleProp<TextStyle>; lines?: number;
+  /** false = großer Text, der keine Überschrift ist (Preis, Pinyin). */
+  heading?: boolean;
+  /** Für schmale Kacheln: Android darf lange Wörter trennen, auch bei normaler Schrift. */
+  hyphenate?: boolean;
 }) {
   const { c } = useTheme();
   const v = type[variant];
   const fs = size ?? v.size;
   const w = (weight ? Number(weight) : v.weight) as Weight;
   return (
-    <Text numberOfLines={lines} style={[{ fontSize: fs, fontFamily: font[w], color: color ?? c.ink, lineHeight: Math.round(fs * (fs >= 24 ? 1.25 : 1.4)),
+    <Text {...(heading && HEADING[variant])} numberOfLines={lines} maxFontSizeMultiplier={MAX_SCALE} android_hyphenationFrequency={hyphenate ? 'normal' : hyphens()}
+      style={[{ fontSize: fs, fontFamily: font[w], color: color ?? c.ink, lineHeight: lineFor(fs, fs >= 24 ? 1.25 : 1.4),
       letterSpacing: fs >= 24 ? -0.4 : fs >= 20 ? -0.2 : 0 }, center && { textAlign: 'center' }, style]}>
       {children}
     </Text>
+  );
+}
+
+/**
+ * Sagt an, was sich gerade geändert hat, zum Beispiel das Ergebnis beim Nachsprechen. Sonst müsste man danach suchen.
+ * Zu sehen ist davon nichts. Android und Browser lesen den Text vor, sobald er wechselt, das iPhone braucht eine eigene Ansage.
+ * Ohne Text ist auf Android dort kein Halt, sonst bliebe TalkBack auf einer leeren Stelle stehen.
+ */
+export function Announce({ text }: { text: string }) {
+  useEffect(() => { if (Platform.OS === 'ios' && text) AccessibilityInfo.announceForAccessibility(text); }, [text]);
+  if (Platform.OS === 'ios') return null;
+  const hidden: ViewStyle = { position: 'absolute', width: 1, height: 1, overflow: 'hidden' };
+  if (Platform.OS === 'android') return <View aria-live="polite" accessible={!!text} accessibilityLabel={text} style={hidden} />;
+  return (
+    <View aria-live="polite" testID="ansage" style={hidden}>
+      <Text style={{ width: 400, color: 'transparent' }}>{text}</Text>
+    </View>
   );
 }
 
@@ -135,7 +176,8 @@ export function Hz({ children, size = 28, bold, color, center, style, lines }: {
 }) {
   const { c } = useTheme();
   return (
-    <Text numberOfLines={lines} style={[{ fontSize: size, fontFamily: zh[bold ? 700 : 500], color: color ?? c.ink, lineHeight: Math.round(size * 1.45) },
+    <Text {...CHINESE} numberOfLines={lines} maxFontSizeMultiplier={MAX_SCALE}
+      style={[{ fontSize: size, fontFamily: zh[bold ? 700 : 500], color: color ?? c.ink, lineHeight: lineFor(size, 1.45) },
       center && { textAlign: 'center' }, style]}>
       {children}
     </Text>
@@ -149,13 +191,17 @@ export function Button({ title, onPress, kind = 'primary', icon, iconOnly, disab
   iconOnly?: boolean; disabled?: boolean; style?: StyleProp<ViewStyle>; testID?: string;
 }) {
   const { c } = useTheme();
-  const bg = kind === 'primary' ? c.red : kind === 'light' ? c.raised : c.card;
+  const large = useLargeText();
+  const bg = kind === 'primary' ? c.redFill : kind === 'light' ? c.raised : c.card;
   const fg = kind === 'primary' ? c.onRed : kind === 'light' ? c.red : c.ink;
   return (
     <PressableScale onPress={onPress} disabled={disabled} label={title} testID={testID}
       style={[styles.btn, iconOnly && styles.btnIcon, { backgroundColor: bg, opacity: disabled ? 0.4 : 1 }, style]}>
       {icon && <Icon name={icon} size={iconOnly ? 28 : 22} color={fg} />}
-      {!iconOnly && <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={{ color: fg, fontSize: 18, fontFamily: font[700], flexShrink: 1, letterSpacing: -0.1 }}>{title}</Text>}
+      {!iconOnly && (
+        <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={large ? 0.6 : 0.8} maxFontSizeMultiplier={MAX_SCALE}
+          style={{ color: fg, fontSize: 18, fontFamily: font[700], flexShrink: 1, letterSpacing: -0.1 }}>{title}</Text>
+      )}
     </PressableScale>
   );
 }
@@ -189,27 +235,36 @@ export function IconButton({ icon, onPress, label, color, bg, size = touch.min }
   );
 }
 
-export function Card({ children, style, onPress, label, testID }: {
-  children: ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void; label?: string; testID?: string;
+export function Card({ children, style, onPress, label, testID, chosen, touchOnly }: {
+  children: ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void; label?: string; testID?: string; touchOnly?: boolean;
+  /** Für Karten, aus denen man eine wählt: Die Vorlesefunktion sagt, welche es ist. */
+  chosen?: boolean;
 }) {
   const { c } = useTheme();
   const s = [{ backgroundColor: c.card, borderRadius: radius.l, padding: 18 }, style];
   if (!onPress) return <View style={s}>{children}</View>;
-  return <PressableScale onPress={onPress} label={label} testID={testID} style={s}>{children}</PressableScale>;
+  return (
+    <PressableScale onPress={onPress} label={label} testID={testID} style={s} role={chosen === undefined ? 'button' : 'radio'} checked={chosen} touchOnly={touchOnly}>
+      {children}
+    </PressableScale>
+  );
 }
 
 /** Filter oder Umschalter. Gewählt = Tusche (dunkel), nicht Rot: Rot bleibt der Hauptaktion vorbehalten. */
 export function Chip({ label, active, onPress, icon }: { label: string; active?: boolean; onPress?: () => void; icon?: IconName }) {
   const { c } = useTheme();
   const fg = active ? c.paper : c.ink;
-  return (
-    <PressableScale onPress={onPress} label={label} role={onPress ? 'button' : undefined}
-      style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, minHeight: touch.min, borderRadius: radius.s + 4,
-        backgroundColor: active ? c.ink : c.card }}>
+  const style: ViewStyle = { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, minHeight: touch.min, borderRadius: radius.s + 4,
+    backgroundColor: active ? c.ink : c.card };
+  const body = (
+    <>
       {icon && <Icon name={icon} size={20} color={active ? c.paper : c.soft} />}
-      <Text style={{ color: fg, fontFamily: font[600], fontSize: 16 }}>{label}</Text>
-    </PressableScale>
+      <Text maxFontSizeMultiplier={MAX_SCALE} style={{ color: fg, fontFamily: font[600], fontSize: 16 }}>{label}</Text>
+    </>
   );
+  // Ohne Aktion ist es ein Schild und kein Knopf.
+  if (!onPress) return <View style={style}>{body}</View>;
+  return <PressableScale onPress={onPress} label={label} role={active === undefined ? 'button' : 'checkbox'} checked={active} style={style}>{body}</PressableScale>;
 }
 
 /** Leiste mit Umschaltern in einer Zeile (z. B. Pinyin, Deutsch, Langsam). Eingeschaltet = hervorgehoben. */
@@ -223,7 +278,8 @@ export function ToggleBar({ items }: { items: { label: string; on: boolean; onPr
           style={{ flex: 1, minHeight: touch.min, borderRadius: radius.s, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4,
             backgroundColor: it.on ? c.raised : 'transparent', shadowColor: c.shadow, shadowOpacity: it.on ? 0.1 : 0, shadowRadius: 6,
             shadowOffset: { width: 0, height: 2 }, elevation: it.on ? 2 : 0 }}>
-          <Text numberOfLines={1} style={{ fontFamily: font[it.on ? 700 : 600], fontSize: 16, color: it.on ? c.ink : c.soft }}>{it.label}</Text>
+          <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} maxFontSizeMultiplier={MAX_SCALE}
+            style={{ fontFamily: font[it.on ? 700 : 600], fontSize: 16, color: it.on ? c.ink : c.soft }}>{it.label}</Text>
         </PressableScale>
       ))}
     </View>
@@ -234,28 +290,30 @@ export function ToggleBar({ items }: { items: { label: string; on: boolean; onPr
  * Auswahl aus wenigen Möglichkeiten. Die Markierung gleitet kurz und ohne Nachfedern zur gewählten Option.
  * Sie bewegt sich sofort beim Antippen; die eigentliche Änderung (onChange) folgt einen Moment später, damit
  * aufwendiges Neuzeichnen anderer Bildschirme (z. B. neue HSK-Stufe) die Bewegung nicht aufhält.
+ * Bei großer Systemschrift passen drei Wörter nicht nebeneinander, dann stehen sie untereinander. Einzelne Ziffern passen immer.
  */
 export function Segmented<V extends string | number>({ options, value, onChange }: {
   options: { value: V; label: string; a11y?: string }[]; value: V; onChange: (v: V) => void;
 }) {
   const { c } = useTheme();
-  const [w, setW] = useState(0);
+  const stacked = useLargeText() && options.length > 2 && options.some((o) => o.label.length > 2);
+  const [box, setBox] = useState({ width: 0, height: 0 });
   // Angezeigte Wahl: folgt dem Finger sofort, sonst dem Wert von außen.
   const [shown, setShown] = useState(value);
   const [seen, setSeen] = useState(value);
   if (seen !== value) { setSeen(value); setShown(value); }
   const pad = 4;
-  const seg = w ? (w - pad * 2) / options.length : 0;
+  const seg = Math.max(0, (stacked ? box.height : box.width) - pad * 2) / options.length;
   const found = options.findIndex((o) => o.value === shown);
   const idx = Math.max(0, found);
-  const x = useSharedValue(0);
+  const at = useSharedValue(0);
   const placed = useRef(0);
   useEffect(() => {
     if (!seg) return;
-    // Erste Messung oder neue Breite: ohne Bewegung hinsetzen. Sonst kurz gleiten (200 ms, bremst aus, kein Federn).
-    if (placed.current !== seg) { placed.current = seg; x.set(idx * seg); return; }
-    x.set(withTiming(idx * seg, { duration: 200, easing: Easing.out(Easing.cubic) }));
-  }, [idx, seg, x]);
+    // Erste Messung oder neue Größe: ohne Bewegung hinsetzen. Sonst kurz gleiten (200 ms, bremst aus, kein Federn).
+    if (placed.current !== seg) { placed.current = seg; at.set(idx * seg); return; }
+    at.set(withTiming(idx * seg, { duration: 200, easing: Easing.out(Easing.cubic) }));
+  }, [idx, seg, at]);
   const pending = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(pending.current), []);
   const choose = (v: V) => {
@@ -264,12 +322,12 @@ export function Segmented<V extends string | number>({ options, value, onChange 
     clearTimeout(pending.current);
     pending.current = setTimeout(() => onChange(v), 40);
   };
-  const thumb = useAnimatedStyle(() => ({ transform: [{ translateX: x.get() }] }));
+  const thumb = useAnimatedStyle(() => ({ transform: [stacked ? { translateY: at.get() } : { translateX: at.get() }] }));
   return (
-    <View accessibilityRole="radiogroup" onLayout={(e) => setW(e.nativeEvent.layout.width)}
-      style={{ flexDirection: 'row', borderRadius: radius.s + 4, backgroundColor: c.card, padding: pad }}>
+    <View accessibilityRole="radiogroup" onLayout={(e) => setBox(e.nativeEvent.layout)}
+      style={{ flexDirection: stacked ? 'column' : 'row', borderRadius: radius.s + 4, backgroundColor: c.card, padding: pad }}>
       {seg > 0 && found >= 0 && (
-        <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: pad, top: pad, bottom: pad, width: seg,
+        <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: pad, top: pad, ...(stacked ? { right: pad, height: seg } : { bottom: pad, width: seg }),
           borderRadius: radius.s, backgroundColor: c.raised, shadowColor: c.shadow, shadowOpacity: 0.12, shadowRadius: 6,
           shadowOffset: { width: 0, height: 2 }, elevation: 2 }, thumb]} />
       )}
@@ -277,14 +335,19 @@ export function Segmented<V extends string | number>({ options, value, onChange 
         const on = o.value === shown;
         return (
           <PressableScale key={String(o.value)} role="radio" quiet checked={on} label={o.a11y ?? o.label} onPress={() => choose(o.value)}
-            style={{ flex: 1, minHeight: touch.min, alignItems: 'center', justifyContent: 'center' }}>
-            <Text style={{ fontFamily: font[on ? 700 : 600], fontSize: 16, color: on ? c.ink : c.soft }}>{o.label}</Text>
+            style={{ flex: stacked ? undefined : 1, minHeight: touch.min, alignItems: 'center', justifyContent: 'center' }}>
+            <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} maxFontSizeMultiplier={MAX_SCALE}
+              style={{ fontFamily: font[on ? 700 : 600], fontSize: 16, color: on ? c.ink : c.soft }}>{o.label}</Text>
           </PressableScale>
         );
       })}
     </View>
   );
 }
+
+/** Text für die Vorlesefunktion aus mehreren Zeilen, zum Beispiel Titel und Untertitel. Der Punkt dazwischen macht eine kurze Pause. */
+export const spoken = (first: string, ...more: (string | undefined)[]): string =>
+  more.reduce<string>((all, line) => (line ? `${all}${/[.!?…。！？]$/.test(all) ? '' : '.'} ${line}` : all), first);
 
 type ItemLook = { icon?: IconName; iconColor?: string; iconBg?: string; title: string; subtitle?: string };
 
@@ -295,11 +358,10 @@ type ItemLook = { icon?: IconName; iconColor?: string; iconBg?: string; title: s
 export function SwitchItem({ value, onChange, testID, ...item }: ItemLook & { value: boolean; onChange: (v: boolean) => void; testID?: string }) {
   const { c } = useTheme();
   return (
-    <PressableScale role="switch" checked={value} label={item.subtitle ? `${item.title}. ${item.subtitle}` : item.title}
-      onPress={() => onChange(!value)} testID={testID}>
+    <PressableScale role="switch" checked={value} label={spoken(item.title, item.subtitle)} onPress={() => onChange(!value)} testID={testID}>
       <ListItem {...item} right={(
         <View pointerEvents="none" aria-hidden>
-          <Switch value={value} trackColor={{ true: c.red, false: c.line }} thumbColor="#ffffff"
+          <Switch value={value} trackColor={{ true: c.redFill, false: c.line }} thumbColor="#ffffff"
             {...(Platform.OS === 'web' ? { disabled: true, activeThumbColor: '#ffffff' } : {})} />
         </View>
       )} />
@@ -323,7 +385,8 @@ export function ListItem({ icon, iconColor, iconBg, title, subtitle, right, onPr
       {right ?? (onPress && <Icon name="chevron-right" size={26} color={c.soft} />)}
     </View>
   );
-  return onPress ? <PressableScale onPress={onPress} label={title}>{body}</PressableScale> : body;
+  // Ein eigener Name ersetzt auf Android alles, was in der Zeile steht. Darum gehört der Untertitel hinein.
+  return onPress ? <PressableScale onPress={onPress} label={spoken(title, subtitle)}>{body}</PressableScale> : body;
 }
 
 /** Abschnitt mit Überschrift und Karte. */
@@ -354,13 +417,14 @@ export function EmptyState({ icon, title, text, action }: {
   );
 }
 
-export function ProgressBar({ value, color, height = 10 }: { value: number; color?: string; height?: number }) {
+/** `label` sagt der Vorlesefunktion, was der Balken zeigt, zum Beispiel „Satz 3 von 7“. */
+export function ProgressBar({ value, label, color, height = 10 }: { value: number; label: string; color?: string; height?: number }) {
   const { c } = useTheme();
   const w = useSharedValue(0);
   useEffect(() => { w.set(withTiming(Math.max(0, Math.min(1, value)), { duration: 600 })); }, [value, w]);
   const anim = useAnimatedStyle(() => ({ width: `${w.value * 100}%` }));
   return (
-    <View accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: Math.round(value * 100) }}
+    <View accessible accessibilityRole="progressbar" accessibilityLabel={label} accessibilityValue={{ min: 0, max: 100, now: Math.round(value * 100) }}
       style={{ height, borderRadius: height / 2, backgroundColor: c.line, overflow: 'hidden' }}>
       <Animated.View style={[{ height: '100%', borderRadius: height / 2, backgroundColor: color ?? c.jade }, anim]} />
     </View>
@@ -373,16 +437,16 @@ export function ProgressBar({ value, color, height = 10 }: { value: number; colo
  */
 export function Seal({ char = '读', size = 56, filled = true, dashed = false, color }: { char?: string; size?: number; filled?: boolean; dashed?: boolean; color?: string }) {
   const { c } = useTheme();
-  const red = color ?? c.red;
+  const red = color ?? (filled ? c.redFill : c.red);
   const fg = filled ? c.onRed : red;
   return (
-    <View style={{ width: size, height: size, borderTopLeftRadius: size * 0.2, borderTopRightRadius: size * 0.26,
+    <View aria-hidden style={{ width: size, height: size, borderTopLeftRadius: size * 0.2, borderTopRightRadius: size * 0.26,
       borderBottomRightRadius: size * 0.18, borderBottomLeftRadius: size * 0.24, backgroundColor: filled ? red : 'transparent',
       borderWidth: filled ? 0 : Math.max(1.5, size * 0.035), borderColor: red, borderStyle: dashed ? 'dashed' : 'solid',
       alignItems: 'center', justifyContent: 'center', transform: [{ rotate: filled ? '-3deg' : '0deg' }] }}>
       <View style={{ width: size * 0.78, height: size * 0.78, borderRadius: size * 0.12, borderWidth: filled ? Math.max(1.5, size * 0.035) : 0,
         borderColor: fg, alignItems: 'center', justifyContent: 'center' }}>
-        <Text style={{ color: fg, fontSize: size * 0.48, lineHeight: size * 0.62, fontFamily: zh[700] }}>{char}</Text>
+        <Text allowFontScaling={false} style={{ color: fg, fontSize: size * 0.48, lineHeight: size * 0.62, fontFamily: zh[700] }}>{char}</Text>
       </View>
     </View>
   );
@@ -416,14 +480,18 @@ export function Stamp({ char, size = 120, delay = 250 }: { char: string; size?: 
   }, [delay, opacity, scale]);
   const anim = useAnimatedStyle(() => ({ opacity: opacity.get(), transform: [{ scale: scale.get() }] }));
   return (
-    <Animated.View style={anim} accessibilityRole="image" accessibilityLabel={`Siegel ${char}`}>
+    <Animated.View style={anim} accessible accessibilityRole="image" accessibilityLabel={`Siegel ${char}`}>
       <Seal char={char} size={size} />
     </Animated.View>
   );
 }
 
-export function Row({ children, gap = 12, style }: { children: ReactNode; gap?: number; style?: StyleProp<ViewStyle> }) {
-  return <View style={[{ flexDirection: 'row', alignItems: 'center', gap }, style]}>{children}</View>;
+export function Row({ children, gap = 12, style, apart }: {
+  children: ReactNode; gap?: number; style?: StyleProp<ViewStyle>;
+  /** Eins links, eins rechts. Reicht die Breite bei großer Schrift nicht, rutscht das zweite darunter. */
+  apart?: boolean;
+}) {
+  return <View style={[{ flexDirection: 'row', alignItems: 'center', gap }, apart && { justifyContent: 'space-between', flexWrap: 'wrap', rowGap: 0 }, style]}>{children}</View>;
 }
 
 const styles = StyleSheet.create({

@@ -74,7 +74,7 @@ export default function Home() {
             <T color={c.soft}>{g.de}</T>
           </View>
           {streak > 0 && (
-            <View accessibilityLabel={`${streak} ${streak === 1 ? 'Tag' : 'Tage'} in Folge gelernt`}
+            <View accessible role="group" accessibilityLabel={`${streak} ${streak === 1 ? 'Tag' : 'Tage'} in Folge gelernt`}
               style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 12, minHeight: 44, borderRadius: 22, backgroundColor: c.goldBg }}>
               <Icon name="fire" size={22} color={c.gold} />
               <T variant="label" color={c.gold}>{streak}</T>
@@ -82,7 +82,7 @@ export default function Home() {
           )}
         </Row>
         <View style={{ gap: 6 }}>
-          <ProgressBar value={minutes / goal} height={6} color={goalDone ? c.jade : c.gold} />
+          <ProgressBar label="Tagesziel" value={minutes / goal} height={6} color={goalDone ? c.jade : c.gold} />
           <T variant="small" color={c.soft}>
             {goalDone ? `Tagesziel geschafft: ${minutes} Minuten heute` : `Heute ${Math.min(minutes, goal)} von ${goal} Minuten`}
           </T>
@@ -91,7 +91,7 @@ export default function Home() {
 
       <Columns ratio={1.6} left={/* Heutige Lektion als Seite auf dem Papier */ next && (
         <View style={{ backgroundColor: c.card, borderRadius: radius.l, padding: 22, gap: 6 }}>
-          <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
+          <Row apart style={{ alignItems: 'flex-start' }}>
             <T variant="label" color={c.red}>{read.has(next.id) ? 'Noch einmal lesen' : 'Heute lesen'}</T>
             <T variant="label" color={c.soft}>HSK {next.level}</T>
           </Row>
@@ -131,7 +131,7 @@ export default function Home() {
 
       {/* Siegelbuch: jeder gelesene Text bekommt ein Siegel */}
       <View style={{ gap: 12, marginTop: 8 }}>
-        <Row style={{ justifyContent: 'space-between', alignItems: 'baseline' }}>
+        <Row apart style={{ alignItems: 'baseline' }}>
           <T variant="title">Deine Siegel</T>
           <T variant="small" color={c.soft}>HSK {level}: {readAtLevel} von {atLevel.length}</T>
         </Row>
@@ -145,7 +145,7 @@ export default function Home() {
               <PressableScale key={t.id} onPress={() => router.push(`/lesson/${t.id}`)}
                 label={`${t.title.de}${done ? ', gelesen' : ''}`}
                 style={{ width: 64, minHeight: 64, alignItems: 'center', justifyContent: 'center' }}>
-                <Seal char={sealChar(t)} size={56} filled={done} dashed={!done} color={done ? c.red : c.soft} />
+                <Seal char={sealChar(t)} size={56} filled={done} dashed={!done} color={done ? undefined : c.soft} />
               </PressableScale>
             );
           })}

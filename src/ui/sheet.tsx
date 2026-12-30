@@ -15,7 +15,7 @@ export function SheetFrame({ children, onClose, onBack = onClose, maxHeight = '9
   const { wide } = useLayout();
   return (
     <Modal transparent animationType={wide ? 'fade' : 'slide'} visible onRequestClose={onBack}>
-      <Pressable accessibilityLabel="Schließen" onPress={onClose}
+      <Pressable accessibilityRole="button" accessibilityLabel="Schließen" onPress={onClose}
         style={wide ? { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: c.scrim } : { flex: 1, backgroundColor: c.scrim }} />
       {wide ? (
         <View pointerEvents="box-none" style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 }}>

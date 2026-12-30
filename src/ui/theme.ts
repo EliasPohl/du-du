@@ -3,15 +3,16 @@ import { useApp } from '@/lib/store';
 
 // Farben aus dem Prototyp: warmes Papier, Chinesisch-Rot, Gold und Jade.
 // Kontraste sind in src/ui/__tests__/contrast.test.ts geprüft (Text ≥ 4,5 : 1).
+// red = rote Schrift und rote Symbole, redFill = rote Fläche mit weißer Schrift darauf.
 // paper = Seite, card = ruhige Fläche ohne Rand, raised = hervorgehobenes Element auf einer Fläche (z. B. gewählte Option).
 export const light = {
   bg: '#efe6da', paper: '#fffdfa', card: '#f6f0e8', raised: '#ffffff', ink: '#2a1d18', soft: '#6b5a51', line: '#ebe2d7',
-  red: '#b81f2d', red2: '#8f1520', redBg: '#fbe9e6', gold: '#8a5d06', goldBg: '#fbf0d9',
+  red: '#b81f2d', redFill: '#b81f2d', red2: '#8f1520', redBg: '#fbe9e6', gold: '#8a5d06', goldBg: '#fbf0d9',
   jade: '#24694d', jadeBg: '#e3f2ea', onRed: '#ffffff', scrim: 'rgba(42,29,24,0.45)', shadow: '#5a3422',
 };
 export const dark: typeof light = {
   bg: '#110d0b', paper: '#17120f', card: '#241d19', raised: '#352b25', ink: '#f6ece3', soft: '#c4b3a9', line: '#342b26',
-  red: '#e85a63', red2: '#b8323c', redBg: '#3a2020', gold: '#e8b55a', goldBg: '#3a2f1c',
+  red: '#e85a63', redFill: '#e85a63', red2: '#b8323c', redBg: '#3a2020', gold: '#e8b55a', goldBg: '#3a2f1c',
   jade: '#6cc89c', jadeBg: '#1d3328', onRed: '#ffffff', scrim: 'rgba(0,0,0,0.6)', shadow: '#000000',
 };
 

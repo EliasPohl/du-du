@@ -12,12 +12,12 @@ import { loadStrokes } from '@/lib/strokes';
 import type { CharStrokes } from '@/lib/strokes-math';
 import { pickWords } from '@/lib/writing';
 import { Appear, Button, EmptyState, Hz, IconButton, ProgressBar, Row, Segmented, T } from '@/ui/kit';
-import { useLayout, useShortcuts } from '@/ui/layout';
+import { useLargeText, useLayout, useShortcuts } from '@/ui/layout';
 import { sideNavWidth } from '@/ui/side-nav';
 import { StrokeOrder } from '@/ui/stroke-order';
 import { useStudyTime } from '@/ui/study-time';
 import { maxContentWidth, maxWideWidth, useTheme } from '@/ui/theme';
-import { WritePad, type PadResult } from '@/ui/write-pad';
+import { PAD_TEXT, WritePad, type PadResult } from '@/ui/write-pad';
 
 const isHan = (ch: string) => /\p{Script=Han}/u.test(ch);
 
@@ -58,12 +58,17 @@ export default function Write() {
 
   useEffect(() => { if (word) speakWord(word); }, [word]);
 
-  // Feld so groß wie möglich: Breite der Spalte, aber Platz für Kopf und Knöpfe lassen (auch quer).
-  // Am Laptop stehen Wort und Knöpfe daneben, das Feld bekommt fast die ganze Höhe.
+  // Feld so groß wie möglich. Wie viel Platz bleibt, hängt von Handy, Systemleisten und Schriftgröße ab, darum wird gemessen.
+  // Am Laptop und auf dem quer gehaltenen Tablet stehen Wort und Knöpfe daneben, das Feld bekommt fast die ganze Höhe.
   const { wide } = useLayout();
+  const large = useLargeText();
+  const beside = !wide && width >= maxContentWidth && height < 800;
+  const [room, setRoom] = useState({ width: 0, height: 0 });
   const size = Math.round(wide
     ? Math.max(260, Math.min(height - 190, 560, Math.min(width - sideNavWidth, maxWideWidth) - 410))
-    : Math.max(220, Math.min(Math.min(width, maxContentWidth) - 40, height - 430, 440)));
+    : Math.max(160, Math.min(room.width, room.height - PAD_TEXT, 440)));
+  /** Kleines Handy: Was über dem Feld steht, rückt zusammen. So bleibt genug Platz zum Schreiben mit dem Finger. */
+  const small = !wide && !beside && height < 700, box = small ? 36 : 52;
   useShortcuts({ Space: word ? () => speakWord(word) : undefined });
 
   if (!queue.length) {
@@ -101,31 +106,36 @@ export default function Write() {
     );
   }
 
-  const progress = queue.length > 1 && <ProgressBar value={(i + (result ? 1 : 0)) / queue.length} height={6} />;
+  const progress = queue.length > 1 && <ProgressBar label={`Wort ${i + 1} von ${queue.length}`} value={(i + (result ? 1 : 0)) / queue.length} height={6} />;
+  const boxes = chars.length > 1 && (
+        <Row gap={small ? 6 : 8} style={{ justifyContent: 'center' }}>
+          {chars.map((ch, k) => (
+            <View key={k} style={{ width: box, height: box, borderRadius: 12, alignItems: 'center', justifyContent: 'center',
+              backgroundColor: k === ci && !result ? c.redBg : c.card }}>
+              {k < ci || result ? <Hz size={Math.min(hz(30), box - 10)}>{ch}</Hz> : <T variant="label" color={k === ci ? c.red : c.soft}>{k + 1}</T>}
+            </View>
+          ))}
+        </Row>
+  );
+  const inRow = small && chars.length === 2;
   const about = (
     <>
         <Row style={{ justifyContent: 'space-between' }}>
           <View style={{ flex: 1, gap: 2 }}>
-            <T variant="title" color={c.red}>{entry?.pinyin ?? ''}</T>
-            <T color={c.soft} lines={2}>{entry ? meaningOf(entry) : ''}</T>
+            <T heading={false} variant="title" color={c.red}>{entry?.pinyin ?? ''}</T>
+            <T color={c.soft} lines={small && !large ? 1 : 2}>{entry ? meaningOf(entry) : ''}</T>
           </View>
+          {inRow && boxes}
           <IconButton icon="volume-high" label="Anhören" color={c.ink} onPress={() => speakWord(word)} />
         </Row>
-        {chars.length > 1 && <Row gap={8} style={{ justifyContent: 'center' }}>
-          {chars.map((ch, k) => (
-            <View key={k} style={{ width: 52, height: 52, borderRadius: 12, alignItems: 'center', justifyContent: 'center',
-              backgroundColor: k === ci && !result ? c.redBg : c.card }}>
-              {k < ci || result ? <Hz size={hz(30)}>{ch}</Hz> : <T variant="label" color={k === ci ? c.red : c.soft}>{k + 1}</T>}
-            </View>
-          ))}
-        </Row>}
+        {!inRow && boxes}
     </>
   );
   const pad = (
         <View style={{ alignItems: 'center' }}>
           {result ? (
-            <Appear duration={250} style={{ width: size, gap: 14, alignItems: 'center', paddingVertical: 12 }}>
-              <Hz size={hz(Math.min(120, Math.round(size / Math.max(1.6, chars.length))))} bold>{word}</Hz>
+            <Appear duration={250} style={{ width: wide ? size : '100%', gap: 14, alignItems: 'center', paddingVertical: 12 }}>
+              <Hz size={Math.round(Math.min(hz(120), size / Math.max(1.6, chars.length), wide ? size : room.height / 3))} bold>{word}</Hz>
               <T variant="title" center>{result.mistakes === 0 ? 'Ohne Fehler!' : result.mistakes === 1 ? 'Ein Fehlversuch' : `${result.mistakes} Fehlversuche`}</T>
               <T center color={c.soft}>
                 {result.mistakes === 0 && template ? 'Probier es beim nächsten Mal ohne Vorlage.' : result.mistakes === 0 ? 'Aus dem Gedächtnis, stark.' : 'Mit jedem Mal sitzt die Reihenfolge besser.'}
@@ -142,21 +152,23 @@ export default function Write() {
           )}
         </View>
   );
+  // Neben dem Feld ist für zwei Knöpfe in einer Reihe kein Platz.
+  const column = beside && { flexDirection: 'column' as const, alignItems: 'stretch' as const }, fill = beside ? undefined : { flex: 1 };
   const controls = (
     <>
         {result ? (
-          <Row>
-            <Button title="Nochmal" icon="restore" kind="secondary" style={{ flex: 1 }}
+          <Row style={column}>
+            <Button title="Nochmal" icon="restore" kind="secondary" style={fill}
               onPress={() => { setResult(null); setMistakes(0); setCi(0); setAttempt(attempt + 1); }} />
-            <Button title={i + 1 < queue.length ? 'Nächstes Wort' : 'Fertig'} icon={i + 1 < queue.length ? 'skip-next' : 'check'} style={{ flex: 1 }} onPress={nextWord} />
+            <Button title={i + 1 < queue.length ? 'Nächstes Wort' : 'Fertig'} icon={i + 1 < queue.length ? 'skip-next' : 'check'} style={fill} onPress={nextWord} />
           </Row>
         ) : (
           <>
             <Segmented options={[{ value: 'on', label: 'Mit Vorlage' }, { value: 'off', label: 'Aus dem Kopf' }]}
               value={template ? 'on' : 'off'} onChange={(v) => setTemplate(v === 'on')} />
-            <Row>
-              <Button title={showOrder ? 'Schreiben' : 'Vorführen'} icon={showOrder ? 'draw' : 'play'} kind="secondary" style={{ flex: 1 }} onPress={() => setShowOrder(!showOrder)} />
-              <Button title="Von vorn" icon="restore" kind="secondary" style={{ flex: 1 }} onPress={() => { setShowOrder(false); setAttempt(attempt + 1); }} />
+            <Row style={column}>
+              <Button title={showOrder ? 'Schreiben' : 'Vorführen'} icon={showOrder ? 'draw' : 'play'} kind="secondary" style={fill} onPress={() => setShowOrder(!showOrder)} />
+              <Button title="Von vorn" icon="restore" kind="secondary" style={fill} onPress={() => { setShowOrder(false); setAttempt(attempt + 1); }} />
             </Row>
           </>
         )}
@@ -182,15 +194,23 @@ export default function Write() {
     );
   }
 
+  const field = <View style={{ flex: 1 }} onLayout={(e) => setRoom(e.nativeEvent.layout)}>{room.height > 0 && pad}</View>;
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['bottom', 'left', 'right']}>
       <Stack.Screen options={{ title }} />
-      <View style={{ flex: 1, paddingHorizontal: 20, paddingTop: 4, gap: 14 }}>
+      <View style={{ flex: 1, paddingHorizontal: 20, paddingTop: 4, gap: small ? 10 : 14 }}>
         {progress}
-        {about}
-        {pad}
+        {beside ? (
+          <View style={{ flex: 1, flexDirection: 'row', gap: 24 }}>
+            {field}
+            <View style={{ width: 260, justifyContent: 'space-between', paddingBottom: 16 }}>
+              <View style={{ gap: 20 }}>{about}</View>
+              <View style={{ gap: 10 }}>{controls}</View>
+            </View>
+          </View>
+        ) : <>{about}{field}</>}
       </View>
-      <View style={{ paddingHorizontal: 20, paddingBottom: 16, paddingTop: 8, gap: 10 }}>{controls}</View>
+      {!beside && <View style={{ paddingHorizontal: 20, paddingBottom: 16, paddingTop: 8, gap: 10 }}>{controls}</View>}
     </SafeAreaView>
   );
 }

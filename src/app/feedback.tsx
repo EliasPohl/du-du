@@ -6,7 +6,7 @@ import * as Updates from 'expo-updates';
 import { useEffect, useRef, useState } from 'react';
 import { Linking, Platform, Share, TextInput, View } from 'react-native';
 import { deviceHint, feedbackMessage, issueUrl, joinDictation, type FeedbackContext } from '@/lib/feedback';
-import { Button, Icon, PressableScale, Screen, T } from '@/ui/kit';
+import { Announce, Button, Icon, PressableScale, Screen, T } from '@/ui/kit';
 import { font, radius, touch, useTheme } from '@/ui/theme';
 
 // Im Browser keinen dunklen Fokusrahmen um das Textfeld (die Fläche zeigt das Feld schon).
@@ -91,13 +91,14 @@ export default function Feedback() {
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 8 }}>
           <PressableScale onPress={toggleMic} label={listening ? 'Diktat beenden' : 'Feedback diktieren'} testID="feedback-mic"
             style={{ width: touch.main, height: touch.main, borderRadius: touch.main / 2, alignItems: 'center', justifyContent: 'center',
-              backgroundColor: listening ? c.red : c.redBg }}>
+              backgroundColor: listening ? c.redFill : c.redBg }}>
             <Icon name={listening ? 'stop' : 'microphone'} size={28} color={listening ? c.onRed : c.red} />
           </PressableScale>
           <T variant="small" color={c.soft} style={{ flex: 1 }}>{listening ? 'Ich höre zu … tippe zum Beenden.' : 'Diktieren auf Deutsch'}</T>
         </View>
       </View>
       {note && <T variant="small" color={c.gold}>{note}</T>}
+      <Announce text={note ?? ''} />
       <View style={{ gap: 12 }}>
         <Button title="Per Nachricht senden" icon="send" onPress={share} disabled={!ready} testID="feedback-share" />
         <Button title="Direkt ins Projekt (GitHub)" icon="github" kind="secondary" onPress={issue} disabled={!ready} testID="feedback-issue" />

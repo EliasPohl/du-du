@@ -28,8 +28,9 @@ export function TallyLegend({ t, value, onChange }: { t: Tally; value?: StatusFi
     { id: 'learning', n: t.learning, label: 'am Lernen', dot: c.gold },
     { id: 'open', n: t.open, label: 'offen', dot: c.line },
   ];
+  // Ohne Filter ist die Legende ein einziger Satz, sonst sind es sechs Halte für die Vorlesefunktion.
   return (
-    <Row gap={2} style={{ flexWrap: 'wrap' }}>
+    <View {...(!onChange && { accessible: true, role: 'group', accessibilityLabel: tallyText(t) })} style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 2 }}>
       {items.map((it) => {
         const on = value === it.id;
         const body = (
@@ -49,6 +50,6 @@ export function TallyLegend({ t, value, onChange }: { t: Tally; value?: StatusFi
           </PressableScale>
         );
       })}
-    </Row>
+    </View>
   );
 }

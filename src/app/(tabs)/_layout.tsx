@@ -40,9 +40,10 @@ function TabBar({ state, descriptors, emitter, navigateToTab, position }: Materi
             style={{ flex: 1, alignItems: 'center', minHeight: 56, gap: 4 }}>
             <View style={{ width: 64, height: 34, alignItems: 'center', justifyContent: 'center' }}>
               <Animated.View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderRadius: 17, backgroundColor: c.redBg, opacity: pill }} />
-              <Text style={{ fontSize: 24, lineHeight: 32, color, fontFamily: zh[700] }}>{CHAR[route.name] ?? '•'}</Text>
+              {/* Das Zeichen ist hier ein Symbol und wächst nicht mit. Der Name nur so weit, dass „Schreiben“ noch in eine Zeile passt. */}
+              <Text allowFontScaling={false} style={{ fontSize: 24, lineHeight: 32, color, fontFamily: zh[700] }}>{CHAR[route.name] ?? '•'}</Text>
             </View>
-            <Text style={{ fontSize: 13, fontFamily: font[700], color }}>{title}</Text>
+            <Text numberOfLines={1} maxFontSizeMultiplier={1.3} style={{ fontSize: 13, fontFamily: font[700], color }}>{title}</Text>
           </Pressable>
         );
       })}

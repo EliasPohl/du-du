@@ -57,7 +57,7 @@ test('Lektion: Wort steht neben dem Text, ohne ihn zu verdecken', async ({ page 
   await page.goto('/lesson/h1-wang-jia');
   const panel = page.getByTestId('word-panel');
   await expect(panel.getByText('Klick auf ein Wort')).toBeVisible();
-  await page.getByRole('button', { name: '爸爸, bà ba' }).first().click();
+  await page.getByRole('button', { name: '爸爸, bàba' }).first().click();
   await expect(panel.getByTestId('strichfolge')).toBeVisible();
   // Gleich das nächste Wort, ohne etwas zu schließen
   await page.getByRole('button', { name: '家, jiā' }).first().click();
@@ -115,7 +115,7 @@ test('Nachsprechen: Browser ohne Spracherkennung bekommt einen Hinweis statt ein
   await page.addInitScript(() => { for (const k of ['webkitSpeechRecognition', 'SpeechRecognition']) delete (window as unknown as Record<string, unknown>)[k]; });
   await page.goto('/speak/h1-wang-jia');
   await page.getByTestId('mic').click();
-  await expect(page.getByText(/Öffne Dúdu in Google Chrome/)).toBeVisible();
+  await expect(page.getByText(/Öffne Dúdu in Google Chrome/).first()).toBeVisible(); // steht ein zweites Mal für die Vorlesefunktion da
 });
 
 test('Wiederholen mit Leertaste, 1 und 2', async ({ page }) => {

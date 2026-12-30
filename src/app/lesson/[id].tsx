@@ -11,7 +11,7 @@ import { wordStatus } from '@/lib/srs';
 import { groupTokens } from '@/lib/textbank';
 import { isWord, type ReadingText, type Sentence, type TextToken } from '@/lib/types';
 import { Button, EmptyState, Hz, Icon, IconButton, Row, T, ToggleBar } from '@/ui/kit';
-import { hasMouse, useLayout, useShortcuts } from '@/ui/layout';
+import { hasMouse, MAX_SCALE, useLayout, useShortcuts } from '@/ui/layout';
 import { font, radius, useTheme, zh } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
 import { useKeepAwakeWhile } from '@/ui/keep-awake';
@@ -40,8 +40,8 @@ function WordFace({ word, pinyin, spoken, isNew, size, line }: { word: string; p
     <>
       <Animated.View pointerEvents="none" testID={spoken ? 'spoken-word' : undefined}
         style={[{ position: 'absolute', left: -2, right: -2, top: 0, bottom: 0, borderRadius: 12, backgroundColor: c.redBg }, mark]} />
-      <Animated.Text style={[{ fontSize: 15, minHeight: 20, fontFamily: font[400] }, sound]}>{pinyin}</Animated.Text>
-      <Animated.Text style={[{ fontSize: size, lineHeight: line, fontFamily: zh[500] }, face]}>{word}</Animated.Text>
+      <Animated.Text maxFontSizeMultiplier={MAX_SCALE} style={[{ fontSize: 15, minHeight: 20, fontFamily: font[400] }, sound]}>{pinyin}</Animated.Text>
+      <Animated.Text maxFontSizeMultiplier={MAX_SCALE} style={[{ fontSize: size, lineHeight: line, fontFamily: zh[500] }, face]}>{word}</Animated.Text>
       {isNew && <View testID="new-word-line" pointerEvents="none" style={{ position: 'absolute', left: 6, right: 6, bottom: 3, height: 2, borderRadius: 1, backgroundColor: c.red, opacity: 0.6 }} />}
     </>
   );
@@ -208,16 +208,17 @@ function Lesson({ text }: { text: ReadingText }) {
         {text.sentences.map((s, i) => {
           const active = current === i;
           return (
-            <View key={i} accessibilityLabel={`Satz ${i + 1}`} onLayout={(e) => { rowY.current[i] = e.nativeEvent.layout.y; }}
+            <View key={i} role="group" accessibilityLabel={`Satz ${i + 1}`} onLayout={(e) => { rowY.current[i] = e.nativeEvent.layout.y; }}
               style={{ paddingVertical: 12, paddingLeft: 14, paddingRight: 6, backgroundColor: active ? c.paper : 'transparent',
                 borderLeftWidth: 4, borderLeftColor: active ? c.red : 'transparent', borderTopWidth: i ? 1 : 0, borderTopColor: c.line }}>
               <Row gap={8} style={{ alignItems: 'flex-start' }}>
-                <View style={{ flex: 1 }}>
+                {/* Als eigene Gruppe: Sonst liest TalkBack mitten im Satz „Satz 1 anhören“ vor, weil die Taste neben der ersten Zeile steht. */}
+                <View importantForAccessibility="yes" style={{ flex: 1 }}>
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end' }}>
                     {groupTokens(s.words.map((t, idx) => ({ ...t, idx }))).map((g, j) => (
                       <View key={j} style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
                         {g.map((t, k) => isWord(t) ? (
-                          <Pressable key={k} accessibilityRole="button" accessibilityLabel={`${t.w}, ${t.p}`} testID="inline-word"
+                          <Pressable key={k} accessibilityRole="button" accessibilityLabel={`${t.w}, ${joinPinyin(t.p)}${isNew(t) ? ', neues Wort' : ''}`} testID="inline-word"
                             onPress={() => { if (audio !== null) stopAll(); setSheet(t); speakWord(t.w, t.p); }}
                             style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => ({ alignItems: 'center', paddingHorizontal: 2, minHeight: 48, justifyContent: 'flex-end', borderRadius: 10,
                               backgroundColor: pressed || hovered || (panel && sheet === t) ? c.redBg : 'transparent' })}>
@@ -225,7 +226,7 @@ function Lesson({ text }: { text: ReadingText }) {
                               isNew={isNew(t)} size={hz(30)} line={hz(42)} />
                           </Pressable>
                         ) : (
-                          <Text key={k} style={{ fontSize: hz(30), color: c.ink, lineHeight: hz(42), fontFamily: zh[500] }}>{t.w}</Text>
+                          <Text key={k} maxFontSizeMultiplier={MAX_SCALE} style={{ fontSize: hz(30), color: c.ink, lineHeight: hz(42), fontFamily: zh[500] }}>{t.w}</Text>
                         ))}
                       </View>
                     ))}

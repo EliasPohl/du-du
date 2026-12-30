@@ -9,7 +9,7 @@ import { speakWord } from '@/lib/speech';
 import { dueCount, wordStatus } from '@/lib/srs';
 import { actions, useApp } from '@/lib/store';
 import { Button, Chip, EmptyState, Icon, IconButton, PressableScale, Row, Segmented, T, ToTop, useHeaderGap, type IconName } from '@/ui/kit';
-import { useLayout } from '@/ui/layout';
+import { MAX_SCALE, useLargeText, useLayout } from '@/ui/layout';
 import { SearchField } from '@/ui/search-field';
 import { useTheme, zh } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
@@ -25,15 +25,16 @@ const STATUS_OF = { new: 'open', learning: 'learning', known: 'known' } as const
 function ThemeTile({ icon, label, t, onPress }: { icon: IconName; label: string; t: Tally; onPress: () => void }) {
   const { c } = useTheme();
   const { wide } = useLayout();
+  const large = useLargeText();
   const done = t.known + t.learning;
   return (
     <PressableScale onPress={onPress} label={`${label}, ${t.total} Wörter, ${tallyText(t)}`}
-      style={{ width: wide ? '23%' : '47%', flexGrow: 1, minHeight: 104, borderRadius: 18, padding: 14, gap: 10, backgroundColor: c.card, justifyContent: 'space-between' }}>
+      style={{ width: large ? '100%' : wide ? '23%' : '47%', flexGrow: 1, minHeight: 104, borderRadius: 18, padding: 14, gap: 10, backgroundColor: c.card, justifyContent: 'space-between' }}>
       <Row gap={10} style={{ alignItems: 'flex-start' }}>
         <View style={{ width: 36, height: 36, borderRadius: 12, backgroundColor: c.redBg, alignItems: 'center', justifyContent: 'center' }}>
           <Icon name={icon} size={20} color={c.red} />
         </View>
-        <T variant="label" lines={2} style={{ flex: 1 }}>{label}</T>
+        <T variant="label" hyphenate style={{ flex: 1 }}>{label}</T>
       </Row>
       <View style={{ gap: 6 }}>
         <TallyBar t={t} height={6} />
@@ -45,6 +46,7 @@ function ThemeTile({ icon, label, t, onPress }: { icon: IconName; label: string;
 
 export default function Words() {
   const { c, hz } = useTheme();
+  const large = useLargeText();
   const { wide } = useLayout();
   const headerGap = useHeaderGap();
   const myLevel = useApp((s) => s.settings.level) ?? 1;
@@ -119,7 +121,7 @@ export default function Words() {
 
   const top = (
     <View style={{ gap: 12, paddingTop: 16 }}>
-      <Row style={{ justifyContent: 'space-between', paddingRight: headerGap }}>
+      <Row style={{ justifyContent: 'space-between', flexWrap: 'wrap', paddingRight: headerGap }}>
         <T variant="display">Wörter</T>
         {due > 0 && <Button title={`${due} wiederholen`} icon="cards-outline" onPress={() => router.push('/review')} style={{ minHeight: 52 }} />}
       </Row>
@@ -127,7 +129,7 @@ export default function Words() {
       <View style={wide ? { flexDirection: 'row', alignItems: 'flex-end', gap: 24 } : { gap: 12 }}>
       <SearchField value={query} onChange={setQuery} label="Wörter suchen" style={wide && { flex: 1 }} />
       <View style={[{ gap: 6 }, wide && { flex: 1 }]}>
-        <Row style={{ justifyContent: 'space-between' }}>
+        <Row apart>
           <T variant="small" color={c.soft}>HSK-Stufe</T>
           <Chip icon={level === 'mine' ? 'star' : 'star-outline'} label={`Meine (${Object.keys(cards).length})`} active={level === 'mine'}
             onPress={() => (level === 'mine' ? backToOverview() : chooseLevel('mine'))} />
@@ -142,7 +144,7 @@ export default function Words() {
   const overview = (
     <View style={{ gap: 14, paddingTop: 8 }}>
       <View style={{ backgroundColor: c.card, borderRadius: 20, padding: 16, gap: 12 }}>
-        <Row style={{ justifyContent: 'space-between', alignItems: 'baseline' }}>
+        <Row apart style={{ alignItems: 'baseline' }}>
           <T variant="title">Dein Stand</T>
           <T variant="small" color={c.soft}>{levelTally.total} Wörter in {levelName}</T>
         </Row>
@@ -165,7 +167,7 @@ export default function Words() {
         <Row gap={4} style={{ marginLeft: -8 }}>
           <IconButton icon="arrow-left" label="Zurück zur Übersicht" onPress={backToOverview} />
           {theme && <Icon name={themeIcon(theme)} size={22} color={c.red} />}
-          <T variant="title" lines={1} style={{ flex: 1 }}>{everywhere ? 'Suche in allen Stufen' : scopeName}</T>
+          <T variant="title" lines={large ? undefined : 1} style={{ flex: 1 }}>{everywhere ? 'Suche in allen Stufen' : scopeName}</T>
         </Row>
       )}
       {!q && <TallyBar t={scopeTally} height={8} />}
@@ -201,22 +203,27 @@ export default function Words() {
         renderItem={({ item: w }) => {
           const st = wordStatus(cards[w.hanzi]);
           const star = starred.includes(w.hanzi);
+          // Bei großer Schrift untereinander: Neben drei Zeichen bliebe für die Bedeutung kaum ein Wort je Zeile.
+          const hanzi = <Text maxFontSizeMultiplier={MAX_SCALE} style={{ fontSize: hz(26), lineHeight: hz(36), color: c.ink, minWidth: 64, fontFamily: zh[500] }}>{w.hanzi}</Text>;
+          const badge = st !== 'new' && (
+            <View style={{ alignSelf: large ? 'flex-start' : undefined, backgroundColor: st === 'known' ? c.jadeBg : c.goldBg, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3 }}>
+              <T size={13} weight="700" color={st === 'known' ? c.jade : c.gold}>{st === 'known' ? 'sicher' : 'am Lernen'}</T>
+            </View>
+          );
           return (
             <PressableScale onPress={() => { speakWord(w.hanzi); setSheet({ w: w.hanzi, p: w.pinyin, l: w.level }); }} label={`${w.hanzi}, ${w.pinyin}, ${meaningOf(w)}`}
               style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, minHeight: 72, borderBottomWidth: 1, borderBottomColor: c.line }}>
-              <Text style={{ fontSize: hz(26), lineHeight: hz(36), color: c.ink, minWidth: 64, fontFamily: zh[500] }}>{w.hanzi}</Text>
+              {!large && hanzi}
               <View style={{ flex: 1 }}>
-                <Row gap={8}>
+                <Row gap={8} style={large && { flexWrap: 'wrap', rowGap: 0 }}>
+                  {large && hanzi}
                   <T variant="label" color={c.red}>{w.pinyin}</T>
                   {everywhere && w.level > 0 && <T size={14} color={c.soft}>HSK {w.level}</T>}
                 </Row>
-                <T variant="small" color={c.soft} lines={2}>{meaningOf(w)}</T>
+                <T variant="small" color={c.soft} lines={large ? 4 : 2}>{meaningOf(w)}</T>
+                {large && badge}
               </View>
-              {st !== 'new' && (
-                <View style={{ backgroundColor: st === 'known' ? c.jadeBg : c.goldBg, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3 }}>
-                  <T size={13} weight="700" color={st === 'known' ? c.jade : c.gold}>{st === 'known' ? 'sicher' : 'am Lernen'}</T>
-                </View>
-              )}
+              {!large && badge}
               <IconButton icon={star ? 'star' : 'star-outline'} label={star ? 'Nicht mehr merken' : 'Merken'} color={star ? c.red : c.soft}
                 onPress={() => actions.toggleStar(w.hanzi)} />
             </PressableScale>
