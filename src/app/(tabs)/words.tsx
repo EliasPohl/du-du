@@ -194,6 +194,8 @@ export default function Words() {
           setAtEnd(contentOffset.y + layoutMeasurement.height > contentSize.height - 100);
         }}
         keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets
+        keyboardDismissMode="interactive"
         ListHeaderComponent={<View style={{ gap: 4 }}>{top}{listMode ? listHead : overview}</View>}
         contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 24, flexGrow: 1 }}
         ListEmptyComponent={!listMode ? undefined : level === 'mine' && !query

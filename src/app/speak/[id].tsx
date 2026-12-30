@@ -26,16 +26,23 @@ const column = { width: '100%', maxWidth: maxContentWidth, alignSelf: 'center' }
 /** Befund je Zeichen für TalkBack; sichtbar sagen es Farbe und Prozentzahl. */
 const SPOKEN: Record<SyllableStatus, string> = { ok: 'richtig', tone: 'Ton prüfen', wrong: 'andere Silbe', missing: 'nicht gehört' };
 
-/** Hinweise, wenn das Zuhören nicht klappt. Im Browser liegen Erlaubnis und Spracherkennung woanders als auf dem Handy. */
+const AGAIN = 'Die Spracherkennung hat nicht geklappt. Versuch es noch einmal.';
+const BROWSER_SILENT = 'Die Spracherkennung dieses Browsers antwortet nicht. Prüfe die Internetverbindung oder öffne Dúdu in Google Chrome.';
+/** Das iPhone hört nur zu, wenn die Diktierfunktion eingeschaltet ist. */
+const IPHONE_OFF = 'Die Spracherkennung ist gerade nicht verfügbar. Prüfe die Internetverbindung und schalte in den Einstellungen unter „Allgemein“ und „Tastatur“ die Diktierfunktion ein.';
+
+/** Hinweise, wenn das Zuhören nicht klappt. Browser, iPhone und Android haben Erlaubnis und Spracherkennung an verschiedenen Stellen. */
 const HELP = Platform.OS === 'web' ? {
   blocked: 'Das Mikrofon ist gesperrt. Klick links neben der Internetadresse auf das Symbol, erlaube das Mikrofon und versuch es noch einmal.',
   noMic: 'Ich finde kein Mikrofon. Ist eins angeschlossen und eingeschaltet?',
-  service: 'Die Spracherkennung dieses Browsers antwortet nicht. Prüfe die Internetverbindung oder öffne Dúdu in Google Chrome.',
+  network: BROWSER_SILENT, service: BROWSER_SILENT,
   missing: 'Dieser Browser kann leider nicht zuhören. Öffne Dúdu in Google Chrome, dann geht das Nachsprechen.',
+} : Platform.OS === 'ios' ? {
+  blocked: 'Bitte erlaube dieser App in den Einstellungen das Mikrofon und die Spracherkennung.',
+  noMic: AGAIN, network: AGAIN, service: IPHONE_OFF, missing: IPHONE_OFF,
 } : {
   blocked: 'Bitte erlaube den Zugriff aufs Mikrofon in den Einstellungen.',
-  noMic: 'Die Spracherkennung hat nicht geklappt. Versuch es noch einmal.',
-  service: 'Die Spracherkennung hat nicht geklappt. Versuch es noch einmal.',
+  noMic: AGAIN, network: AGAIN, service: AGAIN,
   missing: 'Die Spracherkennung für Chinesisch fehlt. Installiere sie in den Google-Einstellungen unter „Spracheingabe“.',
 };
 
@@ -100,9 +107,10 @@ function Speak({ text }: { text: ReadingText }) {
     if (e.error === 'no-speech' || e.error === 'speech-timeout') setError('Ich habe nichts gehört. Tippe auf das Mikrofon und sprich den Satz.');
     else if (e.error === 'not-allowed') setError(HELP.blocked);
     else if (e.error === 'audio-capture') setError(HELP.noMic);
-    else if (e.error === 'network' || e.error === 'service-not-allowed') setError(HELP.service);
+    else if (e.error === 'network') setError(HELP.network);
+    else if (e.error === 'service-not-allowed') setError(HELP.service);
     else if (e.error === 'language-not-supported') setError(HELP.missing);
-    else if (e.error !== 'aborted') setError('Die Spracherkennung hat nicht geklappt. Versuch es noch einmal.');
+    else if (e.error !== 'aborted') setError(AGAIN);
     setPhase('idle');
   });
   useSpeechRecognitionEvent('end', () => {

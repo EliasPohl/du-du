@@ -1,12 +1,39 @@
 appId: app.dudu.chinesisch
 name: 9 Übrige Seiten
 ---
-- launchApp
+- runFlow: teile/start.yaml
 - openLink: 'dudu://lizenzen'
+- extendedWaitUntil:
+    visible: 'Dúdu nutzt freie Inhalte anderer.*'
+    timeout: 30000
 - takeScreenshot: 80-lizenzen
-- launchApp
 - openLink: 'dudu://verlauf'
+- extendedWaitUntil:
+    visible: 'Noch kein Verlauf'
+    timeout: 30000
 - takeScreenshot: 81-verlauf
-- launchApp
 - openLink: 'dudu://lesson/gibt-es-nicht'
+- extendedWaitUntil:
+    visible: 'Geschichte nicht gefunden'
+    timeout: 30000
 - takeScreenshot: 82-geschichte-fehlt
+# Die App ist zu und wird erst durch den Verweis gestartet: Es muss die richtige Seite aufgehen und auch stehen bleiben.
+- stopApp
+- openLink: 'dudu://me'
+- extendedWaitUntil:
+    visible: 'Mein Fortschritt'
+    timeout: 120000
+- waitForAnimationToEnd:
+    timeout: 5000
+- assertVisible: 'Mein Fortschritt'
+- takeScreenshot: 83-kaltstart-ich
+- stopApp
+- openLink: 'dudu://lesson/h1-wang-jia'
+- extendedWaitUntil:
+    visible: 'Nachsprechen'
+    timeout: 120000
+- takeScreenshot: 84-kaltstart-geschichte
+- tapOn: 'Zurück'
+- extendedWaitUntil:
+    visible: 'Lektion starten'
+    timeout: 30000

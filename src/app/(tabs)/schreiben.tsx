@@ -70,7 +70,7 @@ export default function Schreiben() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['top', 'left', 'right']}>
-    <ScrollView ref={scrollRef} style={{ flex: 1 }} keyboardShouldPersistTaps="handled" scrollEventThrottle={100}
+    <ScrollView ref={scrollRef} style={{ flex: 1 }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="interactive" scrollEventThrottle={100}
       onScroll={(e) => {
         const { contentOffset, layoutMeasurement, contentSize } = e.nativeEvent;
         setFar(contentOffset.y > layoutMeasurement.height * 1.5);

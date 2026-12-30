@@ -1,7 +1,7 @@
 appId: app.dudu.chinesisch
 name: 8 Feedback
 ---
-- launchApp
+- runFlow: teile/start.yaml
 - openLink: 'dudu://feedback'
 - extendedWaitUntil:
     visible:
@@ -12,9 +12,23 @@ name: 8 Feedback
     id: 'feedback-text'
 - inputText: 'Das ist nur ein Test.'
 - takeScreenshot: 71-feedback-mit-tastatur
-- scrollUntilVisible:
-    element: 'Direkt ins Projekt .*'
-    direction: DOWN
+# Die Knöpfe liegen hinter der Tastatur. Hochschieben muss sie darüber bringen (für Maestro sind sie auch dahinter „sichtbar“, darum das Bild).
+- swipe:
+    start: 50%, 57%
+    end: 50%, 20%
 - takeScreenshot: 72-feedback-knoepfe
+# Nach unten ziehen schließt die Tastatur, das iPhone hat keine Zurück-Taste.
+- swipe:
+    start: 50%, 25%
+    end: 50%, 95%
+    duration: 900
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 73-tastatur-weg
 - tapOn: 'Per Nachricht senden'
-- takeScreenshot: 73-teilen
+# Das Fenster zum Teilen gehört dem iPhone und braucht einen Moment.
+- extendedWaitUntil:
+    visible: 'Kopieren|Copy|In Dateien sichern|Erinnerungen'
+    timeout: 20000
+    optional: true
+- takeScreenshot: 74-teilen

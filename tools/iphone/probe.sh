@@ -7,6 +7,7 @@ hier=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$ziel/bilder" && ziel=$(cd "$ziel" && pwd)
 kennung=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")
 programm=$(plutil -extract CFBundleExecutable raw "$app/Info.plist")
+schema=$(plutil -extract CFBundleURLTypes.0.CFBundleURLSchemes.0 raw "$app/Info.plist")
 
 # Ein frisches Gerät mit dem neuesten iOS, das dieser Mac kennt.
 read -r typ_id laufzeit < <(xcrun simctl list -j | python3 -c '
@@ -24,7 +25,14 @@ echo "Gerät: $typ, $laufzeit, $id"
 xcrun simctl boot "$id" && xcrun simctl bootstatus "$id" -b > /dev/null
 xcrun simctl spawn "$id" defaults write -g AppleLanguages -array de-DE
 xcrun simctl spawn "$id" defaults write -g AppleLocale -string de_DE
-xcrun simctl shutdown "$id"; xcrun simctl boot "$id" && xcrun simctl bootstatus "$id" -b > /dev/null
+xcrun simctl shutdown "$id"
+# Verweise (dudu://…) gleich erlauben, sonst fragt das iPhone „In „Dúdu“ öffnen?“ und verdeckt damit die App. So macht es auch Expo selbst.
+python3 -c '
+import plistlib, sys
+with open(sys.argv[1], "wb") as f:
+    plistlib.dump({"com.apple.CoreSimulator.CoreSimulatorBridge-->" + sys.argv[2]: sys.argv[3]}, f, fmt=plistlib.FMT_BINARY)' \
+  ~/Library/Developer/CoreSimulator/Devices/"$id"/data/Library/Preferences/com.apple.launchservices.schemeapproval.plist "$schema" "$kennung"
+xcrun simctl boot "$id" && xcrun simctl bootstatus "$id" -b > /dev/null
 
 xcrun simctl install "$id" "$app" || exit 1
 xcrun simctl spawn "$id" log stream --style compact --predicate "process == \"$programm\"" > "$ziel/app.log" 2>&1 &
@@ -35,7 +43,8 @@ xcrun simctl io "$id" screenshot "$ziel/bilder/00-erster-start.png"
 
 export MAESTRO_CLI_NO_ANALYTICS=true MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true MAESTRO_DISABLE_UPDATE_CHECK=true
 export MAESTRO_DRIVER_STARTUP_TIMEOUT=600000
-maestro --device "$id" --no-ansi test --format junit --output "$ziel/bericht.xml" --test-output-dir "$ziel/maestro" \
+[[ $typ == iPad* ]] && tablet=ja || tablet=nein
+maestro --device "$id" --no-ansi test -e TABLET="$tablet" --format junit --output "$ziel/bericht.xml" --test-output-dir "$ziel/maestro" \
   "$hier/klickweg" 2>&1 | tee "$ziel/maestro.txt"
 ergebnis=${PIPESTATUS[0]}
 # Wie sich die Startseite für VoiceOver liest.

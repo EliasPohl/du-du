@@ -1,11 +1,15 @@
 appId: app.dudu.chinesisch
 name: 6 Wörter
 ---
-- launchApp
+- runFlow: teile/start.yaml
 - openLink: 'dudu://words'
 - extendedWaitUntil:
-    visible: 'Alle Wörter.*'
+    visible: 'Wörter suchen'
     timeout: 60000
+# Der Verweis muss auf „Wörter“ stehen bleiben. Beim ersten Durchlauf sprang das iPad auf die Startseite zurück.
+- waitForAnimationToEnd:
+    timeout: 5000
+- assertVisible: 'Wörter suchen'
 - tapOn: 'Wörter suchen'
 - inputText: 'mao'
 - takeScreenshot: 50-suche-mit-tastatur
@@ -15,8 +19,33 @@ name: 6 Wörter
     visible:
       id: 'word-sheet'
     timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: 51-wort-aus-der-suche
 - tapOn: 'Schließen'
-- tapOn: 'Suche löschen'
+# 15 Treffer: Der letzte muss sich über die Tastatur schieben lassen. Gewischt wird nur oberhalb der Tastatur.
+- tapOn: 'Wörter suchen'
+- repeat:
+    times: 6
+    commands:
+      - swipe:
+          start: 50%, 48%
+          end: 50%, 14%
+- takeScreenshot: 52-letzter-treffer
+# Nach unten ziehen schließt die Tastatur.
+- swipe:
+    start: 50%, 30%
+    end: 50%, 95%
+    duration: 900
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 53-tastatur-weg
+- runFlow: teile/start.yaml
+- tapOn: 'Wörter'
+- extendedWaitUntil:
+    visible: 'Alle Wörter.*'
+    timeout: 30000
 - tapOn: 'Alle Wörter.*'
-- takeScreenshot: 52-alle-woerter
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 54-alle-woerter

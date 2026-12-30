@@ -1,7 +1,7 @@
 appId: app.dudu.chinesisch
 name: 5 Schreiben
 ---
-- launchApp
+- runFlow: teile/start.yaml
 - openLink: 'dudu://write?w=%E5%8D%81'
 - extendedWaitUntil:
     visible:

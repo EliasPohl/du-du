@@ -27,29 +27,31 @@ jobs:
     timeout-minutes: 80
     steps:
       - uses: actions/checkout@v7
-      - name: Dieselbe App schon gebaut?
+      # Der native Teil hängt nur an Paketen, app.json und den Dateien in assets/. Ist er schon gebaut, reicht es, das JavaScript neu zu packen:
+      # ein paar Minuten statt einer halben Stunde.
+      - name: Nativer Teil schon gebaut?
         id: fertig
         uses: actions/cache@v6
         with:
           path: build/app.tar
-          key: iphone-app-${{ hashFiles('package-lock.json', 'app.json', 'metro.config.js', 'src/**', 'assets/**') }}
+          key: iphone-nativ-${{ hashFiles('package-lock.json', 'app.json', 'assets/**') }}
+          restore-keys: iphone-app-
       - uses: actions/setup-node@v7
-        if: steps.fertig.outputs.cache-hit != 'true'
         with:
           node-version: 22
           cache: npm
+      - run: npm ci
       - name: iPhone-Projekt erzeugen
-        if: steps.fertig.outputs.cache-hit != 'true'
+        if: steps.fertig.outputs.cache-matched-key == ''
         run: |
           mkdir -p build/protokoll
           ls -d /Applications/Xcode_*.app | sort -V
           sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)/Contents/Developer"
           { xcodebuild -version; xcrun simctl list runtimes; xcrun simctl list devicetypes | grep -E 'iPhone|iPad' | tail -30; } | tee build/protokoll/mac.txt
-          npm ci
           { npx expo prebuild --platform ios --no-install && cd ios && pod install; } 2>&1 | tee build/protokoll/projekt.txt
           exit "${PIPESTATUS[0]}"
       - name: Bauen
-        if: steps.fertig.outputs.cache-hit != 'true'
+        if: steps.fertig.outputs.cache-matched-key == ''
         run: |
           projekt=$(ls -d ios/*.xcworkspace | head -1)
           xcodebuild -workspace "$projekt" -scheme "$(basename "$projekt" .xcworkspace)" -configuration Release -sdk iphonesimulator \
@@ -60,13 +62,24 @@ jobs:
           app=$(ls -d build/dd/Build/Products/Release-iphonesimulator/*.app | head -1)
           du -sh "$app"
           tar -cf build/app.tar -C "$(dirname "$app")" "$(basename "$app")"
+      - name: Nur das JavaScript neu packen
+        if: steps.fertig.outputs.cache-matched-key != ''
+        run: |
+          mkdir build/neu && tar -xf build/app.tar -C build/neu
+          app=$(ls -d build/neu/*.app)
+          rm -rf "$app/main.jsbundle" "$app/assets"
+          npx expo export:embed --platform ios --dev false --minify false --bytecode --entry-file node_modules/expo-router/entry.js \
+            --bundle-output "$app/main.jsbundle" --assets-dest "$app"
+          tar -cf build/app-fertig.tar -C build/neu "$(basename "$app")"
+          mkdir -p build/protokoll && echo 'Nativer Teil aus dem Speicher, JavaScript neu gepackt.' > build/protokoll/mac.txt
+      - run: '[ -f build/app-fertig.tar ] || cp build/app.tar build/app-fertig.tar'
       - uses: actions/upload-artifact@v7
         with:
           name: iphone-app
-          path: build/app.tar
+          path: build/app-fertig.tar
           retention-days: 1
       - uses: actions/upload-artifact@v7
-        if: failure() || steps.fertig.outputs.cache-hit != 'true'
+        if: always()
         with:
           name: ergebnis-bau
           path: build/protokoll
@@ -97,12 +110,12 @@ jobs:
       - name: Maestro holen
         run: |
           curl -fsSL -o "$RUNNER_TEMP/maestro.zip" https://github.com/mobile-dev-inc/maestro/releases/download/cli-2.13.0/maestro.zip
-          shasum -a 256 "$RUNNER_TEMP/maestro.zip"
+          mkdir -p 'ergebnis/${{ matrix.name }}' && shasum -a 256 "$RUNNER_TEMP/maestro.zip" | tee 'ergebnis/${{ matrix.name }}/maestro-pruefsumme.txt'
           unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP" && echo "$RUNNER_TEMP/maestro/bin" >> "$GITHUB_PATH"
       - name: Durchklicken
         run: |
           sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)/Contents/Developer"
-          tar -xf build/app.tar -C build
+          tar -xf build/app-fertig.tar -C build
           tools/iphone/probe.sh "$(ls -d build/*.app | head -1)" '${{ matrix.geraet }}' "ergebnis/${{ matrix.name }}"
       - uses: actions/upload-artifact@v7
         if: always()

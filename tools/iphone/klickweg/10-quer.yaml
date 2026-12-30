@@ -1,0 +1,43 @@
+appId: app.dudu.chinesisch
+name: 10 Quer
+---
+# Nur auf dem iPad: Handys bleiben hochkant. Beim Drehen muss die offene Seite stehen bleiben.
+- runFlow:
+    when:
+      true: ${TABLET == 'ja'}
+    commands:
+      - runFlow: teile/start.yaml
+      - tapOn: 'Wörter'
+      - extendedWaitUntil:
+          visible: 'Wörter suchen'
+          timeout: 30000
+      - setOrientation: LANDSCAPE_LEFT
+      - waitForAnimationToEnd:
+          timeout: 5000
+      - takeScreenshot: 90-quer-woerter
+      - assertVisible: 'Wörter suchen'
+      - openLink: 'dudu://'
+      - extendedWaitUntil:
+          visible: 'Lektion starten'
+          timeout: 30000
+      - takeScreenshot: 91-quer-startseite
+      - tapOn: 'Lektion starten'
+      - extendedWaitUntil:
+          visible: 'Nachsprechen'
+          timeout: 30000
+      - takeScreenshot: 92-quer-geschichte
+      - openLink: 'dudu://write?w=%E5%8D%81'
+      - extendedWaitUntil:
+          visible:
+            id: 'write-pad'
+          timeout: 30000
+      - takeScreenshot: 93-quer-schreiben
+      - openLink: 'dudu://me'
+      - extendedWaitUntil:
+          visible: 'Mein Fortschritt'
+          timeout: 30000
+      - setOrientation: PORTRAIT
+      - waitForAnimationToEnd:
+          timeout: 5000
+      - takeScreenshot: 94-wieder-hochkant
+      - assertVisible: 'Mein Fortschritt'

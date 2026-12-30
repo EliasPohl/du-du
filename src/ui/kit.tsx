@@ -104,8 +104,9 @@ export function Screen({ children, scroll = true, pad = true, edges = ['top', 'l
   const inner = <View style={[pad && { padding: 20, paddingBottom: 48 }, { gap: 24 }]}>{children}</View>;
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={edges}>
-      {/* Ist die Tastatur offen, reicht ein Tippen auf einen Knopf, und das Leere darunter macht ihr Platz. */}
-      {scroll ? <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled">{inner}</ScrollView> : <View style={{ flex: 1 }}>{inner}</View>}
+      {/* Ist die Tastatur offen, reicht ein Tippen auf einen Knopf, und das Leere darunter macht ihr Platz. Auf dem iPhone, das keine
+          Zurück-Taste hat, schiebt man sie nach unten weg. */}
+      {scroll ? <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive">{inner}</ScrollView> : <View style={{ flex: 1 }}>{inner}</View>}
       <View style={{ height: keyboard }} />
     </SafeAreaView>
   );

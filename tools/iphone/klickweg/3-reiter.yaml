@@ -2,13 +2,10 @@ appId: app.dudu.chinesisch
 name: 3 Reiter
 ---
 # Tippen, wischen und Verweise. Danach muss die Startseite noch reagieren (auf Android tat sie es einmal nicht, Issue #147).
-- launchApp
-- extendedWaitUntil:
-    visible: 'Lektion starten'
-    timeout: 120000
+- runFlow: teile/start.yaml
 - tapOn: 'Wörter'
 - extendedWaitUntil:
-    visible: 'Alle Wörter.*'
+    visible: 'Wörter suchen'
     timeout: 30000
 - takeScreenshot: 20-woerter
 - tapOn: 'Schreiben'
@@ -18,7 +15,7 @@ name: 3 Reiter
 - takeScreenshot: 21-schreiben
 - tapOn: 'Ich'
 - extendedWaitUntil:
-    visible: 'Meine HSK-Stufe'
+    visible: 'Mein Fortschritt'
     timeout: 30000
 - takeScreenshot: 22-ich
 - tapOn: 'Lesen'
@@ -28,13 +25,16 @@ name: 3 Reiter
 - swipe:
     start: 90%, 60%
     end: 10%, 60%
-- takeScreenshot: 23-nach-dem-wischen
 - extendedWaitUntil:
-    visible: 'Alle Wörter.*'
+    visible: 'Wörter suchen'
     timeout: 15000
+- takeScreenshot: 23-nach-dem-wischen
 - openLink: 'dudu://schreiben'
 - openLink: 'dudu://me'
 - openLink: 'dudu://review'
+- extendedWaitUntil:
+    visible: 'Gerade ist nichts fällig'
+    timeout: 30000
 - takeScreenshot: 24-wiederholen
 - openLink: 'dudu://'
 - extendedWaitUntil:

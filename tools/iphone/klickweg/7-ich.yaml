@@ -1,24 +1,33 @@
 appId: app.dudu.chinesisch
 name: 7 Ich
 ---
-- launchApp
+# Beim Rollen immer in die Mitte: Was hinter der Leiste mit den Reitern liegt, gilt für Maestro schon als sichtbar.
+- runFlow: teile/start.yaml
 - openLink: 'dudu://me'
 - extendedWaitUntil:
-    visible: 'Meine HSK-Stufe'
+    visible: 'Mein Fortschritt'
     timeout: 60000
 - scrollUntilVisible:
     element: 'Tägliche Erinnerung.*'
     direction: DOWN
+    centerElement: true
 - takeScreenshot: 60-ich-lernen
 - tapOn: 'Tägliche Erinnerung.*'
+- extendedWaitUntil:
+    visible: 'Erlauben|Allow'
+    timeout: 15000
+    optional: true
 - takeScreenshot: 61-erinnerung-frage
 - tapOn:
     text: 'Erlauben|Allow'
     optional: true
+- waitForAnimationToEnd:
+    timeout: 5000
 - takeScreenshot: 62-erinnerung-an
 - scrollUntilVisible:
     element: 'Dunkel'
     direction: DOWN
+    centerElement: true
 - tapOn: 'Dunkel'
 - takeScreenshot: 63-dunkel
 - openLink: 'dudu://'
@@ -27,9 +36,13 @@ name: 7 Ich
     timeout: 30000
 - takeScreenshot: 64-startseite-dunkel
 - openLink: 'dudu://me'
+- extendedWaitUntil:
+    visible: 'Mein Fortschritt|Dunkel'
+    timeout: 30000
 - scrollUntilVisible:
     element: 'Hell'
     direction: DOWN
+    centerElement: true
 - tapOn: 'Hell'
 - scrollUntilVisible:
     element: 'Quellen und Lizenzen.*'

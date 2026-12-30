@@ -29,11 +29,14 @@ name: 1 Einstieg
     visible: 'Lektion starten'
     timeout: 60000
 - takeScreenshot: 06-startseite
-# Beim ersten Verweis fragt das iPhone, ob es die App öffnen darf. Das merkt es sich.
+# Beim ersten Verweis fragt das iPhone, ob es die App öffnen darf. probe.sh erlaubt es vorher, hier noch einmal zur Sicherheit.
 - openLink: 'dudu://me'
+- extendedWaitUntil:
+    visible: 'Mein Fortschritt|In .* öffnen.*'
+    timeout: 60000
 - tapOn:
-    text: 'Öffnen|Open'
+    text: 'Öffnen'
     optional: true
 - extendedWaitUntil:
-    visible: 'Meine HSK-Stufe'
+    visible: 'Mein Fortschritt'
     timeout: 60000
