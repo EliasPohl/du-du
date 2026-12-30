@@ -2,18 +2,18 @@
 Requested 1 shards, but it cannot be higher than the number of flows (0). Will use 1 shards instead.
 
 Waiting for flows to complete...
-[Passed] 1 Einstieg (2m 54s)
+[Passed] 1 Einstieg (2m 12s)
 WARNING: GL pipe is running in software mode (Renderer ID=0x1020400)
-[Passed] 2 Geschichte (50s)
-[Passed] 3 Reiter (58s)
-[Passed] 4 Nachsprechen (40s)
-[Passed] 5 Schreiben (1m 9s)
-[Failed] 6 Wörter (57s) (Element not found: Text matching regex: 猫, .*)
-[Passed] 7 Ich (1m 24s)
-[Passed] 8 Feedback (1m 15s)
-[Passed] 9 Übrige Seiten (56s)
-[Passed] 10 Quer (52s)
-[Passed] 11 Safari (2m 28s)
+[Passed] 2 Geschichte (1m 3s)
+[Passed] 3 Reiter (46s)
+[Passed] 4 Nachsprechen (49s)
+[Passed] 5 Schreiben (35s)
+[Passed] 6 Wörter (2m 38s)
+[Passed] 7 Ich (1m)
+[Passed] 8 Feedback (1m 5s)
+[Passed] 9 Übrige Seiten (47s)
+[Passed] 10 Quer (50s)
+[Passed] 11 Safari (2m 17s)
 
-1/11 Flow Failed
+11/11 Flows Passed in 14m 2s
 

@@ -529,7 +529,7 @@
                                                                             "text" : "",
                                                                             "hintText" : "",
                                                                             "resource-id" : "",
-                                                                            "bounds" : "[20,40][355,98]",
+                                                                            "bounds" : "[20,40][285,98]",
                                                                             "enabled" : "true",
                                                                             "focused" : "false",
                                                                             "selected" : "false",
@@ -543,7 +543,102 @@
                                                                               "text" : "",
                                                                               "hintText" : "",
                                                                               "resource-id" : "",
-                                                                              "bounds" : "[20,40][355,98]",
+                                                                              "bounds" : "[20,40][285,98]",
+                                                                              "enabled" : "true",
+                                                                              "focused" : "false",
+                                                                              "selected" : "false",
+                                                                              "checked" : "false"
+                                                                            },
+                                                                            "children" : [ ],
+                                                                            "enabled" : true,
+                                                                            "focused" : false,
+                                                                            "checked" : false,
+                                                                            "selected" : false
+                                                                          } ],
+                                                                          "enabled" : true,
+                                                                          "focused" : false,
+                                                                          "checked" : false,
+                                                                          "selected" : false
+                                                                        }, {
+                                                                          "attributes" : {
+                                                                            "accessibilityText" : "1 Tag in Folge gelernt",
+                                                                            "title" : "",
+                                                                            "value" : "",
+                                                                            "text" : "",
+                                                                            "hintText" : "",
+                                                                            "resource-id" : "",
+                                                                            "bounds" : "[297,40][355,84]",
+                                                                            "enabled" : "true",
+                                                                            "focused" : "false",
+                                                                            "selected" : "false",
+                                                                            "checked" : "false"
+                                                                          },
+                                                                          "children" : [ ],
+                                                                          "enabled" : true,
+                                                                          "focused" : false,
+                                                                          "checked" : false,
+                                                                          "selected" : false
+                                                                        }, {
+                                                                          "attributes" : {
+                                                                            "accessibilityText" : "󰈸",
+                                                                            "title" : "",
+                                                                            "value" : "",
+                                                                            "text" : "",
+                                                                            "hintText" : "",
+                                                                            "resource-id" : "",
+                                                                            "bounds" : "[309,50][331,73]",
+                                                                            "enabled" : "true",
+                                                                            "focused" : "false",
+                                                                            "selected" : "false",
+                                                                            "checked" : "false"
+                                                                          },
+                                                                          "children" : [ {
+                                                                            "attributes" : {
+                                                                              "accessibilityText" : "󰈸",
+                                                                              "title" : "",
+                                                                              "value" : "",
+                                                                              "text" : "",
+                                                                              "hintText" : "",
+                                                                              "resource-id" : "",
+                                                                              "bounds" : "[309,50][331,73]",
+                                                                              "enabled" : "true",
+                                                                              "focused" : "false",
+                                                                              "selected" : "false",
+                                                                              "checked" : "false"
+                                                                            },
+                                                                            "children" : [ ],
+                                                                            "enabled" : true,
+                                                                            "focused" : false,
+                                                                            "checked" : false,
+                                                                            "selected" : false
+                                                                          } ],
+                                                                          "enabled" : true,
+                                                                          "focused" : false,
+                                                                          "checked" : false,
+                                                                          "selected" : false
+                                                                        }, {
+                                                                          "attributes" : {
+                                                                            "accessibilityText" : "1",
+                                                                            "title" : "",
+                                                                            "value" : "",
+                                                                            "text" : "",
+                                                                            "hintText" : "",
+                                                                            "resource-id" : "",
+                                                                            "bounds" : "[335,49][343,74]",
+                                                                            "enabled" : "true",
+                                                                            "focused" : "false",
+                                                                            "selected" : "false",
+                                                                            "checked" : "false"
+                                                                          },
+                                                                          "children" : [ {
+                                                                            "attributes" : {
+                                                                              "accessibilityText" : "1",
+                                                                              "title" : "",
+                                                                              "value" : "",
+                                                                              "text" : "",
+                                                                              "hintText" : "",
+                                                                              "resource-id" : "",
+                                                                              "bounds" : "[335,49][343,74]",
                                                                               "enabled" : "true",
                                                                               "focused" : "false",
                                                                               "selected" : "false",
@@ -567,7 +662,7 @@
                                                                             "text" : "",
                                                                             "hintText" : "",
                                                                             "resource-id" : "",
-                                                                            "bounds" : "[20,98][355,124]",
+                                                                            "bounds" : "[20,98][285,124]",
                                                                             "enabled" : "true",
                                                                             "focused" : "false",
                                                                             "selected" : "false",
@@ -581,7 +676,7 @@
                                                                               "text" : "",
                                                                               "hintText" : "",
                                                                               "resource-id" : "",
-                                                                              "bounds" : "[20,98][355,124]",
+                                                                              "bounds" : "[20,98][285,124]",
                                                                               "enabled" : "true",
                                                                               "focused" : "false",
                                                                               "selected" : "false",
@@ -1571,7 +1666,7 @@
             "selected" : false
           }, {
             "attributes" : {
-              "accessibilityText" : "08:50",
+              "accessibilityText" : "09:50",
               "title" : "",
               "value" : "",
               "text" : "",
