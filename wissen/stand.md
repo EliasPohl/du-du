@@ -29,7 +29,7 @@ sicherheit: belegt
 - Zeichen schreiben: eigene Übung, Strich für Strich mit Stift oder Finger, Prüfung pro Strich offline (ADR 0008).
 - Große Bildschirme: Inhalt als mittige Spalte (höchstens 720 dp), auch Wort-Fenster.
 - Feinschliff nach Vorbild der Marktführer (#93): Bildschirm bleibt beim Vorlesen und Zuhören an (expo-keep-awake), Lautsprecher auf der Wiederholungs-Karte, Übersetzung je Satz per Symbol auf- und zuklappbar, keine Null-Zahlen unter „Ich“.
-- Tägliche Erinnerung unter „Ich“ (lokal, aus bis eingeschaltet, 8/12/18/20 Uhr, keine nach dem Lernen); `expo-notifications` ist nativ, braucht neue APK.
+- Tägliche Erinnerung unter „Ich“ (lokal, aus bis eingeschaltet, 8/12/18/20 Uhr, keine nach dem Lernen); `expo-notifications` ist nativ, braucht neue APK. Seit #153 mit zweitem Wecker höchstens zehn Minuten zu spät (ADR 0010).
 - Fehlerseite statt leerem Bildschirm, wenn ein Bildschirm hakt (#97). Wortreihenfolge nach Pinyin wird beim Bauen berechnet (`assets/data/abc.json`).
 - „Zufällig“ auf der Startseite bringt bei jedem Antippen eine andere Geschichte (23.12.).
 - Ich-Bereich ruhiger (Feedback 18.12. abends): Auswahl springt sofort und ohne Nachfedern, keine Vibration beim Antippen, ganzer Verlauf als eigene Seite, Hell/Dunkel/Automatisch wählbar.
@@ -39,15 +39,15 @@ sicherheit: belegt
 - Neue Oberfläche nach `wissen/gestaltung.md`: Symbole, Figtree, 48-dp-Knöpfe, Zurück-Knopf, Leerzustände, Dunkelmodus.
 - Eigener Charakter: Schriftzeichen in Noto Serif SC, Siegelbuch auf der Startseite, Stempel beim Abschluss.
 - Ruhige Oberfläche nach Material 3: Flächen statt Ränder, flache Knöpfe, gleitende Auswahl, Werkzeugzeile in der Lektion.
-- Prüfungen: Lint, Typen, 182 Unit-Tests mit Mindestabdeckung, Inhaltsprüfung, Wissensprüfung, Android-Bundle,
-  74 Playwright-Tests; Lint ohne Warnungen (`--max-warnings 0`). GitHub Actions, Pre-Push-Hook.
+- Prüfungen: Lint, Typen, 188 Unit-Tests mit Mindestabdeckung, Inhaltsprüfung, Wissensprüfung, Android-Bundle,
+  119 Playwright-Tests; Lint ohne Warnungen (`--max-warnings 0`). GitHub Actions, Pre-Push-Hook.
 - Gesamt-Review (#115): Bedeutungen für alle Wörter der Geschichten (`tools/gloss-extra.txt`), Quiz gemischt, Lernzeit und Tageswechsel richtig, Nachsprechen robuster.
 
 ## Nächste Schritte
 1. Neue APK (Budget 100 MB, geschätzt rund 97 MB): auf echtem Handy prüfen: „Langsam“ (Satzanfang deutlich, besonders Männerstimme? Mitlesen, Sprung zum Satz), Erinnerung (Erlaubnis, kommt sie zur Uhrzeit, nach Neustart), Wischen, Wort-Sammeldatei (Springen), Strichfolge.
 2. Weitere HSK-6-Texte (Ziel 20), danach per Update 30 bis 40 Texte je Stufe. Hermes-Bundle 7,74 MB von 8 MB (195 Texte), jeder Text kostet rund 0,007 MB Bundle und 0,13 MB Audio. Ab 40 Texten je Stufe Sätze in Dateien auslagern (ADR 0005).
 3. Bestätigte Gestaltung in `wissen/guidelines/app-design-referenzen.md` und im Brain eintragen.
-4. Nächste Version für Papas Handy (Workflow `apk-lokal.yml`, sobald Elias „Release“ schreibt). Seit der letzten vom 30.12.2026, 00:38 Uhr, behoben: Tastatur beim Feedback (#145), Startseite reagiert immer auf Tippen (#147), Tastatur, Suchfeld und Schalter (#149).
+4. Nächste Version für Papas Handy (Workflow `apk-lokal.yml`, sobald Elias „Release“ schreibt). Die letzte ist vom 30.12.2026, 14:28 Uhr, mit allem bis #151. Seitdem behoben: Erinnerung kommt pünktlicher (#153).
 5. Vorschläge aus der [Best-Practice-Recherche](recherchen/2026-12-18-best-practices.md): Hinweis „Neue Version bereit“, Zurückrollen von Updates dokumentieren, eingebettete Schriften.
 
 ## Offen

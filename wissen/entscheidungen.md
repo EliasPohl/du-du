@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-29
+stand: 2026-12-30
 sicherheit: belegt
 ---
 
@@ -9,6 +9,7 @@ Neueste oben. Format: Datum · Entscheidung · Warum · Status · Verweis.
 
 | Datum | Entscheidung | Warum | Status | Verweis |
 |---|---|---|---|---|
+| 30.12.2026 | Die Erinnerung bekommt auf Android einen zweiten Wecker mit zehn Minuten Fenster. Der alte bleibt für den Fall, dass das Handy tief schläft. Kein Recht für genaue Wecker | Im Test kam sie eine Stunde zu spät, so viel erlaubt Android ohne dieses Recht | angenommen | [ADR 0010](../docs/adr/0010-puenktliche-erinnerung.md), Issue #153 |
 | 29.12.2026 | Die Stimme spricht genau das Pinyin, das über den Zeichen steht. Den Tonwechsel im Satz legen wir selbst fest (3-3 wird 2-3), 不 und 一 zwischen Verb und Ergebnis oder zwischen zwei gleichen Zeichen sind leicht. Alle Aufnahmen neu | Zwei von drei Sätzen hatten mindestens eine Silbe im falschen Ton. Wer nachspricht, lernt den Fehler mit | angenommen | Issue #134, [ADR 0005](../docs/adr/0005-vorlese-stimme.md), `tools/audio/phones.py`, `tools/tonwechsel.mjs` |
 | 29.12.2026 | Pinyin in den Geschichten nach der amtlichen Rechtschreibung (GB/T 16159): Eigennamen groß, Familien- und Vorname getrennt, Apostroph vor a, o, e. Acht fehlende Buchstaben sind in Figtree ergänzt | So steht es in Lehrbüchern und in der Prüfung. Android nimmt für fehlende Buchstaben eine andere Schrift | angenommen | Issue #134, `tools/eigennamen.txt`, `src/lib/pinyin.ts`, `tools/add-pinyin-letters.py` |
 | 29.12.2026 | Alle Lizenztexte liegen der App bei (Bildschirm „Quellen und Lizenzen“); die Liste der Programmpakete baut `tools/build-lizenzen.mjs` aus dem, was wirklich im Bundle steckt | MIT, Apache, OFL und Arphic verlangen den Text in jeder weitergegebenen Kopie, eine Zeile mit Namen genügt nicht | umgesetzt | `src/lib/licenses.ts` |

@@ -1,0 +1,21 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'app.dudu'
+version = '1.0.0'
+
+android {
+  namespace "app.dudu.ontimereminder"
+  defaultConfig {
+    versionCode 1
+    versionName "1.0.0"
+  }
+}
+
+dependencies {
+  // Expo bringt das Paket fertig gebaut mit. Die Nummer kommt aus node_modules, damit immer beide zusammenpassen.
+  def installed = new File(rootProject.projectDir.parentFile, 'node_modules/expo-notifications/package.json')
+  implementation "host.exp.exponent:expo.modules.notifications:${new groovy.json.JsonSlurper().parse(installed).version}"
+}

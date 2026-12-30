@@ -15,6 +15,7 @@ sicherheit: belegt
 | Änderungen | [CHANGELOG.md](../CHANGELOG.md) |
 | Installation und Lizenzen | [README.md](../README.md) |
 | Vorlagen Issue, PR, ADR | [.github/ISSUE_TEMPLATE/aufgabe.md](../.github/ISSUE_TEMPLATE/aufgabe.md), [.github/pull_request_template.md](../.github/pull_request_template.md), [docs/adr/0000-vorlage.md](../docs/adr/0000-vorlage.md) |
+| Erinnerung: warum sie auf Android zwei Wecker hat | [ADR 0010](../docs/adr/0010-puenktliche-erinnerung.md), `modules/on-time-reminder/`, `src/ui/reminder.ts` |
 | iPhone und iPad im Simulator prüfen | [iphone.md](iphone.md) |
 | Produktdateien für Releases | [tools/release-files.txt](../tools/release-files.txt) |
 | Recherchen | [Best Practices der Großen (18.12.)](recherchen/2026-12-18-best-practices.md) |
