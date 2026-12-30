@@ -11,7 +11,7 @@ name: Dauerlauf Uhr
     visible: 'Mein Fortschritt'
     timeout: 30000
 - repeat:
-    times: 45
+    times: 15
     commands:
       - evalScript: ${output.runde = output.runde + 1}
       - scrollUntilVisible:

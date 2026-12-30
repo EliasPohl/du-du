@@ -99,10 +99,9 @@ jobs:
       # Nacheinander: Bekommt ein Auftrag 15 Minuten lang keinen Mac, bricht GitHub ihn ab. Gleichzeitig gab es oft nur für einen von dreien einen.
       max-parallel: 1
       matrix:
-        include:
-          - { name: uhr-jetzt, geraet: 'iPhone 17', wege: dauerlauf/2-uhr.yaml }
-          - { name: iphone, geraet: 'iPhone 17', wege: klickweg }
-          - { name: iphone-klein, geraet: 'iPhone SE (3rd generation)', wege: klickweg/11-safari.yaml }
+        include: >-
+          ${{ fromJSON(inputs.wege == 'dauerlauf' && '[{ "name": "dauerlauf", "geraet": "iPhone 17" }]'
+          || '[{ "name": "iphone", "geraet": "iPhone 17" }, { "name": "iphone-klein", "geraet": "iPhone SE (3rd generation)" }, { "name": "ipad", "geraet": "iPad (A16)" }]') }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
@@ -122,7 +121,7 @@ jobs:
         run: |
           sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)/Contents/Developer"
           tar -xf build/app-fertig.tar -C build
-          tools/iphone/probe.sh "$(ls -d build/*.app | head -1)" '${{ matrix.geraet }}' "ergebnis/${{ matrix.name }}" '${{ matrix.wege }}'
+          tools/iphone/probe.sh "$(ls -d build/*.app | head -1)" '${{ matrix.geraet }}' "ergebnis/${{ matrix.name }}" '${{ inputs.wege }}'
       - uses: actions/upload-artifact@v7
         if: always()
         with:

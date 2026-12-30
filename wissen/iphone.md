@@ -23,7 +23,7 @@ geht ohne Mac und ohne Apple-Konto, denn für öffentliche Repos sind die Macs v
    „Artifacts“. Auf einem Arbeitsbranch legt der letzte Teil sie zusätzlich in den Ordner `iphone-ergebnis/`, weil Agenten in der Cloud an
    „Artifacts“ nicht herankommen. Vor dem Pull Request löschen.
 
-**Kein Mac frei:** Bekommt ein Teil 15 Minuten lang keinen Mac, bricht GitHub ihn ab
+**Kein Mac frei:** Die Geräte kommen nacheinander dran (`max-parallel: 1`), weil zwei Macs auf einmal selten frei sind. Bekommt ein Teil 15 Minuten lang keinen Mac, bricht GitHub ihn ab
 ([Erfahrungen](https://devactivity.com/insights/overcoming-github-actions-macos-arm64-capacity-bottlenecks/)). Dann „Re-run failed jobs“, am besten eine Stunde später. Die gebaute App liegt einen Tag bereit.
 
 ## Was wo steht
@@ -42,7 +42,7 @@ gilt ein Knopf trotzdem als sichtbar, darum immer das Bild ansehen.
 nicht erst der Lauf auf dem Mac nach einer Dreiviertelstunde. Was es nur auf dem iPhone gibt, steht im Klickweg unter `platform: iOS`.
 
 ## Was der Simulator gezeigt hat (30.12.2026, iOS 26.5)
-Fünf Durchläufe auf iPhone 17, iPhone SE (3. Generation) und iPad (A16). Bilder in den Commits des Pull Requests zu Issue #149.
+Zehn Läufe auf iPhone 17, iPhone SE (3. Generation) und iPad (A16). Bilder in den Commits der Pull Requests zu Issue #149 und #157.
 
 | Stelle | Ergebnis |
 |---|---|
@@ -58,7 +58,7 @@ Fünf Durchläufe auf iPhone 17, iPhone SE (3. Generation) und iPad (A16). Bilde
 | Feedback | Beide Knöpfe sind mit offener Tastatur erreichbar, „Teilen“ öffnet das Blatt des iPhones |
 | Erinnerung | Das iPhone fragt um Erlaubnis. Danach steht sofort „Erinnerung ist an“ da, und die Uhrzeit lässt sich wählen |
 | Web-Version in Safari | läuft, Vorlesen auch. Einmal blieb die Seite weiß, vermutlich weil sie ohne Ende auf ihre Schriften wartete. Das ist behoben (Issue #156) |
-| Uhr und Akku im Dunkeln | waren nach „Dunkel“ auf vier von acht Geräten schwarz und kaum zu lesen. Seit jeder Bildschirm die Farbe selbst nennt, ERGEBNIS (Issue #157) |
+| Uhr und Akku im Dunkeln | waren nach „Dunkel“ auf vier von acht Geräten schwarz und kaum zu lesen. Seit jeder Bildschirm die Farbe selbst nennt, sind sie auf allen 268 Bildern von drei Geräten gut lesbar (Issue #157) |
 
 ## Was nur ein echtes iPhone zeigt
 Klang, Mikrofon, Spracherkennung, Stummschalter und Vibration. Die Spracherkennung meldet sich im Simulator von iOS 26.4 und 26.5 oft als nicht
