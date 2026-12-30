@@ -37,6 +37,9 @@ geht ohne Mac und ohne Apple-Konto, denn für öffentliche Repos sind die Macs v
 Maestro liest, was auch VoiceOver liest. Ein Text im Klickweg muss die ganze Beschriftung treffen, sonst findet er nichts. Hinter der Tastatur
 gilt ein Knopf trotzdem als sichtbar, darum immer das Bild ansehen.
 
+`e2e/iphone-klickweg.spec.ts` geht denselben Weg bei jeder Prüfung im Browser. Ändert sich ein Text, den er antippt, wird der Test rot, und
+nicht erst der Lauf auf dem Mac nach einer Dreiviertelstunde. Was es nur auf dem iPhone gibt, steht im Klickweg unter `platform: iOS`.
+
 ## Was der Simulator gezeigt hat (30.12.2026, iOS 26.5)
 Vier Durchläufe auf iPhone 17, iPhone SE (3. Generation) und iPad (A16). Bilder in den Commits des Pull Requests zu Issue #149.
 

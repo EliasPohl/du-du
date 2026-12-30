@@ -12,6 +12,11 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Jetzt bekannt:** Ohne das Recht für genaue Wecker hat ein Wecker ab Android 12 ein Fenster von einer Stunde (`dumpsys alarm`). Mit `setWindow` sind es zehn Minuten, dafür wartet er im Tiefschlaf des Handys. Wecker überstehen ein Update der App.
 - **Worauf achten:** Was an einer Uhrzeit hängt, mit vorgestellter Uhr prüfen, auch direkt nach einem Update. Verweis: #153, ADR 0010
 
+### Wer eine Beschriftung ändert, ändert auch den Klickweg (30.12.2026)
+- **Unklar:** warum der Lauf auf den iPhones nach der Begrüßung stehen blieb, obwohl die App auf den Bildern richtig aussah.
+- **Jetzt bekannt:** Der Knopf heißt für die Vorlesefunktion jetzt „HSK 1. Anfang: …“, der Klickweg suchte weiter „HSK 1“. Das fiel erst nach einer Dreiviertelstunde auf dem Mac auf.
+- **Worauf achten:** Den Klickweg prüft jetzt `e2e/iphone-klickweg.spec.ts` im Browser. Erst wenn er dort durchläuft, einen Mac starten.
+
 ### Ein eigener Name ersetzt alles, was auf dem Knopf steht (30.12.2026)
 - **Unklar:** warum die Vorlesefunktion bei vielen Zeilen nur den Titel sagte.
 - **Jetzt bekannt:** `accessibilityLabel` an einem Knopf ersetzt auf Android den ganzen Inhalt, auch Untertitel und Lernstand. Der Name muss darum alles nennen (`spoken()` in `src/ui/kit.tsx`).
