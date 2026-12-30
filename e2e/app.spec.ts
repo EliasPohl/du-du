@@ -205,7 +205,7 @@ test('Suchfeld leert sich per Knopf und auf dem Weg zurück zur Übersicht', asy
   await page.getByRole('button', { name: 'Suche löschen' }).click();
   await expect(field).toHaveValue('');
   await expect(page.getByText('506 Wörter in HSK 1')).toBeVisible();
-  await field.pressSequentially('cha');
+  await page.keyboard.type('cha'); // ohne noch einmal ins Feld zu tippen
   await expect(page.getByRole('button', { name: /^茶, chá/ })).toBeVisible();
   await page.getByRole('button', { name: 'Zurück zur Übersicht' }).click();
   await expect(field).toHaveValue('');

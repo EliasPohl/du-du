@@ -23,13 +23,15 @@ export function SearchField({ value, onChange, label, style }: {
     typed.current = '';
     input.current?.clear();
   }, [value]);
+  // Im Browser nähme der Knopf dem Feld den Cursor. Wer löscht, will aber gleich weitertippen.
+  const clear = () => { onChange(''); if (Platform.OS === 'web') input.current?.focus(); };
   return (
     <View style={[{ flexDirection: 'row', alignItems: 'center', backgroundColor: c.card, borderRadius: 16, paddingLeft: 14 }, style]}>
       <Icon name="magnify" color={c.soft} />
       <TextInput ref={input} onChangeText={(t) => { typed.current = t; onChange(t); }} placeholder="Suchen: 猫, mao, Katze" accessibilityLabel={label}
         placeholderTextColor={c.soft} returnKeyType="search" {...AS_TYPED}
         style={{ flex: 1, paddingHorizontal: 10, minHeight: 52, fontSize: 18, color: c.ink, fontFamily: font[400] }} />
-      {!!value && <IconButton icon="close-circle" label="Suche löschen" color={c.soft} onPress={() => onChange('')} />}
+      {!!value && <IconButton icon="close-circle" label="Suche löschen" color={c.soft} onPress={clear} />}
     </View>
   );
 }
