@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="Probe - iOS 26.5 - 3546A3A8-EE5B-481B-9955-6FF92631D81D" tests="11" failures="2" time="638.58" timestamp="2026-12-30T08:38:47">
+    <testcase id="1 Einstieg" name="1 Einstieg" classname="1 Einstieg" file="tools/iphone/klickweg/1-einstieg.yaml" time="129.752" timestamp="2026-12-30T08:38:47" status="SUCCESS"/>
+    <testcase id="2 Geschichte" name="2 Geschichte" classname="2 Geschichte" file="tools/iphone/klickweg/2-geschichte.yaml" time="66.055" timestamp="2026-12-30T08:40:57" status="SUCCESS"/>
+    <testcase id="3 Reiter" name="3 Reiter" classname="3 Reiter" file="tools/iphone/klickweg/3-reiter.yaml" time="57.22" timestamp="2026-12-30T08:42:03" status="SUCCESS"/>
+    <testcase id="4 Nachsprechen" name="4 Nachsprechen" classname="4 Nachsprechen" file="tools/iphone/klickweg/4-nachsprechen.yaml" time="31.429" timestamp="2026-12-30T08:43:01" status="SUCCESS"/>
+    <testcase id="5 Schreiben" name="5 Schreiben" classname="5 Schreiben" file="tools/iphone/klickweg/5-schreiben.yaml" time="18.001" timestamp="2026-12-30T08:43:32" status="SUCCESS"/>
+    <testcase id="6 Wörter" name="6 Wörter" classname="6 Wörter" file="tools/iphone/klickweg/6-woerter.yaml" time="59.32" timestamp="2026-12-30T08:43:50" status="ERROR">
+      <failure>Assertion is false: id: word-sheet is visible</failure>
+    </testcase>
+    <testcase id="7 Ich" name="7 Ich" classname="7 Ich" file="tools/iphone/klickweg/7-ich.yaml" time="79.246" timestamp="2026-12-30T08:44:49" status="SUCCESS"/>
+    <testcase id="8 Feedback" name="8 Feedback" classname="8 Feedback" file="tools/iphone/klickweg/8-feedback.yaml" time="29.867" timestamp="2026-12-30T08:46:09" status="SUCCESS"/>
+    <testcase id="9 Übrige Seiten" name="9 Übrige Seiten" classname="9 Übrige Seiten" file="tools/iphone/klickweg/9-uebrige.yaml" time="28.038" timestamp="2026-12-30T08:46:39" status="SUCCESS"/>
+    <testcase id="10 Quer" name="10 Quer" classname="10 Quer" file="tools/iphone/klickweg/10-quer.yaml" time="9.018" timestamp="2026-12-30T08:47:07" status="SUCCESS"/>
+    <testcase id="11 Safari" name="11 Safari" classname="11 Safari" file="tools/iphone/klickweg/11-safari.yaml" time="130.251" timestamp="2026-12-30T08:47:16" status="ERROR">
+      <failure>Assertion is false: "Willkommen bei Dúdu" is visible</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

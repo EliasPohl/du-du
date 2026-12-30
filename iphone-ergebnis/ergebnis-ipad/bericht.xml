@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="Probe - iOS 26.5 - B810BAEA-AB42-4797-ACE9-70647D323308" tests="11" failures="1" time="862.136" timestamp="2026-12-30T08:43:44">
+    <testcase id="1 Einstieg" name="1 Einstieg" classname="1 Einstieg" file="tools/iphone/klickweg/1-einstieg.yaml" time="173.519" timestamp="2026-12-30T08:43:44" status="SUCCESS"/>
+    <testcase id="2 Geschichte" name="2 Geschichte" classname="2 Geschichte" file="tools/iphone/klickweg/2-geschichte.yaml" time="49.569" timestamp="2026-12-30T08:46:37" status="SUCCESS"/>
+    <testcase id="3 Reiter" name="3 Reiter" classname="3 Reiter" file="tools/iphone/klickweg/3-reiter.yaml" time="57.643" timestamp="2026-12-30T08:47:27" status="SUCCESS"/>
+    <testcase id="4 Nachsprechen" name="4 Nachsprechen" classname="4 Nachsprechen" file="tools/iphone/klickweg/4-nachsprechen.yaml" time="39.586" timestamp="2026-12-30T08:48:25" status="SUCCESS"/>
+    <testcase id="5 Schreiben" name="5 Schreiben" classname="5 Schreiben" file="tools/iphone/klickweg/5-schreiben.yaml" time="69.259" timestamp="2026-12-30T08:49:04" status="SUCCESS"/>
+    <testcase id="6 Wörter" name="6 Wörter" classname="6 Wörter" file="tools/iphone/klickweg/6-woerter.yaml" time="57.195" timestamp="2026-12-30T08:50:14" status="ERROR">
+      <failure>Element not found: Text matching regex: 猫, .*</failure>
+    </testcase>
+    <testcase id="7 Ich" name="7 Ich" classname="7 Ich" file="tools/iphone/klickweg/7-ich.yaml" time="83.57" timestamp="2026-12-30T08:51:11" status="SUCCESS"/>
+    <testcase id="8 Feedback" name="8 Feedback" classname="8 Feedback" file="tools/iphone/klickweg/8-feedback.yaml" time="75.207" timestamp="2026-12-30T08:52:35" status="SUCCESS"/>
+    <testcase id="9 Übrige Seiten" name="9 Übrige Seiten" classname="9 Übrige Seiten" file="tools/iphone/klickweg/9-uebrige.yaml" time="55.886" timestamp="2026-12-30T08:53:50" status="SUCCESS"/>
+    <testcase id="10 Quer" name="10 Quer" classname="10 Quer" file="tools/iphone/klickweg/10-quer.yaml" time="51.926" timestamp="2026-12-30T08:54:46" status="SUCCESS"/>
+    <testcase id="11 Safari" name="11 Safari" classname="11 Safari" file="tools/iphone/klickweg/11-safari.yaml" time="148.223" timestamp="2026-12-30T08:55:38" status="SUCCESS"/>
+  </testsuite>
+</testsuites>
