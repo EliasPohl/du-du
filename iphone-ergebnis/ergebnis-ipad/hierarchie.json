@@ -2364,13 +2364,13 @@
               "selected" : false
             }, {
               "attributes" : {
-                "accessibilityText" : "09:47",
+                "accessibilityText" : "10:47",
                 "title" : "",
                 "value" : "",
                 "text" : "",
                 "hintText" : "",
                 "resource-id" : "",
-                "bounds" : "[79,7][119,24]",
+                "bounds" : "[79,7][116,24]",
                 "enabled" : "true",
                 "focused" : "false",
                 "selected" : "false",
@@ -2389,7 +2389,7 @@
                 "text" : "",
                 "hintText" : "",
                 "resource-id" : "",
-                "bounds" : "[129,7][249,24]",
+                "bounds" : "[126,7][247,24]",
                 "enabled" : "true",
                 "focused" : "false",
                 "selected" : "false",
