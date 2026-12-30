@@ -17,6 +17,18 @@ export function sectionOf(path: string): string {
   return '/';
 }
 
+/** Große Systemschrift: Ab hier reicht der Platz nebeneinander oft nicht mehr, Kacheln und Zahlen stehen dann untereinander. */
+export const LARGE_TEXT_FROM = 1.3;
+export const isLargeText = (fontScale: number) => fontScale >= LARGE_TEXT_FROM;
+
+/**
+ * Zeilenhöhe in sp. Android ab 14 (`uneven`) vergrößert große Werte weniger als kleine und rechnet Schrift und Zeilenhöhe getrennt um.
+ * Die Zeilen wachsen darum weniger als die Buchstaben: Bei doppelter Schrift hätte ein Titel nur noch das 1,06-Fache, und auf dem „Ü“
+ * fehlten die Punkte. Ab 30 sp wächst beides kaum noch, dort passt es wieder.
+ */
+export const lineHeightFor = (size: number, ratio: number, fontScale: number, uneven: boolean) =>
+  Math.round(size * ratio * (uneven && size < 30 && isLargeText(fontScale) ? 1.2 : 1));
+
 type Key = Pick<KeyboardEvent, 'key' | 'ctrlKey' | 'metaKey' | 'altKey' | 'repeat'>;
 
 /** Name der gedrückten Taste, oder null, wenn sie gerade kein Kürzel sein darf. */

@@ -9,7 +9,7 @@ import { LEVELS, meaningOf, myWords, THEMES, themeById, WORDS, WORDS_ABC } from 
 import { searchWords } from '@/lib/search';
 import { useApp } from '@/lib/store';
 import { Button, EmptyState, Icon, ListItem, PressableScale, Row, Segmented, T, ToTop } from '@/ui/kit';
-import { WRITE_WITH } from '@/ui/layout';
+import { MAX_SCALE, WRITE_WITH } from '@/ui/layout';
 import { SearchField } from '@/ui/search-field';
 import { radius, useTheme, zh } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
@@ -25,7 +25,7 @@ function WordTile({ hanzi, pinyin, meaning, done }: { hanzi: string; pinyin: str
     <PressableScale label={`${hanzi}, ${pinyin}, ${meaning}${done ? `, ${done} Mal geschrieben` : ''}`}
       onPress={() => router.push({ pathname: '/write', params: { w: hanzi } })}
       style={{ minWidth: 92, flexGrow: 1, minHeight: 92, borderRadius: 16, padding: 10, gap: 2, backgroundColor: c.card, alignItems: 'center', justifyContent: 'center' }}>
-      <Text style={{ fontSize: hz(30), lineHeight: hz(40), color: c.ink, fontFamily: zh[500] }}>{hanzi}</Text>
+      <Text maxFontSizeMultiplier={MAX_SCALE} style={{ fontSize: hz(30), lineHeight: hz(40), color: c.ink, fontFamily: zh[500] }}>{hanzi}</Text>
       <T size={14} color={c.red} lines={1}>{pinyin}</T>
       {done > 0 && (
         <View style={{ position: 'absolute', top: 6, right: 6 }}>

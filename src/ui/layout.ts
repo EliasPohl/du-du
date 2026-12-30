@@ -1,7 +1,7 @@
 import { useIsFocused } from 'expo-router';
 import { useEffect } from 'react';
-import { Platform, useWindowDimensions } from 'react-native';
-import { layoutFor, shortcutKey } from '@/lib/layout';
+import { PixelRatio, Platform, useWindowDimensions } from 'react-native';
+import { isLargeText, layoutFor, lineHeightFor, shortcutKey } from '@/lib/layout';
 
 // Laptop-Ansicht der Web-Version (ADR 0009). In der App auf dem Handy ändert sich nichts.
 const WEB = Platform.OS === 'web' && typeof window !== 'undefined';
@@ -17,6 +17,17 @@ export function useLayout() {
   const { width } = useWindowDimensions();
   return layoutFor(width, WEB);
 }
+
+/** Höchstens doppelt so groß, wie Android es macht und WCAG 1.4.4 verlangt. Das iPhone ginge bis zum 3,6-Fachen, da passt kein Wort mehr in die Zeile. */
+export const MAX_SCALE = 2;
+/** Große Systemschrift: Was sonst nebeneinander steht, kommt untereinander. Bei normaler Schrift ändert sich nichts. */
+export const useLargeText = () => isLargeText(useWindowDimensions().fontScale);
+
+const UNEVEN = Platform.OS === 'android' && Number(Platform.Version) >= 34;
+/** Zeilenhöhe zu einer Schriftgröße, siehe lineHeightFor. Ohne Hook, weil jeder Text sie braucht: Ändert man die Schrift im System, startet Android die Bildschirme neu. */
+export const lineFor = (size: number, ratio: number) => lineHeightFor(size, ratio, PixelRatio.getFontScale(), UNEVEN);
+/** Bei großer Schrift trennt Android lange Wörter mit Bindestrich, sonst bräche „Einstellungen“ irgendwo um. */
+export const hyphens = () => (isLargeText(PixelRatio.getFontScale()) ? 'normal' : 'none');
 
 // Mit Tab angesteuerte Knöpfe behalten Leertaste und Pfeile. Nach einem Mausklick gelten die Kürzel.
 let byTab = false;

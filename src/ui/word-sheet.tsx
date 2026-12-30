@@ -6,6 +6,7 @@ import { actions, useApp } from '@/lib/store';
 import { wordStatus } from '@/lib/srs';
 import type { TextToken } from '@/lib/types';
 import { Button, Chip, Hz, IconButton, Row, T } from './kit';
+import { useLargeText } from './layout';
 import { Grip, SheetFrame } from './sheet';
 import { useTheme } from './theme';
 import { StrokeOrder } from './stroke-order';
@@ -27,16 +28,17 @@ export function WordDetails({ token, onClose, textId }: { token: TextToken; onCl
   const entry = lookupWord(token.w);
   const meaning = glossOf(token) ?? (entry ? meaningOf(entry, 3) : token.name ? 'Name' : '—');
   const count = [...token.w].length;
-  const long = count > 2;
+  const large = useLargeText();
+  const below = count > 2 || large;
   return (
       <ScrollView testID="word-sheet" contentContainerStyle={{ padding: 24, paddingTop: 12, gap: 14, paddingBottom: 40 }}>
         <Grip />
-        {/* Kurze Wörter: Pinyin daneben. Ab drei Zeichen darunter, sonst bleibt bei großer Schrift kein Platz dafür. */}
-        <Row gap={16} style={{ alignItems: long ? 'flex-start' : 'center' }}>
-          {!long && <Hz size={hz(52)} bold>{token.w}</Hz>}
+        {/* Kurze Wörter: Pinyin daneben. Ab drei Zeichen oder bei großer Systemschrift darunter, sonst bleibt dafür kein Platz. */}
+        <Row gap={16} style={{ alignItems: below ? 'flex-start' : 'center' }}>
+          {!below && <Hz size={hz(52)} bold>{token.w}</Hz>}
           <View style={{ flex: 1 }}>
-            {long && <Hz size={Math.min(hz(52), Math.floor(250 / count))} bold>{token.w}</Hz>}
-            <T variant="title" color={c.red}>{token.p}</T>
+            {below && <Hz size={Math.min(hz(52), Math.floor(250 / count))} bold>{token.w}</Hz>}
+            <T heading={false} variant="title" color={c.red}>{token.p}</T>
             <T variant="small" color={c.soft}>
               {entry?.level ? `HSK ${entry.level}` : token.name ? 'Eigenname' : 'Nicht in der HSK-Liste'}, {STATUS[wordStatus(card)]}
             </T>

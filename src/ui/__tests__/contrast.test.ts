@@ -17,7 +17,7 @@ describe.each([['hell', light], ['dunkel', dark]])('Kontrast %s', (_, c) => {
     ['Nebentext auf Papier', c.soft, c.paper, 4.5], ['Nebentext auf Karte', c.soft, c.card, 4.5],
     ['Gold auf Goldgrund', c.gold, c.goldBg, 4.5], ['Jade auf Jadegrund', c.jade, c.jadeBg, 4.5],
     ['Gold auf Karte', c.gold, c.card, 4.5], ['Jade auf Karte', c.jade, c.card, 4.5],
-    ['Rot auf Papier', c.red, c.paper, 4.5], ['Rot auf Fläche', c.red, c.card, 4.5], ['Text auf hervorgehoben', c.ink, c.raised, 4.5], ['Papier auf Tusche (gewählter Chip)', c.paper, c.ink, 4.5], ['Knopftext auf Rot (groß, fett)', c.onRed, c.red, 3],
+    ['Rot auf Papier', c.red, c.paper, 4.5], ['Rot auf Fläche', c.red, c.card, 4.5], ['Text auf hervorgehoben', c.ink, c.raised, 4.5], ['Papier auf Tusche (gewählter Chip)', c.paper, c.ink, 4.5], ['Knopftext auf Rot (groß, fett)', c.onRed, c.redFill, 3],
   ])('%s', (_n, fg, bg, min) => {
     expect(ratio(fg, bg)).toBeGreaterThanOrEqual(min);
   });

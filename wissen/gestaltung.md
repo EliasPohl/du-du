@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-25
+stand: 2026-12-30
 sicherheit: gemischt
 ---
 
@@ -19,7 +19,9 @@ Gilt für jede sichtbare Änderung. Quellen: [Material Design 3](https://m3.mate
 | Hauptaktion je Bildschirm | ≥ 56 dp hoch, volle Breite oder klar größer als alles andere | `e2e/ux.spec.ts` |
 | Fließtext | ≥ 17 sp, Zeilenhöhe ≥ 1,4 | Typo-Skala in `src/ui/theme.ts` |
 | Hanzi im Lesetext | ≥ 28 sp, mit Schriftgröße-Einstellung skalierbar | `hz()` |
-| Kontrast Text/Hintergrund | ≥ 4,5 : 1 (große Schrift 3 : 1) | `src/ui/__tests__/contrast.test.ts` |
+| Kontrast Text/Hintergrund | ≥ 4,5 : 1 (große Schrift 3 : 1) | `src/ui/__tests__/contrast.test.ts` (Farben), `e2e/vorlesen.spec.ts` (jeder Bildschirm, hell) |
+| Vorlesefunktion (TalkBack, VoiceOver) | Der Name einer Taste nennt alles, was auf ihr steht. Auswahl, Fortschritt und Ergebnis werden angesagt, Überschriften sind welche | `e2e/vorlesen.spec.ts` |
+| Große Systemschrift (bis 200 %) | nichts abgeschnitten, kein Umbruch mitten im Wort. Ab 130 % steht untereinander, was sonst nebeneinander steht (`useLargeText`), Zeilenhöhe nur über `lineFor` | `e2e/schrift.spec.ts` |
 | Keine Emoji als Bedienelement | Icons aus `@expo/vector-icons` (MaterialCommunityIcons) | Review |
 | Laptop (Browser ab 1000 px) | Menü links, zwei Spalten, Hauptaktion bei 1366 × 650 ohne Scrollen, Leertaste = Hauptaktion (ADR 0009) | `e2e/laptop.spec.ts` |
 | Jede Unterseite | Kopfzeile mit Zurück-Knopf (≥ 48 dp) und Titel | `e2e/ux.spec.ts` |
@@ -36,7 +38,7 @@ Gilt für jede sichtbare Änderung. Quellen: [Material Design 3](https://m3.mate
 5. **Ermutigen, nicht werten:** Keine roten Fehler, kein „0 Tage“. Zahlen nur, wenn sie freuen. Ausnahme auf Wunsch von Elias (23.12.): Beim Nachsprechen steht unter jedem Zeichen eine Prozentzahl in Grün, Gelb oder Rot.
 6. **Deutsch, kurz, du-Form.** Knöpfe sagen, was passiert („Vorlesen“, nicht „Play“).
 7. **Abstände im 4-dp-Raster** mit Rhythmus: innerhalb einer Gruppe 6–12 dp, zwischen Gruppen 24 dp, Seitenrand 20 dp. Radien: Fläche 24, Knopf 18, Chip 16.
-8. **Dunkelmodus** mit denselben Regeln; Farben nur aus `useTheme().c`. Unter „Ich“ wählbar: Automatisch (wie das Handy), Hell, Dunkel.
+8. **Dunkelmodus** mit denselben Regeln; Farben nur aus `useTheme().c`: `red` für Schrift und Symbole, `redFill` für Flächen mit weißer Schrift. Unter „Ich“ wählbar: Automatisch (wie das Handy), Hell, Dunkel.
 9. **Charakter aus der Sache: Lesepult und Siegel.** Papier, Tusche, Zinnoberrot. Schriftzeichen in Song-Schrift
    tragen die Optik. Das Siegel (印章) ist das Erkennungszeichen: jeder fertige Text bekommt eins (`Seal`), der
    Abschluss ist ein Stempel-Moment (`Stamp`, Feder plus kräftige Haptik). Mutig ist nur dieser eine Moment, der
@@ -50,6 +52,7 @@ Gilt für jede sichtbare Änderung. Quellen: [Material Design 3](https://m3.mate
 13. **Bewegung zeigt, was sich ändert:** Auswahl gleitet kurz (200 ms, bremst aus, kein Nachfedern) und sofort beim Antippen (`Segmented`), Drücken tönt leicht. Was auf- und zuklappt und die Seite springen lässt, bekommt lieber eine eigene Seite („Ganzer Verlauf“).
 14. **Werkzeuge in einer Zeile** (`ToggleBar`), nie umbrechende Chip-Reihen.
 15. **Text-Knöpfe ohne Pfeil** (Elias 16.12.): „Weiter“, „Zurück“, „Los geht's“ sagen schon die Richtung. Symbole nur, wo sie Bedeutung tragen (Vorlesen, Mikrofon) oder ein Knopf ganz ohne Text auskommt (Zurück oben, Vor/Zurück beim Wiederholen). Listenzeilen behalten den Chevron als Hinweis, dass sie sich öffnen.
+16. **Womit es weitergeht, ist immer im Bild:** Hauptknöpfe stehen fest unten (`BottomBar`), der Inhalt rollt darüber. Wie viel Platz bleibt, wird gemessen (`onLayout`), nie mit festen Abzügen geschätzt. Neue Bildschirme auf diesen Größen ansehen (ohne Systemleisten): 360 × 568, 412 × 846, 800 × 1280, 960 × 600. Das misst `e2e/groessen.spec.ts`.
 
 ## Woran wir uns orientieren
 
@@ -63,7 +66,7 @@ Gilt für jede sichtbare Änderung. Quellen: [Material Design 3](https://m3.mate
 ## Bausteine (`src/ui/kit.tsx`)
 
 `Screen`, `T` (Typo-Skala), `Hz` (Schriftzeichen), `Button` (primary, secondary, light; mit Icon), `Card`, `Chip`,
-`ListItem`, `Segmented` (gleitend), `ToggleBar`, `EmptyState`, `Icon`, `Seal`, `Stamp`, `ProgressBar`, Feder über `PressableScale`. Neue Bildschirme nur aus diesen Bausteinen.
+`ListItem`, `SwitchItem` (Zeile mit Schalter), `Segmented` (gleitend), `ToggleBar`, `EmptyState`, `BottomBar` (feste Leiste unten), `Icon`, `Seal`, `Stamp`, `ProgressBar`, `Announce` (sagt der Vorlesefunktion, was neu ist), `spoken()` (Name aus Titel und Untertitel), Feder über `PressableScale`. Neue Bildschirme nur aus diesen Bausteinen.
 
 ## Ablauf bei sichtbaren Änderungen
 

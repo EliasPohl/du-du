@@ -14,6 +14,7 @@ import { HistoryDays } from '@/ui/history';
 import { Card, Columns, Icon, ListItem, Row, Screen, Section, Segmented, SwitchItem, T, type IconName } from '@/ui/kit';
 import { TallyBar, TallyLegend, tallyText } from '@/ui/progress';
 import { askReminderPermission, confirmReminder, openNotificationSettings, reminderSupported } from '@/ui/reminder';
+import { useLargeText } from '@/ui/layout';
 import { useTheme } from '@/ui/theme';
 import { useNow } from '@/ui/use-now';
 
@@ -27,21 +28,23 @@ const HOURS = REMINDER_HOURS.map((h) => ({ value: h as number, label: `${h} Uhr`
 
 /**
  * Kennzahl unter „Ich“. Bei 0 steht statt der Zahl ein kurzer Satz, der Lust macht (gestaltung.md, Grundsatz 5:
- * kein „0 Tage“, Zahlen nur, wenn sie freuen).
+ * kein „0 Tage“, Zahlen nur, wenn sie freuen). Bei großer Systemschrift steht jede in einer eigenen Zeile.
  */
 function Stat({ value, label: many, one = many, empty, icon, color }: { value: number; label: string; one?: string; empty: string; icon: IconName; color: string }) {
   const { c } = useTheme();
+  const large = useLargeText();
   const label = value === 1 ? one : many;
   return (
-    <View accessible accessibilityLabel={value ? `${value} ${label}` : empty} style={{ flex: 1, alignItems: 'center', paddingVertical: 6, gap: 2 }}>
+    <View accessible role="group" accessibilityLabel={value ? `${value} ${label}` : empty}
+      style={large ? { flexDirection: 'row', alignItems: 'center', padding: 10, gap: 12 } : { flex: 1, alignItems: 'center', paddingVertical: 6, paddingHorizontal: 6, gap: 2 }}>
       <Icon name={icon} size={22} color={value ? color : c.soft} />
       {value ? (
         <>
-          <T size={30} weight="800" color={c.ink} style={{ lineHeight: 38 }}>{value}</T>
-          <T size={15} color={c.soft} center>{label}</T>
+          <T size={30} weight="800" color={c.ink}>{value}</T>
+          <T size={15} color={c.soft} center={!large} style={large && { flex: 1 }}>{label}</T>
         </>
       ) : (
-        <T size={15} color={c.soft} center style={{ marginTop: 4 }}>{empty}</T>
+        <T size={15} color={c.soft} center={!large} style={large ? { flex: 1 } : { marginTop: 4 }}>{empty}</T>
       )}
     </View>
   );
@@ -67,8 +70,8 @@ function Vocabulary() {
         <Card style={{ gap: 14 }}>
           <TallyLegend t={all} />
           {levels.map(({ l, t }) => (
-            <View key={l} accessible accessibilityLabel={`HSK ${l}: ${t.total} Wörter, ${tallyText(t)}`} style={{ gap: 6 }}>
-              <Row style={{ justifyContent: 'space-between' }}>
+            <View key={l} accessible role="group" accessibilityLabel={`HSK ${l}: ${t.total} Wörter, ${tallyText(t)}`} style={{ gap: 6 }}>
+              <Row apart>
                 <T variant="label">HSK {l}</T>
                 <T variant="small" color={c.soft}>{t.known + t.learning} von {t.total} gelernt</T>
               </Row>
@@ -138,6 +141,7 @@ function Reminder() {
 export default function Me() {
   const now = useNow();
   const { c } = useTheme();
+  const large = useLargeText();
   const s = useApp((x) => x.settings);
   const p = useApp((x) => x.progress);
   const cards = useApp((x) => x.cards);
@@ -149,11 +153,11 @@ export default function Me() {
   return (
     <Screen>
       <T variant="display">Mein Fortschritt</T>
-      <Card style={{ flexDirection: 'row', paddingHorizontal: 8, paddingVertical: 12 }}>
+      <Card style={{ flexDirection: large ? 'column' : 'row', paddingHorizontal: 8, paddingVertical: 12 }}>
         <Stat value={currentStreak(p.streak, p.lastDay, dayKey(now))} label="Tage in Folge" one="Tag in Folge" empty="Serie beginnt heute" icon="fire" color={c.gold} />
-        <View style={{ width: 1, backgroundColor: c.line }} />
+        <View style={{ [large ? 'height' : 'width']: 1, backgroundColor: c.line }} />
         <Stat value={p.readTexts.length} label="Siegel" empty="Dein erstes Siegel wartet" icon="seal-variant" color={c.red} />
-        <View style={{ width: 1, backgroundColor: c.line }} />
+        <View style={{ [large ? 'height' : 'width']: 1, backgroundColor: c.line }} />
         <Stat value={known} label="Wörter sicher" one="Wort sicher" empty="Sichere Wörter folgen bald" icon="check-decagram" color={c.jade} />
       </Card>
 

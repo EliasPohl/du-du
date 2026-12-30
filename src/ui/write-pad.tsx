@@ -11,6 +11,9 @@ import { feedbackText, HINT_AFTER, matchesLater, matchStroke, toCharSpace, type 
 import { success, T } from './kit';
 import { useTheme } from './theme';
 
+/** Platz für die Zeile unter dem Feld: welcher Strich dran ist und warum einer nicht zählt. */
+export const PAD_TEXT = 50;
+
 export interface PadResult { mistakes: number; hints: number }
 
 /** `miss`: Fehlversuche am aktuellen Strich. */
@@ -86,7 +89,7 @@ export function WritePad({ data, size, template, onDone, onStroke }: {
 
   return (
     <View style={{ gap: 10, alignItems: 'center' }}>
-      <View {...touch} testID="write-pad" accessibilityLabel="Schreibfeld" accessibilityHint="Mit Finger oder Stift den nächsten Strich ziehen"
+      <View {...touch} testID="write-pad" accessible role="img" accessibilityLabel="Schreibfeld" accessibilityHint="Mit Finger oder Stift den nächsten Strich ziehen"
         style={{ width: size, height: size, borderRadius: 18, backgroundColor: c.card, overflow: 'hidden' }}>
         <Svg width={size} height={size} viewBox="0 0 1024 1024" pointerEvents="none">
           <Line x1={512} y1={0} x2={512} y2={1024} {...grid} />
@@ -106,7 +109,7 @@ export function WritePad({ data, size, template, onDone, onStroke }: {
           </G>
         </Svg>
       </View>
-      <View testID="write-message" style={{ minHeight: 40, justifyContent: 'center', width: size }}>
+      <View testID="write-message" style={{ minHeight: PAD_TEXT - 10, justifyContent: 'center', width: Math.max(size, 280) }}>
         <T variant="small" center color={message ? c.red : c.soft}>
           {message ?? (done < total ? `Strich ${done + 1} von ${data.strokes.length}` : 'Fertig')}
         </T>

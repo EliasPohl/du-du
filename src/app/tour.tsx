@@ -6,7 +6,7 @@ import { ScrollView, useWindowDimensions, View, type NativeScrollEvent, type Nat
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { speakSentence } from '@/lib/speech';
 import { actions } from '@/lib/store';
-import { Button, Hz, Icon, PressableScale, Row, Seal, T } from '@/ui/kit';
+import { Button, Hz, Icon, PressableScale, Row, Seal, spoken, T } from '@/ui/kit';
 import { WRITE_WITH } from '@/ui/layout';
 import { StrokeOrder } from '@/ui/stroke-order';
 import { maxContentWidth, useTheme } from '@/ui/theme';
@@ -15,14 +15,15 @@ import { maxContentWidth, useTheme } from '@/ui/theme';
 function Sentence({ words, mark }: { words: [string, string][]; mark?: number }) {
   const { c, hz } = useTheme();
   return (
-    <Row gap={10} style={{ flexWrap: 'wrap', justifyContent: 'center' }}>
+    <View accessible role="group" accessibilityLabel={spoken(words.map(([w]) => w).join(''), words.map(([, p]) => p).join(' '))}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
       {words.map(([w, p], i) => (
         <View key={i} style={{ alignItems: 'center', paddingHorizontal: 4, borderRadius: 10, backgroundColor: i === mark ? c.redBg : 'transparent' }}>
           <T size={15} color={c.red}>{p}</T>
           <Hz size={hz(34)}>{w}</Hz>
         </View>
       ))}
-    </Row>
+    </View>
   );
 }
 
@@ -35,7 +36,7 @@ function ReadPicture() {
         <Row gap={12}>
           <Hz size={36} bold>猫</Hz>
           <View style={{ flex: 1 }}>
-            <T variant="heading" color={c.red}>māo</T>
+            <T heading={false} variant="heading" color={c.red}>māo</T>
             <T variant="small" color={c.soft}>Katze, HSK 2</T>
           </View>
           <Icon name="star-outline" size={26} color={c.soft} />
@@ -50,7 +51,7 @@ function ListenPicture() {
   return (
     <View style={{ gap: 18, alignItems: 'center' }}>
       <Sentence words={[['我', 'wǒ'], ['叫', 'jiào'], ['王明', 'Wáng Míng']]} />
-      <Row gap={10}>
+      <Row gap={10} style={{ flexWrap: 'wrap', justifyContent: 'center' }}>
         {['Pinyin', 'Deutsch', 'Langsam'].map((l, i) => (
           <View key={l} style={{ paddingHorizontal: 14, paddingVertical: 8, borderRadius: 12, backgroundColor: i === 2 ? c.ink : c.card }}>
             <T variant="label" color={i === 2 ? c.paper : c.ink}>{l}</T>
@@ -67,10 +68,10 @@ function SpeakPicture() {
   const syl: [string, string, string, number][] = [['我', 'wǒ', c.jade, 100], ['叫', 'jiào', c.jade, 100], ['王', 'Wáng', c.gold, 50], ['明', 'Míng', c.jade, 100]];
   return (
     <View style={{ gap: 18, alignItems: 'center' }}>
-      <View style={{ width: 104, height: 104, borderRadius: 52, backgroundColor: c.red, alignItems: 'center', justifyContent: 'center' }}>
+      <View style={{ width: 104, height: 104, borderRadius: 52, backgroundColor: c.redFill, alignItems: 'center', justifyContent: 'center' }}>
         <Icon name="microphone" size={46} color={c.onRed} />
       </View>
-      <Row gap={14}>
+      <Row gap={14} style={{ flexWrap: 'wrap', justifyContent: 'center' }}>
         {syl.map(([h, p, col, percent]) => (
           <View key={h} style={{ alignItems: 'center', gap: 4 }}>
             <Hz size={34}>{h}</Hz>
@@ -156,7 +157,7 @@ export default function Tour() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['top', 'bottom', 'left', 'right']}>
-      <Row style={{ justifyContent: 'space-between', paddingHorizontal: 20, paddingTop: 8, minHeight: 56 }}>
+      <Row style={{ justifyContent: 'space-between', flexWrap: 'wrap', rowGap: 0, paddingHorizontal: 20, paddingTop: 8, minHeight: 56 }}>
         <T variant="label" color={c.soft}>Kurze Einführung</T>
         {!last && (
           <PressableScale onPress={finish} label="Einführung überspringen" style={{ minHeight: 48, justifyContent: 'center', paddingHorizontal: 8 }}>
@@ -168,7 +169,7 @@ export default function Tour() {
         onScroll={onScroll} scrollEventThrottle={64} style={{ flex: 1 }}>
         {PAGES.map((p, i) => (
           <ScrollView key={p.title} style={{ width }} contentContainerStyle={{ padding: 24, gap: 28, flexGrow: 1, justifyContent: 'center' }}
-            accessibilityLabel={`Seite ${i + 1} von ${PAGES.length}: ${p.title}`}>
+            role="group" accessibilityLabel={`Seite ${i + 1} von ${PAGES.length}: ${p.title}`}>
             <p.picture />
             <View style={{ gap: 10 }}>
               <T variant="display">{p.title}</T>
@@ -181,7 +182,7 @@ export default function Tour() {
         <Row gap={8} style={{ justifyContent: 'center' }}>
           {PAGES.map((p, i) => (
             <View key={p.title} accessibilityElementsHidden importantForAccessibility="no"
-              style={{ width: i === page ? 24 : 8, height: 8, borderRadius: 4, backgroundColor: i === page ? c.red : c.line }} />
+              style={{ width: i === page ? 24 : 8, height: 8, borderRadius: 4, backgroundColor: i === page ? c.redFill : c.line }} />
           ))}
         </Row>
         <Row>

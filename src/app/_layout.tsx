@@ -4,7 +4,7 @@ import { router, Stack, usePathname } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { Appearance, Platform, View } from 'react-native';
+import { Appearance, PixelRatio, Platform, View } from 'react-native';
 import { prepareVoice } from '@/lib/speech';
 import { getState, useApp } from '@/lib/store';
 import { ErrorScreen } from '@/ui/error-screen';
@@ -33,6 +33,12 @@ const ICON_FONT = Platform.OS === 'web' ? {} : MaterialCommunityIcons.font;
 const CALM = ['/onboarding', '/tour'];
 /** Reine Lese- und Formularseiten bleiben auch am Laptop eine schmale Spalte. */
 const NARROW = [...CALM, '/review', '/verlauf', '/feedback'];
+
+/**
+ * Titel in der Kopfzeile: eine Zeile, wächst darum höchstens auf das 1,3-Fache, sonst fehlte bei „Schreiben 12/20“ die Zahl. Android
+ * vergrößert ihn von selbst, das iPhone nie.
+ */
+const titleSize = () => Math.round(20 * (Platform.OS === 'android' ? Math.min(1, 1.3 / PixelRatio.getFontScale()) : 1));
 
 /** Fängt Fehler aller Bildschirme ab: freundliche Seite mit „Nochmal versuchen“ statt Absturz (Issue #97). */
 export const ErrorBoundary = ErrorScreen;
@@ -76,7 +82,7 @@ export default function RootLayout() {
         <StatusBar style={dark ? 'light' : 'dark'} />
         <Stack screenOptions={{
           headerStyle: { backgroundColor: c.paper }, headerTintColor: c.ink, headerShadowVisible: false,
-          headerTitleStyle: { fontFamily: font[700], fontSize: 20 }, headerBackButtonDisplayMode: 'minimal',
+          headerTitleStyle: { fontFamily: font[700], fontSize: titleSize() }, headerBackButtonDisplayMode: 'minimal',
           contentStyle: { backgroundColor: c.paper }, animation: 'slide_from_right',
           headerLeft: () => <BackButton />,
         }}>

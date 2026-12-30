@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Ein eigener Name ersetzt alles, was auf dem Knopf steht (30.12.2026)
+- **Unklar:** warum die Vorlesefunktion bei vielen Zeilen nur den Titel sagte.
+- **Jetzt bekannt:** `accessibilityLabel` an einem Knopf ersetzt auf Android den ganzen Inhalt, auch Untertitel und Lernstand. Der Name muss darum alles nennen (`spoken()` in `src/ui/kit.tsx`).
+- **Worauf achten:** Große Schrift und kleine Handys lassen sich im Browser prüfen: `e2e/schrift.ts` stellt die Schrift so ein, wie Android 14 sie vergrößert. Lange Wörter trennt Android dabei selbst, der Browser nicht.
+- Verweis: Issue #151, `e2e/vorlesen.spec.ts`, `e2e/schrift.spec.ts`, `e2e/groessen.spec.ts`
+
 ### Was nur manchmal schiefgeht, braucht viele Versuche (30.12.2026)
 - **Unklar:** warum auf dem nachgebauten iPhone 17 die Startseite manchmal leer blieb, auf dem kleinen iPhone und dem iPad aber nie.
 - **Jetzt bekannt:** Der Umblätterer der Reiter (`react-native-pager-view` 9) verliert beim Gleiten manchmal eine Seite. Das ist ein [bekannter Fehler](https://github.com/callstack/react-native-pager-view/issues/1202), ab 10.0.1 behoben. Expo SDK 58 bleibt bei 9.0.7, darum springt ein Tipp auf dem iPhone jetzt, statt zu gleiten. (Belegt: vorher in zwei Durchläufen etwa bei jedem fünften Wechsel leer, jetzt bei keinem von 180)

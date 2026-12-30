@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { levelChar, LEVELS } from '@/lib/data';
 import { actions } from '@/lib/store';
-import { Appear, Button, Card, Hz, Icon, Row, Screen, Seal, T } from '@/ui/kit';
+import { Appear, Button, Card, Hz, Icon, Row, Screen, Seal, spoken, T } from '@/ui/kit';
 import { useTheme } from '@/ui/theme';
 
 const LEVEL_INFO: Record<number, string> = {
@@ -27,13 +27,13 @@ export default function Onboarding() {
         <T color={c.soft}>Jeden Tag ein kurzer Text auf deinem Niveau. Du liest, hörst ihn dir an und sprichst ihn nach.</T>
       </View>
       <T variant="title">Wie gut kannst du schon Chinesisch?</T>
-      <View style={{ gap: 10 }}>
+      <View accessibilityRole="radiogroup" style={{ gap: 10 }}>
         {LEVELS.map((l, i) => (
           <Appear key={l} rise={25} duration={280} delay={40 * i}>
-          <Card label={`HSK ${l}`} onPress={() => setLevel(l)}
+          <Card label={spoken(`HSK ${l}`, LEVEL_INFO[l])} chosen={level === l} onPress={() => setLevel(l)}
             style={{ backgroundColor: level === l ? c.redBg : c.card, padding: 14 }}>
             <Row gap={14}>
-              <Seal char={levelChar(l)} size={48} filled={level === l} color={level === l ? c.red : c.soft} />
+              <Seal char={levelChar(l)} size={48} filled={level === l} color={level === l ? undefined : c.soft} />
               <View style={{ flex: 1 }}>
                 <T variant="heading">HSK {l}</T>
                 <T variant="small" color={c.soft}>{LEVEL_INFO[l]}</T>

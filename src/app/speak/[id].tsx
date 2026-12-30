@@ -14,9 +14,9 @@ import { speakSentence, stopSpeaking } from '@/lib/speech';
 import { actions, getState, useApp } from '@/lib/store';
 import { groupTokens, mixQuestion, wordsToReview } from '@/lib/textbank';
 import { isWord, type ReadingText } from '@/lib/types';
-import { Appear, Button, Card, Columns, EmptyState, Icon, PressableScale, ProgressBar, Row, Stamp, success, T } from '@/ui/kit';
+import { Announce, Appear, Button, Card, Columns, EmptyState, Icon, PressableScale, ProgressBar, Row, spoken, Stamp, success, T } from '@/ui/kit';
 import { useKeepAwakeWhile } from '@/ui/keep-awake';
-import { hasMouse, useLayout, useShortcuts } from '@/ui/layout';
+import { hasMouse, MAX_SCALE, useLayout, useShortcuts } from '@/ui/layout';
 import { useStudyTime } from '@/ui/study-time';
 import { font, maxContentWidth, useTheme, zh } from '@/ui/theme';
 
@@ -221,13 +221,13 @@ function Speak({ text }: { text: ReadingText }) {
           ) : (
             <>
               <T variant="small" color={c.soft}>Frage {q + 1} von {text.questions.length}</T>
-              <ProgressBar value={(q + (picked !== null ? 1 : 0)) / text.questions.length} color={c.red} height={8} />
+              <ProgressBar label={`Frage ${q + 1} von ${text.questions.length}`} value={(q + (picked !== null ? 1 : 0)) / text.questions.length} color={c.red} height={8} />
               <T variant="title">{question.q}</T>
               {question.options.map((o, k) => {
                 const right = picked !== null && k === question.answer;
                 const wrong = picked === k && k !== question.answer;
                 return (
-                  <Card key={k} label={o} testID="quiz-option" onPress={() => { if (picked === null) { setPicked(k); if (k === question.answer) success(); } }}
+                  <Card key={k} label={right ? `${o}, richtig` : wrong ? `${o}, noch nicht richtig` : o} testID="quiz-option" onPress={() => { if (picked === null) { setPicked(k); if (k === question.answer) success(); } }}
                     style={{ borderWidth: right || wrong ? 2 : 0, borderColor: right ? c.jade : c.gold, minHeight: 64, justifyContent: 'center',
                       backgroundColor: right ? c.jadeBg : wrong ? c.goldBg : c.card }}>
                     <Row>
@@ -237,6 +237,7 @@ function Speak({ text }: { text: ReadingText }) {
                   </Card>
                 );
               })}
+              <Announce text={picked === null ? '' : picked === question.answer ? 'Richtig.' : `Noch nicht richtig. Richtig ist: ${question.options[question.answer]}`} />
               {picked !== null && (
                 <Button title={q + 1 < text.questions.length ? 'Nächste Frage' : 'Fertig'} onPress={() => {
                   setPicked(null);
@@ -264,18 +265,19 @@ function Speak({ text }: { text: ReadingText }) {
     <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['bottom', 'left', 'right']}>
       <Stack.Screen options={{ title: `Nachsprechen ${i + 1}/${text.sentences.length}` }} />
       <ScrollView contentContainerStyle={{ padding: 20, gap: 18, paddingBottom: 40 }}>
-        <ProgressBar value={(i + (score ? 1 : 0)) / text.sentences.length} color={c.red} height={8} />
+        <ProgressBar label={`Satz ${i + 1} von ${text.sentences.length}`} value={(i + (score ? 1 : 0)) / text.sentences.length} color={c.red} height={8} />
         <Columns gap={18} left={<>
         <Card style={{ gap: 10, paddingVertical: 24 }}>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>
+        <View accessible role="group" accessibilityLabel={spoken(plain, sentence.words.filter(isWord).map((w) => joinPinyin(w.p)).join(' '))}
+          style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>
           {groupTokens(sentence.words).map((g, k) => (
           <View key={k} style={{ flexDirection: 'row' }}>
           {g.map((t, j) => isWord(t) ? (
             <View key={j} style={{ alignItems: 'center', paddingHorizontal: 2 }}>
-              <Text style={{ fontSize: 15, color: c.soft, fontFamily: font[400] }}>{joinPinyin(t.p)}</Text>
-              <Text style={{ fontSize: hz(32), lineHeight: hz(44), color: c.ink, fontFamily: zh[500] }}>{t.w}</Text>
+              <Text maxFontSizeMultiplier={MAX_SCALE} style={{ fontSize: 15, color: c.soft, fontFamily: font[400] }}>{joinPinyin(t.p)}</Text>
+              <Text maxFontSizeMultiplier={MAX_SCALE} style={{ fontSize: hz(32), lineHeight: hz(44), color: c.ink, fontFamily: zh[500] }}>{t.w}</Text>
             </View>
-          ) : <Text key={j} style={{ fontSize: hz(32), lineHeight: hz(44), color: c.ink, alignSelf: 'flex-end', fontFamily: zh[500] }}>{t.w}</Text>)}
+          ) : <Text key={j} maxFontSizeMultiplier={MAX_SCALE} style={{ fontSize: hz(32), lineHeight: hz(44), color: c.ink, alignSelf: 'flex-end', fontFamily: zh[500] }}>{t.w}</Text>)}
           </View>
           ))}
         </View>
@@ -290,10 +292,10 @@ function Speak({ text }: { text: ReadingText }) {
         {wide && steps}
         </>} right={<>
         <View style={{ alignItems: 'center', justifyContent: 'center', height: 170 }}>
-          <Animated.View pointerEvents="none" style={[{ position: 'absolute', width: 132, height: 132, borderRadius: 66, backgroundColor: c.red }, ring]} />
+          <Animated.View pointerEvents="none" style={[{ position: 'absolute', width: 132, height: 132, borderRadius: 66, backgroundColor: c.redFill }, ring]} />
           <PressableScale onPress={toggleMic} label={phase === 'listening' ? 'Aufnahme beenden' : 'Antippen und sprechen'} testID="mic"
             style={{ width: 132, height: 132, borderRadius: 66, alignItems: 'center', justifyContent: 'center',
-              backgroundColor: phase === 'listening' ? c.red2 : c.red, shadowColor: c.red, shadowOpacity: 0.35, shadowRadius: 18,
+              backgroundColor: phase === 'listening' ? c.red2 : c.redFill, shadowColor: c.red, shadowOpacity: 0.35, shadowRadius: 18,
               shadowOffset: { width: 0, height: 8 }, elevation: 6 }}>
             <Icon name={phase === 'listening' ? 'stop' : 'microphone'} size={56} color={c.onRed} />
           </PressableScale>
@@ -307,9 +309,11 @@ function Speak({ text }: { text: ReadingText }) {
           </Card>
         )}
 
+        {/* Während der Aufnahme bleibt es still: Sonst hört das Mikrofon die Ansage mit. */}
+        <Announce text={phase === 'listening' ? '' : error ?? (score && fb ? spoken(fb.title, `${score.percent} Prozent`, fb.hint) : '')} />
         {score && fb && (
           <Appear duration={250}><Card style={{ gap: 12 }}>
-            <Row style={{ justifyContent: 'space-between' }}>
+            <Row apart>
               <T size={24} weight="800">{fb.title}</T>
               <T size={24} weight="800" color={c.red}>{score.percent} %</T>
             </Row>
@@ -317,16 +321,16 @@ function Speak({ text }: { text: ReadingText }) {
               {score.syllables.map((s, k) => (
                 <View key={k} accessible role="img" aria-label={`${s.char}, ${s.percent} Prozent, ${SPOKEN[s.status]}`} testID="syllable"
                   style={{ alignItems: 'center', minWidth: 48 }}>
-                  <Text style={{ fontSize: hz(28), lineHeight: hz(38), color: colors[s.status], fontFamily: zh[700] }}>{s.char}</Text>
-                  <Text style={{ fontSize: 13, color: colors[s.status] }}>{s.status === 'tone' ? `${s.heard}→${s.expected}` : s.expected}</Text>
+                  <Text maxFontSizeMultiplier={MAX_SCALE} style={{ fontSize: hz(28), lineHeight: hz(38), color: colors[s.status], fontFamily: zh[700] }}>{s.char}</Text>
+                  <Text maxFontSizeMultiplier={MAX_SCALE} style={{ fontSize: 13, color: colors[s.status] }}>{s.status === 'tone' ? `${s.heard}→${s.expected}` : s.expected}</Text>
                   <T size={15} weight="700" color={colors[s.status]}>{s.percent} %</T>
                 </View>
               ))}
             </View>
             <T size={16} color={c.soft}>{fb.hint}</T>
-            <Row>
-              {canHearMyself() && <Button title="Mich anhören" icon="account-voice" kind="secondary" style={{ flex: 1 }} disabled={!recording} onPress={playMine} />}
-              <Button title="Original" icon="volume-high" kind="secondary" style={{ flex: 1 }} onPress={() => playModel(true)} />
+            <Row style={{ flexWrap: 'wrap' }}>
+              {canHearMyself() && <Button title="Mich anhören" icon="account-voice" kind="secondary" style={{ flexGrow: 1 }} disabled={!recording} onPress={playMine} />}
+              <Button title="Original" icon="volume-high" kind="secondary" style={{ flexGrow: 1 }} onPress={() => playModel(true)} />
             </Row>
           </Card></Appear>
         )}

@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import { lookupWord } from '@/lib/data';
 import { dayLabel, type Day } from '@/lib/progress';
 import type { TextToken } from '@/lib/types';
-import { PressableScale, Row, T } from './kit';
-import { useTheme, zh } from './theme';
+import { Hz, PressableScale, Row, T } from './kit';
+import { useTheme } from './theme';
 import { WordSheet } from './word-sheet';
 
 /**
@@ -20,7 +20,7 @@ export function HistoryDays({ days, perDay }: { days: Day[]; perDay?: number }) 
         const shown = perDay ? d.words.slice(0, perDay) : d.words;
         return (
           <View key={d.day} style={{ gap: 8 }}>
-            <Row style={{ justifyContent: 'space-between' }}>
+            <Row apart>
               <T variant="label">{dayLabel(d.day)}</T>
               <T variant="small" color={c.soft}>{d.words.length} {d.words.length === 1 ? 'Wort' : 'Wörter'}</T>
             </Row>
@@ -32,7 +32,7 @@ export function HistoryDays({ days, perDay }: { days: Day[]; perDay?: number }) 
                     onPress={() => setSheet({ w: w.hanzi, p: info?.pinyin ?? '', l: info?.level })}
                     style={{ minHeight: 48, minWidth: 48, paddingHorizontal: 10, borderRadius: 12, alignItems: 'center', justifyContent: 'center',
                       backgroundColor: w.status === 'known' ? c.jadeBg : c.goldBg }}>
-                    <Text style={{ fontFamily: zh[500], fontSize: hz(22), lineHeight: hz(30), color: c.ink }}>{w.hanzi}</Text>
+                    <Hz size={hz(22)}>{w.hanzi}</Hz>
                   </PressableScale>
                 );
               })}
