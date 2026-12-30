@@ -2,12 +2,17 @@ name: iPhone-Probe
 
 # Baut die App für den iPhone-Simulator und klickt sie mit Maestro durch (tools/iphone/). Ergebnis sind Bilder und Protokolle.
 # Kein Apple-Konto nötig, es entsteht nichts zum Installieren. Für offene Repos sind die Macs von GitHub kostenlos.
-# Starten: Actions → „iPhone-Probe“ → Run workflow.
+# Starten: Actions → „iPhone-Probe“ → Run workflow. Anleitung: wissen/iphone.md.
 on:
   workflow_dispatch:
-  push:
-    branches: ['claude/project-thread-lz27p4']
-    paths: ['.github/workflows/iphone-probe.yml', 'tools/iphone/**']
+    inputs:
+      wege:
+        description: Was soll geprüft werden?
+        type: choice
+        default: klickweg
+        options:
+          - klickweg # jede Seite einmal, auf zwei iPhones und einem iPad
+          - dauerlauf # nur die Reiter, viele Male, auf dem iPhone 17
 
 permissions:
   contents: read
@@ -22,14 +27,9 @@ env:
 
 jobs:
   bauen:
-    name: App für den Simulator bauen (Reiter ${{ matrix.reiter }})
+    name: App für den Simulator bauen
     runs-on: macos-26
     timeout-minutes: 80
-    # Versuch: dieselbe App mit dem jetzigen Baustein für die Reiter und mit der Fassung, in der die leere Seite behoben sein soll.
-    strategy:
-      fail-fast: false
-      matrix:
-        reiter: ['9.0.7', '10.0.4']
     steps:
       - uses: actions/checkout@v7
       # Der native Teil hängt nur an Paketen, app.json und den Dateien in assets/. Ist er schon gebaut, reicht es, das JavaScript neu zu packen:
@@ -39,14 +39,12 @@ jobs:
         uses: actions/cache@v6
         with:
           path: build/app.tar
-          key: iphone-nativ-${{ matrix.reiter != '9.0.7' && matrix.reiter || '' }}${{ hashFiles('package-lock.json', 'app.json', 'assets/**') }}
+          key: iphone-nativ-${{ hashFiles('package-lock.json', 'app.json', 'assets/**') }}
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-      - if: matrix.reiter != '9.0.7'
-        run: npm install --no-save react-native-pager-view@${{ matrix.reiter }} && grep '"version"' node_modules/react-native-pager-view/package.json
       - name: iPhone-Projekt erzeugen
         if: steps.fertig.outputs.cache-matched-key == ''
         run: |
@@ -79,47 +77,34 @@ jobs:
           tar -cf build/app-fertig.tar -C build/neu "$(basename "$app")"
           mkdir -p build/protokoll && echo 'Nativer Teil aus dem Speicher, JavaScript neu gepackt.' > build/protokoll/mac.txt
       - run: '[ -f build/app-fertig.tar ] || cp build/app.tar build/app-fertig.tar'
-      - name: Fassung ohne Bewegung beim Wechsel packen
-        if: matrix.reiter == '9.0.7'
-        run: |
-          mkdir build/sprung && tar -xf build/app.tar -C build/sprung
-          app=$(ls -d build/sprung/*.app)
-          rm -rf "$app/main.jsbundle" "$app/assets"
-          EXPO_PUBLIC_PROBE=sprung npx expo export:embed --platform ios --dev false --minify false --bytecode --reset-cache \
-            --entry-file node_modules/expo-router/entry.js --bundle-output "$app/main.jsbundle" --assets-dest "$app"
-          tar -cf build/app-sprung.tar -C build/sprung "$(basename "$app")"
       - uses: actions/upload-artifact@v7
         with:
-          name: iphone-app-${{ matrix.reiter }}
-          path: |
-            build/app-fertig.tar
-            build/app-sprung.tar
+          name: iphone-app
+          path: build/app-fertig.tar
           retention-days: 1
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: ergebnis-bau-${{ matrix.reiter }}
+          name: ergebnis-bau
           path: build/protokoll
           retention-days: 7
 
   klicken:
-    name: Durchklicken (${{ matrix.name }})
+    name: Durchklicken (${{ matrix.geraet }})
     needs: bauen
     runs-on: macos-26
     timeout-minutes: 70
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { name: ipad, geraet: 'iPad (A16)', reiter: '9.0.7', app: app-fertig, wege: klickweg }
-          - { name: dauer-jetzt, geraet: 'iPhone 17', reiter: '9.0.7', app: app-fertig, wege: dauerlauf }
-          - { name: dauer-sprung, geraet: 'iPhone 17', reiter: '9.0.7', app: app-sprung, wege: dauerlauf }
-          - { name: dauer-neu, geraet: 'iPhone 17', reiter: '10.0.4', app: app-fertig, wege: dauerlauf }
+        include: >-
+          ${{ fromJSON(inputs.wege == 'dauerlauf' && '[{ "name": "dauerlauf", "geraet": "iPhone 17" }]'
+          || '[{ "name": "iphone", "geraet": "iPhone 17" }, { "name": "iphone-klein", "geraet": "iPhone SE (3rd generation)" }, { "name": "ipad", "geraet": "iPad (A16)" }]') }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
-          name: iphone-app-${{ matrix.reiter }}
+          name: iphone-app
           path: build
       - uses: actions/setup-java@v6
         with:
@@ -128,13 +113,13 @@ jobs:
       - name: Maestro holen
         run: |
           curl -fsSL -o "$RUNNER_TEMP/maestro.zip" https://github.com/mobile-dev-inc/maestro/releases/download/cli-2.13.0/maestro.zip
-          mkdir -p 'ergebnis/${{ matrix.name }}' && shasum -a 256 "$RUNNER_TEMP/maestro.zip" | tee 'ergebnis/${{ matrix.name }}/maestro-pruefsumme.txt'
+          echo "ccc536679ed35e3a84b7e9e5c364f2371204c291fb331fec8c00e3e496dda5ff  $RUNNER_TEMP/maestro.zip" | shasum -a 256 -c -
           unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP" && echo "$RUNNER_TEMP/maestro/bin" >> "$GITHUB_PATH"
       - name: Durchklicken
         run: |
           sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)/Contents/Developer"
-          tar -xf 'build/${{ matrix.app }}.tar' -C build
-          tools/iphone/probe.sh "$(ls -d build/*.app | head -1)" '${{ matrix.geraet }}' "ergebnis/${{ matrix.name }}" '${{ matrix.wege }}'
+          tar -xf build/app-fertig.tar -C build
+          tools/iphone/probe.sh "$(ls -d build/*.app | head -1)" '${{ matrix.geraet }}' "ergebnis/${{ matrix.name }}" '${{ inputs.wege }}'
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -142,12 +127,13 @@ jobs:
           path: ergebnis/${{ matrix.name }}
           retention-days: 14
 
-  # Nur beim Entwickeln auf dem Arbeits-Branch: legt die Bilder dort ab, damit man sie ohne Browser ansehen kann.
   ablegen:
+    # Agenten in der Cloud kommen an „Artifacts“ nicht heran. Startet der Ablauf auf einem Arbeitsbranch, liegen die Bilder darum danach dort
+    # in iphone-ergebnis/. Vor dem Pull Request löschen.
     name: Ergebnis auf den Branch legen
     needs: [bauen, klicken]
     # „cancelled“ heißt meist: GitHub hatte 15 Minuten lang keinen Mac frei. Dann gibt es nichts abzulegen.
-    if: always() && github.event_name == 'push' && needs.bauen.result != 'cancelled'
+    if: always() && needs.bauen.result != 'cancelled' && github.ref_name != 'develop' && github.ref_name != 'main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -164,4 +150,4 @@ jobs:
           find iphone-ergebnis -type d -name maestro -prune -exec rm -rf {} +
           find iphone-ergebnis -name '*.log' -size +2M -exec sh -c 'tail -c 2000000 "$1" > "$1.kurz" && mv "$1.kurz" "$1"' _ {} \;
           git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f iphone-ergebnis && git commit -qm 'iPhone-Probe: Ergebnis vom Lauf ${{ github.run_id }}' && git pull -q --rebase && git push
+          git add -f iphone-ergebnis && git commit -qm "iPhone-Probe: Ergebnis vom Lauf $GITHUB_RUN_ID" && git pull -q --rebase && git push

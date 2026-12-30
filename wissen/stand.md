@@ -1,11 +1,11 @@
 ---
-stand: 2026-12-29
+stand: 2026-12-30
 sicherheit: belegt
 ---
 
 # Stand
 
-**Stand 29.12.2026** (Belegt, geprüft mit `npm run check` und `npm run e2e`)
+**Stand 30.12.2026** (Belegt, geprüft mit `npm run check` und `npm run e2e`)
 
 ## Fertig
 - Quellen und Lizenzen mit vollen Lizenztexten unter „Ich“ (29.12.). Kommt ein Paket dazu: Export mit `--source-maps`, dann `node tools/build-lizenzen.mjs <Ordner>`.
@@ -19,6 +19,7 @@ sicherheit: belegt
 - Vorlese-Stimme: alle Sätze und rund 1.400 Wörter der Texte als Aufnahme (Wörter in einer Sammeldatei je Stimme, „langsam“ = Abspieltempo), Frau (57) oder Mann (60) wählbar, Opus (Kokoro, `tools/audio/`), Handy-Stimme nur als Rückfall. „Langsam“ seit 23.12. von Kokoro selbst langsam gesprochen (0,6, je Text eine Datei, eigene Zeitmarken, `make-slow.py`), weil Dehnen nie ganz sauber klang. Seit 29.12. spricht die Stimme genau das Pinyin über den Zeichen (`tools/audio/phones.py`, #134). (ADR 0005)
 - Größe: APK 96,7 MB (23.12. vormittags), danach nur noch 64-Bit und gepacktes JS-Bundle, gemessen 84,4 MB (ADR 0001). Jede APK läuft vor dem Release im Emulator (`tools/apk-starttest.py`). Messen: Workflow „APK-Größe messen“. Seit #51 nur noch normale Aufnahmen (langsam = Abspieltempo), jeder neue Text kostet etwa 0,15 MB Audio für beide Stimmen.
 - Strichfolge für alle 1.892 Zeichen der App im Wort-Fenster (Lektion und Wortliste), offline. (ADR 0006)
+- Die App selbst lief am 30.12.2026 auf zwei nachgebauten iPhones und einem iPad (Workflow „iPhone-Probe“, [iphone.md](iphone.md), #149). Einen Download fürs iPhone gibt es nicht.
 - Web-Vorschau für iPhone-Tester auf GitHub Pages (https://eliaspohl.github.io/du-du/, Workflow „Web-Vorschau“) mit Feedback-Bildschirm (Text, Diktat, Teilen oder GitHub-Issue), auch unter „Ich“.
 - Laptop-Ansicht der Web-Version (ab 1000 px Fensterbreite): Menü links, zwei Spalten, Wort neben dem Text, Tastenkürzel, eigene Aufnahme in Chrome (ADR 0009, `e2e/laptop.spec.ts`). Lernstand je Browser, kein Abgleich mit dem Handy.
 - Download-Seite für den QR-Code: https://eliaspohl.github.io/du-du/app/ führt immer zur neuesten APK (`tools/download-page.mjs`).
@@ -38,15 +39,15 @@ sicherheit: belegt
 - Neue Oberfläche nach `wissen/gestaltung.md`: Symbole, Figtree, 48-dp-Knöpfe, Zurück-Knopf, Leerzustände, Dunkelmodus.
 - Eigener Charakter: Schriftzeichen in Noto Serif SC, Siegelbuch auf der Startseite, Stempel beim Abschluss.
 - Ruhige Oberfläche nach Material 3: Flächen statt Ränder, flache Knöpfe, gleitende Auswahl, Werkzeugzeile in der Lektion.
-- Prüfungen: Lint, Typen, 172 Unit-Tests mit Mindestabdeckung, Inhaltsprüfung, Wissensprüfung, Android-Bundle,
-  66 Playwright-Tests; Lint ohne Warnungen (`--max-warnings 0`). GitHub Actions, Pre-Push-Hook.
+- Prüfungen: Lint, Typen, 182 Unit-Tests mit Mindestabdeckung, Inhaltsprüfung, Wissensprüfung, Android-Bundle,
+  74 Playwright-Tests; Lint ohne Warnungen (`--max-warnings 0`). GitHub Actions, Pre-Push-Hook.
 - Gesamt-Review (#115): Bedeutungen für alle Wörter der Geschichten (`tools/gloss-extra.txt`), Quiz gemischt, Lernzeit und Tageswechsel richtig, Nachsprechen robuster.
 
 ## Nächste Schritte
 1. Neue APK (Budget 100 MB, geschätzt rund 97 MB): auf echtem Handy prüfen: „Langsam“ (Satzanfang deutlich, besonders Männerstimme? Mitlesen, Sprung zum Satz), Erinnerung (Erlaubnis, kommt sie zur Uhrzeit, nach Neustart), Wischen, Wort-Sammeldatei (Springen), Strichfolge.
 2. Weitere HSK-6-Texte (Ziel 20), danach per Update 30 bis 40 Texte je Stufe. Hermes-Bundle 7,74 MB von 8 MB (195 Texte), jeder Text kostet rund 0,007 MB Bundle und 0,13 MB Audio. Ab 40 Texten je Stufe Sätze in Dateien auslagern (ADR 0005).
 3. Bestätigte Gestaltung in `wissen/guidelines/app-design-referenzen.md` und im Brain eintragen.
-4. Neue Version für Papas Handy mit den Korrekturen aus #134: wartet auf Elias (Workflow `apk-lokal.yml`).
+4. Nächste Version für Papas Handy (Workflow `apk-lokal.yml`, sobald Elias „Release“ schreibt). Seit der letzten vom 30.12.2026, 00:38 Uhr, behoben: Tastatur beim Feedback (#145), Startseite reagiert immer auf Tippen (#147), Tastatur, Suchfeld und Schalter (#149).
 5. Vorschläge aus der [Best-Practice-Recherche](recherchen/2026-12-18-best-practices.md): Hinweis „Neue Version bereit“, Zurückrollen von Updates dokumentieren, eingebettete Schriften.
 
 ## Offen

@@ -53,5 +53,36 @@ name: Dauerlauf Reiter
       - runFlow:
           file: teile/da.yaml
           env: { TEXT: 'Mein Fortschritt|Dunkel', WEG: 'tippen-ich' }
+# 3. Frisch gestartet: Der Reiter „Ich“ baut sich erst beim ersten Besuch auf, mitten im Wechsel.
+- repeat:
+    times: 12
+    commands:
+      - runFlow: ../klickweg/teile/start.yaml
+      - tapOn: 'Ich'
+      - runFlow:
+          file: teile/da.yaml
+          env: { TEXT: 'Mein Fortschritt', WEG: 'start-ich' }
+      - tapOn: 'Lesen'
+      - runFlow:
+          file: teile/da.yaml
+          env: { TEXT: 'Lektion starten', WEG: 'start-lesen' }
+# 4. Wischen, in drei Zügen von einem Ende zum anderen. Weit unten, dort liegt keine Reihe, die selbst zur Seite rollt.
+- repeat:
+    times: 15
+    commands:
+      - repeat:
+          times: 3
+          commands:
+            - swipe: { start: '85%,80%', end: '12%,80%', duration: 250 }
+      - runFlow:
+          file: teile/da.yaml
+          env: { TEXT: 'Mein Fortschritt', WEG: 'wischen-ich' }
+      - repeat:
+          times: 3
+          commands:
+            - swipe: { start: '12%,80%', end: '85%,80%', duration: 250 }
+      - runFlow:
+          file: teile/da.yaml
+          env: { TEXT: 'Lektion starten', WEG: 'wischen' }
 - takeScreenshot: ende-leer-${output.leer}-von-${output.wechsel}
 - assertTrue: ${output.leer == 0}

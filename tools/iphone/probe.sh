@@ -44,9 +44,19 @@ xcrun simctl io "$id" screenshot "$ziel/bilder/00-erster-start.png"
 export MAESTRO_CLI_NO_ANALYTICS=true MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true MAESTRO_DISABLE_UPDATE_CHECK=true
 export MAESTRO_DRIVER_STARTUP_TIMEOUT=600000
 [[ $typ == iPad* ]] && tablet=ja || tablet=nein
-maestro --device "$id" --no-ansi test -e TABLET="$tablet" --format junit --output "$ziel/bericht.xml" --test-output-dir "$ziel/maestro" \
-  "$hier/$wege" 2>&1 | tee "$ziel/maestro.txt"
-ergebnis=${PIPESTATUS[0]}
+# Maestro stürzt beim Start manchmal ab und beendet sich dann nicht, der Mac liefe umsonst bis zum Zeitlimit. Darum zusehen und einmal neu anfangen.
+for versuch in 1 2; do
+  maestro --device "$id" --no-ansi test -e TABLET="$tablet" --format junit --output "$ziel/bericht.xml" --test-output-dir "$ziel/maestro" \
+    "$hier/$wege" > "$ziel/maestro.txt" 2>&1 &
+  klicker=$!
+  while kill -0 "$klicker" 2> /dev/null && ! grep -q '^Exception in thread' "$ziel/maestro.txt"; do sleep "${PAUSE:-5}"; done
+  kill -9 "$klicker" 2> /dev/null
+  wait "$klicker" 2> /dev/null; ergebnis=$?
+  cat "$ziel/maestro.txt"
+  grep -q '^Exception in thread' "$ziel/maestro.txt" || break
+  echo "::warning::Maestro ist abgestürzt (Versuch $versuch von 2)."
+  xcrun simctl terminate "$id" dev.mobile.maestro-driver-iosUITests.xctrunner 2> /dev/null
+done
 # Wie sich die Startseite für VoiceOver liest.
 xcrun simctl terminate "$id" "$kennung"; xcrun simctl launch "$id" "$kennung" > /dev/null; sleep 10
 maestro --device "$id" --no-ansi hierarchy > "$ziel/hierarchie.json" 2> /dev/null
