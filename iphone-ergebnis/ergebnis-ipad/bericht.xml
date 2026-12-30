@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="Probe - iOS 26.5 - EB571AB9-9766-469F-B472-04C3DC12A7E3" tests="11" failures="11" time="1489.099" timestamp="2026-12-30T13:46:39">
+    <testcase id="1 Einstieg" name="1 Einstieg" classname="1 Einstieg" file="tools/iphone/klickweg/1-einstieg.yaml" time="178.071" timestamp="2026-12-30T13:46:39" status="ERROR">
+      <failure>Element not found: Text matching regex: HSK 1</failure>
+    </testcase>
+    <testcase id="2 Geschichte" name="2 Geschichte" classname="2 Geschichte" file="tools/iphone/klickweg/2-geschichte.yaml" time="132.887" timestamp="2026-12-30T13:49:37" status="ERROR">
+      <failure>Assertion is false: "Lektion starten" is visible</failure>
+    </testcase>
+    <testcase id="3 Reiter" name="3 Reiter" classname="3 Reiter" file="tools/iphone/klickweg/3-reiter.yaml" time="136.521" timestamp="2026-12-30T13:51:50" status="ERROR">
+      <failure>Assertion is false: "Lektion starten" is visible</failure>
+    </testcase>
+    <testcase id="4 Nachsprechen" name="4 Nachsprechen" classname="4 Nachsprechen" file="tools/iphone/klickweg/4-nachsprechen.yaml" time="134.215" timestamp="2026-12-30T13:54:07" status="ERROR">
+      <failure>Assertion is false: "Lektion starten" is visible</failure>
+    </testcase>
+    <testcase id="5 Schreiben" name="5 Schreiben" classname="5 Schreiben" file="tools/iphone/klickweg/5-schreiben.yaml" time="158.104" timestamp="2026-12-30T13:56:21" status="ERROR">
+      <failure>Assertion is false: "Lektion starten" is visible</failure>
+    </testcase>
+    <testcase id="6 Wörter" name="6 Wörter" classname="6 Wörter" file="tools/iphone/klickweg/6-woerter.yaml" time="134.213" timestamp="2026-12-30T13:58:59" status="ERROR">
+      <failure>Assertion is false: "Lektion starten" is visible</failure>
+    </testcase>
+    <testcase id="7 Ich" name="7 Ich" classname="7 Ich" file="tools/iphone/klickweg/7-ich.yaml" time="129.402" timestamp="2026-12-30T14:01:14" status="ERROR">
+      <failure>Assertion is false: "Lektion starten" is visible</failure>
+    </testcase>
+    <testcase id="8 Feedback" name="8 Feedback" classname="8 Feedback" file="tools/iphone/klickweg/8-feedback.yaml" time="130.95" timestamp="2026-12-30T14:03:23" status="ERROR">
+      <failure>Assertion is false: "Lektion starten" is visible</failure>
+    </testcase>
+    <testcase id="9 Übrige Seiten" name="9 Übrige Seiten" classname="9 Übrige Seiten" file="tools/iphone/klickweg/9-uebrige.yaml" time="130.307" timestamp="2026-12-30T14:05:34" status="ERROR">
+      <failure>Assertion is false: "Lektion starten" is visible</failure>
+    </testcase>
+    <testcase id="10 Quer" name="10 Quer" classname="10 Quer" file="tools/iphone/klickweg/10-quer.yaml" time="133.699" timestamp="2026-12-30T14:07:44" status="ERROR">
+      <failure>Assertion is false: "Lektion starten" is visible</failure>
+    </testcase>
+    <testcase id="11 Safari" name="11 Safari" classname="11 Safari" file="tools/iphone/klickweg/11-safari.yaml" time="90.361" timestamp="2026-12-30T14:09:58" status="ERROR">
+      <failure>Element not found: Text matching regex: HSK 1</failure>
+    </testcase>
+  </testsuite>
+</testsuites>
