@@ -83,6 +83,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 
 ### Behoben
 - **Auf dem iPhone besser bedienbar:** Beim Suchen und beim Feedback schiebst du die Tastatur jetzt nach unten weg, und sie verdeckt die letzten Treffer nicht mehr. Klappt das Nachsprechen nicht, steht dort der Weg zur Diktierfunktion statt eines Hinweises für Android.
+- **Schalter leichter zu treffen:** Bei „Tägliche Erinnerung“ und „Deutsche Übersetzung immer zeigen“ reicht jetzt ein Tippen irgendwo in die Zeile. In der Web-Version ist der Knopf eingeschalteter Schalter weiß wie auf dem Handy, nicht mehr grün.
 - **Startseite reagiert immer auf Tippen:** Auf dem Handy ließ sich auf der Startseite manchmal nichts antippen, wenn man von einer anderen Seite zurückkam. Eine unsichtbare Seite lag darüber.
 - **Tastatur verdeckt keine Knöpfe mehr:** Auf kleinen Handys lag beim Feedback der untere Knopf hinter der Tastatur, und der erste Tipp auf einen Knopf schloss nur die Tastatur. Jetzt rückt der Inhalt nach oben, und jeder Tipp zählt.
 - **Doppelt getippt zählt einmal:** Wer schnell zweimal auf „Lektion starten“ tippte, öffnete die Geschichte doppelt und musste zweimal zurück. Jetzt geht sie einmal auf, und auch sonst wirkt ein Doppeltipp in der App wie ein einziger.

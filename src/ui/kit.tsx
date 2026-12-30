@@ -2,7 +2,7 @@ import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import * as Haptics from 'expo-haptics';
 import { NavigationContext } from 'expo-router/react-navigation';
 import { useContext, useEffect, useRef, useState, type ComponentProps, type ContextType, type ReactNode } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLayout } from './layout';
@@ -66,7 +66,7 @@ function useOnce(onPress?: () => void) {
  */
 export function PressableScale({ children, onPress, onLongPress, style, disabled, label, role = 'button', testID, checked, selected, quiet }: {
   children: ReactNode; onPress?: () => void; onLongPress?: () => void; style?: StyleProp<ViewStyle>;
-  disabled?: boolean; label?: string; role?: 'button' | 'link' | 'tab' | 'radio' | 'checkbox'; testID?: string;
+  disabled?: boolean; label?: string; role?: 'button' | 'link' | 'tab' | 'radio' | 'checkbox' | 'switch'; testID?: string;
   /** Für Auswahlfelder: Screenreader sagen „ausgewählt“. */
   checked?: boolean;
   /** Für Menüpunkte (role „tab“). */
@@ -286,9 +286,28 @@ export function Segmented<V extends string | number>({ options, value, onChange 
   );
 }
 
-export function ListItem({ icon, iconColor, iconBg, title, subtitle, right, onPress }: {
-  icon?: IconName; iconColor?: string; iconBg?: string; title: string; subtitle?: string; right?: ReactNode; onPress?: () => void;
-}) {
+type ItemLook = { icon?: IconName; iconColor?: string; iconBg?: string; title: string; subtitle?: string };
+
+/**
+ * Zeile mit Schalter. Die ganze Zeile schaltet um, denn der Schalter allein ist kleiner als 48 dp. Er ist hier nur Bild: Finger,
+ * Tastatur und Screenreader bedienen die Zeile. Ohne activeThumbColor malt der Browser den Knopf grün.
+ */
+export function SwitchItem({ value, onChange, testID, ...item }: ItemLook & { value: boolean; onChange: (v: boolean) => void; testID?: string }) {
+  const { c } = useTheme();
+  return (
+    <PressableScale role="switch" checked={value} label={item.subtitle ? `${item.title}. ${item.subtitle}` : item.title}
+      onPress={() => onChange(!value)} testID={testID}>
+      <ListItem {...item} right={(
+        <View pointerEvents="none" aria-hidden>
+          <Switch value={value} trackColor={{ true: c.red, false: c.line }} thumbColor="#ffffff"
+            {...(Platform.OS === 'web' ? { disabled: true, activeThumbColor: '#ffffff' } : {})} />
+        </View>
+      )} />
+    </PressableScale>
+  );
+}
+
+export function ListItem({ icon, iconColor, iconBg, title, subtitle, right, onPress }: ItemLook & { right?: ReactNode; onPress?: () => void }) {
   const { c } = useTheme();
   const body = (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 64, paddingVertical: 10 }}>

@@ -209,6 +209,21 @@ test('Stand zeigt Wortschatz je Stufe und Verlauf', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('Ich: Ein Tippen irgendwo in die Zeile schaltet um, auch auf dem Schalter selbst', async ({ page }) => {
+  const errors = watchErrors(page);
+  await onboard(page);
+  await page.goto('/me');
+  const row = page.getByRole('switch', { name: /^Deutsche Übersetzung immer zeigen/ });
+  await expect(row).not.toBeChecked();
+  await page.getByText('Deutsche Übersetzung immer zeigen').click();
+  await expect(row).toBeChecked();
+  const box = (await row.boundingBox())!;
+  expect(box.height).toBeGreaterThanOrEqual(48);
+  await page.mouse.click(box.x + box.width - 20, box.y + box.height / 2);
+  await expect(row).not.toBeChecked();
+  expect(errors).toEqual([]);
+});
+
 test('Ich: Hell oder dunkel wählen, ganzer Verlauf auf eigener Seite', async ({ page }) => {
   const errors = watchErrors(page);
   await onboard(page);
