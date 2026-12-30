@@ -39,7 +39,7 @@ sicherheit: belegt
 - Neue Oberfläche nach `wissen/gestaltung.md`: Symbole, Figtree, 48-dp-Knöpfe, Zurück-Knopf, Leerzustände, Dunkelmodus.
 - Eigener Charakter: Schriftzeichen in Noto Serif SC, Siegelbuch auf der Startseite, Stempel beim Abschluss.
 - Ruhige Oberfläche nach Material 3: Flächen statt Ränder, flache Knöpfe, gleitende Auswahl, Werkzeugzeile in der Lektion.
-- Prüfungen: Lint, Typen, 190 Unit-Tests mit Mindestabdeckung, Inhaltsprüfung, Wissensprüfung, Android-Bundle,
+- Prüfungen: Lint, Typen, 191 Unit-Tests mit Mindestabdeckung, Inhaltsprüfung, Wissensprüfung, Android-Bundle,
   119 Playwright-Tests; Lint ohne Warnungen (`--max-warnings 0`). GitHub Actions, Pre-Push-Hook.
 - Gesamt-Review (#115): Bedeutungen für alle Wörter der Geschichten (`tools/gloss-extra.txt`), Quiz gemischt, Lernzeit und Tageswechsel richtig, Nachsprechen robuster.
 
