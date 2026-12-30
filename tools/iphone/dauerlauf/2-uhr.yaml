@@ -19,6 +19,11 @@ name: Dauerlauf Uhr
           direction: DOWN
           centerElement: true
       - tapOn: 'Dunkel'
+      # Uhr und Akku blenden 0,4 Sekunden lang um. Ohne die Pause entstand ein Bild einmal davor.
+      - extendedWaitUntil:
+          visible: 'Diesen Text gibt es nicht'
+          timeout: 2000
+          optional: true
       - takeScreenshot: uhr-${output.runde}-dunkel
       - openLink: 'dudu://'
       - extendedWaitUntil:
@@ -34,6 +39,10 @@ name: Dauerlauf Uhr
           direction: DOWN
           centerElement: true
       - tapOn: 'Hell'
+      - extendedWaitUntil:
+          visible: 'Diesen Text gibt es nicht'
+          timeout: 2000
+          optional: true
       - takeScreenshot: uhr-${output.runde}-hell
 # Frisch gestartet, mit gespeichertem „Dunkel“.
 - scrollUntilVisible:

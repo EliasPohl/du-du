@@ -35,6 +35,11 @@ name: 7 Ich
     direction: DOWN
     centerElement: true
 - tapOn: 'Dunkel'
+# Uhr und Akku blenden 0,4 Sekunden lang um. Ohne die Pause entstand ein Bild einmal davor.
+- extendedWaitUntil:
+    visible: 'Diesen Text gibt es nicht'
+    timeout: 2000
+    optional: true
 - takeScreenshot: 63-dunkel
 - openLink: 'dudu://'
 - extendedWaitUntil:

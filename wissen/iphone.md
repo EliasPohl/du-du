@@ -42,7 +42,7 @@ gilt ein Knopf trotzdem als sichtbar, darum immer das Bild ansehen.
 nicht erst der Lauf auf dem Mac nach einer Dreiviertelstunde. Was es nur auf dem iPhone gibt, steht im Klickweg unter `platform: iOS`.
 
 ## Was der Simulator gezeigt hat (30.12.2026, iOS 26.5)
-Zehn Läufe auf iPhone 17, iPhone SE (3. Generation) und iPad (A16). Bilder in den Commits der Pull Requests zu Issue #149 und #157.
+Elf Läufe auf iPhone 17, iPhone SE (3. Generation) und iPad (A16). Bilder in den Commits der Pull Requests zu Issue #149 und #157.
 
 | Stelle | Ergebnis |
 |---|---|
@@ -57,8 +57,9 @@ Zehn Läufe auf iPhone 17, iPhone SE (3. Generation) und iPad (A16). Bilder in d
 | Zurück zu „Lesen“ | Auf dem iPhone 17 blieb die Seite nach etwa jedem fünften Wechsel von „Ich“ leer. Seit ein Tipp auf die Leiste springt, statt zu gleiten, in 180 Wechseln kein einziges Mal |
 | Feedback | Beide Knöpfe sind mit offener Tastatur erreichbar, „Teilen“ öffnet das Blatt des iPhones |
 | Erinnerung | Das iPhone fragt um Erlaubnis. Danach steht sofort „Erinnerung ist an“ da, und die Uhrzeit lässt sich wählen |
-| Web-Version in Safari | läuft, Vorlesen auch. Einmal blieb die Seite weiß, vermutlich weil sie ohne Ende auf ihre Schriften wartete. Das ist behoben (Issue #156) |
-| Uhr und Akku im Dunkeln | waren nach „Dunkel“ auf vier von acht Geräten schwarz und kaum zu lesen. Seit jeder Bildschirm die Farbe selbst nennt, sind sie auf allen 268 Bildern von drei Geräten gut lesbar (Issue #157) |
+| Web-Version in Safari | läuft auf allen drei Geräten, Vorlesen auch. Einmal blieb die Seite weiß, vermutlich weil sie ohne Ende auf ihre Schriften wartete. Das ist behoben (Issue #156). Im letzten Lauf brach Maestro auf dem iPhone 17 ab, bevor die Seite zu sehen war, auf den beiden anderen Geräten nicht |
+| Uhr und Akku im Dunkeln | waren nach „Dunkel“ auf vier von acht Geräten schwarz und kaum zu lesen. Seit jeder Bildschirm die Farbe selbst nennt, sind sie auf 440 von 441 Bildern gut lesbar (Issue #157). Auf dem einen blendete die Leiste wohl noch um: Früher blieb die Uhr auch auf der nächsten Seite schwarz, diesmal war sie dort weiß. Seitdem wartet der Klickweg vor diesem Bild zwei Sekunden |
+| Wischen zwischen den Reitern | geht. Auf dem iPad blieb die Startseite einmal stehen, in fünf Läufen davor und auf den iPhones nie. Wird nachgemessen |
 
 ## Was nur ein echtes iPhone zeigt
 Klang, Mikrofon, Spracherkennung, Stummschalter und Vibration. Die Spracherkennung meldet sich im Simulator von iOS 26.4 und 26.5 oft als nicht
