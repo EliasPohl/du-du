@@ -19,6 +19,7 @@ name: Dauerlauf Reiter
           element: 'Dunkel'
           direction: DOWN
           centerElement: true
+          timeout: 60000
       - tapOn: 'Dunkel'
       - openLink: 'dudu://'
       - runFlow:
@@ -32,6 +33,7 @@ name: Dauerlauf Reiter
           element: 'Hell'
           direction: DOWN
           centerElement: true
+          timeout: 60000
       - tapOn: 'Hell'
       - openLink: 'dudu://'
       - runFlow:

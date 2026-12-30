@@ -1,9 +1,0 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<testsuites>
-  <testsuite name="Test Suite" device="Probe - iOS 26.5 - 69C62E20-3815-4276-9B41-8D96D8073336" tests="2" failures="1" time="1074.155" timestamp="2026-12-30T23:02:15">
-    <testcase id="Dauerlauf Uhr" name="Dauerlauf Uhr" classname="Dauerlauf Uhr" file="tools/iphone/dauerlauf/2-uhr.yaml" time="278.091" timestamp="2026-12-30T23:02:15" status="ERROR">
-      <failure>No visible element found: "Dunkel"</failure>
-    </testcase>
-    <testcase id="Dauerlauf Wischen" name="Dauerlauf Wischen" classname="Dauerlauf Wischen" file="tools/iphone/dauerlauf/3-wischen.yaml" time="795.933" timestamp="2026-12-30T23:06:53" status="SUCCESS"/>
-  </testsuite>
-</testsuites>

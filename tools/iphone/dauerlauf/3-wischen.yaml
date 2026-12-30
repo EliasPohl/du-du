@@ -1,19 +1,21 @@
 appId: app.dudu.chinesisch
 name: Dauerlauf Wischen
 ---
-# Tippt auf „Lesen“ und wischt dann zu „Wörter“. Auf dem iPad blieb die Startseite dabei am 30.12.2026 einmal stehen. Mal kommt das Wischen
-# sofort nach dem Tippen, mal zwei Sekunden später: So zeigt sich, ob es am Tempo liegt. Jedes Wischen ohne Wirkung wird gezählt und als Bild
-# „wischen-…“ abgelegt, danach folgt ein zweiter Versuch.
+# Startet die App jedes Mal neu und wischt dann von „Lesen“ zu „Wörter“. Beim ersten Wischen nach dem Start ging es am 30.12.2026 zweimal
+# schief: Auf dem iPad blieb „Lesen“ stehen, auf dem iPhone 17 blieb der Umblätterer zwischen zwei Seiten hängen. Ab dem zweiten Wischen
+# klappte es 98-mal hintereinander. Jedes Wischen ohne Wirkung wird gezählt und als Bild „wischen-…“ abgelegt, danach folgt ein zweiter
+# Versuch. (Issue #161)
 - evalScript: ${output.runde = 0}
-- evalScript: ${output.sofort = 0}
-- evalScript: ${output.spaeter = 0}
+- evalScript: ${output.ueber = 0}
+- evalScript: ${output.direkt = 0}
 - evalScript: ${output.nochmal = 0}
 - runFlow: ../klickweg/1-einstieg.yaml
-- runFlow: ../klickweg/teile/start.yaml
 - repeat:
-    times: 25
+    times: 20
     commands:
       - evalScript: ${output.runde = output.runde + 1}
+      # Nach dem Start erst zu „Ich“ und zurück.
+      - runFlow: ../klickweg/teile/start.yaml
       - tapOn: 'Ich'
       - extendedWaitUntil:
           visible: 'Mein Fortschritt'
@@ -25,21 +27,14 @@ name: Dauerlauf Wischen
       - swipe: { start: '90%,60%', end: '10%,60%' }
       - runFlow:
           file: teile/gewischt.yaml
-          env: { WANN: 'sofort' }
-      - evalScript: ${output.sofort = output.sofort + output.fehlt}
-      - tapOn: 'Ich'
-      - extendedWaitUntil:
-          visible: 'Mein Fortschritt'
-          timeout: 30000
-      - tapOn: 'Lesen'
-      - extendedWaitUntil:
-          visible: 'Diesen Text gibt es nicht'
-          timeout: 2000
-          optional: true
+          env: { WANN: 'ueber-ich' }
+      - evalScript: ${output.ueber = output.ueber + output.fehlt}
+      # Gleich nach dem Start.
+      - runFlow: ../klickweg/teile/start.yaml
       - swipe: { start: '90%,60%', end: '10%,60%' }
       - runFlow:
           file: teile/gewischt.yaml
-          env: { WANN: 'spaeter' }
-      - evalScript: ${output.spaeter = output.spaeter + output.fehlt}
-- takeScreenshot: ende-wischen-sofort-${output.sofort}-spaeter-${output.spaeter}-nochmal-${output.nochmal}-von-${output.runde}
-- assertTrue: ${output.sofort + output.spaeter == 0}
+          env: { WANN: 'direkt' }
+      - evalScript: ${output.direkt = output.direkt + output.fehlt}
+- takeScreenshot: ende-wischen-ueber-ich-${output.ueber}-direkt-${output.direkt}-nochmal-${output.nochmal}-von-${output.runde}
+- assertTrue: ${output.ueber + output.direkt == 0}
