@@ -44,7 +44,7 @@ function Pages({ navigationState: { index, routes }, layout: { width }, swipeEna
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
   /** Die Seite, auf der die Ansicht steht oder auf die sie gerade zugeht. */
   const shown = useRef(index);
-  /** Wischt gerade jemand? Nur dann bestimmt die Ansicht den Reiter, sonst der Reiter die Ansicht. */
+  /** Wischt gerade jemand? Dann bestimmt die Ansicht den Reiter, sonst der Reiter die Ansicht. */
   const swiping = useRef(false);
   const quiet = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -79,13 +79,14 @@ function Pages({ navigationState: { index, routes }, layout: { width }, swipeEna
   const onMove = useEffectEvent((at: number) => {
     clearTimeout(quiet.current);
     const page = restingPage(at, width);
-    if (swiping.current && page !== null) quiet.current = setTimeout(() => arrive(page), 200);
+    if (page !== null && (swiping.current || page !== shown.current)) quiet.current = setTimeout(() => arrive(page), 200);
   });
   // Nach dem ersten Ausmessen und nach jedem Drehen wieder genau auf die Seite stellen.
   useLayoutEffect(() => { if (width) align(); }, [width]);
   // Gewechselt hat ein Tipp auf die Leiste oder ein anderer Bildschirm.
   useEffect(() => { Keyboard.dismiss(); follow(); }, [index]);
-  // Endet das Wischen genau auf einer Seite, meldet iOS kein Ende. Dann zählt, dass sich nichts mehr bewegt.
+  // Endet das Wischen genau auf einer Seite, meldet iOS kein Ende. Und VoiceOver blättert mit drei Fingern, ohne dass jemand wischt.
+  // In beiden Fällen zählt, wo die Ansicht zur Ruhe kommt.
   useEffect(() => {
     const id = x.addListener(({ value }) => onMove(value));
     return () => { x.removeListener(id); clearTimeout(quiet.current); };
