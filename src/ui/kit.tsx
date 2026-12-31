@@ -3,7 +3,7 @@ import { NavigationContext } from 'expo-router/react-navigation';
 import { useContext, useEffect, useRef, useState, type ComponentProps, type ContextType, type ReactNode } from 'react';
 import { AccessibilityInfo, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { IconSet } from './icon-set';
 import { hyphens, lineFor, MAX_SCALE, useLargeText, useLayout, useRoomBelow } from './layout';
 import { font, radius, touch, type, useTheme, zh, type TypeName, type Weight } from './theme';
@@ -120,9 +120,12 @@ export function Screen({ children, scroll = true, pad = true, edges = ['top', 'l
 /** Leiste am unteren Rand für das, womit es weitergeht: bleibt stehen, während der Inhalt darüber rollt. */
 export function BottomBar({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
   const { c } = useTheme();
+  const { bottom } = useSafeAreaInsets();
   return (
     <Row gap={8} style={[{ padding: 12, backgroundColor: c.paper, shadowColor: c.shadow, shadowOpacity: 0.08, shadowRadius: 12, shadowOffset: { width: 0, height: -4 }, elevation: 8 }, style]}>
       {children}
+      {/* Die Fläche reicht bis zum Rand des Bildschirms. Sonst fiele der Schatten auf den Streifen mit der Leiste des Handys. */}
+      <View style={{ position: 'absolute', top: '100%', left: 0, right: 0, height: bottom, backgroundColor: c.paper }} />
     </Row>
   );
 }

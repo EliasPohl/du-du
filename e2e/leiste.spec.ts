@@ -61,6 +61,34 @@ for (const [path, word] of PAGES) {
   });
 }
 
+/** Alle Farben im Streifen hinter der Leiste. Das Bildschirmfoto liest der Browser selbst aus. */
+async function coloursBelow(page: Page) {
+  const png = (await page.screenshot({ clip: { x: 0, y: 760 - BAR, width: 360, height: BAR } })).toString('base64');
+  const reader = await page.context().newPage();
+  const found = await reader.evaluate(async (data) => {
+    const img = new Image();
+    img.src = `data:image/png;base64,${data}`;
+    await img.decode();
+    const g = new OffscreenCanvas(img.width, img.height).getContext('2d')!;
+    g.drawImage(img, 0, 0);
+    const p = g.getImageData(0, 0, img.width, img.height).data, set = new Set<string>();
+    for (let i = 0; i < p.length; i += 4) set.add(`rgb(${p[i]}, ${p[i + 1]}, ${p[i + 2]})`);
+    return [...set];
+  }, png);
+  await reader.close();
+  return found;
+}
+
+for (const [path, word] of [['/lesson/h1-wang-jia', 'Nachsprechen'], ['/review', 'Aufdecken']]) {
+  test(`Die feste Leiste auf ${path} wirft unten keinen Schatten`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.getByRole('button', { name: word }).filter({ visible: true }).first()).toBeVisible();
+    await page.waitForTimeout(600); // Einblenden
+    expect(patched).toBeGreaterThan(0);
+    expect(await coloursBelow(page)).toHaveLength(1);
+  });
+}
+
 test('Der erste Knopf klebt nicht an der Leiste', async ({ page }) => {
   await page.goto('/onboarding');
   const go = page.getByRole('button', { name: /Los geht/ });
