@@ -6,6 +6,7 @@ import { pinyin } from 'pinyin-pro';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { distinct } from './bedeutung.mjs';
 import { GRAMMAR, OTHER, THEMES } from './themes.mjs';
 import { manualThemes } from './themes/manual.mjs';
 
@@ -53,7 +54,7 @@ function germanFor(hanzi, pinyin) {
   // Kurz halten: höchstens drei Bedeutungen, zusammen unter 70 Zeichen.
   const out = [];
   for (const s of all) { if (out.length >= 3 || (out.join('; ') + s).length > 70) break; out.push(s); }
-  return (out.length ? out : all.slice(0, 1)).join('; ');
+  return distinct((out.length ? out : all.slice(0, 1)).join('; '));
 }
 
 // Neue HSK-Stufen heißen in der Liste "n1" … "n7" (n7 = Stufen 7–9).
@@ -105,7 +106,7 @@ for (const e of raw) {
   words.push({
     h: e.s,
     p,
-    m: meanings.join('; '),
+    m: distinct(meanings.join('; ')),
     de: germanFor(e.s, p),
     l: level,
     q: e.q ?? 999999,

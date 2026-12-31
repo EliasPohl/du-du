@@ -83,6 +83,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Übersetzungen nur einmal:** Bei 17 Wörtern stand dieselbe Übersetzung zweimal da, bei 墙 zum Beispiel „Mauer; Wand; Mauer; Wand“. Jetzt steht jede nur einmal.
 - **Knöpfe über den drei Tasten:** Auf Handys mit drei Tasten am unteren Rand lag beim Antippen eines Worts und bei der Themenwahl der letzte Knopf ein Stück dahinter. Jetzt bleibt immer etwas Abstand.
 - **Fenster auf Tablets:** Öffnete man ein kleines Fenster, blieb die Seite links und rechts davon hell, und Tippen dort tat nichts. Jetzt ist alles dahinter abgedunkelt, und ein Tipp daneben schließt das Fenster.
 - **Wischen auf dem iPhone:** Auf iPhone und iPad blieb das erste Wischen nach dem Start oft zwischen zwei Reitern hängen oder sprang zwei weiter. Jetzt kommt es immer beim nächsten Reiter an.

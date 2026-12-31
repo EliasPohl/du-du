@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { distinct } from '../bedeutung.mjs';
 
 const { words } = JSON.parse(readFileSync(new URL('../../assets/data/vocab.json', import.meta.url), 'utf8'));
 const get = (h) => words.find((w) => w[0] === h);
@@ -20,6 +21,11 @@ describe('Wörterbuch-Lesarten', () => {
 
   it('kaum Wörterbuch-Kürzel in deutschen Bedeutungen', () => {
     expect(words.filter((w) => /ZEW|\[[a-z]+\d\]/.test(w[5])).length).toBeLessThan(20);
+  });
+
+  it('nennt jede Übersetzung nur einmal', () => {
+    expect(distinct('Mauer; Wand; Mauer; Wand')).toBe('Mauer; Wand');
+    expect(words.filter((w) => [w[2], w[5]].some((t) => distinct(t) !== t)).map((w) => w[0])).toEqual([]);
   });
 });
 
