@@ -14,6 +14,8 @@ alle Symbole, die eigene Schrift und die Strichfolge: Android kopiert mitgeliefe
 - **Schriften und Symbole stecken auf Android fest in der App** (`expo-font` in `app.json`). Auf dem iPhone und im Browser lädt die App sie
   weiter beim Start: Dort gibt es das Problem nicht, und auf dem iPhone heißen fest eingebaute Schriften anders als ihre Datei.
 - **Strichfolge:** Scheitert die Kopie, liest `src/lib/strokes.ts` die Datei direkt aus der App.
+- **Nachsprechen:** Die Spracherkennung schreibt ihre Aufnahme in den Zwischenspeicher und fängt nicht ab, wenn sie die Datei dort nicht anlegen
+  kann. Passt eine Probe von 1 MB nicht mehr hin (`roomToRecord`), hört die App ohne Aufnahme zu.
 
 ## Alternativen
 - **Updates ganz abschalten:** Dann käme jede Verbesserung nur noch als neue APK aufs Handy. Elias wollte beides (ADR 0001).
