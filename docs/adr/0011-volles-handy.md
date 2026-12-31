@@ -26,6 +26,8 @@ alle Symbole, die eigene Schrift und die Strichfolge: Android kopiert mitgeliefe
 - **Platz auf Vorrat belegen** und im Notfall freigeben: Den holt sich womöglich eine andere App.
 
 ## Folgen
+- Geprüft am 31.12.2026 im nachgebauten Handy (Android 14) ganz ohne freien Platz: Start, Vorlesen, Strichfolge, Geschichte und „Ich“ gehen,
+  kein Absturz. Ob die Stimme wirklich spielt, zeigt nur das Protokoll des Handys (keine Zeile „Playback error“), kein Bild.
 - Der Baustein kommt nur mit einer neuen APK aufs Handy.
 - Auf einem vollen Handy steht unter „Ich“ „Version dev“ statt der Nummer, denn die kommt von `expo-updates`.
 - Der Lernfortschritt lässt sich ohne Platz weiter nicht speichern.

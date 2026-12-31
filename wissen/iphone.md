@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-30
+stand: 2026-12-31
 sicherheit: gemischt
 ---
 
@@ -33,7 +33,7 @@ geht ohne Mac und ohne Apple-Konto, denn für öffentliche Repos sind die Macs v
 | `.github/workflows/iphone-probe.yml` | baut die App für den Simulator und startet drei Geräte: iPhone 17, iPhone SE (kleinster Bildschirm), iPad (A16) |
 | `tools/iphone/probe.sh` | legt ein frisches Gerät auf Deutsch an, installiert, klickt durch, sammelt Bilder und Absturzberichte |
 | `tools/iphone/klickweg/` | der Klickweg für [Maestro](https://docs.maestro.dev/): 1 bis 9 die App, 10 das iPad quer, 11 die Web-Version in Safari |
-| `tools/iphone/dauerlauf/` | 1 wechselt immer wieder die Reiter und zählt leere Seiten, 2 wechselt zwischen Hell und Dunkel, 3 wischt 50-mal von „Lesen“ zu „Wörter“ |
+| `tools/iphone/dauerlauf/` | 1 wechselt immer wieder die Reiter und zählt leere Seiten, 2 wechselt zwischen Hell und Dunkel, 3 startet die App 40-mal neu und wischt jedes Mal von „Lesen“ zu „Wörter“ |
 | `tools/iphone/uhr.py` | misst nach jedem Lauf auf jedem Bild, ob man Uhr und Akku oben lesen kann. Die Liste steht in `uhr.txt` |
 
 Maestro liest, was auch VoiceOver liest. Ein Text im Klickweg muss die ganze Beschriftung treffen, sonst findet er nichts. Hinter der Tastatur
@@ -60,7 +60,7 @@ Elf Läufe auf iPhone 17, iPhone SE (3. Generation) und iPad (A16). Bilder in de
 | Erinnerung | Das iPhone fragt um Erlaubnis. Danach steht sofort „Erinnerung ist an“ da, und die Uhrzeit lässt sich wählen |
 | Web-Version in Safari | läuft auf allen drei Geräten, Vorlesen auch. Einmal blieb die Seite weiß, vermutlich weil sie ohne Ende auf ihre Schriften wartete. Das ist behoben (Issue #156). Im letzten Lauf brach Maestro auf dem iPhone 17 ab, bevor die Seite zu sehen war, auf den beiden anderen Geräten nicht |
 | Uhr und Akku im Dunkeln | waren nach „Dunkel“ auf vier von acht Geräten schwarz und kaum zu lesen. Seit jeder Bildschirm die Farbe selbst nennt, sind sie auf 440 von 441 Bildern gut lesbar (Issue #157). Auf dem einen blendete die Leiste wohl noch um: Früher blieb die Uhr auch auf der nächsten Seite schwarz, diesmal war sie dort weiß. Seitdem wartet der Klickweg vor diesem Bild zwei Sekunden |
-| Wischen zwischen den Reitern | geht. Auf dem iPad blieb die Startseite einmal stehen, in fünf Läufen davor und auf den iPhones nie. Wird nachgemessen |
+| Wischen zwischen den Reitern | Das erste Wischen nach dem Start ging in 77 von 120 Fällen schief: Es landete zwei Seiten weiter oder blieb dazwischen stehen. Mit dem eigenen Umblätterer (`src/ui/scroll-pager.tsx`) kam es auf dem iPhone 17 in 40 von 40 Fällen an, vorher in 18 von 40 (Issue #161) |
 
 ## Was nur ein echtes iPhone zeigt
 Klang, Mikrofon, Spracherkennung, Stummschalter und Vibration. Die Spracherkennung meldet sich im Simulator von iOS 26.4 und 26.5 oft als nicht

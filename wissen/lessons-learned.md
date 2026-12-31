@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Wischen, das nur beim ersten Mal scheitert (31.12.2026)
+- **Unklar:** warum der Klickweg auf dem iPad einmal auf „Lesen“ stehen blieb, obwohl danach 98 Wische hintereinander klappten.
+- **Jetzt bekannt:** Es trifft nur das erste Wischen nach dem Start. Startet man die App vor jedem Wischen neu, geht es auf allen drei Geräten in 77 von 120 Fällen schief. Der Umblätterer des Pakets (`react-native-pager-view` 9, SwiftUI) landet zwei Seiten weiter oder bleibt dazwischen stehen. Eine gewöhnliche Scroll-Ansicht mit `pagingEnabled` traf auf dem iPhone 17 jedes Mal.
+- **Worauf achten:** Einen seltenen Fehler im selben Zustand wiederholen, in dem er auftrat, sonst misst man etwas anderes. `metro.config.js` tauscht nur auf iOS die Datei `./Pager` im Paket aus. Nach jedem Update von `expo-router` zeigt `tools/__tests__/reiter.test.mjs`, ob das noch greift.
+- Verweis: Issue #161, `src/ui/scroll-pager.tsx`, `tools/iphone/dauerlauf/3-wischen.yaml`
+
 ### Eine Probe, die nie etwas prüfte (31.12.2026)
 - **Unklar:** warum die Probe auf freien Platz vor dem Nachsprechen auf einem vollen Handy nichts merkte und jedes Mal 1 MB liegen ließ, obwohl ihr Test grün war.
 - **Jetzt bekannt:** `File.write` gibt in SDK 58 ein Versprechen zurück, erst `writeSync` wartet. Der nachgebaute `File` im Test schrieb sofort und verdeckte das. Die Spracherkennung legt auf Android ihre Aufnahme im Zwischenspeicher an und stürzt ab, wenn das nicht geht (Belegt, `ExpoAudioRecorder.kt`).
