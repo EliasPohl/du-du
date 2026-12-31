@@ -111,7 +111,7 @@
         "options": [
           "sein Buch",
           "den Regenschirm",
-          "sein Handy"
+          "sein neues Handy"
         ],
         "answer": 1
       },
@@ -444,7 +444,7 @@
         "q": "Was verspricht Xiaoyue?",
         "options": [
           "jeden Morgen rausgehen",
-          "jeden Tag kochen",
+          "jeden Tag für alle kochen",
           "früh schlafen"
         ],
         "answer": 0
@@ -1260,7 +1260,7 @@
         "options": [
           "das chinesische Essen",
           "den Tee",
-          "das Wetter"
+          "das Wetter in China"
         ],
         "answer": 0
       },
@@ -1325,7 +1325,7 @@
         "q": "Was passiert mit dem ersten Gast?",
         "options": [
           "Er bekommt kalten statt heißen Kaffee",
-          "Er bezahlt nicht",
+          "Er trinkt seinen Kaffee und bezahlt nicht",
           "Er ist sehr böse"
         ],
         "answer": 0
@@ -1335,7 +1335,7 @@
         "options": [
           "Sie spart ihn",
           "Sie kauft Mama ein Geschenk",
-          "Sie kauft neue Schuhe"
+          "Sie kauft sich neue, teure Schuhe"
         ],
         "answer": 1
       }
@@ -1453,7 +1453,7 @@
       {
         "q": "Wie sieht es nach der ersten Halbzeit aus?",
         "options": [
-          "Sie führen",
+          "Sie führen mit zwanzig Punkten",
           "Sie liegen zehn Punkte zurück",
           "Unentschieden"
         ],
@@ -1464,7 +1464,7 @@
         "options": [
           "Sie gewinnen mit zwei Punkten",
           "Sie verlieren",
-          "Es wird abgebrochen"
+          "Es wird wegen Regen abgebrochen"
         ],
         "answer": 0
       }
@@ -1521,7 +1521,7 @@
       {
         "q": "Was bringt Wang Ming mit?",
         "options": [
-          "Obst",
+          "frisches Obst",
           "Mondkuchen",
           "Tee"
         ],
@@ -1530,7 +1530,7 @@
       {
         "q": "Was bedeutet der runde Mond laut Oma?",
         "options": [
-          "Glück im Beruf",
+          "Glück im Beruf das ganze Jahr",
           "Die Familie ist zusammen",
           "Gutes Wetter"
         ],
@@ -1586,7 +1586,7 @@
         "q": "Was war das Problem?",
         "options": [
           "Eine Socke steckte fest",
-          "Der Strom war weg",
+          "Der Strom war im ganzen Haus weg",
           "Kein Waschmittel"
         ],
         "answer": 0
@@ -1782,7 +1782,7 @@
         "options": [
           "Lesen",
           "flüssig sprechen",
-          "Schreiben"
+          "Briefe schreiben"
         ],
         "answer": 1
       },
@@ -1791,7 +1791,7 @@
         "options": [
           "Sie kocht für ihn",
           "Sie übt mit ihm die Töne",
-          "Sie zahlt ihm Geld"
+          "Sie zahlt ihm Geld für jede Stunde"
         ],
         "answer": 1
       }
@@ -1854,7 +1854,7 @@
         "q": "Was schlägt Opa vor?",
         "options": [
           "Jedes Wochenende in den Park zu gehen",
-          "Blumen zu kaufen",
+          "Blumen für den Balkon zu kaufen",
           "Einen Vogel zu kaufen"
         ],
         "answer": 0
@@ -1981,7 +1981,7 @@
         "options": [
           "Er hat den Hasen gekauft.",
           "Ein Hase ist gegen einen Baum gerannt.",
-          "Ein Freund hat ihn eingeladen."
+          "Ein Freund hat ihn zum Essen eingeladen."
         ],
         "answer": 1
       },

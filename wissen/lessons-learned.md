@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Die längste Antwort war meistens die richtige (31.12.2026)
+- **Unklar:** ob man die Fragen zu den Texten auch beantworten kann, ohne den Text zu lesen.
+- **Jetzt bekannt:** Ja. Beim Schreiben wird die richtige Antwort von selbst die genaueste, die falschen bleiben kurz („Tee“, „Brot“). Darum war sie bei 142 von 390 Fragen deutlich die längste. 131 falsche Antworten sind jetzt genauer, und die Länge verrät nichts mehr.
+- **Worauf achten:** Falsche Antworten mit derselben Sorgfalt schreiben. Eine falsche Aussage bleibt falsch, wenn man eine Einzelheit ergänzt („Blumen“ wird „Blumen für den Balkon“).
+- Verweis: Issue #170, `src/lib/__tests__/review-fixes.test.ts` „die richtige Antwort ist nicht an ihrer Länge zu erkennen“
+
 ### Prozente an frei gesetzten Flächen rechnet das Handy anders (31.12.2026)
 - **Unklar:** warum die Fläche unter der Leiste mit „Nachsprechen“ auf dem Handy über den Knöpfen lag, obwohl drei Browser-Tests grün waren.
 - **Jetzt bekannt:** Bei `position: 'absolute'` zählt React Native Prozente ohne den Innenabstand des Elternteils, der Browser mit (Belegt, Bild vom nachgebauten Handy). `top: '100%'` landete darum zu hoch.
@@ -178,18 +184,6 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Unklar:** warum 火车站 beim Antippen „—“ zeigte.
 - **Jetzt bekannt:** Zusammensetzungen aus bekannten Teilen zählten als bekannt, darum meldete der Bau nichts. (Belegt)
 - **Worauf achten:** Fehlt eine Bedeutung, bricht `tools/build-texts.mjs` ab und nennt die Wörter. Dann `tools/gloss-extra.txt` ergänzen.
-
-### „Zufällig“ war nie zufällig (23.12.2026)
-- **Unklar:** warum erneutes Wählen von „Zufällig“ keine neue Geschichte brachte.
-- **Jetzt bekannt:** Zwei Gründe. Gleiches Thema noch einmal wählen änderte keinen Zustand, und `pickNextText` nahm zuerst die erste ungelesene Serien-Geschichte; da alle Texte zur Serie gehören, wurde der Zufall nie benutzt. Die Tests prüften nur Stufe und Thema. (Belegt, `assets/data/texts.json`)
-- **Worauf achten:** Bei Zufall auch testen, dass wirklich Verschiedenes herauskommt, und im E2E-Test dasselbe zweimal antippen.
-- Verweis: `src/lib/textbank.ts` (`shuffleText`), Issue #112
-
-### Auswahl wirkt träge, wenn die ganze App neu zeichnet (18.12.2026)
-- **Unklar:** warum die Wahl der HSK-Stufe unter „Ich“ verzögert wirkte.
-- **Jetzt bekannt:** Jede Einstellung schreibt den ganzen Speicher synchron und zeichnet alle geladenen Tabs neu (Wörter- und Schreibliste der neuen Stufe). Erst danach startete die Gleit-Bewegung. Jetzt merkt sich `Segmented` die Wahl sofort selbst und ruft `onChange` 40 ms später; die Bewegung läuft auf dem UI-Thread weiter. (Vermutung für das Handy, im Browser geprüft; auf dem Gerät mit der nächsten APK prüfen)
-- **Worauf achten:** Teure Folgen einer Eingabe nach der sichtbaren Rückmeldung auslösen. In Tests nach einer Auswahl kurz warten, bevor neu geladen wird.
-- Verweis: `src/ui/kit.tsx` (`Segmented`), `e2e/app.spec.ts`
 
 ### Entwickler-Verifizierung: Regeln ändern sich schneller als Notizen (29.12.2026)
 - **Unklar:** was ab 2027 für APKs außerhalb des Play Stores gilt.

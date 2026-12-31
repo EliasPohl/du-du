@@ -56,7 +56,7 @@
         "q": "Was findet Mark am Anfang schwer?",
         "options": [
           "die Schriftzeichen",
-          "das Essen",
+          "das scharfe Essen",
           "den Weg"
         ],
         "answer": 0
@@ -166,7 +166,7 @@
         "q": "Was machen alle zusammen?",
         "options": [
           "Teigtaschen",
-          "Kuchen",
+          "einen großen Kuchen",
           "Nudeln"
         ],
         "answer": 0
@@ -174,7 +174,7 @@
       {
         "q": "Was mag Xiaoyue am liebsten?",
         "options": [
-          "das Feuerwerk",
+          "das Feuerwerk am Abend",
           "die roten Umschläge",
           "das Putzen"
         ],
@@ -434,7 +434,7 @@
       {
         "q": "Was finden sie im Park?",
         "options": [
-          "Blumen",
+          "Blumen und Pilze",
           "Flaschen und Papier",
           "Tiere"
         ],
@@ -506,7 +506,7 @@
       {
         "q": "Was kocht Oma?",
         "options": [
-          "Nudeln",
+          "kalte Nudeln",
           "heiße Suppe",
           "Jiaozi"
         ],
@@ -700,7 +700,7 @@
         "q": "Was passiert in der ersten Stunde?",
         "options": [
           "Sie traut sich nicht ins Wasser.",
-          "Sie schwimmt sofort los.",
+          "Sie schwimmt sofort zehn Meter weit.",
           "Sie kommt zu spät."
         ],
         "answer": 0
@@ -905,7 +905,7 @@
         "options": [
           "auf dem Platz vor dem Haus",
           "im Park",
-          "zu Hause"
+          "zu Hause im Wohnzimmer"
         ],
         "answer": 0
       },
@@ -914,7 +914,7 @@
         "options": [
           "Gesundheit und neue Freunde",
           "Es ist billig.",
-          "Sie verdient Geld."
+          "Sie verdient damit ein bisschen Geld."
         ],
         "answer": 0
       }
@@ -1041,7 +1041,7 @@
         "q": "Was muss Mark in der ersten Stunde tun?",
         "options": [
           "eine Stunde stehen",
-          "kämpfen",
+          "mit dem Lehrer kämpfen",
           "laufen"
         ],
         "answer": 0
@@ -1121,7 +1121,7 @@
         "options": [
           "ein kleines Mädchen",
           "ein Polizist",
-          "ein Taxifahrer"
+          "ein netter Taxifahrer"
         ],
         "answer": 0
       }
@@ -1179,7 +1179,7 @@
         "q": "Was sagte die Vorhersage?",
         "options": [
           "starker Regen",
-          "Schnee",
+          "Schnee und Wind",
           "Sonne"
         ],
         "answer": 0
@@ -1189,7 +1189,7 @@
         "options": [
           "Sie wandern in den Bergen.",
           "Sie machen Jiaozi.",
-          "Sie gehen ins Kino."
+          "Sie gehen zusammen ins Kino."
         ],
         "answer": 0
       }
@@ -1396,7 +1396,7 @@
       {
         "q": "Was macht der Händler?",
         "options": [
-          "Er gibt das Geld zurück",
+          "Er gibt nur das halbe Geld zurück",
           "Er schickt eine größere Nummer",
           "Er antwortet nicht"
         ],
@@ -1459,7 +1459,7 @@
         "options": [
           "Anfahren",
           "Rückwärtsfahren",
-          "Bremsen"
+          "Bremsen im Regen"
         ],
         "answer": 1
       },
@@ -1743,7 +1743,7 @@
       {
         "q": "Was fällt Mark in Shanghai auf?",
         "options": [
-          "Das Essen ist teuer",
+          "Das Essen ist viel teurer als in Peking",
           "Die Leute sprechen anders als in Peking",
           "Es gibt keine Taxis"
         ],
@@ -1941,7 +1941,7 @@
       {
         "q": "Warum ist 永 das erste Zeichen?",
         "options": [
-          "Es ist am einfachsten",
+          "Es ist für Kinder am einfachsten",
           "Es enthält viele Grundstriche",
           "Es bedeutet Glück"
         ],
@@ -1951,7 +1951,7 @@
         "q": "Was macht Opa mit dem 福?",
         "options": [
           "Er hängt es im Wohnzimmer auf",
-          "Er verschenkt es",
+          "Er schenkt es einem alten Freund",
           "Er wirft es weg"
         ],
         "answer": 0
@@ -2020,7 +2020,7 @@
       {
         "q": "Was macht Papa am Wochenende?",
         "options": [
-          "Er arbeitet weiter",
+          "Er arbeitet zu Hause am Computer weiter",
           "Er macht mit der Familie einen Ausflug",
           "Er schläft aus"
         ],
@@ -2370,7 +2370,7 @@
       {
         "q": "Wann repariert der Mann das Loch?",
         "options": [
-          "gleich am ersten Morgen",
+          "gleich am ersten Morgen mit dem Nachbarn",
           "nie",
           "nachdem ein zweites Schaf fehlt"
         ],

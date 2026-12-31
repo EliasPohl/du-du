@@ -49,6 +49,16 @@ describe('Quiz', () => {
     for (const t of TEXTS) t.questions.forEach((q, i) => { const a = mixQuestion(q, `${t.id}|${i}`).answer; count[a] = (count[a] ?? 0) + 1; n++; });
     expect(Math.max(...Object.values(count)) / n).toBeLessThan(0.45);
   });
+
+  it('die richtige Antwort ist nicht an ihrer Länge zu erkennen', () => {
+    // Aus Versehen gerät sie leicht am genauesten und damit am längsten. Reiner Zufall wären bei drei Möglichkeiten 33 %.
+    const longest = (level?: number) => {
+      const all = TEXTS.filter((t) => !level || t.level === level).flatMap((t) => t.questions);
+      return all.filter((q) => q.options.every((o, i) => i === q.answer || o.length < q.options[q.answer].length)).length / all.length;
+    };
+    expect(longest()).toBeLessThan(0.4);
+    for (const level of [1, 2, 3, 4, 5, 6]) expect(longest(level), `HSK ${level}`).toBeLessThan(0.45);
+  });
 });
 
 describe('Zahlen aus der Spracherkennung', () => {
