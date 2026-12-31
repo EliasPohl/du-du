@@ -352,7 +352,7 @@ export function Segmented<V extends string | number>({ options, value, onChange 
 
 /** Text für die Vorlesefunktion aus mehreren Zeilen, zum Beispiel Titel und Untertitel. Der Punkt dazwischen macht eine kurze Pause. */
 export const spoken = (first: string, ...more: (string | undefined)[]): string =>
-  more.reduce<string>((all, line) => (line ? `${all}${/[.!?…。！？]$/.test(all) ? '' : '.'} ${line}` : all), first);
+  more.reduce<string>((all, line) => (line ? `${all}${/[.!?…。！？][”“»"]?$/.test(all) ? '' : '.'} ${line}` : all), first);
 
 type ItemLook = { icon?: IconName; iconColor?: string; iconBg?: string; title: string; subtitle?: string };
 
@@ -363,7 +363,8 @@ type ItemLook = { icon?: IconName; iconColor?: string; iconBg?: string; title: s
 export function SwitchItem({ value, onChange, testID, ...item }: ItemLook & { value: boolean; onChange: (v: boolean) => void; testID?: string }) {
   const { c } = useTheme();
   return (
-    <PressableScale role="switch" checked={value} label={spoken(item.title, item.subtitle)} onPress={() => onChange(!value)} testID={testID}>
+    // „Aus“ sagt die Vorlesefunktion beim Schalter von selbst.
+    <PressableScale role="switch" checked={value} label={spoken(item.title, item.subtitle === 'Aus' ? undefined : item.subtitle)} onPress={() => onChange(!value)} testID={testID}>
       <ListItem {...item} right={(
         <View pointerEvents="none" aria-hidden>
           <Switch value={value} trackColor={{ true: c.redFill, false: c.line }} thumbColor="#ffffff"

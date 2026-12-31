@@ -83,6 +83,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Vorlesefunktion liest ganze Sätze:** Mit TalkBack hörte man vor jedem Satz nur „Satz 1“ und die Satzzeichen. Jetzt nennt es den ganzen Satz. Die Strichzahl und „Aus“ bei der Erinnerung sagt es nur noch einmal.
 - **Kein Schatten unter der Leiste:** Auf Handys mit Wischgesten oder drei Tasten lag unter der Leiste mit „Nachsprechen“ ein grauer Schatten. Jetzt reicht ihre Fläche bis zum Rand des Bildschirms.
 - **Übersetzungen nur einmal:** Bei 17 Wörtern stand dieselbe Übersetzung zweimal da, bei 墙 zum Beispiel „Mauer; Wand; Mauer; Wand“. Jetzt steht jede nur einmal.
 - **Knöpfe über den drei Tasten:** Auf Handys mit drei Tasten am unteren Rand lag beim Antippen eines Worts und bei der Themenwahl der letzte Knopf ein Stück dahinter. Jetzt bleibt immer etwas Abstand.
