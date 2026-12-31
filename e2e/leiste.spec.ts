@@ -1,0 +1,89 @@
+// Handys mit drei Tasten am unteren Rand: Die Leiste ist 48 dp hoch und liegt über der App. Rollt man ans Ende, darf nichts dahinter liegen (Issue #165).
+import { expect, test, type Page } from '@playwright/test';
+
+const BAR = 48;
+test.use({ viewport: { width: 360, height: 760 } });
+
+let patched = 0;
+test.beforeEach(async ({ page }) => {
+  // Im Browser gibt Expo Router für die Leiste fest 0 vor. Bleibt `patched` bei 0, hat sich das Programm geändert und der Test sähe nichts.
+  patched = 0;
+  await page.route(/_expo\/static\/js\/.*\.js/, async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(/Object\.freeze\(\{top:0,right:0,bottom:0,left:0\}\)/g, () => { patched++; return `Object.freeze({top:0,right:0,bottom:${BAR},left:0})`; });
+    await route.fulfill({ response, body });
+  });
+  await page.addInitScript(() => {
+    if (localStorage.getItem('dudu.state.v1')) return;
+    const card = { due: '2026-01-01T00:00:00Z', stability: 5, difficulty: 5, elapsed_days: 1, scheduled_days: 3, learning_steps: 0, reps: 3, lapses: 0, state: 2, last_review: '2025-12-28T00:00:00Z' };
+    localStorage.setItem('dudu.state.v1', JSON.stringify({
+      settings: { level: 1, tourSeen: true, speech: true }, progress: { readTexts: ['h1-zao-shang'] }, starred: [],
+      cards: { 猫: { hanzi: '猫', fromText: 'h1-wang-jia', card } },
+    }));
+  });
+});
+
+/** Rollt alles ans Ende und nennt, was dann noch in die Leiste ragt. Gezählt werden Knöpfe, Felder und Text. */
+async function behindBar(page: Page) {
+  expect(patched).toBeGreaterThan(0);
+  return page.evaluate(async (bar) => {
+    const shown = (el: Element) => el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true });
+    for (let i = 0; i < 3; i++) {
+      for (const el of document.querySelectorAll('*')) if (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) el.scrollTop = el.scrollHeight;
+      await new Promise((r) => setTimeout(r, 60)); // Listen laden beim Rollen nach
+    }
+    const edge = innerHeight - bar, found = new Set<string>();
+    const check = (r: DOMRect, name: string) => { if (r.width && r.height && r.bottom > edge + 0.5 && r.top < innerHeight) found.add(`${name.trim().slice(0, 40)}: ${Math.round(r.bottom - edge)}`); };
+    for (const el of document.querySelectorAll('button, a, input, textarea, [role=button], [role=tab], [role=radio], [role=switch], [role=link]')) {
+      if (shown(el)) check(el.getBoundingClientRect(), el.getAttribute('aria-label') ?? el.textContent ?? '');
+    }
+    const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let node = texts.nextNode(); node; node = texts.nextNode()) {
+      if (!node.textContent?.trim() || !node.parentElement || !shown(node.parentElement)) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      for (const r of range.getClientRects()) check(r, node.textContent);
+    }
+    return [...found];
+  }, BAR);
+}
+
+const PAGES: [string, string | RegExp][] = [
+  ['/', 'Lesen'], ['/words', 'Wörter'], ['/schreiben', 'Schreiben'], ['/me', 'Ich'],
+  ['/onboarding', /Los geht/], ['/tour', /Weiter/], ['/feedback', /Feedback/], ['/verlauf', /Verlauf|Gelesen/], ['/lizenzen', /Lizenz/],
+  ['/review', 'Aufdecken'], ['/write?w=猫', /Zeig|Vormachen|Strich/], ['/lesson/h1-wang-jia', 'Nachsprechen'], ['/speak/h1-wang-jia', 'Satz überspringen'],
+];
+for (const [path, word] of PAGES) {
+  test(`Seite ${path} endet über der Leiste`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.getByText(word).filter({ visible: true }).first()).toBeVisible();
+    expect(await behindBar(page)).toEqual([]);
+  });
+}
+
+test('Der erste Knopf klebt nicht an der Leiste', async ({ page }) => {
+  await page.goto('/onboarding');
+  const go = page.getByRole('button', { name: /Los geht/ });
+  await go.scrollIntoViewIfNeeded();
+  await behindBar(page); // ans Ende rollen
+  const { y, height } = (await go.boundingBox())!;
+  expect(760 - BAR - (y + height)).toBeGreaterThanOrEqual(12);
+});
+
+test('Fenster enden über der Leiste', async ({ page }) => {
+  const button = (name: RegExp) => page.getByRole('button', { name }).filter({ visible: true });
+  const settled = async (what: string) => {
+    await page.waitForTimeout(400); // bis das Blatt oben ist
+    expect.soft(await behindBar(page), what).toEqual([]);
+  };
+
+  await page.goto('/');
+  await button(/^Thema: /).click();
+  await expect(page.getByText('Essen & Trinken').filter({ visible: true }).first()).toBeVisible();
+  await settled('Thema wählen');
+
+  await page.goto('/lesson/h1-wang-jia');
+  await button(/^猫/).first().click();
+  await expect(page.getByTestId('word-sheet')).toBeVisible();
+  await settled('Wort');
+});

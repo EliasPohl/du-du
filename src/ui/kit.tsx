@@ -5,7 +5,7 @@ import { AccessibilityInfo, Platform, Pressable, ScrollView, StyleSheet, Switch,
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { IconSet } from './icon-set';
-import { hyphens, lineFor, MAX_SCALE, useLargeText, useLayout } from './layout';
+import { hyphens, lineFor, MAX_SCALE, useLargeText, useLayout, useRoomBelow } from './layout';
 import { font, radius, touch, type, useTheme, zh, type TypeName, type Weight } from './theme';
 import { useKeyboardHeight } from './use-keyboard';
 
@@ -104,7 +104,9 @@ export function Screen({ children, scroll = true, pad = true, edges = ['top', 'l
 }) {
   const { c } = useTheme();
   const keyboard = useKeyboardHeight();
-  const inner = <View style={[pad && { padding: 20, paddingBottom: 48 }, { gap: 24 }]}>{children}</View>;
+  // Ohne unteren Rand läuft die Seite bis hinter die Leiste des Handys, darum am Ende genug Platz.
+  const room = useRoomBelow(48);
+  const inner = <View style={[pad && { padding: 20, paddingBottom: edges.includes('bottom') ? 48 : room }, { gap: 24 }]}>{children}</View>;
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={edges}>
       {/* Ist die Tastatur offen, reicht ein Tippen auf einen Knopf, und das Leere darunter macht ihr Platz. Auf dem iPhone, das keine

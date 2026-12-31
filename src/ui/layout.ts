@@ -1,7 +1,8 @@
 import { useIsFocused } from 'expo-router';
 import { useEffect } from 'react';
 import { PixelRatio, Platform, useWindowDimensions } from 'react-native';
-import { isLargeText, layoutFor, lineHeightFor, shortcutKey } from '@/lib/layout';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { isLargeText, layoutFor, lineHeightFor, roomBelow, shortcutKey } from '@/lib/layout';
 
 // Laptop-Ansicht der Web-Version (ADR 0009). In der App auf dem Handy ändert sich nichts.
 const WEB = Platform.OS === 'web' && typeof window !== 'undefined';
@@ -17,6 +18,9 @@ export function useLayout() {
   const { width } = useWindowDimensions();
   return layoutFor(width, WEB);
 }
+
+/** Abstand nach unten, damit nichts hinter der Leiste des Handys liegt. Fenster (`SheetFrame`) reichen auf Android immer bis dahinter. */
+export const useRoomBelow = (least: number) => roomBelow(least, useSafeAreaInsets().bottom);
 
 /** Höchstens doppelt so groß, wie Android es macht und WCAG 1.4.4 verlangt. Das iPhone ginge bis zum 3,6-Fachen, da passt kein Wort mehr in die Zeile. */
 export const MAX_SCALE = 2;

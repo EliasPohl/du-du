@@ -83,6 +83,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Knöpfe über den drei Tasten:** Auf Handys mit drei Tasten am unteren Rand lag beim Antippen eines Worts und bei der Themenwahl der letzte Knopf ein Stück dahinter. Jetzt bleibt immer etwas Abstand.
 - **Wischen auf dem iPhone:** Auf iPhone und iPad blieb das erste Wischen nach dem Start oft zwischen zwei Reitern hängen oder sprang zwei weiter. Jetzt kommt es immer beim nächsten Reiter an.
 - **Dúdu auf einem vollen Handy:** Ist gar kein Speicherplatz mehr frei, startet Dúdu jetzt trotzdem. Auch alle Symbole sind da, die Stimme liest vor, die Strichfolge geht auf, und beim Nachsprechen fehlt dann nur „Mich anhören“. (ADR 0011)
 - **Ein voller Speicher kostet keinen Fortschritt:** War auf dem Gerät kein Platz mehr, zeigte schon die Startseite nur einen Fehler. Jetzt läuft Dúdu weiter und speichert alles nach, sobald wieder Platz ist. Auch ein Lernstand, der sich gerade nicht lesen lässt, geht nicht mehr verloren.

@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Fenster reichen auf Android bis hinter die Leiste (31.12.2026)
+- **Unklar:** warum im Wort-Fenster auf einem Handy mit drei Tasten der letzte Knopf ein Stück hinter der Leiste lag, obwohl `Modal` keine Durchsicht einschaltet.
+- **Jetzt bekannt:** Seit der randlosen Darstellung schaltet React Native sie für jedes Fenster ein, auf jedem Android (Belegt, `ReactModalHostView.kt`, `isEdgeToEdgeFeatureFlagOn`). Mit Wischgesten ist die Leiste 24 dp hoch, da reichten feste 40 dp. Mit drei Tasten sind es 48 dp. Im Browser gibt Expo Router alle Ränder fest als 0 vor, kein Test konnte es sehen.
+- **Worauf achten:** Unten in Fenstern und Seiten ohne unteren Rand `useRoomBelow` statt einer festen Zahl. Neue Fenster in `e2e/leiste.spec.ts` aufnehmen.
+- Verweis: Issue #165, `src/ui/layout.ts`
+
 ### Auf Android 7 gilt eine eingebaute Schrift nie als geladen (31.12.2026)
 - **Unklar:** warum auf Android 7 jedes Symbol fehlte, obwohl die Schrift in der App steckt und alle anderen Texte stimmten.
 - **Jetzt bekannt:** Der Baustein aus `@expo/vector-icons` fragt erst, ob die Schrift geladen ist, und zeichnet sonst nichts. `expo-font` sieht dafür im Ordner `fonts/` nach, und mit dem Schrägstrich am Ende liefert Android 7 eine leere Liste (Belegt, gemessen mit einer kleinen Test-App). Ein einfacher Text mit der Schrift genügt. Der erste Versuch half nicht: Er lag in `icon-set.android.tsx` neben `icon-set.ts`. Metro geht Endung für Endung durch und nahm still die Datei ohne „android“.

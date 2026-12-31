@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isLargeText, layoutFor, lineHeightFor, sectionOf, shortcutKey } from '../layout';
+import { isLargeText, layoutFor, lineHeightFor, roomBelow, sectionOf, shortcutKey } from '../layout';
 
 const key = (k: string, o = {}) => ({ key: k, ctrlKey: false, metaKey: false, altKey: false, repeat: false, ...o });
 const free = { typing: false, tabbed: false, dialog: false };
@@ -39,6 +39,12 @@ describe('Große Systemschrift', () => {
       expect(toDp(lineHeightFor(size, ratio, 2, true)) / toDp(size), `${size} sp`).toBeGreaterThanOrEqual(1.2);
     }
     expect(toDp(30) / toDp(24)).toBeLessThan(1.1);
+  });
+});
+
+describe('Platz über der Leiste des Handys', () => {
+  it('bleibt mit Wischgesten, wie er war, und wächst mit drei Tasten', () => {
+    expect([0, 24, 34, 48].map((bar) => roomBelow(40, bar))).toEqual([40, 40, 46, 60]);
   });
 });
 

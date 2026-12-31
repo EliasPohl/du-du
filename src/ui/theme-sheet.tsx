@@ -3,7 +3,7 @@ import { ScrollView, View } from 'react-native';
 import { sealChar, themeById } from '@/lib/data';
 import type { ReadingText } from '@/lib/types';
 import { Button, Hz, Icon, IconButton, PressableScale, Row, Seal, T, type IconName } from './kit';
-import { useLargeText } from './layout';
+import { useLargeText, useRoomBelow } from './layout';
 import { Grip, SheetFrame } from './sheet';
 import { useTheme } from './theme';
 import { themeIcon } from './theme-icons';
@@ -27,7 +27,7 @@ function Sheet({ title, subtitle, onClose, onBack, children }: {
           <IconButton icon="close" label="Schließen" color={c.soft} onPress={onClose} />
         </Row>
         {/* key: Jeder Schritt fängt oben an, auch wenn man im Schritt davor nach unten geblättert hat. */}
-        <ScrollView key={title} contentContainerStyle={{ padding: 20, paddingBottom: 40, gap: 10 }}>{children}</ScrollView>
+        <ScrollView key={title} contentContainerStyle={{ padding: 20, paddingBottom: useRoomBelow(40), gap: 10 }}>{children}</ScrollView>
       </View>
     </SheetFrame>
   );
