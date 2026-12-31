@@ -43,6 +43,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Icon und Startbildschirm:** rotes Siegel mit 读. (ADR 0004)
 
 ### Geändert
+- **Kleinerer Download:** Fünf Programmteile, die Dúdu nie benutzt hat, sind nicht mehr in der App. An der Bedienung ändert sich nichts.
 - **Download-Seite am Computer:** Wer die Adresse vom QR-Code am Computer öffnet, bekommt zuerst den Knopf zur Web-Version, darunter die Android-App.
 - **Kleinere App:** Der Download ist rund 12 MB kleiner, die Aufnahmen klingen unverändert. Dafür läuft die App nur noch auf Handys mit 64-Bit, das sind praktisch alle der letzten Jahre. (ADR 0001)
 - **Suche in allen Stufen:** Die Suche in „Wörter“ findet jetzt Wörter jeder HSK-Stufe, wie schon in „Schreiben“.
@@ -82,6 +83,13 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Vorlesefunktion liest ganze Sätze:** Mit TalkBack hörte man vor jedem Satz nur „Satz 1“ und die Satzzeichen. Jetzt nennt es den ganzen Satz. Die Strichzahl und „Aus“ bei der Erinnerung sagt es nur noch einmal.
+- **Kein Schatten unter der Leiste:** Auf Handys mit Wischgesten oder drei Tasten lag unter der Leiste mit „Nachsprechen“ ein grauer Schatten. Jetzt reicht ihre Fläche bis zum Rand des Bildschirms.
+- **Übersetzungen nur einmal:** Bei 17 Wörtern stand dieselbe Übersetzung zweimal da, bei 墙 zum Beispiel „Mauer; Wand; Mauer; Wand“. Jetzt steht jede nur einmal.
+- **Knöpfe über den drei Tasten:** Auf Handys mit drei Tasten am unteren Rand lag beim Antippen eines Worts und bei der Themenwahl der letzte Knopf ein Stück dahinter. Jetzt bleibt immer etwas Abstand.
+- **Fenster auf Tablets:** Öffnete man ein kleines Fenster, blieb die Seite links und rechts davon hell, und Tippen dort tat nichts. Jetzt ist alles dahinter abgedunkelt, und ein Tipp daneben schließt das Fenster.
+- **Wischen auf dem iPhone:** Auf iPhone und iPad blieb das erste Wischen nach dem Start oft zwischen zwei Reitern hängen oder sprang zwei weiter. Jetzt kommt es immer beim nächsten Reiter an.
+- **Dúdu auf einem vollen Handy:** Ist gar kein Speicherplatz mehr frei, startet Dúdu jetzt trotzdem. Auch alle Symbole sind da, die Stimme liest vor, die Strichfolge geht auf, und beim Nachsprechen fehlt dann nur „Mich anhören“. (ADR 0011)
 - **Ein voller Speicher kostet keinen Fortschritt:** War auf dem Gerät kein Platz mehr, zeigte schon die Startseite nur einen Fehler. Jetzt läuft Dúdu weiter und speichert alles nach, sobald wieder Platz ist. Auch ein Lernstand, der sich gerade nicht lesen lässt, geht nicht mehr verloren.
 - **Schreiben mit aufliegender Hand:** Liegt beim Schreiben die Hand auf dem Glas, folgt der Strich trotzdem nur dem Finger. Im Browser schiebt oder vergrößert das Schreiben die Seite nicht mehr.
 - **Uhr im Dunkeln lesbar:** Auf iPhone und iPad blieben Uhr und Akku oben oft schwarz, wenn man unter „Ich“ auf „Dunkel“ gestellt hatte. Jetzt sind sie dort immer hell.
@@ -148,6 +156,9 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- **Bauwerkzeuge auf dem neuesten Stand:** Zwei Pakete, die nur beim Bauen gebraucht werden, hatten gemeldete Sicherheitslücken. Die neuen Fassungen schließen sie. In der App selbst steckten beide nie.
+- **Prüfung für Maße, die das Handy anders rechnet:** Prozente bei frei gesetzten Flächen zählt das Handy anders als der Browser. Der Linter meldet solche Stellen jetzt.
+- **Vergessenes Warten fällt beim Prüfen auf:** Der Linter meldet jetzt jede Stelle, an der das Programm etwas anstößt und nicht auf das Ergebnis wartet. So bleibt kein Fehler mehr unbemerkt.
 - **Klickweg für das iPhone läuft auch im Browser:** So fällt ein geänderter Text sofort auf und nicht erst nach einer Dreiviertelstunde auf dem Mac von GitHub.
 - **Drei neue Prüfungen im Browser:** Sie messen doppelte Schriftgröße, vier Bildschirmgrößen und die Namen für die Vorlesefunktion. Dafür kommt axe-core dazu, ein Prüfwerkzeug, das nicht in der App steckt.
 - **Dúdu auf dem iPhone ausprobiert:** Ein Mac von GitHub baut die App für das nachgebaute iPhone und iPad und klickt sie durch, ohne Apple-Konto und ohne Kosten. Heraus kommen Bilder jeder Seite. Dabei fiel auf, dass die Startseite dort manchmal leer blieb, das ist behoben. Einen Download für das iPhone gibt es damit nicht.

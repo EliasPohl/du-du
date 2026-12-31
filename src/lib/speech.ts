@@ -173,5 +173,5 @@ export function stopSpeaking() {
   } catch {
     // Spieler schon freigegeben
   }
-  Speech.stop();
+  void Speech.stop();
 }

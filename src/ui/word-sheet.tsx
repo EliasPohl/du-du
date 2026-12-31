@@ -6,7 +6,7 @@ import { actions, useApp } from '@/lib/store';
 import { wordStatus } from '@/lib/srs';
 import type { TextToken } from '@/lib/types';
 import { Button, Chip, Hz, IconButton, Row, T } from './kit';
-import { useLargeText } from './layout';
+import { useLargeText, useRoomBelow } from './layout';
 import { Grip, SheetFrame } from './sheet';
 import { useTheme } from './theme';
 import { StrokeOrder } from './stroke-order';
@@ -31,7 +31,7 @@ export function WordDetails({ token, onClose, textId }: { token: TextToken; onCl
   const large = useLargeText();
   const below = count > 2 || large;
   return (
-      <ScrollView testID="word-sheet" contentContainerStyle={{ padding: 24, paddingTop: 12, gap: 14, paddingBottom: 40 }}>
+      <ScrollView testID="word-sheet" contentContainerStyle={{ padding: 24, paddingTop: 12, gap: 14, paddingBottom: useRoomBelow(40) }}>
         <Grip />
         {/* Kurze Wörter: Pinyin daneben. Ab drei Zeichen oder bei großer Systemschrift darunter, sonst bleibt dafür kein Platz. */}
         <Row gap={16} style={{ alignItems: below ? 'flex-start' : 'center' }}>

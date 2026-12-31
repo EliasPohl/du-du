@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-30
+stand: 2026-12-31
 sicherheit: gemischt
 ---
 
@@ -16,10 +16,11 @@ geht ohne Mac und ohne Apple-Konto, denn für öffentliche Repos sind die Macs v
    gh api -X POST repos/EliasPohl/du-du/actions/workflows/iphone-probe.yml/dispatches -f ref=develop
    ```
 
-   Voreingestellt ist `klickweg`: jede Seite einmal, auf drei Geräten. Mit `-f 'inputs[wege]=dauerlauf'` wechselt nur das iPhone 17 die Reiter und die
-   Farben, dafür über 200-mal. So findet man Fehler, die nur manchmal auftreten.
+   Voreingestellt ist `klickweg`: jede Seite einmal, auf drei Geräten. Mit `-f 'inputs[wege]=dauerlauf'` wechseln Reiter und Farben über 200-mal,
+   so findet man Fehler, die nur manchmal auftreten. Einzelne Wege gehen auch (`-f 'inputs[wege]=dauerlauf/3-wischen.yaml'`), und mit
+   `-f 'inputs[geraet]=iPad (A16)'` nur ein Gerät.
 2. Der Bau dauert beim ersten Mal rund 25 Minuten, danach rund 12. Er merkt sich den nativen Teil, bis sich Pakete, `app.json` oder `assets/` ändern.
-3. Das Durchklicken dauert je Gerät 12 bis 30 Minuten, der Dauerlauf knapp eine Stunde. Bilder und Protokolle hängen unten auf der Seite des Laufs als
+3. Das Durchklicken dauert je Gerät 12 bis 30 Minuten, der ganze Dauerlauf gut eine Stunde. Bilder und Protokolle hängen unten auf der Seite des Laufs als
    „Artifacts“. Auf einem Arbeitsbranch legt der letzte Teil sie zusätzlich in den Ordner `iphone-ergebnis/`, weil Agenten in der Cloud an
    „Artifacts“ nicht herankommen. Vor dem Pull Request löschen.
 
@@ -32,7 +33,7 @@ geht ohne Mac und ohne Apple-Konto, denn für öffentliche Repos sind die Macs v
 | `.github/workflows/iphone-probe.yml` | baut die App für den Simulator und startet drei Geräte: iPhone 17, iPhone SE (kleinster Bildschirm), iPad (A16) |
 | `tools/iphone/probe.sh` | legt ein frisches Gerät auf Deutsch an, installiert, klickt durch, sammelt Bilder und Absturzberichte |
 | `tools/iphone/klickweg/` | der Klickweg für [Maestro](https://docs.maestro.dev/): 1 bis 9 die App, 10 das iPad quer, 11 die Web-Version in Safari |
-| `tools/iphone/dauerlauf/` | 1 wechselt immer wieder die Reiter und zählt leere Seiten, 2 wechselt zwischen Hell und Dunkel |
+| `tools/iphone/dauerlauf/` | 1 wechselt immer wieder die Reiter und zählt leere Seiten, 2 wechselt zwischen Hell und Dunkel, 3 startet die App 40-mal neu und wischt jedes Mal von „Lesen“ zu „Wörter“ |
 | `tools/iphone/uhr.py` | misst nach jedem Lauf auf jedem Bild, ob man Uhr und Akku oben lesen kann. Die Liste steht in `uhr.txt` |
 
 Maestro liest, was auch VoiceOver liest. Ein Text im Klickweg muss die ganze Beschriftung treffen, sonst findet er nichts. Hinter der Tastatur
@@ -41,8 +42,8 @@ gilt ein Knopf trotzdem als sichtbar, darum immer das Bild ansehen.
 `e2e/iphone-klickweg.spec.ts` geht denselben Weg bei jeder Prüfung im Browser. Ändert sich ein Text, den er antippt, wird der Test rot, und
 nicht erst der Lauf auf dem Mac nach einer Dreiviertelstunde. Was es nur auf dem iPhone gibt, steht im Klickweg unter `platform: iOS`.
 
-## Was der Simulator gezeigt hat (30.12.2026, iOS 26.5)
-Elf Läufe auf iPhone 17, iPhone SE (3. Generation) und iPad (A16). Bilder in den Commits der Pull Requests zu Issue #149 und #157.
+## Was der Simulator gezeigt hat (30. und 31.12.2026, iOS 26.5)
+Zwölf Läufe auf iPhone 17, iPhone SE (3. Generation) und iPad (A16). Bilder in den Commits der Pull Requests zu Issue #149 und #157.
 
 | Stelle | Ergebnis |
 |---|---|
@@ -54,12 +55,12 @@ Elf Läufe auf iPhone 17, iPhone SE (3. Generation) und iPad (A16). Bilder in de
 | Nachsprechen | Dem Simulator fehlt die Spracherkennung. Die App zeigt den Weg zur Diktierfunktion |
 | Tastatur | lässt sich nach unten wegschieben. Vorher kam man nicht mehr an die untere Leiste |
 | Suchen | Im zweiten Durchlauf kam auf dem iPad von „mao“ nur „m“ an. Seit das Feld seinen Text selbst behält, kommt jeder schnell getippte Buchstabe an |
-| Zurück zu „Lesen“ | Auf dem iPhone 17 blieb die Seite nach etwa jedem fünften Wechsel von „Ich“ leer. Seit ein Tipp auf die Leiste springt, statt zu gleiten, in 180 Wechseln kein einziges Mal |
+| Zurück zu „Lesen“ | Auf dem iPhone 17 blieb die Seite nach etwa jedem fünften Wechsel von „Ich“ leer. Seit ein Tipp auf die Leiste springt, statt zu gleiten, in 702 Wechseln auf drei Geräten kein einziges Mal |
 | Feedback | Beide Knöpfe sind mit offener Tastatur erreichbar, „Teilen“ öffnet das Blatt des iPhones |
 | Erinnerung | Das iPhone fragt um Erlaubnis. Danach steht sofort „Erinnerung ist an“ da, und die Uhrzeit lässt sich wählen |
-| Web-Version in Safari | läuft auf allen drei Geräten, Vorlesen auch. Einmal blieb die Seite weiß, vermutlich weil sie ohne Ende auf ihre Schriften wartete. Das ist behoben (Issue #156). Im letzten Lauf brach Maestro auf dem iPhone 17 ab, bevor die Seite zu sehen war, auf den beiden anderen Geräten nicht |
-| Uhr und Akku im Dunkeln | waren nach „Dunkel“ auf vier von acht Geräten schwarz und kaum zu lesen. Seit jeder Bildschirm die Farbe selbst nennt, sind sie auf 440 von 441 Bildern gut lesbar (Issue #157). Auf dem einen blendete die Leiste wohl noch um: Früher blieb die Uhr auch auf der nächsten Seite schwarz, diesmal war sie dort weiß. Seitdem wartet der Klickweg vor diesem Bild zwei Sekunden |
-| Wischen zwischen den Reitern | geht. Auf dem iPad blieb die Startseite einmal stehen, in fünf Läufen davor und auf den iPhones nie. Wird nachgemessen |
+| Web-Version in Safari | läuft auf allen drei Geräten, Vorlesen auch. Einmal blieb die Seite weiß, vermutlich weil sie ohne Ende auf ihre Schriften wartete. Das ist behoben (Issue #156), im letzten Lauf kam sie auf allen drei Geräten sofort |
+| Uhr und Akku im Dunkeln | waren nach „Dunkel“ auf vier von acht Geräten schwarz und kaum zu lesen. Seit jeder Bildschirm die Farbe selbst nennt, sind sie auf 639 von 640 Bildern gut lesbar (Issue #157). Auf dem einen blendete die Leiste wohl noch um, seitdem wartet der Klickweg vor diesem Bild zwei Sekunden |
+| Wischen zwischen den Reitern | Das erste Wischen nach dem Start ging in 77 von 120 Fällen schief: Es landete zwei Seiten weiter oder blieb dazwischen stehen. Mit dem eigenen Umblätterer (`src/ui/scroll-pager.tsx`) kam es auf allen drei Geräten jedes Mal an, in 120 von 120 Fällen (Issue #161). Drei Wischer ohne Pause: Auf dem iPhone SE zählte in 90 Zügen einer nicht, weil die Seite vom vorigen noch rollte. So verhält sich jede Seite, die unter iOS blättert |
 
 ## Was nur ein echtes iPhone zeigt
 Klang, Mikrofon, Spracherkennung, Stummschalter und Vibration. Die Spracherkennung meldet sich im Simulator von iOS 26.4 und 26.5 oft als nicht

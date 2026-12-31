@@ -1,11 +1,11 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import * as Haptics from 'expo-haptics';
 import { NavigationContext } from 'expo-router/react-navigation';
 import { useContext, useEffect, useRef, useState, type ComponentProps, type ContextType, type ReactNode } from 'react';
 import { AccessibilityInfo, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { hyphens, lineFor, MAX_SCALE, useLargeText, useLayout } from './layout';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { IconSet } from './icon-set';
+import { hyphens, lineFor, MAX_SCALE, useLargeText, useLayout, useRoomBelow } from './layout';
 import { font, radius, touch, type, useTheme, zh, type TypeName, type Weight } from './theme';
 import { useKeyboardHeight } from './use-keyboard';
 
@@ -32,11 +32,11 @@ export function Columns({ left, right, ratio = 1, gap = 24 }: { left: ReactNode;
   );
 }
 
-export type IconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
+export type IconName = ComponentProps<typeof IconSet>['name'];
 /** Für die Vorlesefunktion unsichtbar: Was ein Symbol sagt, steht im Text daneben oder im Namen des Knopfs. */
 export function Icon({ name, size = 24, color }: { name: IconName; size?: number; color?: string }) {
   const { c } = useTheme();
-  return <MaterialCommunityIcons aria-hidden name={name} size={size} color={color ?? c.ink} />;
+  return <IconSet aria-hidden name={name} size={size} color={color ?? c.ink} />;
 }
 
 /** Ist der Bildschirm schon verlassen? Reiter zählen nicht mit: Beim Wischen sind kurz zwei zu sehen, und beide sollen reagieren. */
@@ -104,7 +104,9 @@ export function Screen({ children, scroll = true, pad = true, edges = ['top', 'l
 }) {
   const { c } = useTheme();
   const keyboard = useKeyboardHeight();
-  const inner = <View style={[pad && { padding: 20, paddingBottom: 48 }, { gap: 24 }]}>{children}</View>;
+  // Ohne unteren Rand läuft die Seite bis hinter die Leiste des Handys, darum am Ende genug Platz.
+  const room = useRoomBelow(48);
+  const inner = <View style={[pad && { padding: 20, paddingBottom: edges.includes('bottom') ? 48 : room }, { gap: 24 }]}>{children}</View>;
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={edges}>
       {/* Ist die Tastatur offen, reicht ein Tippen auf einen Knopf, und das Leere darunter macht ihr Platz. Auf dem iPhone, das keine
@@ -118,9 +120,12 @@ export function Screen({ children, scroll = true, pad = true, edges = ['top', 'l
 /** Leiste am unteren Rand für das, womit es weitergeht: bleibt stehen, während der Inhalt darüber rollt. */
 export function BottomBar({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
   const { c } = useTheme();
+  const { bottom } = useSafeAreaInsets();
   return (
     <Row gap={8} style={[{ padding: 12, backgroundColor: c.paper, shadowColor: c.shadow, shadowOpacity: 0.08, shadowRadius: 12, shadowOffset: { width: 0, height: -4 }, elevation: 8 }, style]}>
       {children}
+      {/* Die Fläche reicht bis zum Rand des Bildschirms. Sonst fiele der Schatten auf den Streifen mit der Leiste des Handys. */}
+      <View style={{ position: 'absolute', bottom: -bottom, left: 0, right: 0, height: bottom, backgroundColor: c.paper }} />
     </Row>
   );
 }
@@ -347,7 +352,7 @@ export function Segmented<V extends string | number>({ options, value, onChange 
 
 /** Text für die Vorlesefunktion aus mehreren Zeilen, zum Beispiel Titel und Untertitel. Der Punkt dazwischen macht eine kurze Pause. */
 export const spoken = (first: string, ...more: (string | undefined)[]): string =>
-  more.reduce<string>((all, line) => (line ? `${all}${/[.!?…。！？]$/.test(all) ? '' : '.'} ${line}` : all), first);
+  more.reduce<string>((all, line) => (line ? `${all}${/[.!?…。！？][”“»"]?$/.test(all) ? '' : '.'} ${line}` : all), first);
 
 type ItemLook = { icon?: IconName; iconColor?: string; iconBg?: string; title: string; subtitle?: string };
 
@@ -358,7 +363,8 @@ type ItemLook = { icon?: IconName; iconColor?: string; iconBg?: string; title: s
 export function SwitchItem({ value, onChange, testID, ...item }: ItemLook & { value: boolean; onChange: (v: boolean) => void; testID?: string }) {
   const { c } = useTheme();
   return (
-    <PressableScale role="switch" checked={value} label={spoken(item.title, item.subtitle)} onPress={() => onChange(!value)} testID={testID}>
+    // „Aus“ sagt die Vorlesefunktion beim Schalter von selbst.
+    <PressableScale role="switch" checked={value} label={spoken(item.title, item.subtitle === 'Aus' ? undefined : item.subtitle)} onPress={() => onChange(!value)} testID={testID}>
       <ListItem {...item} right={(
         <View pointerEvents="none" aria-hidden>
           <Switch value={value} trackColor={{ true: c.redFill, false: c.line }} thumbColor="#ffffff"

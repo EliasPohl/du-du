@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-30
+stand: 2026-12-31
 sicherheit: belegt
 ---
 
@@ -9,6 +9,9 @@ Neueste oben. Format: Datum · Entscheidung · Warum · Status · Verweis.
 
 | Datum | Entscheidung | Warum | Status | Verweis |
 |---|---|---|---|---|
+| 31.12.2026 | Auf iPhone und iPad blättert zwischen den Reitern eine eigene, gewöhnliche Scroll-Ansicht. `metro.config.js` setzt sie in `react-native-tab-view` ein, Android und Browser behalten den Umblätterer aus dem Paket | Der aus dem Paket nutzt dort eine Ansicht von SwiftUI und verfehlte beim ersten Wischen nach dem Start in 77 von 120 Fällen den Reiter. Warum, ist nicht bewiesen | angenommen, fällt weg, sobald das Paket es selbst kann | `src/ui/scroll-pager.tsx`, Issue #161 |
+| 31.12.2026 | Pakete, die niemand benutzt, bleiben draußen: `@expo/ui`, `expo-image`, `expo-symbols`, `expo-device` und `expo-web-browser` sind entfernt, ein Test passt auf | Expo baut jedes installierte Paket in die App ein, auch unbenutzt. Das macht den Download größer | angenommen | `tools/__tests__/pakete.test.mjs`, Issue #163 |
+| 31.12.2026 | Auf einem ganz vollen Android-Handy startet die App ohne die Updates von Expo (eigener Baustein). Schriften und Symbole stecken auf Android fest in der App, iPhone und Browser laden sie weiter beim Start | Sonst stürzte die App dort beim Start ab, und alle Symbole fehlten. Auf dem iPhone gibt es das Problem nicht | vorgeschlagen (umkehrbar) | [ADR 0011](../docs/adr/0011-volles-handy.md) |
 | 30.12.2026 | Die Erinnerung bekommt auf Android einen zweiten Wecker mit zehn Minuten Fenster. Der alte bleibt für den Fall, dass das Handy tief schläft. Kein Recht für genaue Wecker | Im Test kam sie eine Stunde zu spät, so viel erlaubt Android ohne dieses Recht | angenommen | [ADR 0010](../docs/adr/0010-puenktliche-erinnerung.md), Issue #153 |
 | 29.12.2026 | Die Stimme spricht genau das Pinyin, das über den Zeichen steht. Den Tonwechsel im Satz legen wir selbst fest (3-3 wird 2-3), 不 und 一 zwischen Verb und Ergebnis oder zwischen zwei gleichen Zeichen sind leicht. Alle Aufnahmen neu | Zwei von drei Sätzen hatten mindestens eine Silbe im falschen Ton. Wer nachspricht, lernt den Fehler mit | angenommen | Issue #134, [ADR 0005](../docs/adr/0005-vorlese-stimme.md), `tools/audio/phones.py`, `tools/tonwechsel.mjs` |
 | 29.12.2026 | Pinyin in den Geschichten nach der amtlichen Rechtschreibung (GB/T 16159): Eigennamen groß, Familien- und Vorname getrennt, Apostroph vor a, o, e. Acht fehlende Buchstaben sind in Figtree ergänzt | So steht es in Lehrbüchern und in der Prüfung. Android nimmt für fehlende Buchstaben eine andere Schrift | angenommen | Issue #134, `tools/eigennamen.txt`, `src/lib/pinyin.ts`, `tools/add-pinyin-letters.py` |

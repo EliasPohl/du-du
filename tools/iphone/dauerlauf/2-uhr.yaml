@@ -18,6 +18,7 @@ name: Dauerlauf Uhr
           element: 'Dunkel'
           direction: DOWN
           centerElement: true
+          timeout: 60000
       - tapOn: 'Dunkel'
       # Uhr und Akku blenden 0,4 Sekunden lang um. Ohne die Pause entstand ein Bild einmal davor.
       - extendedWaitUntil:
@@ -38,6 +39,7 @@ name: Dauerlauf Uhr
           element: 'Hell'
           direction: DOWN
           centerElement: true
+          timeout: 60000
       - tapOn: 'Hell'
       - extendedWaitUntil:
           visible: 'Diesen Text gibt es nicht'
@@ -49,6 +51,7 @@ name: Dauerlauf Uhr
     element: 'Dunkel'
     direction: DOWN
     centerElement: true
+    timeout: 60000
 - tapOn: 'Dunkel'
 - repeat:
     times: 5

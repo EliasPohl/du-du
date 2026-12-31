@@ -80,6 +80,16 @@ for (const path of ['/', '/words', '/schreiben', '/me', '/lesson/h1-wang-jia', '
   });
 }
 
+test('Geschichte: Jeder Satz nennt seinen ganzen Text, kein Satzzeichen steht allein', async ({ page }) => {
+  await start(page);
+  await page.goto('/lesson/h1-wang-jia');
+  const sentence = page.getByRole('group', { name: 'Satz 1. 我叫王明。', exact: true });
+  await expect(sentence).toBeVisible();
+  const heard = await sentence.ariaSnapshot();
+  expect(heard).toContain('button "王明, Wáng Míng"');
+  expect(heard).not.toContain('- text:');
+});
+
 test('Wort antippen und Thema wählen', async ({ page }) => {
   await start(page);
   await page.goto('/lesson/h1-wang-jia');

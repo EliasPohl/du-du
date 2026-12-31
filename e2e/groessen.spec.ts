@@ -56,5 +56,27 @@ for (const [name, width, height] of SIZES) {
         expect(box.width).toBeGreaterThanOrEqual(height < 600 ? 170 : 300);
       });
     }
+
+    test('Fenster: Dahinter ist alles dunkel, und Tippen daneben schließt', async ({ page }) => {
+      await page.goto('/lesson/h1-wang-jia');
+      await page.getByRole('button', { name: /^猫/ }).first().click();
+      const sheet = page.getByTestId('word-sheet');
+      await expect(sheet).toBeVisible();
+      await page.waitForTimeout(400); // bis das Blatt oben ist
+      const corner = await sheet.evaluate((node) => {
+        let el: Element = node;
+        while (getComputedStyle(el).borderTopLeftRadius === '0px') el = el.parentElement!;
+        const { left, top } = el.getBoundingClientRect();
+        return [left + 2, top + 2];
+      });
+      const beside = width > 720 ? [8, height - 8] : [8, 8]; // auf dem Handy ist nur darüber Platz
+      for (const [x, y] of [corner, beside]) {
+        const dark = await page.evaluate(([px, py]) => document.elementsFromPoint(px, py)
+          .some((el) => /^rgba\(.*, 0\.45\)$/.test(getComputedStyle(el).backgroundColor)), [x, y]);
+        expect.soft(dark, `abgedunkelt bei ${x}, ${y}`).toBe(true);
+      }
+      await page.mouse.click(beside[0], beside[1]);
+      await expect(sheet).toBeHidden({ timeout: 3000 });
+    });
   });
 }

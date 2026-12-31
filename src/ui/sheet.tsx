@@ -3,6 +3,8 @@ import { Modal, Pressable, View } from 'react-native';
 import { useLayout } from './layout';
 import { maxContentWidth, radius, useTheme } from './theme';
 
+const WINDOW = { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 } as const;
+
 /** Fenster über dem Bildschirm: auf dem Handy ein Blatt von unten, am Laptop ein Dialog in der Mitte. Esc und Klick daneben schließen. */
 export function SheetFrame({ children, onClose, onBack = onClose, maxHeight = '90%', width = maxContentWidth }: {
   children: ReactNode; onClose: () => void;
@@ -15,8 +17,10 @@ export function SheetFrame({ children, onClose, onBack = onClose, maxHeight = '9
   const { wide } = useLayout();
   return (
     <Modal transparent animationType={wide ? 'fade' : 'slide'} visible onRequestClose={onBack}>
-      <Pressable accessibilityRole="button" accessibilityLabel="Schließen" onPress={onClose}
-        style={wide ? { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: c.scrim } : { flex: 1, backgroundColor: c.scrim }} />
+      {/* Dunkelt das ganze Fenster ab, auch in den runden Ecken und auf dem Tablet neben dem Blatt. Tippen schließt überall. */}
+      <Pressable aria-hidden accessible={false} tabIndex={-1} onPress={onClose} style={{ ...WINDOW, backgroundColor: c.scrim }} />
+      {/* Für die Vorlesefunktion endet der Knopf am Blatt: Ihr Doppeltipp trifft die Mitte, und die muss frei sein. */}
+      <Pressable accessibilityRole="button" accessibilityLabel="Schließen" onPress={onClose} style={wide ? WINDOW : { flex: 1 }} />
       {wide ? (
         <View pointerEvents="box-none" style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 }}>
           <View style={{ width: '100%', maxWidth: width, maxHeight, flexShrink: 1, backgroundColor: c.paper, borderRadius: radius.l, overflow: 'hidden' }}>{children}</View>

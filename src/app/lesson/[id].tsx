@@ -10,7 +10,7 @@ import { actions, useApp, type PinyinMode } from '@/lib/store';
 import { wordStatus } from '@/lib/srs';
 import { groupTokens } from '@/lib/textbank';
 import { isWord, type ReadingText, type Sentence, type TextToken } from '@/lib/types';
-import { Button, EmptyState, Hz, Icon, IconButton, Row, T, ToggleBar } from '@/ui/kit';
+import { BottomBar, Button, EmptyState, Hz, Icon, IconButton, Row, spoken as spokenText, T, ToggleBar } from '@/ui/kit';
 import { hasMouse, MAX_SCALE, useLayout, useShortcuts } from '@/ui/layout';
 import { font, radius, useTheme, zh } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
@@ -208,7 +208,7 @@ function Lesson({ text }: { text: ReadingText }) {
         {text.sentences.map((s, i) => {
           const active = current === i;
           return (
-            <View key={i} role="group" accessibilityLabel={`Satz ${i + 1}`} onLayout={(e) => { rowY.current[i] = e.nativeEvent.layout.y; }}
+            <View key={i} role="group" accessibilityLabel={spokenText(`Satz ${i + 1}`, s.words.map((w) => w.w).join(''))} onLayout={(e) => { rowY.current[i] = e.nativeEvent.layout.y; }}
               style={{ paddingVertical: 12, paddingLeft: 14, paddingRight: 6, backgroundColor: active ? c.paper : 'transparent',
                 borderLeftWidth: 4, borderLeftColor: active ? c.red : 'transparent', borderTopWidth: i ? 1 : 0, borderTopColor: c.line }}>
               <Row gap={8} style={{ alignItems: 'flex-start' }}>
@@ -226,7 +226,8 @@ function Lesson({ text }: { text: ReadingText }) {
                               isNew={isNew(t)} size={hz(30)} line={hz(42)} />
                           </Pressable>
                         ) : (
-                          <Text key={k} maxFontSizeMultiplier={MAX_SCALE} style={{ fontSize: hz(30), color: c.ink, lineHeight: hz(42), fontFamily: zh[500] }}>{t.w}</Text>
+                          // Satzzeichen nennt schon der Name des Satzes. Allein läse TalkBack „Komma, Doppelpunkt, Anführungszeichen“ vor.
+                          <Text key={k} aria-hidden maxFontSizeMultiplier={MAX_SCALE} style={{ fontSize: hz(30), color: c.ink, lineHeight: hz(42), fontFamily: zh[500] }}>{t.w}</Text>
                         ))}
                       </View>
                     ))}
@@ -251,12 +252,11 @@ function Lesson({ text }: { text: ReadingText }) {
         })}
         </View>
       </ScrollView>
-      <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 12, paddingTop: 12, paddingBottom: 24, flexDirection: 'row', gap: 8,
-        backgroundColor: c.paper, shadowColor: c.shadow, shadowOpacity: 0.08, shadowRadius: 12, shadowOffset: { width: 0, height: -4 }, elevation: 8 }}>
+      <BottomBar style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingBottom: 24, alignItems: 'stretch' }}>
         <Button title={audio === 'all' ? 'Pause' : audio !== null ? 'Stopp' : current ? 'Weiter vorlesen' : 'Vorlesen'}
           icon={audio === 'all' ? 'pause' : audio !== null ? 'stop' : 'play'} kind="secondary" iconOnly onPress={togglePlay} />
         <Button title="Nachsprechen" icon="microphone" style={{ flex: 1 }} onPress={() => { stopAll(); router.push(`/speak/${text.id}`); }} />
-      </View>
+      </BottomBar>
       </View>
       {panel && <WordPanel token={sheet} textId={text.id} onClose={() => setSheet(null)} />}
       </View>

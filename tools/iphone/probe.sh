@@ -1,9 +1,11 @@
 #!/bin/bash
 # probe.sh <Dúdu.app> <Gerätetyp> <Ordner> [Wege] : startet die App im iPhone-Simulator und klickt sie mit Maestro durch.
+# Wege: ein Ordner hier (klickweg, dauerlauf) oder einzelne Dateien daraus, mit Leerzeichen getrennt.
 # Läuft nur auf einem Mac (GitHub Actions, iphone-probe.yml). Gerätetyp wie bei Apple, zum Beispiel „iPhone 17“.
 set -uo pipefail
 app=$1; typ=$2; ziel=$3; wege=${4:-klickweg}
 hier=$(cd "$(dirname "$0")" && pwd)
+read -ra pfade <<< "$wege"; pfade=("${pfade[@]/#/$hier/}")
 mkdir -p "$ziel/bilder" && ziel=$(cd "$ziel" && pwd)
 kennung=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")
 programm=$(plutil -extract CFBundleExecutable raw "$app/Info.plist")
@@ -47,7 +49,7 @@ export MAESTRO_DRIVER_STARTUP_TIMEOUT=600000
 # Maestro stürzt beim Start manchmal ab und beendet sich dann nicht, der Mac liefe umsonst bis zum Zeitlimit. Darum zusehen und einmal neu anfangen.
 for versuch in 1 2; do
   maestro --device "$id" --no-ansi test -e TABLET="$tablet" --format junit --output "$ziel/bericht.xml" --test-output-dir "$ziel/maestro" \
-    "$hier/$wege" > "$ziel/maestro.txt" 2>&1 &
+    "${pfade[@]}" > "$ziel/maestro.txt" 2>&1 &
   klicker=$!
   while kill -0 "$klicker" 2> /dev/null && ! grep -q '^Exception in thread' "$ziel/maestro.txt"; do sleep "${PAUSE:-5}"; done
   kill -9 "$klicker" 2> /dev/null
@@ -64,6 +66,9 @@ maestro --device "$id" --no-ansi hierarchy > "$ziel/hierarchie.json" 2> /dev/nul
 xcrun simctl io "$id" screenshot "$ziel/bilder/99-ende.png"
 kill "$mitschrift" 2> /dev/null
 cp ~/Library/Logs/DiagnosticReports/"$programm"*.ips "$ziel/" 2> /dev/null && echo "::error::Die App ist abgestürzt, der Bericht liegt beim Ergebnis."
+
+# Scheitert ein Weg mit „Unknown error“, steht der Grund nur im ausführlichen Protokoll.
+[ "$ergebnis" -eq 0 ] || find "$ziel/maestro" -name maestro.log -exec cat {} + > "$ziel/maestro-ausfuehrlich.log" 2> /dev/null
 
 # Alle Bilder an eine Stelle.
 find "$ziel/maestro" -name '*.png' -exec cp {} "$ziel/bilder/" \; 2> /dev/null

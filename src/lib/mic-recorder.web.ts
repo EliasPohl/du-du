@@ -4,6 +4,7 @@
 /** Nur die App legt eine Datei an (mic-recorder.ts), im Browser gibt es nichts aufzuräumen. */
 export const RECORDING_FILE = '';
 export function tidyRecordings(): void {}
+export const roomToRecord = () => true;
 
 let recorder: MediaRecorder | null = null;
 let url: string | null = null;

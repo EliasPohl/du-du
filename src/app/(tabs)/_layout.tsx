@@ -7,7 +7,7 @@ import { TABS } from '@/ui/side-nav';
 import { font, useTheme, zh } from '@/ui/theme';
 
 // Vier Tabs, zwischen denen man auch wischen kann (Elias-Wunsch, wie bei WhatsApp oder Google Fotos).
-// Technik: Expo Routers TopTabs (react-native-tab-view mit nativem pager-view), Leiste unten.
+// Technik: Expo Routers TopTabs (react-native-tab-view), Leiste unten. Auf Android blättert der native pager-view.
 // Im Browser nur auf Touch-Geräten (Handy, Tablet); Safaris Zurück-Wischen vom Rand bleibt davon unberührt.
 const touchWeb = Platform.OS === 'web' && typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
 // Tab-Symbole sind Schriftzeichen: 读 lesen, 字 Wörter, 写 schreiben, 我 ich (Fortschritt und Einstellungen).
@@ -59,9 +59,9 @@ export default function TabsLayout() {
       tabBarPosition="bottom"
       // Am Laptop steht das Menü links (side-nav.tsx).
       tabBar={(props) => (wide ? null : <TabBar {...props} />)}
-      // Auf dem iPhone springt ein Tipp auf die Leiste zur Seite, statt zu gleiten, wie in anderen iPhone-Apps. Beim Gleiten verlor der
-      // Umblätterer (react-native-pager-view vor 10.0.1) manchmal eine Seite, sie blieb dann leer (Issue #149). Mit 10.0.4 passiert das
-      // nicht mehr, dafür blieb die Markierung in der Leiste stehen. Darum so lassen.
+      // Auf dem iPhone springt ein Tipp auf die Leiste zur Seite, statt zu gleiten, wie in anderen iPhone-Apps. Dort blättert auch eine
+      // eigene Ansicht (src/ui/scroll-pager.tsx): Der Umblätterer aus dem Paket verlor beim Gleiten manchmal eine Seite (Issue #149) und
+      // blieb beim ersten Wischen oft zwischen zwei Seiten hängen (Issue #161).
       screenOptions={{ swipeEnabled: Platform.OS !== 'web' || touchWeb, animationEnabled: Platform.OS !== 'ios',
         lazy: true, lazyPreloadDistance: 1, sceneStyle: { backgroundColor: c.paper } }}>
       <TopTabs.Screen name="index" options={{ title: 'Lesen' }} />

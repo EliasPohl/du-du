@@ -1,11 +1,54 @@
 ---
-stand: 2026-12-30
+stand: 2026-12-31
 sicherheit: belegt
 ---
 
 # Lessons Learned
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
+
+### Prozente an frei gesetzten Flächen rechnet das Handy anders (31.12.2026)
+- **Unklar:** warum die Fläche unter der Leiste mit „Nachsprechen“ auf dem Handy über den Knöpfen lag, obwohl drei Browser-Tests grün waren.
+- **Jetzt bekannt:** Bei `position: 'absolute'` zählt React Native Prozente ohne den Innenabstand des Elternteils, der Browser mit (Belegt, Bild vom nachgebauten Handy). `top: '100%'` landete darum zu hoch.
+- **Worauf achten:** Maße in Punkten angeben, zum Beispiel `bottom: -bottom, height: bottom`. Der Linter meldet solche Prozente. Eine Korrektur am Aufbau einer Seite immer auch auf dem Handy ansehen.
+- Verweis: Issue #165, `src/ui/kit.tsx`, `eslint.config.js`
+
+### Fenster reichen auf Android bis hinter die Leiste (31.12.2026)
+- **Unklar:** warum im Wort-Fenster auf einem Handy mit drei Tasten der letzte Knopf ein Stück hinter der Leiste lag, obwohl `Modal` keine Durchsicht einschaltet.
+- **Jetzt bekannt:** Seit der randlosen Darstellung schaltet React Native sie für jedes Fenster ein, auf jedem Android (Belegt, `ReactModalHostView.kt`, `isEdgeToEdgeFeatureFlagOn`). Mit Wischgesten ist die Leiste 24 dp hoch, da reichten feste 40 dp. Mit drei Tasten sind es 48 dp. Im Browser gibt Expo Router alle Ränder fest als 0 vor, kein Test konnte es sehen.
+- **Worauf achten:** Unten in Fenstern und Seiten ohne unteren Rand `useRoomBelow` statt einer festen Zahl. Neue Fenster in `e2e/leiste.spec.ts` aufnehmen.
+- **Dabei aufgefallen:** Die Abdunkelung hörte über dem Blatt auf. Auf Tablets blieb die Seite daneben hell, auf Handys sahen die runden Ecken eckig aus. Sie deckt jetzt das ganze Fenster ab. Der Knopf „Schließen“ für die Vorlesefunktion endet trotzdem am Blatt, denn deren Doppeltipp trifft die Mitte (Vermutung fürs iPhone aus dem Code von React Native).
+- Verweis: Issue #165, `src/ui/layout.ts`
+
+### Auf Android 7 gilt eine eingebaute Schrift nie als geladen (31.12.2026)
+- **Unklar:** warum auf Android 7 jedes Symbol fehlte, obwohl die Schrift in der App steckt und alle anderen Texte stimmten.
+- **Jetzt bekannt:** Der Baustein aus `@expo/vector-icons` fragt erst, ob die Schrift geladen ist, und zeichnet sonst nichts. `expo-font` sieht dafür im Ordner `fonts/` nach, und mit dem Schrägstrich am Ende liefert Android 7 eine leere Liste (Belegt, gemessen mit einer kleinen Test-App). Ein einfacher Text mit der Schrift genügt. Der erste Versuch half nicht: Er lag in `icon-set.android.tsx` neben `icon-set.ts`. Metro geht Endung für Endung durch und nahm still die Datei ohne „android“.
+- **Worauf achten:** Eine Plattform-Datei braucht dieselbe Endung wie ihr Gegenstück, `tools/__tests__/plattform-dateien.test.mjs` passt auf. Was sich am Start ändert, auch auf dem ältesten erlaubten Android ansehen.
+- Verweis: Issue #162, `src/ui/icon-set.android.ts`
+
+### Wischen, das nur beim ersten Mal scheitert (31.12.2026)
+- **Unklar:** warum der Klickweg auf dem iPad einmal auf „Lesen“ stehen blieb, obwohl danach 98 Wische hintereinander klappten.
+- **Jetzt bekannt:** Es trifft nur das erste Wischen nach dem Start. Startet man die App vor jedem Wischen neu, geht es auf allen drei Geräten in 77 von 120 Fällen schief. Der Umblätterer des Pakets (`react-native-pager-view` 9, SwiftUI) landet zwei Seiten weiter oder bleibt dazwischen stehen. Eine gewöhnliche Scroll-Ansicht mit `pagingEnabled` traf auf allen drei Geräten jedes Mal (120 von 120).
+- **Worauf achten:** Einen seltenen Fehler im selben Zustand wiederholen, in dem er auftrat, sonst misst man etwas anderes. `metro.config.js` tauscht nur auf iOS die Datei `./Pager` im Paket aus. Nach jedem Update von `expo-router` zeigt `tools/__tests__/reiter.test.mjs`, ob das noch greift.
+- Verweis: Issue #161, `src/ui/scroll-pager.tsx`, `tools/iphone/dauerlauf/3-wischen.yaml`
+
+### Eine Probe, die nie etwas prüfte (31.12.2026)
+- **Unklar:** warum die Probe auf freien Platz vor dem Nachsprechen auf einem vollen Handy nichts merkte und jedes Mal 1 MB liegen ließ, obwohl ihr Test grün war.
+- **Jetzt bekannt:** `File.write` gibt in SDK 58 ein Versprechen zurück, erst `writeSync` wartet. Der nachgebaute `File` im Test schrieb sofort und verdeckte das. Die Spracherkennung legt auf Android ihre Aufnahme im Zwischenspeicher an und stürzt ab, wenn das nicht geht (Belegt, `ExpoAudioRecorder.kt`).
+- **Worauf achten:** Der Linter meldet jetzt jedes Versprechen, auf das niemand wartet (`no-floating-promises`). Ist es Absicht, gehört `void` davor. Was ein Handy braucht, im nachgebauten Handy prüfen, ein grüner Test mit nachgebauten Bausteinen reicht nicht.
+- Verweis: Issue #162, `src/lib/mic-recorder.ts`, `eslint.config.js`
+
+### Expo baut jedes installierte Paket in die App ein (31.12.2026)
+- **Unklar:** warum in der App-Datei eine Schrift mit Symbolen von Google, ein Bild-Leser für AVIF und Bausteine von Jetpack Compose steckten, obwohl niemand sie benutzt.
+- **Jetzt bekannt:** Expo nimmt jedes installierte Expo-Paket mit, auch wenn kein Code es nennt. Einige kamen gar nicht über `package.json`, sondern als freiwillige Begleiter von `expo-router` (`@expo/ui`, `expo-symbols`). `npm uninstall` lässt sie in `package-lock.json` stehen, erst ohne ihre Einträge dort sind sie weg.
+- **Worauf achten:** `tools/__tests__/pakete.test.mjs` wird rot, wenn ein Paket ohne Grund dazukommt. Nach jeder Änderung an Paketen `tools/build-lizenzen.mjs` laufen lassen.
+- Verweis: Issue #163
+
+### Auf einem ganz vollen Android-Handy ging erst nichts mehr (31.12.2026)
+- **Unklar:** was die App macht, wenn auf dem Handy gar kein Platz mehr frei ist.
+- **Jetzt bekannt:** Sie stürzte beim Start ab, weil `expo-updates` seine Datenbank nicht öffnen kann und den Fehler nicht abfängt (Belegt, nachgestellt). Dazu fehlten Symbole, Schrift und Strichfolge: `Asset.downloadAsync()` kopiert auf Android jede Datei erst in den Zwischenspeicher (Belegt, `AssetModule.kt`). Die erste Lösung ließ die App starten, aber stumm und ohne Strichfolge: Mit `expo-dev-client` im Projekt hält sie sich ohne Updates für einen Entwickler-Bau und bekommt für ihre Dateien leere Adressen (Belegt, `UpdatesDevLauncherController.kt`).
+- **Worauf achten:** Was beim Start auf das Handy schreibt, einmal auf einem wirklich vollen Gerät prüfen, und zwar jede Seite. Ob die Stimme läuft, sieht man auf keinem Bild, nur im Protokoll des Handys („Playback error“). Eine neue Schrift gehört in `app.json` und in `src/ui/font-files.ts`, ihr Name ist auf Android der Dateiname.
+- Verweis: [ADR 0011](../docs/adr/0011-volles-handy.md), `modules/full-storage/`, `src/lib/strokes.ts`
 
 ### Beim Schreiben liegt selten nur ein Finger auf dem Glas (30.12.2026)
 - **Unklar:** ob man am Tablet schreiben kann, während die Hand aufliegt. Alle Tests schrieben mit der Maus, und die hat nur eine Berührung.
@@ -148,42 +191,8 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Worauf achten:** Teure Folgen einer Eingabe nach der sichtbaren Rückmeldung auslösen. In Tests nach einer Auswahl kurz warten, bevor neu geladen wird.
 - Verweis: `src/ui/kit.tsx` (`Segmented`), `e2e/app.spec.ts`
 
-### Spracherkennung misst Deutlichkeit, nicht Flüssigkeit (18.12.2026)
-- **Unklar:** warum „langsam“ auf dem Handy stockt, obwohl die Messung vom 16.12. gut war.
-- **Jetzt bekannt:** Die Messung lief mit Dehnung am Rechner, das Handy dehnt mit Sonic (Media3). Die Erkennung versteht beides, das Ohr hört bei Sonic ein leichtes Stocken. Vorab gedehnt mit Rubber Band klingt es sauber und ist gleich deutlich. Auf Android schrumpft `adjustsFontSizeToFit` die Schrift, wenn ein Nachbar-Knopf die Breite wechselt, und wächst nicht zurück. (Belegt: ADR 0005, Bild von Elias)
-- **Worauf achten:** Audio-Varianten mit dem Verfahren messen, das auch das Handy nutzt. Knöpfe nebeneinander mit fester Breite oder ohne wechselnde Beschriftung.
-
-### Erinnerung: „kommt nicht“ heißt oft „noch nicht fällig“ (18.12.2026)
-- **Unklar:** warum Elias nach Installation der APK keine Erinnerung bekam.
-- **Jetzt bekannt:** Die Uhrzeiten sind 8, 12, 18 und 20 Uhr; wer abends einschaltet, bekommt die erste erst am nächsten Tag. Ohne sofortige Rückmeldung wirkt das kaputt. expo-notifications plant ohne `SCHEDULE_EXACT_ALARM` mit `setAndAllowWhileIdle` (ungenau, aber zuverlässig, auch nach Neustart). Eine Nachricht auf einen nicht angelegten Android-Kanal wird still verworfen. (Belegt, `node_modules/expo-notifications/android/.../ExpoSchedulingDelegate.kt`)
-- **Worauf achten:** Beim Einschalten sofort eine Bestätigung zeigen; Kanal vor jeder Planung anlegen. Samsung-Akku-Optimierung kann verzögern (Allgemein).
-- Verweis: `src/ui/reminder.ts`
-
-### Für Papa schlicht statt clever (18.12.2026)
-- **Unklar:** wie man lange Wortlisten übersichtlich macht.
-- **Jetzt bekannt:** Eine A–Z-Gliederung mit Buchstaben-Blatt fand Elias unverständlich, Knöpfe „Mehr/Weniger zeigen“ zu umständlich. Gewählt wurde, was jeder aus großen Apps kennt: einfach scrollen, es lädt nach, Pfeil oder Tab-Antippen nach oben. (Belegt, Feedback Elias im Projekt-Thread 18.12.)
-- **Worauf achten:** Erst schauen, wie bekannte Apps ein Problem lösen, und das Vertraute nehmen. Neue Bedienideen nur, wenn es nichts Bekanntes gibt. Im Web scrollt eine `ScrollView` nur mit `style={{ flex: 1 }}` selbst; sonst meldet `onScroll` die volle Inhaltshöhe als Bildschirmhöhe.
-- Verweis: Issue #101, `src/ui/kit.tsx` (`ToTop`)
-
 ### Entwickler-Verifizierung: Regeln ändern sich schneller als Notizen (29.12.2026)
 - **Unklar:** was ab 2027 für APKs außerhalb des Play Stores gilt.
 - **Jetzt bekannt:** Ab Januar 2027 prüft Google weltweit, wer hinter einer App steht, zuerst bei Apps aus sieben Stores, bis März 2027 bei weiteren, danach nach und nach bei jeder Installation. Einen Tag für Deutschland gibt es noch nicht. (Belegt, [Android Developers Blog 19.11.2026](https://developer.android.com/blog/posts/android-developer-verification-2027), [Zeitplan](https://developer.android.com/developer-verification/guides/distributor-resources)) Eine nicht angemeldete App lässt sich dann nur noch über den „erweiterten Weg“ in den Entwickleroptionen (einmalig, ein Tag Wartezeit) oder per ADB installieren und aktualisieren. (Belegt, [FAQ](https://developer.android.com/developer-verification/guides/faq)) Das kostenlose Hobby-Konto erlaubt wieder 50 Geräte, nimmt aber nur Paketnamen an, die es auf Android noch nie gab. (Belegt, [Hilfe](https://support.google.com/android-developer-console/answer/17131204?hl=en)) Für eine App, die schon verteilt ist, bleibt damit wohl nur ein volles Konto (einmalig 25 $, mit Ausweis). (Vermutung)
 - **Worauf achten:** Zahlen zu Fristen und Grenzen immer frisch nachsehen. Zum Anmelden braucht es eine APK mit einer Nachweis-Datei, signiert mit dem Schlüssel von EAS.
 - Verweis: [Recherche 18.12.](recherchen/2026-12-18-best-practices.md), [ADR 0001](../docs/adr/0001-expo-und-apk.md)
-
-### Web-Version auf einem Unterpfad und auf dem iPhone (16.12.2026)
-- **Unklar:** was der Web-Export für GitHub Pages und Safari braucht.
-- **Jetzt bekannt:** `experiments.baseUrl` setzt alle Pfade auf `/du-du/` (Belegt, gebaute `index.html`). Bei `web.output: single` greift `+html.tsx` nicht, darum fügt `tools/web-pages.mjs` Manifest und Apple-Tags nachträglich ein; `404.html` fängt Neuladen auf Unterseiten ab. Ältere Safari-Versionen spielen Ogg Opus nicht (https://caniuse.com/opus), daher `canPlayType`-Prüfung mit Rückfall auf die Gerätestimme (Vermutung, bis auf dem iPhone geprüft).
-- **Worauf achten:** neue native Pakete brauchen eine `.web`-Variante oder Prüfung; neue Pakete mit nativem Code nie nur für Web einbauen, sonst bricht das OTA-Update der APK.
-- Verweis: `tools/web-pages.mjs`, `src/lib/can-play.web.ts`
-
-### Wörterbuch nennt zuerst oft Eigennamen oder seltene Lesarten (16.12.2026)
-- **Unklar:** warum 读 als „dòu“, 听 als „yǐn“ und 成功 als Ortsname erschien.
-- **Jetzt bekannt:** complete-hsk-vocabulary listet je Wort mehrere Lesarten in Wörterbuch-Reihenfolge, nicht nach Häufigkeit. Die erste zu nehmen war bei rund 300 Wörtern falsch. Jetzt: kein Eigenname > Lesart wie pinyin-pro > mit Ton > Bedeutungen; Partikeln fest neutral; kleine Vorzugsliste (只 zhǐ, 为 wèi …). (Belegt, `tools/__tests__/vocab.test.mjs`)
-- **Worauf achten:** bei neuen Daten Stichproben der häufigsten Wörter ansehen, nicht nur seltene.
-- Verweis: `tools/build-vocab.mjs` (`pickForm`)
-
-### Gestaltung nur mit Bildern beurteilen (16.12.2026)
-- **Unklar:** ob die Oberfläche „gut genug“ ist, solange Tests grün sind.
-- **Jetzt bekannt:** Grüne Tests sagen nichts über Wirkung. Elias empfand die App als „gevibed“. Erst die Bildschirmfotos zeigten Emoji als Knöpfe, abgeschnittene Knöpfe auf 360 dp und Satzzeichen allein am Zeilenanfang. (Belegt)
-- **Worauf achten:** Vor jedem PR mit sichtbarer Änderung `node tools/screens.mjs` laufen lassen und hell, dunkel, 360 dp und große Schrift ansehen; Einblende-Animationen abwarten (1,6 s).

@@ -52,7 +52,7 @@ Gilt für jede sichtbare Änderung. Quellen: [Material Design 3](https://m3.mate
 13. **Bewegung zeigt, was sich ändert:** Auswahl gleitet kurz (200 ms, bremst aus, kein Nachfedern) und sofort beim Antippen (`Segmented`), Drücken tönt leicht. Was auf- und zuklappt und die Seite springen lässt, bekommt lieber eine eigene Seite („Ganzer Verlauf“).
 14. **Werkzeuge in einer Zeile** (`ToggleBar`), nie umbrechende Chip-Reihen.
 15. **Text-Knöpfe ohne Pfeil** (Elias 16.12.): „Weiter“, „Zurück“, „Los geht's“ sagen schon die Richtung. Symbole nur, wo sie Bedeutung tragen (Vorlesen, Mikrofon) oder ein Knopf ganz ohne Text auskommt (Zurück oben, Vor/Zurück beim Wiederholen). Listenzeilen behalten den Chevron als Hinweis, dass sie sich öffnen.
-16. **Womit es weitergeht, ist immer im Bild:** Hauptknöpfe stehen fest unten (`BottomBar`), der Inhalt rollt darüber. Wie viel Platz bleibt, wird gemessen (`onLayout`), nie mit festen Abzügen geschätzt. Neue Bildschirme auf diesen Größen ansehen (ohne Systemleisten): 360 × 568, 412 × 846, 800 × 1280, 960 × 600. Das misst `e2e/groessen.spec.ts`.
+16. **Womit es weitergeht, ist immer im Bild:** Hauptknöpfe stehen fest unten (`BottomBar`), der Inhalt rollt darüber. Wie viel Platz bleibt, wird gemessen (`onLayout`), nie mit festen Abzügen geschätzt. Neue Bildschirme auf diesen Größen ansehen (ohne Systemleisten): 360 × 568, 412 × 846, 800 × 1280, 960 × 600. Das misst `e2e/groessen.spec.ts`. Fenster (`SheetFrame`) reichen auf Android bis hinter die Leiste des Handys, darum steht unten immer `useRoomBelow`. `e2e/leiste.spec.ts` prüft das mit drei Tasten (48 dp).
 
 ## Woran wir uns orientieren
 

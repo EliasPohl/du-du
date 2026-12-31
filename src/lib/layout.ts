@@ -29,6 +29,12 @@ export const isLargeText = (fontScale: number) => fontScale >= LARGE_TEXT_FROM;
 export const lineHeightFor = (size: number, ratio: number, fontScale: number, uneven: boolean) =>
   Math.round(size * ratio * (uneven && size < 30 && isLargeText(fontScale) ? 1.2 : 1));
 
+/**
+ * Abstand unter dem Letzten auf einer Seite oder in einem Fenster, das bis zum unteren Rand reicht: so viel wie gewünscht (`least`) und
+ * immer 12 dp über der Leiste des Handys (`bar`). Mit Wischgesten ist sie 24 dp hoch, mit drei Tasten 48. Dort lag der letzte Knopf dahinter.
+ */
+export const roomBelow = (least: number, bar: number) => Math.max(least, bar + 12);
+
 type Key = Pick<KeyboardEvent, 'key' | 'ctrlKey' | 'metaKey' | 'altKey' | 'repeat'>;
 
 /** Name der gedrückten Taste, oder null, wenn sie gerade kein Kürzel sein darf. */
