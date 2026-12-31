@@ -1,0 +1,308 @@
+getpwuid_r did not find a match for uid 501
+Filtering the log data using "process == "Dudu" AND (NOT subsystem BEGINSWITH "com.apple.dt")"
+Timestamp               Ty Process[PID:TID]
+2026-12-31 23:46:14.775 Df Dudu[4867:52ab] [com.apple.xpc:connection] [0x105f1e8f0] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-31 23:46:14.778 Df Dudu[4867:52ab] [com.apple.UserNotifications:Connections] [app.dudu.chinesisch] Creating a user notification center
+2026-12-31 23:46:14.822 Df Dudu[4867:52ab] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-31 23:46:14.827 Df Dudu[4867:52c8] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-31 23:46:14.827 Df Dudu[4867:52c8] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-31 23:46:14.827 Df Dudu[4867:52c8] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x105f27a60>
+2026-12-31 23:46:14.827 Df Dudu[4867:52c8] [com.apple.runningboard:connection] Initializing connection
+2026-12-31 23:46:14.827 Df Dudu[4867:52c8] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-31 23:46:14.828 Df Dudu[4867:52c8] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-31 23:46:14.828 Df Dudu[4867:52c8] [com.apple.xpc:connection] [0x1069ec000] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-31 23:46:14.828 Df Dudu[4867:52cc] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-31 23:46:14.828 Df Dudu[4867:52ab] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-12-31 23:46:14.828 Df Dudu[4867:52ab] [com.apple.xpc:connection] [0x1069ec280] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-31 23:46:14.830 Df Dudu[4867:52cc] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-31 23:46:15.188 Df Dudu[4867:52cc] [com.apple.runningboard:connection] Identity resolved as app<app.dudu.chinesisch((null))>
+2026-12-31 23:46:15.189 Df Dudu[4867:52c8] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x105f27a60>
+2026-12-31 23:46:15.189 Df Dudu[4867:52c8] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x106870f80>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 293 (elapsed = 0).
+2026-12-31 23:46:15.189 Df Dudu[4867:52c8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2026-12-31 23:46:15.189 Df Dudu[4867:52ab] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2026-12-31 23:46:15.190 Df Dudu[4867:52c8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2026-12-31 23:46:15.190 Df Dudu[4867:52c8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2026-12-31 23:46:15.190 Df Dudu[4867:52c8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2026-12-31 23:46:15.190 Df Dudu[4867:52ab] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2026-12-31 23:46:15.190 Df Dudu[4867:52c8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2026-12-31 23:46:15.191 Df Dudu[4867:52ab] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2026-12-31 23:46:15.191 Df Dudu[4867:52c8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2026-12-31 23:46:15.191 Df Dudu[4867:52c8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2026-12-31 23:46:15.191 Df Dudu[4867:52ab] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2026-12-31 23:46:15.191 Df Dudu[4867:52c8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2026-12-31 23:46:15.191 Df Dudu[4867:52c8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2026-12-31 23:46:15.192 Df Dudu[4867:52c8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2026-12-31 23:46:15.192 Df Dudu[4867:52c8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2026-12-31 23:46:15.192 Df Dudu[4867:52ab] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x106998e60; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2026-12-31 23:46:15.192 Df Dudu[4867:52c8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2026-12-31 23:46:15.192 Df Dudu[4867:52ab] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x106934960 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2026-12-31 23:46:15.192 Df Dudu[4867:52c8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2026-12-31 23:46:15.192 Df Dudu[4867:52ab] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x106934960 com.apple.frontboard.systemappservices> sent handshake
+2026-12-31 23:46:15.192 Df Dudu[4867:52c8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2026-12-31 23:46:15.192 Df Dudu[4867:52c8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2026-12-31 23:46:15.192 Df Dudu[4867:52ab] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x106999600>
+2026-12-31 23:46:15.192 Df Dudu[4867:52c8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2026-12-31 23:46:15.193 Df Dudu[4867:52c8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2026-12-31 23:46:15.193 Df Dudu[4867:52c8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2026-12-31 23:46:15.194 Df Dudu[4867:52c8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2026-12-31 23:46:15.194 Df Dudu[4867:52c8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2026-12-31 23:46:15.194 Df Dudu[4867:52c8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2026-12-31 23:46:15.195 Df Dudu[4867:52c8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2026-12-31 23:46:15.195 Df Dudu[4867:52c8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2026-12-31 23:46:15.195 Df Dudu[4867:52c8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2026-12-31 23:46:15.196 Df Dudu[4867:52ab] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x1069ec3c0> for initial
+2026-12-31 23:46:15.197 Df Dudu[4867:52ab] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x1069ec3c0> for CADisplay KVO
+2026-12-31 23:46:15.199 Df Dudu[4867:52ab] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-12-31 23:46:15.199 Df Dudu[4867:52d0] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2026-12-31 23:46:15.200 Df Dudu[4867:52ab] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2026-12-31 23:46:15.200 Df Dudu[4867:52d0] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2026-12-31 23:46:15.216 Df Dudu[4867:52d0] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2026-12-31 23:46:15.216 Df Dudu[4867:52d0] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2026-12-31 23:46:15.216 Df Dudu[4867:52d0] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2026-12-31 23:46:15.218 Df Dudu[4867:52ab] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1024 -> 3072; animating application lifecycle event: 0
+2026-12-31 23:46:15.218 Df Dudu[4867:52ab] (UIKitCore) You've implemented -[<UIApplicationDelegate> application:performFetchWithCompletionHandler:], but you still need to add "fetch" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-31 23:46:15.219 Df Dudu[4867:52ab] (UIKitCore) You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-31 23:46:15.220 Df Dudu[4867:52ab] (React) _setUpFeatureFlags called with release level 2
+2026-12-31 23:46:15.224 Df Dudu[4867:52ab] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3072 -> 2048; animating application lifecycle event: 0
+2026-12-31 23:46:15.225 Df Dudu[4867:52ab] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-12-31 23:46:15.225 Df Dudu[4867:52ab] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-12-31 23:46:15.226 Df Dudu[4867:52ab] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2026-12-31 23:46:15.232 Df Dudu[4867:52ab] [com.apple.xpc:connection] [0x1069ec8c0] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-31 23:46:15.267 Df Dudu[4867:52ab] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-31 23:46:15.267 Df Dudu[4867:52ab] [com.apple.xpc:connection] [0x1069ecb40] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-31 23:46:15.269 Df Dudu[4867:52ab] [com.apple.app_launch_measurement:ApplicationLaunch] alm_acquire_pageins_recording_assertion: acquired pageins recording assertion!
+2026-12-31 23:46:15.274 Df Dudu[4867:52ab] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: Persistent SceneSession Map Update, expirationHandler: <__NSGlobalBlock__: 0x1e78c84e8>
+2026-12-31 23:46:15.274 Df Dudu[4867:52ab] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x105f27a60>
+2026-12-31 23:46:15.274 Df Dudu[4867:52ab] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x105f27a60>
+2026-12-31 23:46:15.274 Df Dudu[4867:52ab] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x106a85680>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 293 (elapsed = 0).
+2026-12-31 23:46:15.275 Df Dudu[4867:52ab] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 2048 -> 2080; animating application lifecycle event: 1
+2026-12-31 23:46:15.275 Df Dudu[4867:52ab] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x105f304d0> (175AD3D9-5F09-4BC0-8EE4-D64D7419345B)
+2026-12-31 23:46:15.276 Df Dudu[4867:52ab] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x105f304d0> (175AD3D9-5F09-4BC0-8EE4-D64D7419345B)
+2026-12-31 23:46:15.277 Df Dudu[4867:52ab] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x106aa0690>; with scene: <UIWindowScene: 0x105f304d0>
+2026-12-31 23:46:15.277 Df Dudu[4867:52ab] [com.apple.BacklightServices:scenes] 0x10686fba0 setDelegate:<0x10686fb40 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:app.dudu.chinesisch-default
+2026-12-31 23:46:15.277 Df Dudu[4867:52ab] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x105f304d0> (175AD3D9-5F09-4BC0-8EE4-D64D7419345B)
+2026-12-31 23:46:15.277 Df Dudu[4867:52ab] [com.apple.UIKit:EventDeferring] [0x106aa0e70] Initialized with scene: <UIWindowScene: 0x105f304d0>; behavior: <_UIEventDeferringBehavior_iOS: 0x106b5d680>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-31 23:46:15.280 Df Dudu[4867:52ab] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x1068a9680; process scope; status: target> was:none
+2026-12-31 23:46:15.280 Df Dudu[4867:52ab] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-12-31 23:46:15.281 Df Dudu[4867:52ab] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x105f304d0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Aapp.dudu.chinesisch-default
+2026-12-31 23:46:15.281 Df Dudu[4867:52ab] [com.apple.UIKit:EventDeferring] [0x106aa0e70] Scene target of event deferring environments did update: scene: 0x105f304d0; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-31 23:46:15.281 Df Dudu[4867:52ab] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x105f304d0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Aapp.dudu.chinesisch-default
+2026-12-31 23:46:15.281 Df Dudu[4867:52ab] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x10686f360: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2026-12-31 23:46:15.281 Df Dudu[4867:52ab] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2026-12-31 23:46:15.281 Df Dudu[4867:52ab] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x105f304d0; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x105f304d0: Window scene became target of keyboard environment
+2026-12-31 23:46:15.282 Df Dudu[4867:52ab] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x105f304d0> (175AD3D9-5F09-4BC0-8EE4-D64D7419345B)
+2026-12-31 23:46:15.282 Df Dudu[4867:52ab] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x105f304d0> (175AD3D9-5F09-4BC0-8EE4-D64D7419345B)
+2026-12-31 23:46:15.283 Df Dudu[4867:52ab] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x105f304d0> (175AD3D9-5F09-4BC0-8EE4-D64D7419345B)
+2026-12-31 23:46:14.830 A  Dudu[4867:52cf] (RunningBoardServices) didChangeInheritances
+2026-12-31 23:46:14.830 A  Dudu[4867:52c9] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-31 23:46:15.349 Df Dudu[4867:52d0] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2026-12-31 23:46:15.347 Df Dudu[4867:52cc] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2026-12-31 23:46:15.456 Df Dudu[4867:52ab] [com.apple.UIKit:Orientation] <UIWindowScene: 0x105f304d0> (175AD3D9-5F09-4BC0-8EE4-D64D7419345B) Scene updated orientation preferences: none -> ( Pu )
+2026-12-31 23:46:15.464 Df Dudu[4867:52ab] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2026-12-31 23:46:15.464 Df Dudu[4867:52ab] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x105f304d0: Window became key in scene: UIWindow: 0x106a04000; contextId: 0x7E005FB7: reason: UIWindowScene: 0x105f304d0: Window requested to become key in scene: 0x106a04000
+2026-12-31 23:46:15.464 Df Dudu[4867:52ab] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x105f304d0; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x106a04000; reason: UIWindowScene: 0x105f304d0: Window requested to become key in scene: 0x106a04000
+2026-12-31 23:46:15.464 Df Dudu[4867:52ab] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x106a04000; contextId: 0x7E005FB7; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Aapp.dudu.chinesisch-default
+2026-12-31 23:46:15.464 Df Dudu[4867:52ab] [com.apple.UIKit:EventDeferring] [0x106aa0e70] Begin local event deferring requested for token: 0x1068aa940; environments: 1; reason: UIWindowScene: 0x105f304d0: Begin event deferring in keyboardFocus for window: 0x106a04000
+2026-12-31 23:46:15.465 Df Dudu[4867:52ab] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x105f304d0> (175AD3D9-5F09-4BC0-8EE4-D64D7419345B)
+2026-12-31 23:46:15.466 Df Dudu[4867:52ab] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:app.dudu.chinesisch-default  persistentID: 175AD3D9-5F09-4BC0-8EE4-D64D7419345B
+2026-12-31 23:46:15.467 Df Dudu[4867:52ab] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 2080
+2026-12-31 23:46:15.467 Df Dudu[4867:52ab] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-12-31 23:46:15.467 Df Dudu[4867:52ab] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-31 23:46:15.467 Df Dudu[4867:52ab] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-12-31 23:46:15.470 Df Dudu[4867:52ab] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x105f304d0> (175AD3D9-5F09-4BC0-8EE4-D64D7419345B)
+2026-12-31 23:46:15.472 Df Dudu[4867:52ab] [com.apple.xpc:connection] [0x10a4d4a00] activating connection: mach=true listener=false peer=false name=com.apple.IOSurface.Remote
+2026-12-31 23:46:15.476 Df Dudu[4867:52cc] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-31 23:46:15.478 Df Dudu[4867:52cc] [com.apple.xpc:session] [0x106a10dc0] Session created.
+2026-12-31 23:46:15.478 Df Dudu[4867:52cc] [com.apple.xpc:session] [0x106a10dc0] Session created from connection [0x10a4d4500]
+2026-12-31 23:46:15.478 Df Dudu[4867:52cc] [com.apple.xpc:connection] [0x10a4d4500] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-31 23:46:15.479 Df Dudu[4867:52ab] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [C4C16489-D14C-47A1-8D98-F9FF7E3BB460] (reporting strategy default)>
+2026-12-31 23:46:15.480 Df Dudu[4867:52ab] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [C48AB084-3748-4966-AD5A-6798E99B16A0] (reporting strategy default)>
+2026-12-31 23:46:15.480 Df Dudu[4867:52ab] [com.apple.network:activity] Set activity <nw_activity 50:1 [C4C16489-D14C-47A1-8D98-F9FF7E3BB460] (reporting strategy default)> as the global parent
+2026-12-31 23:46:15.480 Df Dudu[4867:52ab] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-31 23:46:15.480 Df Dudu[4867:52ab] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x106870f80>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 293 (elapsed = 0), _expireHandler: (null)
+2026-12-31 23:46:15.481 Df Dudu[4867:52ab] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x105f27a60> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x106870f80>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 293 (elapsed = 0))
+2026-12-31 23:46:15.481 Df Dudu[4867:52ab] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-31 23:46:15.482 Df Dudu[4867:52ab] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:app.dudu.chinesisch-default  persistentID: 175AD3D9-5F09-4BC0-8EE4-D64D7419345B
+2026-12-31 23:46:15.482 Df Dudu[4867:52ab] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x105f304d0> (175AD3D9-5F09-4BC0-8EE4-D64D7419345B)
+2026-12-31 23:46:15.483 Df Dudu[4867:52ab] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x105f304d0> (175AD3D9-5F09-4BC0-8EE4-D64D7419345B)
+2026-12-31 23:46:15.483 Df Dudu[4867:52ab] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:app.dudu.chinesisch-default  persistentID: 175AD3D9-5F09-4BC0-8EE4-D64D7419345B
+2026-12-31 23:46:15.484 Df Dudu[4867:52ab] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-31 23:46:15.481 Df Dudu[4867:52cc] [com.apple.xpc:session] [0x106a10dc0] Session activated
+2026-12-31 23:46:15.485 Df Dudu[4867:52ab] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-31 23:46:15.485 Df Dudu[4867:52ab] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-31 23:46:15.486 Df Dudu[4867:52ab] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-31 23:46:15.489 Df Dudu[4867:52ab] [com.apple.xpc:connection] [0x10a4d4780] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-31 23:46:15.494 Df Dudu[4867:52ab] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:app.dudu.chinesisch-default  persistentID: 175AD3D9-5F09-4BC0-8EE4-D64D7419345B
+2026-12-31 23:46:15.495 Df Dudu[4867:52ab] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-31 23:46:15.514 Df Dudu[4867:52ab] [com.apple.UIKit:KeyboardSceneDelegate] forceReloadInputViews
+2026-12-31 23:46:15.514 Df Dudu[4867:52ab] [com.apple.UIKit:KeyboardSceneDelegate] Reloading input views for key-window scene responder: <(null): 0x0; > force:Y
+2026-12-31 23:46:15.523 Df Dudu[4867:52ab] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-31 23:46:15.523 Df Dudu[4867:52ab] [com.apple.FrontBoard:SceneExtension] Realizing settings extension SBUISecureRenderingSettingsExtension on FBSSceneSettings
+2026-12-31 23:46:15.525 Df Dudu[4867:52ab] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x105f304d0> (175AD3D9-5F09-4BC0-8EE4-D64D7419345B)
+2026-12-31 23:46:15.525 Df Dudu[4867:52ab] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:app.dudu.chinesisch-default  persistentID: 175AD3D9-5F09-4BC0-8EE4-D64D7419345B
+2026-12-31 23:46:15.547 Df Dudu[4867:52ce] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x1068a9680; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Aapp.dudu.chinesisch-default; status: ancestor> was:target
+2026-12-31 23:46:15.548 Df Dudu[4867:52ab] [com.apple.UIKit:EventDeferring] [0x106aa0e70] Scene target of event deferring environments did update: scene: 0x105f304d0; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-31 23:46:15.548 Df Dudu[4867:52ab] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x105f304d0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Aapp.dudu.chinesisch-default
+2026-12-31 23:46:15.570 Df Dudu[4867:52ab] [com.apple.network:activity] <nw_activity 50:1 [C4C16489-D14C-47A1-8D98-F9FF7E3BB460] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 2756ms
+2026-12-31 23:46:15.570 Df Dudu[4867:52ab] [com.apple.network:activity] <nw_activity 50:2 [C48AB084-3748-4966-AD5A-6798E99B16A0] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 2756ms
+2026-12-31 23:46:15.571 Df Dudu[4867:52ab] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [C4C16489-D14C-47A1-8D98-F9FF7E3BB460] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-31 23:46:15.571 Df Dudu[4867:52ab] [com.apple.network:activity] Unset the global parent activity
+2026-12-31 23:46:15.571 Df Dudu[4867:52ab] [com.apple.app_launch_measurement:ApplicationLaunch] alm_release_pageins_recording_assertion: releasing pageins recording assertion
+2026-12-31 23:46:15.573 A  Dudu[4867:52c9] (RunningBoardServices) didChangeInheritances
+2026-12-31 23:46:15.728 Df Dudu[4867:52ab] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-12-31 23:46:15.796 Df Dudu[4867:52ce] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 2
+2026-12-31 23:46:15.796 Df Dudu[4867:52ce] [com.apple.UIKit:BackgroundTask] Ending task with identifier 2 and description: <_UIBackgroundTaskInfo: 0x106a85680>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 293 (elapsed = 1), _expireHandler: <__NSGlobalBlock__: 0x1e78c84e8>
+2026-12-31 23:46:15.796 Df Dudu[4867:52ce] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x105f27a60> (used by background task with identifier 2: <_UIBackgroundTaskInfo: 0x106a85680>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 293 (elapsed = 1))
+2026-12-31 23:46:15.796 Df Dudu[4867:52ce] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x105f27a60> for task identifier: 2
+2026-12-31 23:46:15.914 Df Dudu[4867:52cc] [com.apple.network:] networkd_settings_read_from_file_locked initialized networkd settings by reading plist directly
+2026-12-31 23:46:15.914 Df Dudu[4867:52cc] [com.apple.network:] networkd_settings_read_from_file_locked initialized networkd settings by reading plist directly
+2026-12-31 23:46:15.919 Df Dudu[4867:52d1] [com.apple.CFNetwork:Default] Task <33E4F6AF-64C3-478C-B439-415E996DC097>.<1> resuming, timeouts(60.0, 604800.0) qos(0x19) voucher(<OS_voucher: 0x106a111d0>) activity(00000000-0000-0000-0000-000000000000)
+2026-12-31 23:46:15.919 A  Dudu[4867:52d1] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-31 23:46:15.943 Df Dudu[4867:52cc] [com.apple.CFNetwork:Default] Initializing NSHTTPCookieStorage singleton
+2026-12-31 23:46:15.944 Df Dudu[4867:52cc] [com.apple.CFNetwork:Default] Initializing CFHTTPCookieStorage singleton
+2026-12-31 23:46:15.944 Df Dudu[4867:52cc] [com.apple.CFNetwork:Default] Creating default cookie storage with process/bundle identifier
+2026-12-31 23:46:15.944 A  Dudu[4867:52cc] (libsystem_containermanager.dylib) container_system_group_path_for_identifier
+2026-12-31 23:46:15.944 Df Dudu[4867:52cc] [com.apple.containermanager:xpc] Requesting container lookup; class = 13, identifier = com.apple.nsurlsessiond, group_identifier = systemgroup.com.apple.nsurlstoragedresources, create = 1, temp = 0, euid = 501, uid = 501
+2026-12-31 23:46:15.944 A  Dudu[4867:52cc] (libsystem_containermanager.dylib) container_query_t
+2026-12-31 23:46:15.944 Df Dudu[4867:52cc] [com.apple.containermanager:xpc] Query; euid = 501, uid = 501, class = 13, identifier = [com.apple.nsurlsessiond](1), flags = 900000003
+2026-12-31 23:46:15.947 Df Dudu[4867:52cc] [com.apple.containermanager:unspecified] _container_query_get_result_at_index: success
+2026-12-31 23:46:15.947 A  Dudu[4867:52cc] (libsystem_containermanager.dylib) container_copy_object
+2026-12-31 23:46:15.947 Df Dudu[4867:52cc] [com.apple.containermanager:unspecified] container_system_group_path_for_identifier: success
+2026-12-31 23:46:15.948 Df Dudu[4867:52cc] [com.apple.CFNetwork:Default] Initializing AlternativeServices Storage singleton
+2026-12-31 23:46:15.949 Df Dudu[4867:52cc] [com.apple.FileURL:default] kExcludedFromBackupXattrName set on path: /Users/runner/Library/Developer/CoreSimulator/Devices/96A0BBE9-668B-4866-9A2B-4C3EF7C6BDDD/data/Containers/Data/Application/173E125A-C3B1-4DB0-895B-3A6B8486CC41/Library/HTTPStorages/app.dudu.chinesisch
+2026-12-31 23:46:15.955 Df Dudu[4867:52cc] [com.apple.CFNetwork:Default] Connection 0: creating secure tcp or quic connection
+2026-12-31 23:46:15.967 Df Dudu[4867:52cc] [com.apple.CFNetwork:Default] Connection 1: enabling TLS
+2026-12-31 23:46:15.967 Df Dudu[4867:52cc] [com.apple.CFNetwork:Default] Connection 1: starting, TC(0x0)
+2026-12-31 23:46:15.967 Df Dudu[4867:52cc] [com.apple.network:connection] [C1 4291C0F0-06C4-414D-A8A8-68DBC30E8607 Hostname#455d508e:443 quic-connection, url: https://u.expo.dev/897fae28-eb88-4fb2-b3cc-ea2cd564d0b3, definite, attribution: developer, context: com.apple.CFNetwork.NSURLSession.{3231FA93-31E2-42C8-B928-AF425F323BE9}{(null)}{Y}{2}{0x0} (private), proc: 9F3F2C1C-2498-3EF9-9485-68F4767A96CB, delegated upid: 0] start
+2026-12-31 23:46:15.968 Df Dudu[4867:52cc] [com.apple.network:connection] [C1 Hostname#455d508e:443 initial parent-flow ((null))] event: path:start @0.000s
+2026-12-31 23:46:16.149 Df Dudu[4867:52c9] [com.apple.xpc:connection] [0x10a9a0280] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-31 23:46:16.263 Df Dudu[4867:52cc] [com.apple.network:connection] [C1 Hostname#455d508e:443 waiting parent-flow (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.294s, uuid: 91333AFD-D9C6-4E01-83CC-6E69E79F00B6
+2026-12-31 23:46:16.263 Df Dudu[4867:52cc] [com.apple.network:connection] [C1 Hostname#455d508e:443 in_progress parent-flow (satisfied (Path is satisfied), interface: en0)] event: flow:start_connect @0.295s
+2026-12-31 23:46:16.263 Df Dudu[4867:52cc] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C1] reporting state preparing
+2026-12-31 23:46:16.278 Df Dudu[4867:52cc] [com.apple.network:connection] [C1 Hostname#455d508e:443 in_progress parent-flow (satisfied (Path is satisfied), interface: en0)] event: flow:start_child @0.310s
+2026-12-31 23:46:16.278 Df Dudu[4867:52cc] [com.apple.network:connection] [C1.1 Hostname#455d508e:443 initial path ((null))] event: path:start @0.310s
+2026-12-31 23:46:16.278 Df Dudu[4867:52cc] [com.apple.network:connection] [C1.1 Hostname#455d508e:443 waiting path (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.310s, uuid: 91333AFD-D9C6-4E01-83CC-6E69E79F00B6
+2026-12-31 23:46:16.278 Df Dudu[4867:52cc] [com.apple.network:connection] [C1.1 Hostname#455d508e:443 in_progress transform (satisfied (Path is satisfied), interface: en0)] event: transform:start @0.310s
+2026-12-31 23:46:16.278 Df Dudu[4867:52cc] [com.apple.network:connection] [C1.1.1 Hostname#455d508e:443 initial path ((null))] event: path:start @0.310s
+2026-12-31 23:46:16.283 Df Dudu[4867:52cc] [com.apple.network:connection] [C1.1.1 Hostname#455d508e:443 waiting path (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.315s, uuid: 86C97F5A-407B-4DB4-B9B7-8ABF429441CF
+2026-12-31 23:46:16.290 Df Dudu[4867:52cc] [com.apple.network:connection] [C1.1.1 Hostname#455d508e:443 in_progress resolver (satisfied (Path is satisfied), interface: en0)] event: resolver:start_dns @0.322s
+2026-12-31 23:46:16.308 Df Dudu[4867:52cc] [com.apple.CFNetwork:Default] Task <33E4F6AF-64C3-478C-B439-415E996DC097>.<1> setting up Connection 1
+2026-12-31 23:46:16.309 Df Dudu[4867:52cc] [com.apple.network:connection] nw_endpoint_resolver_update [C1.1.1 Hostname#455d508e:443 in_progress resolver (satisfied (Path is satisfied), interface: en0)] Adding endpoint handler for IPv4#a437b698:443
+2026-12-31 23:46:16.309 Df Dudu[4867:52cc] [com.apple.network:connection] nw_endpoint_resolver_update [C1.1.1 Hostname#455d508e:443 in_progress resolver (satisfied (Path is satisfied), interface: en0)] Adding endpoint handler for IPv4#fa799ead:443
+2026-12-31 23:46:16.319 Df Dudu[4867:52cc] [com.apple.network:connection] [C1.1.1 Hostname#455d508e:443 in_progress resolver (satisfied (Path is satisfied), interface: en0)] event: resolver:receive_dns @0.351s
+2026-12-31 23:46:16.319 Df Dudu[4867:52cc] [com.apple.network:connection] [C1.1.1.1 IPv4#a437b698:443 initial path ((null))] event: path:start @0.351s
+2026-12-31 23:46:16.319 Df Dudu[4867:52cc] [com.apple.network:connection] [C1.1.1.1 IPv4#a437b698:443 waiting path (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.351s, uuid: 0A468781-B0FF-4C93-B673-84D765A5CB84
+2026-12-31 23:46:16.324 Df Dudu[4867:52cc] [com.apple.network:connection] [C1.1.1.1 IPv4#a437b698:443 in_progress socket-flow (satisfied (Path is satisfied), interface: en0)] event: flow:start_connect @0.356s
+2026-12-31 23:46:16.347 A  Dudu[4867:52cc] (Security) SecItemCopyMatching_ios
+2026-12-31 23:46:16.348 Df Dudu[4867:52cc] [com.apple.securityd:secitemratelimit] Not internal release, disabling SIRL
+2026-12-31 23:46:16.349 Df Dudu[4867:52cc] [com.apple.securityd:thread-local-client-debug] SecSecurityClientGet new thread!
+2026-12-31 23:46:16.350 Df Dudu[4867:52cc] [com.apple.securityd:keychain] System Keychain Always Supported set via feature flag to disabled
+2026-12-31 23:46:16.350 Df Dudu[4867:52cc] [com.apple.xpc:connection] [0x10a9a0a00] activating connection: mach=true listener=false peer=false name=com.apple.securityd
+2026-12-31 23:46:16.350 Df Dudu[4867:52cc] [com.apple.network:connection] nw_socket_handle_socket_event [C1.1.1.1:3] Socket received CONNECTED event
+2026-12-31 23:46:16.350 Df Dudu[4867:52cc] [com.apple.network:connection] nw_flow_connected [C1.1.1.1 IPv4#a437b698:443 in_progress socket-flow (satisfied (Path is satisfied), interface: en0)] Transport protocol connected (socket)
+2026-12-31 23:46:16.350 Df Dudu[4867:52cc] [com.apple.network:connection] [C1.1.1.1 IPv4#a437b698:443 in_progress socket-flow (satisfied (Path is satisfied), interface: en0)] event: flow:finish_transport @0.382s
+2026-12-31 23:46:16.362 Df Dudu[4867:52c9] [com.apple.UserNotifications:Connections] [app.dudu.chinesisch] Getting delivered notifications
+2026-12-31 23:46:16.363 A  Dudu[4867:52ce] (TCC) TCCAccessRequest() IPC
+2026-12-31 23:46:16.364 Df Dudu[4867:52ce] [com.apple.xpc:connection] [0x10a9a0b40] activating connection: mach=true listener=false peer=false name=com.apple.tccd
+2026-12-31 23:46:16.365 Df Dudu[4867:52c9] [com.apple.xpc:connection] [0x10a9a0c80] activating connection: mach=true listener=false peer=false name=com.apple.usernotifications.listener
+2026-12-31 23:46:16.372 Df Dudu[4867:52ce] [com.apple.xpc:connection] [0x10a9a0b40] invalidated after the last release of the connection object
+2026-12-31 23:46:16.373 Df Dudu[4867:52c9] [com.apple.UserNotifications:Connections] [app.dudu.chinesisch] Got 0 delivered notifications [ hasCompletionHandler: 1 ]
+2026-12-31 23:46:16.374 Df Dudu[4867:52ce] [com.apple.xpc:session] [0x10a516440] Session created.
+2026-12-31 23:46:16.374 Df Dudu[4867:52ce] [com.apple.xpc:session] [0x10a516440] Session created with Mach Service: com.apple.accessibility.voices
+2026-12-31 23:46:16.374 Df Dudu[4867:52ce] [com.apple.xpc:connection] [0x10a9a0b40] activating connection: mach=true listener=false peer=false name=com.apple.accessibility.voices
+2026-12-31 23:46:16.374 Df Dudu[4867:52ce] [com.apple.xpc:session] [0x10a516440] Session activated
+2026-12-31 23:46:16.384 A  Dudu[4867:52d0] (RunningBoardServices) didChangeInheritances
+2026-12-31 23:46:16.384 E  Dudu[4867:52c9] [com.apple.Accessibility:VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
+2026-12-31 23:46:16.451 E  Dudu[4867:52d0] [com.apple.Accessibility:VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
+2026-12-31 23:46:16.453 E  Dudu[4867:52d0] [com.apple.Accessibility:VoiceDBClient] Error fetching locales: DecodingError.keyNotFound: Key 'codingKey: CodingKeys(stringValue: "primary", intValue: nil)' not found in keyed decoding container. Debug description: Missing key. Using fallback locales.
+2026-12-31 23:46:16.455 A  Dudu[4867:52d0] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-31 23:46:16.477 Df Dudu[4867:52d1] [com.apple.UserNotifications:Connections] [app.dudu.chinesisch] Removing all pending notification requests
+2026-12-31 23:46:16.637 E  Dudu[4867:52ab] [com.apple.UIKit:UIFocus] RCTScrollViewComponentView implements focusItemsInRect: - caching for linear focus movement is limited as long as this view is on screen.
+2026-12-31 23:46:16.654 Df Dudu[4867:52ab] [PrototypeTools:domain] Not observing PTDefaults on customer install.
+2026-12-31 23:46:16.657 Df Dudu[4867:52ab] [com.apple.runningboard:connection] Creating side-channel connection to com.apple.runningboard
+2026-12-31 23:46:16.657 Df Dudu[4867:52ab] [com.apple.xpc:connection] [0x10a9a3200] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-31 23:46:16.658 Df Dudu[4867:52ab] [com.apple.runningboard:process] Hit the server for a process handle 686b6f200001303 that resolved to: [app<app.dudu.chinesisch((null))>:4867]
+2026-12-31 23:46:16.885 Df Dudu[4867:52cc] [com.apple.network:boringssl] boringssl_session_apply_protocol_options_for_transport_block_invoke_2(2367) [C1.1.1.1:2][0x10dd09e60] TLS configured [server(0) min_version(0x0303) max_version(0x0304) name(redacted) tickets(false) false_start(false) enforce_ev(false) enforce_ats(false) ats_non_pfs_ciphersuite_allowed(false) cc_mode_enforced(false) ech(false) pqtls(true), pake(false) skip_ats_trust(false)]
+2026-12-31 23:46:16.885 Df Dudu[4867:52cc] [com.apple.network:boringssl] boringssl_context_info_handler(2806) [C1.1.1.1:2][0x10dd09e60] Client handshake started
+2026-12-31 23:46:16.723 Df Dudu[4867:52c9] [com.apple.CFNetwork:Default] Garbage collection for alternative services
+2026-12-31 23:46:16.886 Df Dudu[4867:52cc] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10dd09e60] Client handshake state: TLS client enter_early_data
+2026-12-31 23:46:16.902 Df Dudu[4867:52cc] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10dd09e60] Client handshake state: TLS client read_server_hello
+2026-12-31 23:46:16.908 Df Dudu[4867:52cc] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10dd09e60] Client handshake state: TLS 1.3 client read_hello_retry_request
+2026-12-31 23:46:16.908 Df Dudu[4867:52cc] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10dd09e60] Client handshake state: TLS 1.3 client read_server_hello
+2026-12-31 23:46:16.908 Df Dudu[4867:52cc] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10dd09e60] Client handshake state: TLS 1.3 client read_encrypted_extensions
+2026-12-31 23:46:16.909 Df Dudu[4867:52cc] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10dd09e60] Client handshake state: TLS 1.3 client read_certificate_request
+2026-12-31 23:46:16.909 Df Dudu[4867:52cc] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10dd09e60] Client handshake state: TLS 1.3 client read_server_certificate
+2026-12-31 23:46:16.909 Df Dudu[4867:52cc] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10dd09e60] Client handshake state: TLS 1.3 client read_server_certificate_verify
+2026-12-31 23:46:16.909 Df Dudu[4867:52cc] [com.apple.network:boringssl] boringssl_context_evaluate_trust_async(2249) [C1.1.1.1:2][0x10dd09e60] Performing external trust evaluation
+2026-12-31 23:46:16.913 A  Dudu[4867:52cc] (Security) SecKeyCopyPublicBytes
+2026-12-31 23:46:16.913 A  Dudu[4867:52cc] (Security) SecKeyCopyAttributes
+2026-12-31 23:46:16.913 A  Dudu[4867:52cc] (Security) SecKeyCopyPublicBytes
+2026-12-31 23:46:16.913 Df Dudu[4867:52cc] [com.apple.network:boringssl] boringssl_context_evaluate_trust_async_external(2234) [C1.1.1.1:2][0x10dd09e60] Asyncing for external verify block
+2026-12-31 23:46:16.915 Df Dudu[4867:52cc] [com.apple.CFNetwork:Default] Connection 1: asked to evaluate TLS Trust
+2026-12-31 23:46:16.916 Df Dudu[4867:52cc] [com.apple.CFNetwork:Default] Task <33E4F6AF-64C3-478C-B439-415E996DC097>.<1> auth completion disp=1 cred=0x0
+2026-12-31 23:46:16.916 Df Dudu[4867:52cc] [com.apple.securityd:trust] (Trust 0x11002ba80) No pending evals, starting
+2026-12-31 23:46:16.916 A  Dudu[4867:52cc] (Security) SecTrustEvaluateIfNecessaryFastAsync
+2026-12-31 23:46:16.916 Df Dudu[4867:52cc] [com.apple.xpc:connection] [0x110088000] activating connection: mach=true listener=false peer=false name=com.apple.trustd
+2026-12-31 23:46:16.956 Df Dudu[4867:52cc] [com.apple.xpc:connection] [0x110088140] activating connection: mach=true listener=false peer=false name=com.apple.trustd
+2026-12-31 23:46:16.957 Df Dudu[4867:52cc] [com.apple.securityd:trust] (Trust 0x11002ba80) Completed async eval kickoff
+2026-12-31 23:46:16.969 Df Dudu[4867:52cc] [com.apple.securityd:trust] (Trust 0x11002ba80) trustd returned 4
+2026-12-31 23:46:16.969 Df Dudu[4867:52cc] [com.apple.CFNetwork:Default] System Trust Evaluation yielded status(0)
+2026-12-31 23:46:16.969 Df Dudu[4867:52cc] [com.apple.securityd:trust] (Trust 0x11002bc00) No pending evals, starting
+2026-12-31 23:46:16.969 A  Dudu[4867:52cc] (Security) SecTrustEvaluateIfNecessaryFastAsync
+2026-12-31 23:46:16.969 Df Dudu[4867:52cc] [com.apple.xpc:connection] [0x110088280] activating connection: mach=true listener=false peer=false name=com.apple.trustd
+2026-12-31 23:46:16.969 Df Dudu[4867:52cc] [com.apple.securityd:trust] (Trust 0x11002bc00) Completed async eval kickoff
+2026-12-31 23:46:16.969 Df Dudu[4867:52cc] [com.apple.xpc:connection] [0x110088140] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 23:46:16.972 Df Dudu[4867:52cc] [com.apple.securityd:trust] (Trust 0x11002bc00) trustd returned 4
+2026-12-31 23:46:16.972 Df Dudu[4867:52cc] [com.apple.CFNetwork:Default] Connection 1: TLS Trust result 0
+2026-12-31 23:46:16.973 Df Dudu[4867:52cc] [com.apple.network:boringssl] boringssl_context_evaluate_trust_async_external_block_invoke_3(2148) [C1.1.1.1:2][0x10dd09e60] Returning from external verify block with result: true
+2026-12-31 23:46:16.973 Df Dudu[4867:52cc] [com.apple.network:boringssl] boringssl_context_certificate_verify_callback(2430) [C1.1.1.1:2][0x10dd09e60] Certificate verification result: OK
+2026-12-31 23:46:16.974 Df Dudu[4867:52cc] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10dd09e60] Client handshake state: TLS 1.3 client read_server_finished
+2026-12-31 23:46:16.974 Df Dudu[4867:52cc] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10dd09e60] Client handshake state: TLS 1.3 client send_end_of_early_data
+2026-12-31 23:46:16.974 Df Dudu[4867:52cc] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10dd09e60] Client handshake state: TLS 1.3 client send_client_encrypted_extensions
+2026-12-31 23:46:16.975 Df Dudu[4867:52cc] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10dd09e60] Client handshake state: TLS 1.3 client send_client_certificate
+2026-12-31 23:46:16.975 Df Dudu[4867:52cc] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10dd09e60] Client handshake state: TLS 1.3 client complete_second_flight
+2026-12-31 23:46:16.975 Df Dudu[4867:52cc] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10dd09e60] Client handshake state: TLS 1.3 client done
+2026-12-31 23:46:16.975 Df Dudu[4867:52cc] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10dd09e60] Client handshake state: TLS client finish_client_handshake
+2026-12-31 23:46:16.975 Df Dudu[4867:52cc] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10dd09e60] Client handshake state: TLS client done
+2026-12-31 23:46:16.976 Df Dudu[4867:52cc] [com.apple.network:boringssl] boringssl_context_info_handler(2812) [C1.1.1.1:2][0x10dd09e60] Client handshake done
+2026-12-31 23:46:16.976 A  Dudu[4867:52cc] (Security) SecKeyCopyPublicBytes
+2026-12-31 23:46:16.976 A  Dudu[4867:52cc] (Security) SecKeyCopyAttributes
+2026-12-31 23:46:16.976 A  Dudu[4867:52cc] (Security) SecKeyCopyPublicBytes
+2026-12-31 23:46:16.976 Df Dudu[4867:52cc] [com.apple.network:boringssl] nw_protocol_boringssl_signal_connected(895) [C1.1.1.1:2][0x10dd09e60] TLS connected [server(0) version(0x0304) ciphersuite(TLS_AES_256_GCM_SHA384) group(0x11ec) signature_alg(0x0403) alpn(h2) resumed(0) offered_ticket(0) in_early_data(0) early_data_accepted(0) false_started(0) ocsp_received(0) sct_received(0) connect_time(91ms) flight_time(23ms) rtt(22ms) write_stalls(0) read_stalls(2) pake(0x0000)]
+2026-12-31 23:46:16.977 Df Dudu[4867:52cc] [com.apple.network:connection] nw_flow_connected [C1.1.1.1 IPv4#a437b698:443 in_progress socket-flow (satisfied (Path is satisfied), interface: en0)] Output protocol connected (CFNetworkConnection-879451026)
+2026-12-31 23:46:16.977 Df Dudu[4867:52cc] [com.apple.network:connection] [C1.1.1.1 IPv4#a437b698:443 ready socket-flow (satisfied (Path is satisfied), interface: en0)] event: flow:child_finish_connect @1.009s
+2026-12-31 23:46:16.977 Df Dudu[4867:52cc] [com.apple.network:connection] [C1.1.1 Hostname#455d508e:443 ready resolver (satisfied (Path is satisfied), interface: en0)] event: flow:child_finish_connect @1.009s
+2026-12-31 23:46:16.982 Df Dudu[4867:52cc] [com.apple.network:connection] [C1.1 Hostname#455d508e:443 ready transform (satisfied (Path is satisfied), interface: en0)] event: flow:child_finish_connect @1.014s
+2026-12-31 23:46:16.983 Df Dudu[4867:52cc] [com.apple.network:connection] nw_flow_connected [C1 IPv4#a437b698:443 in_progress parent-flow (satisfied (Path is satisfied), interface: en0)] Output protocol connected (endpoint_flow)
+2026-12-31 23:46:16.983 Df Dudu[4867:52cc] [com.apple.network:connection] [C1 IPv4#a437b698:443 ready parent-flow (satisfied (Path is satisfied), interface: en0)] event: flow:finish_connect @1.015s
+2026-12-31 23:46:16.984 Df Dudu[4867:52cc] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C1] reporting state ready
+2026-12-31 23:46:16.984 A  Dudu[4867:52cc] (Security) SecKeyCopyPublicBytes
+2026-12-31 23:46:16.984 A  Dudu[4867:52cc] (Security) SecKeyCopyAttributes
+2026-12-31 23:46:16.985 A  Dudu[4867:52cc] (Security) SecKeyCopyPublicBytes
+2026-12-31 23:46:16.985 A  Dudu[4867:52cc] (Security) SecKeyCopyPublicBytes
+2026-12-31 23:46:16.985 A  Dudu[4867:52cc] (Security) SecKeyCopyAttributes
+2026-12-31 23:46:16.986 A  Dudu[4867:52cc] (Security) SecKeyCopyPublicBytes
+2026-12-31 23:46:16.987 Df Dudu[4867:52cc] [com.apple.xpc:connection] [0x110088280] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 23:46:16.987 Df Dudu[4867:52cc] [com.apple.CFNetwork:Default] Connection 1: connected successfully
+2026-12-31 23:46:16.988 Df Dudu[4867:52cc] [com.apple.CFNetwork:Default] Connection 1: TLS handshake complete
+2026-12-31 23:46:16.988 Df Dudu[4867:52cc] [com.apple.CFNetwork:Default] Connection 1: ready C(N) E(N)
+2026-12-31 23:46:16.988 Df Dudu[4867:52cc] [com.apple.network:connection] [C1] event: client:connection_reused @1.020s
+2026-12-31 23:46:16.989 Df Dudu[4867:52cc] [com.apple.network:connection] nw_protocol_socket_notify [C1.1.1.1:3] nw_protocol_notification_type_connection_idle is false
+2026-12-31 23:46:16.993 Df Dudu[4867:52cc] [com.apple.CFNetwork:Default] Task <33E4F6AF-64C3-478C-B439-415E996DC097>.<1> now using Connection 1
+2026-12-31 23:46:17.003 Df Dudu[4867:52cc] [com.apple.CFNetwork:Default] Task <33E4F6AF-64C3-478C-B439-415E996DC097>.<1> sent request, body N 0
+2026-12-31 23:46:17.074 Df Dudu[4867:52ce] [com.apple.CFNetwork:Default] Task <33E4F6AF-64C3-478C-B439-415E996DC097>.<1> received response, status 400 content K
+2026-12-31 23:46:17.074 Df Dudu[4867:52ce] [com.apple.CFNetwork:Default] Task <33E4F6AF-64C3-478C-B439-415E996DC097>.<1> done using Connection 1
+2026-12-31 23:46:17.074 Df Dudu[4867:52ce] [com.apple.network:connection] [C1] event: client:connection_idle @1.106s
+2026-12-31 23:46:17.074 Df Dudu[4867:52ce] [com.apple.network:connection] nw_protocol_socket_notify [C1.1.1.1:3] nw_protocol_notification_type_connection_idle is true
+2026-12-31 23:46:17.074 A  Dudu[4867:52ce] (Security) SecTrustEvaluateIfNecessary
+2026-12-31 23:46:17.089 Df Dudu[4867:52ce] [com.apple.xpc:connection] [0x110088280] activating connection: mach=true listener=false peer=false name=com.apple.trustd
+2026-12-31 23:46:17.091 Df Dudu[4867:52ce] [com.apple.xpc:connection] [0x110088280] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 23:46:17.091 Df Dudu[4867:52ce] [com.apple.CFNetwork:Default] Task <33E4F6AF-64C3-478C-B439-415E996DC097>.<1> response ended
+2026-12-31 23:46:17.092 Df Dudu[4867:52ce] [com.apple.CFNetwork:Summary] Task <33E4F6AF-64C3-478C-B439-415E996DC097>.<1> summary for task success {transaction_duration_ms=1169, response_status=400, connection=1, protocol="h2", domain_lookup_duration_ms=29, connect_duration_ms=659, secure_connection_duration_ms=91, private_relay=false, request_start_ms=1070, request_duration_ms=9, response_start_ms=1151, response_duration_ms=17, request_bytes=432, request_throughput_kbps=353, response_bytes=481, response_throughput_kbps=220, cache_hit=false}
+2026-12-31 23:46:17.092 Df Dudu[4867:52ce] [com.apple.CoreAnalytics:client] No XPC connection in Simulator
+2026-12-31 23:46:17.092 Df Dudu[4867:52ce] [com.apple.CFNetwork:Default] Task <33E4F6AF-64C3-478C-B439-415E996DC097>.<1> finished successfully
+2026-12-31 23:46:17.119 E  Dudu[4867:52ce] [dev.expo.modules:expo-updates] 🟠 {"level":"error","message":"HTTP response error 400: \134"channel-name\134": Required. The headers \134"expo-runtime-version\134", \134"expo-channel-name\134", and \134"expo-platform\134" are required. They can also be set with the query parameters \134"runtime-version\134", \134"channel-name\134", and \134"platform\134". Learn more: https:\134/\134/expo.fyi\134/eas-update-missing-headers","stacktrace":["Dudu                                0x0000000102395378 $s9EXUpdates14FileDownloaderC12downloadData33_75774A0A231786B0DCB0D3DA50F03832LL11withRequest13progressBlock07successP005errorP0y10Foundation10URLRequestV_ySdcSgyAJ0E0VSg_So13NSURLResponseCtcyAA12UpdatesErrorOctFyAP_ARSgs0W0_pSgtYbcfU_ + 668","Dudu                                0x000000010236e860 $s9EXUpdates14FileDownloaderC12downloadData33_75774A0A231786B0DCB0D3DA50F03832LL11withRequest13progressBlock07successP005errorP0y10Foundation10URLRequestV_ySdcSgyAJ0E0VSg_So13NSURLResponseCtcyAA12UpdatesErrorOctFyAP_ARSgs0W0_pSgtYbcfU_TA + 32","Dudu                                0x0000000102395450<…>
+2026-12-31 23:46:17.122 E  Dudu[4867:52d0] [dev.expo.modules:expo-updates] 🟠 {"level":"error","message":"AppController appLoaderTask didFinishBackgroundUpdateWithStatus=Error: HTTP response error 400: \134"channel-name\134": Required. The headers \134"expo-runtime-version\134", \134"expo-channel-name\134", and \134"expo-platform\134" are required. They can also be set with the query parameters \134"runtime-version\134", \134"channel-name\134", and \134"platform\134". Learn more: https:\134/\134/expo.fyi\134/eas-update-missing-headers","stacktrace":["Dudu                                0x00000001023bdfdc $s9EXUpdates16StartupProcedureC13appLoaderTask_35didFinishBackgroundUpdateWithStatus6update5erroryAA03AppeF0C_AA0ijL0OAA0J0CSgs5Error_pSgtFTf4dnnnn_n + 840","Dudu                                0x00000001023bbfd4 $s9EXUpdates16StartupProcedureC13appLoaderTask_35didFinishBackgroundUpdateWithStatus6update5erroryAA03AppeF0C_AA0ijL0OAA0J0CSgs5Error_pSgtFTo + 92","Dudu                                0x0000000102365100 $s9EXUpdates13AppLoaderTaskC25didFinishBackgroundUpdate019_3339434A583F8B1F65J12D05F1E075305LL10withStatus6upd<…>
+2026-12-31 23:46:45.813 Df Dudu[4867:52ab] [com.apple.KeyboardArbiter:Client] RX sceneBecameFocused:(null)
+2026-12-31 23:47:16.419 Df Dudu[4867:52d2] [com.apple.UserNotifications:Connections] [app.dudu.chinesisch] Getting delivered notifications
+2026-12-31 23:47:16.430 Df Dudu[4867:52d2] [com.apple.UserNotifications:Connections] [app.dudu.chinesisch] Got 0 delivered notifications [ hasCompletionHandler: 1 ]
