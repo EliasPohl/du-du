@@ -1,4 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const lies = (datei) => readFileSync(datei, 'utf8');
@@ -20,11 +22,25 @@ describe('Alle Reiter bleiben auf Android nebeneinander liegen', () => {
   });
 });
 
-// Beim Gleiten blieb auf dem iPhone manchmal eine Seite leer (Issue #149). Springt der Umblätterer, setzt tab-view die Markierung selbst.
-describe('Auf dem iPhone springt ein Tipp auf die Leiste zur Seite', () => {
-  it('und das Paket kennt die Einstellung noch', () => {
+// Der Umblätterer aus dem Paket verlor auf dem iPhone Seiten (Issue #149) und blieb beim ersten Wischen dazwischen hängen (Issue #161).
+describe('Auf iPhone und iPad blättert die eigene Ansicht', () => {
+  const { resolveRequest } = createRequire(import.meta.url)('../../metro.config.js').resolver;
+  const paket = 'node_modules/react-native-tab-view/lib/module/TabView.js';
+  const findet = (name, platform, von = paket) => resolveRequest({ originModulePath: resolve(von), resolveRequest: () => ({ filePath: 'wie immer' }) }, name, platform).filePath;
+
+  it('und nur dort', () => {
+    expect(findet('./Pager', 'ios')).toBe(resolve('src/ui/scroll-pager.tsx'));
+    expect(findet('./Pager', 'android')).toBe('wie immer');
+    expect(findet('./Pager', 'web')).toBe('wie immer');
+    expect(findet('./TabBar', 'ios')).toBe('wie immer');
+    expect(findet('./Pager', 'ios', 'src/ui/kit.tsx')).toBe('wie immer');
+  });
+  it('und das Paket sucht den Umblätterer noch an derselben Stelle', () => {
+    expect(lies(paket)).toContain("import { Pager } from './Pager';");
+    // Diese Werkzeuge gibt der Umblätterer zurück. Kommt eines dazu, muss src/ui/scroll-pager.tsx es auch liefern.
+    expect(lies(paket)).toMatch(/children: \(\{\s+position,\s+render,\s+addEnterListener,\s+jumpTo\s+\}\) =>/);
+  });
+  it('und ein Tipp auf die Leiste springt zur Seite', () => {
     expect(lies('src/app/(tabs)/_layout.tsx')).toContain("animationEnabled: Platform.OS !== 'ios'");
-    expect(lies('node_modules/react-native-tab-view/lib/module/PagerViewAdapter.js'))
-      .toMatch(/setPageWithoutAnimation\(index\);\s+position\.setValue\(index\);/);
   });
 });
