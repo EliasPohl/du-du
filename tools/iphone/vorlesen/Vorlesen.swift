@@ -39,8 +39,12 @@ import XCTest
 
   /// Der Baum, wie VoiceOver ihn bekommt: Art, Beschriftung, Wert, gewählt.
   private func lies(_ e: XCUIElementSnapshot, _ tiefe: Int = 0) -> [String] {
-    let text = [e.label, (e.value as? String).map { "= \($0)" } ?? "", e.isSelected ? "(gewählt)" : "", e.isEnabled ? "" : "(gesperrt)"].filter { !$0.isEmpty }
-    let ich = text.isEmpty ? [] : ["LIEST \(String(repeating: " ", count: min(tiefe, 30)))\(e.elementType.rawValue) \(text.joined(separator: " ")) \(kasten(e.frame))"]
+    var text = [e.label]
+    if let wert = e.value as? String { text.append("= \(wert)") }
+    if e.isSelected { text.append("(gewählt)") }
+    if !e.isEnabled { text.append("(gesperrt)") }
+    text.removeAll { $0.isEmpty || $0 == "= " }
+    let ich: [String] = text.isEmpty ? [] : ["LIEST \(String(repeating: " ", count: min(tiefe, 30)))\(e.elementType.rawValue) \(text.joined(separator: " ")) \(kasten(e.frame))"]
     return ich + e.children.flatMap { lies($0, tiefe + 1) }
   }
 }
