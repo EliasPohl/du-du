@@ -1,9 +1,0 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<testsuites>
-  <testsuite name="Test Suite" device="Probe - iOS 26.5 - FF4DBCE3-BE1F-4ACA-8918-3AE42DA5D741" tests="2" failures="1" time="1524.5" timestamp="2026-12-31T01:59:52">
-    <testcase id="Dauerlauf Wischen" name="Dauerlauf Wischen" classname="Dauerlauf Wischen" file="tools/iphone/dauerlauf/3-wischen.yaml" time="1152.465" timestamp="2026-12-31T01:59:53" status="ERROR">
-      <failure>Assertion is false: false is true</failure>
-    </testcase>
-    <testcase id="Dauerlauf Uhr" name="Dauerlauf Uhr" classname="Dauerlauf Uhr" file="tools/iphone/dauerlauf/2-uhr.yaml" time="371.923" timestamp="2026-12-31T02:19:05" status="SUCCESS"/>
-  </testsuite>
-</testsuites>
