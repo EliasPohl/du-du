@@ -1,0 +1,117 @@
+---
+stand: 2026-12-31
+sicherheit: belegt
+---
+
+# Lessons Learned (älteste Einträge)
+
+Fortsetzung von [lessons-learned-archiv.md](lessons-learned-archiv.md), gleiches Format, neueste oben.
+
+### Standard-Zurück-Knopf ist zu klein (16.12.2026)
+- **Unklar:** warum Unterseiten schwer zu verlassen wirkten.
+- **Jetzt bekannt:** Der Kopfzeilen-Zurück-Knopf von Expo Router war nur 30×30 und hieß für Screenreader „(tabs), back“. Eigener `BackButton` mit 48 dp und Label „Zurück“. (Belegt, `e2e/ux.spec.ts`)
+- **Worauf achten:** Größen messen statt schätzen; der UX-Test prüft jede Unterseite.
+
+### Reanimated unter dem React Compiler (16.12.2026)
+- **Unklar:** warum `sv.value = …` als Lint-Fehler kam.
+- **Jetzt bekannt:** Die Regel react-hooks/immutability verbietet das Schreiben auf Hook-Werte. `sv.set(…)` nutzen. (Belegt)
+- **Worauf achten:** Animationen immer mit `.set()` und `.get()`.
+
+### Web-Test: Rollen und Navigation (16.12.2026)
+- **Unklar:** warum E2E-Tests Siegel und Startseite nicht fanden.
+- **Jetzt bekannt:** `accessibilityRole="image"` heißt im Web `img`; nach Label suchen ist robuster. Die Startseite bleibt unsichtbar im DOM, daher Knöpfe über `testID` oder `filter({ visible: true })` wählen. `router.dismissAll()` tut nichts ohne Verlauf, darum vorher `canDismiss()` prüfen. (Belegt)
+- **Worauf achten:** Ablauf-Tests direkt per Adresse starten, dann fallen solche Fehler auf.
+
+### Mehrfach-Lesarten und doppelte Siegel (16.12.2026)
+- **Unklar:** ob pinyin-pro Zeichen wie 种, 长, 地, 只 im Zusammenhang richtig liest.
+- **Jetzt bekannt:** Steht das Zeichen allein als Wort, rät die Bibliothek oft die falsche Lesart (种 zhǒng statt zhòng „pflanzen“). Im Quelltext wird die Lesart darum fest angegeben (`种|zhòng`). Ein neuer Test fand außerdem zwei Texte mit gleichem Siegel in HSK 3. (Belegt)
+- **Worauf achten:** Bei jedem neuen Text die Einzelzeichen mit mehreren Lesarten gegenlesen; neue Stufen laufen automatisch durch den Siegel-Test.
+
+### Vorlese-Stimme: Fehler stecken in der Lesart, nicht im Klang (16.12.2026)
+- **Unklar:** ob eine offene Stimme (Kokoro) für Lernende gut genug ist.
+- **Jetzt bekannt:** Alle getesteten Stimmen wurden von einer Spracherkennung zu über 95 % richtig verstanden. Fehler entstehen bei Zeichen mit mehreren Lesarten, weil die Stimme ihr eigenes Wörterbuch nutzt. Unser Pinyin ins Wörterbuch der Stimme zu übertragen löst das; nur 20 von 272 Sätzen brauchten das. (Belegt)
+- **Worauf achten:** Nach jeder Textänderung `tools/audio/make-audio.py` laufen lassen; CI meldet es sonst. Gegenprüfung mit `--verify`.
+
+### APK ohne Play Store ist doppelt so groß wie nötig (16.12.2026)
+- **Unklar:** wie groß die App ist und warum.
+- **Jetzt bekannt:** Eine APK enthält die nativen Bibliotheken für alle vier Prozessortypen, zwei davon nur für Emulatoren. Das waren 53 von 112 MB. Der Play Store teilt das je Gerät auf, eine APK nicht. `expo-build-properties` mit `buildArchs` und `useLegacyPackaging` löst das. Nachmessen geht mit dem Workflow „APK-Größe messen“. (Belegt)
+- **Worauf achten:** Nach Änderungen an Paketen oder Assets die Größe nachmessen, nicht schätzen.
+
+### Eine Lint-Warnung versteckte einen Fehler (18.12.2026)
+- **Unklar:** warum ältere Safari-Versionen beim Vorlesen still blieben, obwohl es einen Rückfall auf die Gerätestimme gab.
+- **Jetzt bekannt:** Beim Umbau auf die Wort-Sammeldatei (#59) fiel der Aufruf `canPlayRecordings()` in `playAsset` weg. ESLint meldete den nun ungenutzten Import nur als Warnung, und Warnungen ließen `npm run check` grün. (Belegt, `git log -S"canPlayRecordings()" -- src/lib/speech.ts`)
+- **Worauf achten:** `npm run lint` läuft jetzt mit `--max-warnings 0`. Ein ungenutzter Import nach einem Umbau ist oft ein Hinweis auf verlorene Logik, nicht nur Aufräumarbeit.
+- Verweis: `src/lib/speech.ts`, `package.json` (Skript `lint`)
+
+### Auswahl-Zustand im Web: aria-checked statt accessibilityState (16.12.2026)
+- **Unklar:** warum Screenreader und Tests die gewählte Option nicht erkannten.
+- **Jetzt bekannt:** `accessibilityState` kommt im Web (react-native-web) nicht an, `aria-checked` schon, und RN versteht es auf dem Handy auch. (Belegt durch Playwright `toBeChecked`)
+- **Worauf achten:** Für neue Bedienelemente die `aria-*`-Props nutzen.
+
+### Männerstimme etwas weniger deutlich (16.12.2026)
+- **Unklar:** ob Stimme 60 so klar ist wie 57.
+- **Jetzt bekannt:** Die Spracherkennung stolpert bei Stimme 60 häufiger, vor allem bei 小月 am Satzanfang (13 statt 10 auffällige Sätze). Frau bleibt Standard. (Belegt, aber Spracherkennung ist nur ein Hinweis)
+- **Worauf achten:** Wenn Elias die Männerstimme mag, einzelne Sätze anhören; sonst eine andere Männerstimme vergleichen.
+
+### Leere Expo-Umgebungsvariable bricht ab (15.12.2026)
+- **Unklar:** warum expo-doctor in CI ohne Befund mit Fehler endete.
+- **Jetzt bekannt:** `EXPO_OFFLINE: ''` ist ungültig, `expo config` endet mit Exit 7 („Invalid value for environment variable“). Werte nur `0`/`1`/`true`/`false`. (Belegt, lokal nachgestellt)
+- **Worauf achten:** Expo-Variablen nie leer setzen, sondern ausdrücklich `'0'`.
+- Verweis: `.github/workflows/ci.yml`, Issue #9
+
+### Ränder und 3D-Knöpfe wirken billig (16.12.2026)
+- **Unklar:** warum die App auch mit eigenem Charakter noch „nach KI“ aussah.
+- **Jetzt bekannt:** 1-px-Rahmen um jedes Element, Rand-in-Rand, Knöpfe mit dicker Unterkante, umbrechende Chip-Reihen und rote Filter neben roten Knöpfen erzeugen Unruhe. Tonale Flächen, flache Knöpfe, eine Werkzeugzeile und Rot nur für die Hauptaktion wirken ruhiger. (Vermutung, bis Elias es auf dem Handy bestätigt)
+- **Worauf achten:** Vor einem neuen Baustein fragen: Braucht er einen Rand? Meist nein.
+
+### Zwei Auswahlfelder für einen Wert (16.12.2026)
+- **Unklar:** ob die HSK-Stufe in zwei Zeilen à drei Optionen sauber funktioniert.
+- **Jetzt bekannt:** Mit der gleitenden Markierung zeigte die zweite Zeile fälschlich eine Auswahl. Ein Wert gehört in ein Auswahlfeld; die Markierung ist versteckt, wenn kein Wert passt. (Belegt)
+- **Worauf achten:** Ein Wert, ein Bedienelement.
+
+### Strichdaten: y-Achse und Strichenden (16.12.2026)
+- **Unklar:** wie man Make-Me-a-Hanzi-Daten in React Native zeichnet, ohne hanzi-writer (braucht DOM).
+- **Jetzt bekannt:** Die Pfade haben y nach oben (`translate(0,900) scale(1,-1)`). Mittellinien reichen nicht immer bis ans Strichende; den echten Umriss nach jedem Strich darüberlegen. Daten nach Codepunkt auf kleine Dateien verteilen, dann liest die App nur, was sie braucht. (Belegt im Web-Test, hell und dunkel)
+- **Worauf achten:** Auf dem echten Android-Handy prüfen, ob ClipPath mit Transform richtig sitzt.
+
+### 一/不 in Wörtern: Wörterbuch-Lesart, wenn dort tonlos (16.12.2026)
+- **Unklar:** warum 舍不得 als „shè bù dé“ im Text stand.
+- **Jetzt bekannt:** `build-texts.mjs` nahm für alle Wörter mit 一 oder 不 die automatische Lesart (wegen Tonwechsel). Steht 一/不 im Wörterbuch tonlos (舍不得 shě bu de), gilt jetzt das Wörterbuch. In den 50 Texten änderte das nur dieses eine Wort. (Belegt per Vergleich vorher/nachher)
+- **Worauf achten:** Nach neuen Texten Text-Pinyin gegen Wörterbuch vergleichen; Gegenprüfung neuer Aufnahmen mit `make-audio.py --verify --only h5-`.
+
+### Tabs bleiben geladen: Startwerte aus Einstellungen veralten (16.12.2026)
+- **Unklar:** warum die Wortliste immer 953 Wörter zeigte.
+- **Jetzt bekannt:** `useState(einstellung)` liest den Wert nur beim ersten Anzeigen. Tabs bleiben geladen, darum blieb die Liste auf der alten Stufe, nachdem sie unter „Stand“ geändert wurde. Lösung: Änderung der Einstellung beim Rendern erkennen und den lokalen Filter nachziehen. (Belegt per e2e-Test)
+- **Worauf achten:** Lokaler Zustand, der aus Einstellungen startet, muss Änderungen folgen.
+
+### Zeitmarken je Wort ohne Zeitangaben der Sprachausgabe (16.12.2026)
+- **Unklar:** wie man Wort-Zeiten für Kokoro-Aufnahmen bekommt; Kokoro in sherpa-onnx liefert keine.
+- **Jetzt bekannt:** Das Paraformer-Modell `sherpa-onnx-paraformer-zh-2023-09-14` liefert Zeitstempel je Zeichen, das int8-Modell von 2025 nicht. Abgleich mit dem bekannten Text per difflib, Lücken interpolieren, 60 ms früher hervorheben. (Belegt im Web: Markierung läuft mit)
+- **Worauf achten:** Nach neuen Aufnahmen `make-timing.py` laufen lassen; `content:check` meldet es sonst.
+
+### Neue Texte: Siegel-Zeichen und Lesarten prüfen (16.12.2026)
+- **Unklar:** ob neue Texte ohne Nacharbeit durchlaufen.
+- **Jetzt bekannt:** Ein Titel mit Fragezeichen ergab das Siegel „？“, ein zweiter Titel mit 家 ein doppeltes Siegel. Der Test „Siegel je Stufe“ hat beides gefunden; `sealChar` nimmt jetzt nur Han-Zeichen. Wörterbuch-Pinyin hat Eigenheiten: 星期天 groß geschrieben, 看看 und 东西 ohne neutralen Ton, darum `|`-Lesart im Quelltext. Klingt ein Satz für die Spracherkennung in beiden Modellen falsch („王明和“ → „王敏额“), hilft Umformulieren.
+- **Worauf achten:** Nach neuen Texten die Pinyin-Liste der neuen Sätze einmal lesen und Siegel-Test laufen lassen.
+
+### Langsame Sprachausgabe: messen statt annehmen (16.12.2026)
+- **Unklar:** ob eigens langsam erzeugte Aufnahmen besser klingen als gedehnte normale.
+- **Jetzt bekannt:** Kokoro wird bei Tempo 0,7 undeutlicher (Spracherkennung 8–10 % Fehler statt 1,5 %). Normale Aufnahme beim Abspielen mit Tonhöhenkorrektur dehnen bleibt bei 1,5 % und halbiert die Größe. (Belegt, ADR 0005)
+- **Worauf achten:** Qualität von Audio-Varianten mit Spracherkennung über viele Sätze vergleichen. Nie den Branch wechseln oder stashen, während ein Hintergrundjob in den Arbeitsbaum schreibt (make-timing brach dabei ab); für Parallelarbeit `git worktree` nutzen.
+
+### 过 ist nicht immer die Partikel guo (16.12.2026)
+- **Unklar:** ob die Partikel-Regel in `build-texts.mjs` (过 → guo) immer stimmt.
+- **Jetzt bekannt:** Als Verb heißt es guò: „过了三天“, „没过多久“, „过圣诞节“. Ebenso 得 dé in „得了亚军“, 只 zhǐ statt zhī, 了 liǎo in „去不了“. Ein Durchlauf über alle Texte fand zwei alte Fehler.
+- **Worauf achten:** Bei 过, 得, 了, 着 und 只 die Pinyin-Liste neuer Sätze lesen und im Zweifel `|`-Lesart setzen.
+
+### Viele kleine Assets kosten Bundle-Platz (16.12.2026)
+- **Unklar:** warum das Hermes-Bundle mit jedem Text wuchs, obwohl Audio nicht im Bundle liegt.
+- **Jetzt bekannt:** Jedes `require()` eines Assets wird ein eigenes Modul mit Metadaten (rund 285 Byte). 2.000 Wort-Dateien waren 0,5 MB Bundle. Eine Sammeldatei mit Zeitbereichen spart das fast ganz.
+- **Worauf achten:** Bei vielen gleichartigen Assets (Audio, Strichdaten) an Sammeldateien denken. Bundle-Größe nur im Haupt-Checkout messen, nicht in einem Worktree mit verlinktem `node_modules` (falsche 2,7 MB).
+
+## 17.12.2026: Themen von Hand, Texte kurz halten
+
+- **Vorher:** Themen per Stichwort in englischen Bedeutungen; Hinweise in der App als ganze Sätze.
+- **Jetzt bekannt:** Stichwortsuche ordnet vieldeutige Zeichen falsch ein (的 unter „Zeit“). Von Hand in `tools/themes/hskN.txt` ist zuverlässig. Elias findet lange Hinweise störend: Hinweise in der App auf wenige Wörter kürzen („Rot unterstrichen = neues Wort“). Zähler wie „3 von 3 neu“ verwirren; besser „3 Geschichten“ oder „2 von 3 gelesen“.
+- **Fehlertolerante Suche:** Ein Buchstabe Abstand nur auf ganze Begriffe, Wortanfänge erst ab sechs Buchstaben, sonst zu viele Treffer („Kaze“ fand „Kamera“). (Belegt per Unit-Test)
+- **Expo-Kontingent:** Der kostenlose Expo-Plan hatte am 17.12. alle Android-Builds des Monats verbraucht (frei erst ab 01.01.). Ausweg ohne Kosten: `eas build --local` im Workflow „Android-APK (auf GitHub gebaut)“, gleicher Schlüssel von EAS, APK als GitHub-Release. Nicht für jede Kleinigkeit eine APK bauen: reine JS-Änderungen gehen auch per `eas update` (gleicher Fingerprint).
