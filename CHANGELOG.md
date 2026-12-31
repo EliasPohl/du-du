@@ -82,7 +82,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
-- **Dúdu auf einem vollen Handy:** Ist gar kein Speicherplatz mehr frei, fehlen nach einem Neustart nicht länger alle Symbole, und die Strichfolge geht trotzdem auf.
+- **Dúdu auf einem vollen Handy:** Ist gar kein Speicherplatz mehr frei, startet Dúdu jetzt trotzdem. Auch alle Symbole sind da, und die Strichfolge geht auf. (ADR 0011)
 - **Ein voller Speicher kostet keinen Fortschritt:** War auf dem Gerät kein Platz mehr, zeigte schon die Startseite nur einen Fehler. Jetzt läuft Dúdu weiter und speichert alles nach, sobald wieder Platz ist. Auch ein Lernstand, der sich gerade nicht lesen lässt, geht nicht mehr verloren.
 - **Schreiben mit aufliegender Hand:** Liegt beim Schreiben die Hand auf dem Glas, folgt der Strich trotzdem nur dem Finger. Im Browser schiebt oder vergrößert das Schreiben die Seite nicht mehr.
 - **Uhr im Dunkeln lesbar:** Auf iPhone und iPad blieben Uhr und Akku oben oft schwarz, wenn man unter „Ich“ auf „Dunkel“ gestellt hatte. Jetzt sind sie dort immer hell.

@@ -16,6 +16,7 @@ sicherheit: belegt
 | Installation und Lizenzen | [README.md](../README.md) |
 | Vorlagen Issue, PR, ADR | [.github/ISSUE_TEMPLATE/aufgabe.md](../.github/ISSUE_TEMPLATE/aufgabe.md), [.github/pull_request_template.md](../.github/pull_request_template.md), [docs/adr/0000-vorlage.md](../docs/adr/0000-vorlage.md) |
 | Erinnerung: warum sie auf Android zwei Wecker hat | [ADR 0010](../docs/adr/0010-puenktliche-erinnerung.md), `modules/on-time-reminder/`, `src/ui/reminder.ts` |
+| Volles Handy: warum die App dann ohne Updates startet | [ADR 0011](../docs/adr/0011-volles-handy.md), `modules/full-storage/`, `src/ui/font-files.android.ts` |
 | iPhone und iPad im Simulator prüfen | [iphone.md](iphone.md) |
 | Produktdateien für Releases | [tools/release-files.txt](../tools/release-files.txt) |
 | Recherchen | [Best Practices der Großen (18.12.)](recherchen/2026-12-18-best-practices.md) |

@@ -48,7 +48,7 @@ sicherheit: belegt
 2. Weitere HSK-6-Texte (Ziel 20), danach per Update 30 bis 40 Texte je Stufe. Hermes-Bundle 7,74 MB von 8 MB (195 Texte), jeder Text kostet rund 0,007 MB Bundle und 0,13 MB Audio. Ab 40 Texten je Stufe Sätze in Dateien auslagern (ADR 0005).
 3. Bestätigte Gestaltung in `wissen/guidelines/app-design-referenzen.md` und im Brain eintragen.
 4. Nächste Version für Papas Handy (Workflow `apk-lokal.yml`, sobald Elias „Release“ schreibt). Die letzte ist vom 30.12.2026, 14:28 Uhr, mit allem bis #151. Seitdem behoben: Erinnerung kommt pünktlicher und stapelt sich nicht mehr (#153).
-5. Vorschläge aus der [Best-Practice-Recherche](recherchen/2026-12-18-best-practices.md): Hinweis „Neue Version bereit“, Zurückrollen von Updates dokumentieren. Die Schriften stecken auf Android seit Issue #162 fest in der App.
+5. Vorschläge aus der [Best-Practice-Recherche](recherchen/2026-12-18-best-practices.md): Hinweis „Neue Version bereit“, Zurückrollen von Updates dokumentieren. Die Schriften stecken auf Android seit ADR 0011 fest in der App.
 
 ## Offen
 - Laptop: Nachsprechen und „Mich anhören“ mit echter Stimme in Chrome auf Papas Laptop prüfen (bisher nur mit nachgestellter Erkennung und künstlichem Mikrofon getestet).

@@ -9,9 +9,12 @@ import { bucketOf, unpack, type CharStrokes } from './strokes-math';
 type Bucket = Record<string, [string[], number[][]]>;
 const buckets = new Map<number, Promise<Bucket>>();
 
+/** Name in der App: Mit den Updates von Expo lautet die Adresse „file:///android_res/raw/name.json“, ohne sie nur „name“. */
+const packedName = (uri: string) => uri.replace(/^.*\//, '').replace(/\.\w+$/, '');
+
 /**
  * Android kopiert mitgelieferte Dateien vor dem Lesen aus der App in den Zwischenspeicher. Ohne freien Platz scheitert das, und bei
- * wenig Platz räumt Android dort auf. Dann liest die App die Datei ohne Umweg aus sich selbst (Issue #162).
+ * wenig Platz räumt Android dort auf. Dann liest die App die Datei ohne Umweg aus sich selbst (ADR 0011).
  */
 async function readBucket(i: number): Promise<Bucket> {
   const asset = Asset.fromModule(STROKE_FILES[i]);
@@ -21,7 +24,7 @@ async function readBucket(i: number): Promise<Bucket> {
     return JSON.parse(await new File(asset.localUri ?? asset.uri).text());
   } catch (e) {
     if (Platform.OS !== 'android') throw e;
-    return JSON.parse(await readAsStringAsync(asset.uri));
+    return JSON.parse(await readAsStringAsync(packedName(asset.uri)));
   }
 }
 

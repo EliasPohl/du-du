@@ -7,11 +7,11 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
-### Android liest mitgelieferte Dateien erst nach einer Kopie (31.12.2026)
-- **Unklar:** warum auf einem vollen Handy nach einem Neustart alle Symbole und die eigene Schrift fehlen, obwohl alles in der App steckt.
-- **Jetzt bekannt:** `Asset.downloadAsync()` kopiert auf Android jede Datei erst in den Zwischenspeicher und rechnet danach bei jedem Start ihre Prüfsumme nach (Belegt, `expo-asset`, `AssetModule.kt`). Ohne freien Platz scheitert die Kopie. Fest eingebaute Schriften brauchen keine, die Strichfolge liest `strokes.ts` dann direkt aus der App.
-- **Worauf achten:** Eine neue Schrift gehört in `app.json` und in `src/ui/font-files.ts`, ihr Name ist auf Android der Dateiname. Was mit Dateien zu tun hat, auch einmal auf einem wirklich vollen Gerät prüfen.
-- Verweis: Issue #162, `src/lib/strokes.ts`, `src/ui/__tests__/font-files.test.ts`
+### Auf einem ganz vollen Android-Handy ging erst nichts mehr (31.12.2026)
+- **Unklar:** was die App macht, wenn auf dem Handy gar kein Platz mehr frei ist.
+- **Jetzt bekannt:** Sie stürzte beim Start ab, weil `expo-updates` seine Datenbank nicht öffnen kann und den Fehler nicht abfängt (Belegt, nachgestellt). Dazu fehlten Symbole, Schrift und Strichfolge: `Asset.downloadAsync()` kopiert auf Android jede Datei erst in den Zwischenspeicher (Belegt, `AssetModule.kt`).
+- **Worauf achten:** Was beim Start auf das Handy schreibt, einmal auf einem wirklich vollen Gerät prüfen. Eine neue Schrift gehört in `app.json` und in `src/ui/font-files.ts`, ihr Name ist auf Android der Dateiname.
+- Verweis: [ADR 0011](../docs/adr/0011-volles-handy.md), `modules/full-storage/`, `src/lib/strokes.ts`
 
 ### Beim Schreiben liegt selten nur ein Finger auf dem Glas (30.12.2026)
 - **Unklar:** ob man am Tablet schreiben kann, während die Hand aufliegt. Alle Tests schrieben mit der Maus, und die hat nur eine Berührung.

@@ -44,7 +44,7 @@ offline, ohne Login, Open Source (MIT). Ziel: fertig auf dem Handy bis 24.12.202
 | `src/app/` | Bildschirme (Expo Router). `(tabs)/`: Lesen, Wörter, Stand. `lesson/[id]`, `speak/[id]`, `review`, `onboarding` |
 | `src/lib/` | reine Logik, Tests in `src/lib/__tests__` (vitest): Textauswahl, FSRS, Aussprachebewertung, Lernserie, Speicher |
 | `src/ui/` | Farben (`theme.ts`) und Bausteine (`kit.tsx`). Farben nur aus `useTheme().c` |
-| `modules/`, `plugins/` | kleiner eigener Baustein in Kotlin für die pünktliche Erinnerung (ADR 0010), braucht eine neue APK |
+| `modules/`, `plugins/` | zwei kleine eigene Bausteine in Kotlin: pünktliche Erinnerung (ADR 0010) und Start auf einem vollen Handy (ADR 0011). Brauchen eine neue APK |
 | `assets/` | Icons, Schrift, gebaute Daten (`assets/data/`, nie von Hand ändern) |
 | `tools/` | Inhalts-Pipeline, Icons, Release-Skript, Prüfskripte (nur `develop`) |
 | `e2e/` | Bildschirm-Tests mit Playwright gegen den Web-Export (nur `develop`) |
