@@ -55,7 +55,7 @@ export function WritePad({ data, size, template, onDone, onStroke }: {
       const next = index + 1;
       count({ done: next, miss: 0 }); setWrong(null); setMessage(null);
       onStroke?.(next);
-      if (next === total) { success(); onDone({ mistakes, hints }); }
+      if (next === total) { void success(); onDone({ mistakes, hints }); }
       return;
     }
     const m = misses + 1;

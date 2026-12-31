@@ -43,7 +43,7 @@ export default function RootLayout() {
   const path = usePathname();
   const loaded = useFontsReady(FONT_FILES);
 
-  useEffect(() => { prepareVoice(); }, []);
+  useEffect(() => { void prepareVoice(); }, []);
   // Hell/Dunkel aus „Ich“ auch für Teile, die Android selbst zeichnet (Schalter, Dialoge, Navigationsleiste).
   // Im Browser gibt es setColorScheme nicht, dort reicht useTheme.
   const appearance = useApp((s) => s.settings.appearance);

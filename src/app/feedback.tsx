@@ -76,7 +76,7 @@ export default function Feedback() {
 
   const issue = () => {
     if (listening) ExpoSpeechRecognitionModule.stop();
-    Linking.openURL(issueUrl(text, context(from)));
+    void Linking.openURL(issueUrl(text, context(from)));
   };
 
   return (

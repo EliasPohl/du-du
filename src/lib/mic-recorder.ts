@@ -15,7 +15,7 @@ export function discardRecording(): void {}
 export function roomToRecord(): boolean {
   const probe = new File(Paths.cache, 'platz-probe');
   try {
-    probe.write(new Uint8Array(1024 * 1024));
+    probe.writeSync(new Uint8Array(1024 * 1024));
     return true;
   } catch {
     return false;

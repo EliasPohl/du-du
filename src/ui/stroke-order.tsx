@@ -84,7 +84,7 @@ export function StrokeOrder({ word, size: fixed }: { word: string; size?: number
 
   useEffect(() => {
     let alive = true;
-    Promise.all(chars.map((ch) => loadStrokes(ch).catch(() => null))).then((all) => {
+    void Promise.all(chars.map((ch) => loadStrokes(ch).catch(() => null))).then((all) => {
       if (!alive) return;
       let offset = 0;
       setItems(all.map((data, k) => {

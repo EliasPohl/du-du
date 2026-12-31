@@ -179,7 +179,7 @@ function Speak({ text }: { text: ReadingText }) {
     if (!filling && i + 1 < text.sentences.length) { setI(i + 1); setPhase('idle'); return; }
     if (missing.length) { setPhase('missing'); return; }
     setPhase(text.questions.length ? 'quiz' : 'done');
-    if (!text.questions.length) { setAdded(actions.finishText(text.id, wordsToReview(text))); success(); }
+    if (!text.questions.length) { setAdded(actions.finishText(text.id, wordsToReview(text))); void success(); }
   };
 
   // Laptop: Leertaste startet und beendet die Aufnahme, Pfeile wechseln den Satz.
@@ -227,7 +227,7 @@ function Speak({ text }: { text: ReadingText }) {
                 const right = picked !== null && k === question.answer;
                 const wrong = picked === k && k !== question.answer;
                 return (
-                  <Card key={k} label={right ? `${o}, richtig` : wrong ? `${o}, noch nicht richtig` : o} testID="quiz-option" onPress={() => { if (picked === null) { setPicked(k); if (k === question.answer) success(); } }}
+                  <Card key={k} label={right ? `${o}, richtig` : wrong ? `${o}, noch nicht richtig` : o} testID="quiz-option" onPress={() => { if (picked === null) { setPicked(k); if (k === question.answer) void success(); } }}
                     style={{ borderWidth: right || wrong ? 2 : 0, borderColor: right ? c.jade : c.gold, minHeight: 64, justifyContent: 'center',
                       backgroundColor: right ? c.jadeBg : wrong ? c.goldBg : c.card }}>
                     <Row>
@@ -242,7 +242,7 @@ function Speak({ text }: { text: ReadingText }) {
                 <Button title={q + 1 < text.questions.length ? 'Nächste Frage' : 'Fertig'} onPress={() => {
                   setPicked(null);
                   if (q + 1 < text.questions.length) setQ(q + 1);
-                  else { setAdded(actions.finishText(text.id, wordsToReview(text))); success(); setPhase('done'); }
+                  else { setAdded(actions.finishText(text.id, wordsToReview(text))); void success(); setPhase('done'); }
                 }} />
               )}
             </>
