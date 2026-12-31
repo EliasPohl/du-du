@@ -43,6 +43,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Icon und Startbildschirm:** rotes Siegel mit 读. (ADR 0004)
 
 ### Geändert
+- **Kleinerer Download:** Fünf Programmteile, die Dúdu nie benutzt hat, sind nicht mehr in der App. An der Bedienung ändert sich nichts.
 - **Download-Seite am Computer:** Wer die Adresse vom QR-Code am Computer öffnet, bekommt zuerst den Knopf zur Web-Version, darunter die Android-App.
 - **Kleinere App:** Der Download ist rund 12 MB kleiner, die Aufnahmen klingen unverändert. Dafür läuft die App nur noch auf Handys mit 64-Bit, das sind praktisch alle der letzten Jahre. (ADR 0001)
 - **Suche in allen Stufen:** Die Suche in „Wörter“ findet jetzt Wörter jeder HSK-Stufe, wie schon in „Schreiben“.

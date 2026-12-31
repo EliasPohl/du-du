@@ -22,10 +22,6 @@ export const PACKAGE_LICENSES: PackageLicense[] = [
     "notice": "Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"
    },
    {
-    "name": "@expo/ui",
-    "notice": "650 Industries, Inc."
-   },
-   {
     "name": "@expo/vector-icons",
     "notice": "Copyright (c) 2015 Joel Arvidsson Copyright (c) 2020 650 Industries"
    },
@@ -150,10 +146,6 @@ export const PACKAGE_LICENSES: PackageLicense[] = [
     "notice": "Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"
    },
    {
-    "name": "expo-symbols",
-    "notice": "Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"
-   },
-   {
     "name": "expo-updates",
     "notice": "650 Industries, Inc."
    },
@@ -268,16 +260,6 @@ export const PACKAGE_LICENSES: PackageLicense[] = [
    {
     "name": "whatwg-url-minimum",
     "notice": "Copyright (c) Phil Pluckthun, Copyright (c) 650 Industries, Inc. (aka Expo), Copyright (c) Sebastian Mayr"
-   }
-  ]
- },
- {
-  "license": "MIT AND Apache-2.0",
-  "text": "MIT License\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
-  "packages": [
-   {
-    "name": "@expo-google-fonts/material-symbols",
-    "notice": "Copyright (c) 2020 Expo"
    }
   ]
  },

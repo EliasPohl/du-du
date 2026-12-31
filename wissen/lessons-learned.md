@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Expo baut jedes installierte Paket in die App ein (31.12.2026)
+- **Unklar:** warum in der App-Datei eine Schrift mit Symbolen von Google, ein Bild-Leser für AVIF und Bausteine von Jetpack Compose steckten, obwohl niemand sie benutzt.
+- **Jetzt bekannt:** Expo nimmt jedes installierte Expo-Paket mit, auch wenn kein Code es nennt. Einige kamen gar nicht über `package.json`, sondern als freiwillige Begleiter von `expo-router` (`@expo/ui`, `expo-symbols`). `npm uninstall` lässt sie in `package-lock.json` stehen, erst ohne ihre Einträge dort sind sie weg.
+- **Worauf achten:** `tools/__tests__/pakete.test.mjs` wird rot, wenn ein Paket ohne Grund dazukommt. Nach jeder Änderung an Paketen `tools/build-lizenzen.mjs` laufen lassen.
+- Verweis: Issue #163
+
 ### Auf einem ganz vollen Android-Handy ging erst nichts mehr (31.12.2026)
 - **Unklar:** was die App macht, wenn auf dem Handy gar kein Platz mehr frei ist.
 - **Jetzt bekannt:** Sie stürzte beim Start ab, weil `expo-updates` seine Datenbank nicht öffnen kann und den Fehler nicht abfängt (Belegt, nachgestellt). Dazu fehlten Symbole, Schrift und Strichfolge: `Asset.downloadAsync()` kopiert auf Android jede Datei erst in den Zwischenspeicher (Belegt, `AssetModule.kt`).
