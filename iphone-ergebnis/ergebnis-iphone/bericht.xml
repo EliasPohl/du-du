@@ -1,6 +1,0 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<testsuites>
-  <testsuite name="Test Suite" device="Probe - iOS 26.5 - C1FDFE41-E570-4750-887A-0C4354B825E8" tests="1" failures="0" time="1082.796" timestamp="2026-12-31T03:59:30">
-    <testcase id="Dauerlauf Wischen" name="Dauerlauf Wischen" classname="Dauerlauf Wischen" file="tools/iphone/dauerlauf/3-wischen.yaml" time="1081.847" timestamp="2026-12-31T03:59:31" status="SUCCESS"/>
-  </testsuite>
-</testsuites>
