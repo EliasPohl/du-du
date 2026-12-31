@@ -256,7 +256,7 @@
         "q": "Was kauft Mama?",
         "options": [
           "Gemüse, Getränke und Batterien",
-          "Kerzen und Brot",
+          "Kerzen, Brot und Regenjacken",
           "Regenschirme"
         ],
         "answer": 0
@@ -466,7 +466,7 @@
         "options": [
           "für gute Charaktereigenschaften",
           "für Reichtum",
-          "für langes Leben"
+          "für ein langes Leben ohne Krankheit"
         ],
         "answer": 0
       },
@@ -475,7 +475,7 @@
         "options": [
           "ein kleines handgemachtes Andenken",
           "ein Buch",
-          "eine Postkarte"
+          "eine Postkarte mit der Altstadt"
         ],
         "answer": 0
       }
@@ -546,7 +546,7 @@
         "options": [
           "mit einem QR-Code",
           "in bar",
-          "mit Karte"
+          "mit seiner Bankkarte"
         ],
         "answer": 0
       }
@@ -617,7 +617,7 @@
         "q": "Wie ist der Fahrlehrer?",
         "options": [
           "streng, aber fair",
-          "sehr locker",
+          "sehr locker und lustig",
           "ungeduldig"
         ],
         "answer": 0
@@ -676,7 +676,7 @@
         "q": "Wie lange warteten sie?",
         "options": [
           "eine halbe Stunde",
-          "zwei Stunden",
+          "fast zwei Stunden",
           "gar nicht"
         ],
         "answer": 0
@@ -828,7 +828,7 @@
         "q": "Was macht Xiaoyue für Opa?",
         "options": [
           "Sie liest ihm die Zeitung vor.",
-          "Sie kocht für ihn.",
+          "Sie kocht jeden Abend für ihn.",
           "Sie singt ihm vor."
         ],
         "answer": 0
@@ -891,7 +891,7 @@
         "options": [
           "als Bankmitarbeiter",
           "als Polizist",
-          "als Arzt"
+          "als Arzt im Krankenhaus"
         ],
         "answer": 0
       },
@@ -899,7 +899,7 @@
         "q": "Was verlangt er?",
         "options": [
           "Geld auf ein „sicheres Konto“ überweisen",
-          "ihr Passwort",
+          "ihr Passwort für die Bank per SMS schicken",
           "ihre Adresse"
         ],
         "answer": 0
@@ -958,7 +958,7 @@
         "options": [
           "Die Miete in der Stadt ist zu teuer.",
           "Papa hat eine neue Arbeit.",
-          "Xiaoyue wechselt die Schule."
+          "Xiaoyue wechselt im Herbst die Schule."
         ],
         "answer": 0
       },
@@ -1033,7 +1033,7 @@
         "q": "Womit gewinnt sie einen Preis?",
         "options": [
           "mit einem Sonnenaufgang",
-          "mit einem Porträt",
+          "mit einem Porträt von Opa",
           "mit einem Tierfoto"
         ],
         "answer": 0
@@ -1095,7 +1095,7 @@
         "q": "Was nimmt sich Papa vor?",
         "options": [
           "nicht mehr rauchen und Sport",
-          "kochen lernen",
+          "kochen lernen und früher schlafen",
           "mehr reisen"
         ],
         "answer": 0
@@ -1168,7 +1168,7 @@
         "options": [
           "Weihnachten in Deutschland",
           "Ostern",
-          "Urlaub am Meer"
+          "Urlaub am Meer in Italien"
         ],
         "answer": 0
       },
@@ -1235,7 +1235,7 @@
         "q": "Wer ist der Gegner im Finale?",
         "options": [
           "ein älteres Ehepaar",
-          "zwei Studenten",
+          "zwei Studenten aus Kanada",
           "Kollegen"
         ],
         "answer": 0
@@ -1311,7 +1311,7 @@
         "q": "Wo macht Mark den Antrag?",
         "options": [
           "im Restaurant",
-          "im Park",
+          "im Park am See",
           "zu Hause"
         ],
         "answer": 0
@@ -1394,7 +1394,7 @@
         "q": "Was schmeckt allen am besten?",
         "options": [
           "der geschmorte Fisch",
-          "die Jiaozi",
+          "die Jiaozi mit Garnelen",
           "die Suppe"
         ],
         "answer": 0
@@ -1467,7 +1467,7 @@
         "options": [
           "Sie spielt mit ihm Schach",
           "Sie singt ihm vor",
-          "Sie bringt Kuchen"
+          "Sie bringt ihm jeden Tag Kuchen mit"
         ],
         "answer": 0
       }
@@ -1595,7 +1595,7 @@
         "q": "Was schenkt die Familie Mama?",
         "options": [
           "Ein gebrauchtes Klavier",
-          "Eine Reise",
+          "Eine Reise nach Shanghai",
           "Noten"
         ],
         "answer": 0
@@ -1605,7 +1605,7 @@
         "options": [
           "Jeden Abend eine halbe Stunde",
           "Einmal pro Woche",
-          "Nur am Wochenende"
+          "Nur am Wochenende, dafür lange"
         ],
         "answer": 0
       }
@@ -1664,7 +1664,7 @@
         "options": [
           "Starker Tee am Nachmittag",
           "Lärm",
-          "Sorgen um die Arbeit"
+          "Sorgen um die neue Arbeit"
         ],
         "answer": 0
       },
@@ -1672,7 +1672,7 @@
         "q": "Wann bekam Papa Angst?",
         "options": [
           "Als er beim Fahren fast einschlief",
-          "Als er krank wurde",
+          "Als er krank wurde und zum Arzt musste",
           "Als Mama schimpfte"
         ],
         "answer": 0
@@ -1945,7 +1945,7 @@
         "options": [
           "Erst einen Monat einen fremden Hund betreuen",
           "Bessere Noten",
-          "Selbst alles bezahlen"
+          "Das Futter und den Tierarzt selbst bezahlen"
         ],
         "answer": 0
       },
@@ -2013,7 +2013,7 @@
         "options": [
           "Tomaten verdorben, Fisch nicht frisch",
           "Er kam zu spät",
-          "Er war zu teuer"
+          "Er war viel teurer als auf dem Markt"
         ],
         "answer": 0
       },
@@ -2087,7 +2087,7 @@
         "options": [
           "An den Dichter Qu Yuan",
           "An einen Kaiser",
-          "An einen Fischer"
+          "An einen armen Fischer"
         ],
         "answer": 0
       },
@@ -2096,7 +2096,7 @@
         "options": [
           "Er wollte die Blätter mitessen",
           "Er aß zu schnell",
-          "Er nahm Stäbchen falsch"
+          "Er hielt die Stäbchen falsch herum"
         ],
         "answer": 0
       }

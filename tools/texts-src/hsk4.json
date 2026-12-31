@@ -60,7 +60,7 @@
         "options": [
           "Er ist sehr selbstbewusst.",
           "Er ist zu jung.",
-          "Er spricht zu leise."
+          "Er spricht noch viel zu leise."
         ],
         "answer": 0
       }
@@ -118,7 +118,7 @@
         "q": "Was hat die neue Wohnung Besonderes?",
         "options": [
           "einen breiten Balkon",
-          "einen Garten",
+          "einen kleinen Garten",
           "drei Badezimmer"
         ],
         "answer": 0
@@ -326,7 +326,7 @@
         "q": "Wie lange dauerte die Fahrt?",
         "options": [
           "weniger als fünf Stunden",
-          "einen ganzen Tag",
+          "fast einen ganzen Tag",
           "zwei Stunden"
         ],
         "answer": 0
@@ -394,7 +394,7 @@
         "options": [
           "Er schickte kostenlos einen neuen.",
           "Er reagierte nicht.",
-          "Er verlangte mehr Geld."
+          "Er verlangte Geld für einen neuen."
         ],
         "answer": 0
       }
@@ -727,7 +727,7 @@
         "options": [
           "Ein Unfall verursacht Stau.",
           "Er hat verschlafen.",
-          "Sein Auto ist kaputt."
+          "Sein Auto ist auf dem Weg kaputtgegangen."
         ],
         "answer": 0
       },
@@ -735,7 +735,7 @@
         "q": "Was beschließt er danach?",
         "options": [
           "mit der U-Bahn zu fahren",
-          "früher aufzustehen",
+          "jeden Tag früher aufzustehen",
           "Fahrrad zu fahren"
         ],
         "answer": 0
@@ -875,7 +875,7 @@
         "options": [
           "Sie verwechselt Bestellungen.",
           "Sie kommt zu spät.",
-          "Sie zerbricht Tassen."
+          "Sie lässt jeden Tag Tassen fallen."
         ],
         "answer": 0
       }
@@ -1004,7 +1004,7 @@
         "q": "Wo feiern sie?",
         "options": [
           "im Restaurant",
-          "zu Hause",
+          "bei Opa zu Hause",
           "im Park"
         ],
         "answer": 0
@@ -1013,7 +1013,7 @@
         "q": "Was isst Opa nach der Tradition?",
         "options": [
           "Langlebigkeitsnudeln",
-          "Kuchen",
+          "Kuchen mit Kerzen",
           "Jiaozi"
         ],
         "answer": 0
@@ -1076,7 +1076,7 @@
         "options": [
           "Zum Fest reisen sehr viele Menschen.",
           "Sie sind zu teuer.",
-          "Die Züge fahren nicht."
+          "Wegen des Schnees fahren die Züge nicht."
         ],
         "answer": 0
       },
@@ -1142,7 +1142,7 @@
         "q": "Wo wurde die Geldbörse gefunden?",
         "options": [
           "auf einem Stuhl im Einkaufszentrum",
-          "im Taxi",
+          "auf dem Rücksitz von einem Taxi",
           "im Bus"
         ],
         "answer": 0
@@ -1285,7 +1285,7 @@
         "q": "Was möchte Oma lernen?",
         "options": [
           "Videoanrufe mit WeChat",
-          "Fotos bearbeiten",
+          "Fotos am Handy bearbeiten",
           "Spiele spielen"
         ],
         "answer": 0
@@ -1294,7 +1294,7 @@
         "q": "Was ist Xiaoyues Idee?",
         "options": [
           "jeden Schritt aufschreiben",
-          "ein Video aufnehmen",
+          "ein langes Video aufnehmen",
           "jeden Tag anrufen"
         ],
         "answer": 0
@@ -1701,7 +1701,7 @@
         "q": "Warum kam Xiaoyue zu spät?",
         "options": [
           "Sie spielte abends lange am Handy",
-          "Der Bus war voll",
+          "Der Bus war voll und fuhr ohne sie ab",
           "Sie war krank"
         ],
         "answer": 0
@@ -1770,7 +1770,7 @@
         "q": "Warum war Xiaoyue wütend?",
         "options": [
           "Lili hatte ihren Geburtstag vergessen",
-          "Lili hatte gelogen",
+          "Lili hatte ihr nicht die Wahrheit gesagt",
           "Lili war zu spät"
         ],
         "answer": 0
@@ -1780,7 +1780,7 @@
         "options": [
           "Einen kleinen Kuchen",
           "Blumen",
-          "Ein Buch"
+          "Ein Buch über Katzen"
         ],
         "answer": 0
       }
@@ -1838,7 +1838,7 @@
         "q": "Was schlägt Mama vor?",
         "options": [
           "Im Park Taiji machen",
-          "Wieder arbeiten",
+          "Wieder ein bisschen arbeiten",
           "Verreisen"
         ],
         "answer": 0
@@ -1920,7 +1920,7 @@
         "options": [
           "Er fotografiert",
           "Er singt",
-          "Er schläft"
+          "Er schläft tief und fest"
         ],
         "answer": 0
       }
@@ -1990,7 +1990,7 @@
         "q": "Was war beim ersten Treffen schwierig?",
         "options": [
           "Der starke Akzent",
-          "Das Essen",
+          "Das scharfe Essen",
           "Der Weg"
         ],
         "answer": 0
@@ -2060,7 +2060,7 @@
         "q": "Was zeigt das Foto?",
         "options": [
           "Opas Straße aus der Kindheit",
-          "Die Große Mauer",
+          "Die Große Mauer im Winter",
           "Xiaoyues Schule"
         ],
         "answer": 0
@@ -2121,7 +2121,7 @@
       {
         "q": "Was bringt das Pferd mit, als es zurückkommt?",
         "options": [
-          "einen Reiter",
+          "einen fremden Reiter",
           "ein besseres Pferd",
           "nichts"
         ],
@@ -2345,7 +2345,7 @@
         "options": [
           "Ihm ist zu heiß.",
           "Er hat sich selbst widersprochen.",
-          "Jemand hat ihn bestohlen."
+          "Jemand hat ihn auf dem Markt bestohlen."
         ],
         "answer": 1
       }
@@ -2420,7 +2420,7 @@
         "options": [
           "Sie ist krank.",
           "Ein böser Mann will sie rauben.",
-          "Hou Yi bittet sie darum."
+          "Ihr Mann Hou Yi bittet sie darum."
         ],
         "answer": 1
       }

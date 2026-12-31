@@ -65,7 +65,7 @@
         "q": "Wie hilft Xiaoyue?",
         "options": [
           "Sie tippt die Unterlagen in den Computer",
-          "Sie ruft die Verwandten an",
+          "Sie ruft die Verwandten in der Heimat an",
           "Sie druckt die Bücher"
         ],
         "answer": 0
@@ -125,7 +125,7 @@
         "options": [
           "Eine Software zum Chinesischlernen",
           "Ein Restaurant",
-          "Ein Spiel für Kinder"
+          "Ein Spiel für Kinder im Vorschulalter"
         ],
         "answer": 0
       },
@@ -267,7 +267,7 @@
         "options": [
           "Neue Kleider und Fleisch",
           "Ein neues Handy",
-          "Eine Reise"
+          "Eine Reise in die Stadt"
         ],
         "answer": 0
       },
@@ -276,7 +276,7 @@
         "options": [
           "Dass die Familie zusammenkommt",
           "Viele Böller",
-          "Viel Geld"
+          "Viel Geld in roten Umschlägen"
         ],
         "answer": 0
       }
@@ -344,7 +344,7 @@
         "options": [
           "Die Herzlichkeit und den Familiensinn",
           "Das Wetter",
-          "Die U-Bahn"
+          "Die saubere und pünktliche U-Bahn"
         ],
         "answer": 0
       }
@@ -478,7 +478,7 @@
         "q": "Wen lädt Wang Ming heimlich ein?",
         "options": [
           "Opas alte Kollegen und Freunde",
-          "Einen Koch",
+          "Einen bekannten Koch aus Sichuan",
           "Opas Nachbarn"
         ],
         "answer": 0
@@ -487,7 +487,7 @@
         "q": "Was hat Xiaoyue vorbereitet?",
         "options": [
           "Ein Video mit Fotos",
-          "Einen Kuchen",
+          "Einen Kuchen mit Nüssen",
           "Ein Lied"
         ],
         "answer": 0
@@ -549,7 +549,7 @@
         "q": "Was unterrichtet Xiaoyue?",
         "options": [
           "Englisch und Malen",
-          "Mathematik",
+          "Mathematik und Musik",
           "Sport"
         ],
         "answer": 0
@@ -630,7 +630,7 @@
         "q": "Was will Mark beim nächsten Mal mitbringen?",
         "options": [
           "Ein Aufnahmegerät",
-          "Eine Kamera",
+          "Eine bessere Kamera",
           "Kuchen"
         ],
         "answer": 0
@@ -763,7 +763,7 @@
         "q": "Womit verdienen die jungen Leute im Dorf Geld?",
         "options": [
           "Sie verkaufen Obst und Tee online",
-          "Sie arbeiten in der Fabrik",
+          "Sie arbeiten in der Fabrik im Nachbarort",
           "Sie fahren Taxi"
         ],
         "answer": 0
@@ -772,7 +772,7 @@
         "q": "Was hat Papas Schulfreund eröffnet?",
         "options": [
           "Ein Bauernrestaurant",
-          "Einen Laden",
+          "Einen Laden für Tee",
           "Eine Schule"
         ],
         "answer": 0
@@ -842,7 +842,7 @@
         "options": [
           "Gut vier Stunden",
           "Zwei Stunden",
-          "Einen Tag"
+          "Einen ganzen Tag und eine Nacht"
         ],
         "answer": 0
       },
@@ -906,7 +906,7 @@
         "q": "Woher kommen Omas Beinschmerzen laut Arzt?",
         "options": [
           "Zu wenig Bewegung",
-          "Ein Sturz",
+          "Ein Sturz auf der Treppe",
           "Zu viel Arbeit"
         ],
         "answer": 0
@@ -979,7 +979,7 @@
         "options": [
           "Mittags chinesisch, abends eine kleine Feier",
           "Nur eine kleine Feier",
-          "Die Hochzeit in Deutschland"
+          "Die Hochzeit im Sommer in Deutschland"
         ],
         "answer": 0
       },
@@ -987,7 +987,7 @@
         "q": "Was macht Mark bei der Hochzeit?",
         "options": [
           "Er liest einen Brief auf Chinesisch vor",
-          "Er singt ein Lied",
+          "Er singt ein altes Lied aus seiner Heimat",
           "Er tanzt"
         ],
         "answer": 0
@@ -1051,7 +1051,7 @@
         "options": [
           "Eine Speisekarte für ein Café",
           "Ein Logo",
-          "Eine Webseite"
+          "Eine Webseite für ein Hotel"
         ],
         "answer": 0
       },
@@ -1059,7 +1059,7 @@
         "q": "Was fragt die Firma am Ende?",
         "options": [
           "Ob sie nach dem Abschluss bleiben will",
-          "Ob sie mehr Geld will",
+          "Ob sie für mehr Geld länger arbeiten will",
           "Ob sie Kaffee mag"
         ],
         "answer": 0
@@ -1126,7 +1126,7 @@
         "q": "Warum ist es oben so laut?",
         "options": [
           "Das Kind übt für einen Tanzwettbewerb",
-          "Es wird renoviert",
+          "Es wird seit einer Woche renoviert",
           "Es gibt eine Party"
         ],
         "answer": 0
@@ -1136,7 +1136,7 @@
         "options": [
           "Eine Schachtel Gebäck",
           "Blumen",
-          "Einen Brief"
+          "Einen freundlichen Brief"
         ],
         "answer": 0
       }
@@ -1209,7 +1209,7 @@
         "q": "Was kauft Mark am Ende?",
         "options": [
           "Ein altes Schulbuch",
-          "Die Vase",
+          "Die teure alte Vase",
           "Ein Foto"
         ],
         "answer": 0
@@ -1279,7 +1279,7 @@
         "q": "Was will Papa nächstes Jahr?",
         "options": [
           "Den ganzen Marathon laufen",
-          "Aufhören",
+          "Mit dem Laufen ganz aufhören",
           "Schwimmen lernen"
         ],
         "answer": 0
@@ -1338,7 +1338,7 @@
         "options": [
           "Handys beim Essen in den Korb",
           "Kein Fernsehen",
-          "Früher schlafen gehen"
+          "Jeden Abend schon um neun ins Bett"
         ],
         "answer": 0
       },
@@ -1346,7 +1346,7 @@
         "q": "Was passiert mit dem, der zuerst sein Handy nimmt?",
         "options": [
           "Er muss abwaschen",
-          "Er muss kochen",
+          "Er muss morgen für alle kochen",
           "Er bekommt kein Essen"
         ],
         "answer": 0
@@ -1412,7 +1412,7 @@
         "q": "Was zeigt Papa stolz?",
         "options": [
           "Seine Halbmarathon-Medaille",
-          "Ein neues Auto",
+          "Ein neues Auto aus Deutschland",
           "Ein Foto"
         ],
         "answer": 0
@@ -1422,7 +1422,7 @@
         "options": [
           "Dass alle gesund und wohlbehalten sind",
           "Viel Geld",
-          "Ein neues Haus"
+          "Ein neues Haus mit Platz für alle"
         ],
         "answer": 0
       }
@@ -1488,7 +1488,7 @@
         "q": "Was ging mit dem System schief?",
         "options": [
           "Werbemail an einen trauernden Kunden",
-          "Falsche Zahlen im Bericht",
+          "Falsche Zahlen im Bericht an den Chef",
           "Es fiel aus"
         ],
         "answer": 0
@@ -1498,7 +1498,7 @@
         "options": [
           "Regeln für Mensch und Maschine",
           "Das System abschalten",
-          "Neue Kunden werben"
+          "Neue Kunden im Ausland gewinnen"
         ],
         "answer": 0
       }
@@ -1557,7 +1557,7 @@
         "options": [
           "Der Aufzug würde ihr Licht nehmen",
           "Sie hatte kein Geld",
-          "Sie zieht bald aus"
+          "Sie zieht bald zu ihrem Sohn aufs Land"
         ],
         "answer": 0
       },
@@ -1629,7 +1629,7 @@
         "q": "Was fragt der Arzt zuerst?",
         "options": [
           "Nach Tagesablauf und Ernährung",
-          "Nach der Versicherung",
+          "Nach Versicherung und Adresse",
           "Nach dem Alter"
         ],
         "answer": 0
@@ -1711,7 +1711,7 @@
         "options": [
           "Ein tanzendes Kranichpaar",
           "Einen Fuchs",
-          "Einen Schwarm Enten"
+          "Einen großen Schwarm wilder Enten"
         ],
         "answer": 0
       }
@@ -1781,7 +1781,7 @@
         "q": "Was macht Xiaoyue mit den Aufnahmen?",
         "options": [
           "Videos mit Untertiteln",
-          "Ein Buch",
+          "Ein Buch mit Geschichten",
           "Nichts"
         ],
         "answer": 0
@@ -1843,7 +1843,7 @@
         "q": "Wie hilft Xiaoyue?",
         "options": [
           "Sie rechnet mit Mama nach",
-          "Sie löscht die App",
+          "Sie löscht die App auf Mamas Handy",
           "Sie schimpft"
         ],
         "answer": 0
@@ -1983,7 +1983,7 @@
         "q": "Worüber spricht Wang Ming?",
         "options": [
           "Über sein Scheitern und den zweiten Versuch",
-          "Über seine Firma",
+          "Über seine Firma und ihre neuen Kunden",
           "Über Geld"
         ],
         "answer": 0
@@ -2056,7 +2056,7 @@
         "options": [
           "An einer Baustelle",
           "Auf der Autobahn",
-          "Im Regen"
+          "Im Regen auf dem Heimweg"
         ],
         "answer": 0
       },
@@ -2064,7 +2064,7 @@
         "q": "Was vermisst Mark?",
         "options": [
           "Gespräche mit Taxifahrern",
-          "Sein eigenes Auto",
+          "Sein eigenes Auto in Deutschland",
           "Die U-Bahn"
         ],
         "answer": 0
@@ -2127,7 +2127,7 @@
         "q": "Wer löst das Zeltproblem?",
         "options": [
           "Xiaoyue mit Hilfe aus dem Internet",
-          "Papa",
+          "Papa mit Werkzeug aus dem Auto",
           "Mama"
         ],
         "answer": 0
@@ -2136,7 +2136,7 @@
         "q": "Was fragt Mama am Ende?",
         "options": [
           "Ob sie nächstes Jahr wieder fahren",
-          "Wann sie zu Hause sind",
+          "Wann sie endlich wieder zu Hause sind",
           "Wo der Mais ist"
         ],
         "answer": 0

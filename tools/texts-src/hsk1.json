@@ -238,7 +238,7 @@
       {
         "q": "Welchen Unterricht mag Wang Ming am liebsten?",
         "options": [
-          "Mathe",
+          "Mathematik",
           "Chinesisch",
           "Sport"
         ],
@@ -297,7 +297,7 @@
       {
         "q": "Was machen Oma und Xiaoyue?",
         "options": [
-          "fernsehen",
+          "zusammen fernsehen",
           "ein Buch lesen",
           "einkaufen"
         ],
@@ -545,7 +545,7 @@
         "options": [
           "ein Glas Wasser",
           "Tee",
-          "Brot"
+          "ein Stück Brot"
         ],
         "answer": 0
       }
@@ -796,7 +796,7 @@
       {
         "q": "Wie alt ist Opa?",
         "options": [
-          "sechzig",
+          "sechsundsechzig",
           "fünfundsechzig",
           "siebzig"
         ],
@@ -979,7 +979,7 @@
         "q": "Wohin gehen sie?",
         "options": [
           "ins Einkaufszentrum",
-          "in die Schule",
+          "in die neue Schule",
           "in den Park"
         ],
         "answer": 0
@@ -1382,7 +1382,7 @@
       {
         "q": "Wo ist der Bahnhof?",
         "options": [
-          "links hinter dem Park",
+          "links hinter dem großen Park",
           "rechts an der Kreuzung vorne",
           "neben der Uni"
         ],
@@ -1513,7 +1513,7 @@
       {
         "q": "Was kauft Xiaoyue?",
         "options": [
-          "Eier",
+          "Eier und Nudeln",
           "Brot und Milch",
           "Obst"
         ],
@@ -1569,7 +1569,7 @@
       {
         "q": "Was findet Mark schwer?",
         "options": [
-          "Sprechen",
+          "mit fremden Leuten sprechen",
           "Schriftzeichen schreiben",
           "Zuhören"
         ],
@@ -1635,14 +1635,14 @@
         "options": [
           "kalt",
           "weder kalt noch heiß",
-          "sehr heiß"
+          "sehr heiß und windig"
         ],
         "answer": 1
       },
       {
         "q": "Wo essen sie zu Mittag?",
         "options": [
-          "im Restaurant",
+          "in einem kleinen Restaurant",
           "unter einem großen Baum",
           "im Auto"
         ],
@@ -1700,7 +1700,7 @@
         "options": [
           "Es fährt nichts mehr",
           "Es regnet",
-          "Sie sind müde"
+          "Sie sind zu müde zum Laufen"
         ],
         "answer": 0
       },
@@ -1765,7 +1765,7 @@
         "options": [
           "Sie ist krank",
           "Sie kennt niemanden",
-          "Sie liest gern"
+          "Sie möchte in Ruhe lesen"
         ],
         "answer": 1
       },
@@ -1824,7 +1824,7 @@
         "q": "Warum rennt Wang Ming los?",
         "options": [
           "Er glaubt, er ist zu spät",
-          "Er hat Hunger",
+          "Er hat Hunger und will essen",
           "Mark wartet"
         ],
         "answer": 0
