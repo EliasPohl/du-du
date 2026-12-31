@@ -1,4 +1,3 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { router, Stack, usePathname } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -8,6 +7,7 @@ import { prepareVoice } from '@/lib/speech';
 import { getState, useApp } from '@/lib/store';
 import { ErrorScreen } from '@/ui/error-screen';
 import { FeedbackTab } from '@/ui/feedback-tab';
+import { FONT_FILES } from '@/ui/font-files';
 import { useFontsReady } from '@/ui/fonts';
 import { IconButton } from '@/ui/kit';
 import { useLayout } from '@/ui/layout';
@@ -22,12 +22,6 @@ function BackButton() {
 }
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
-
-/**
- * Die Symbole laden auf dem Handy vor dem ersten Bild mit, sonst rücken Texte neben ihnen beim Start zur Seite und brechen neu um
- * (Issue #134). Der Browser zeigt die Seite schon ohne sie, dort wären 1,3 MB eine spürbare Wartezeit.
- */
-const ICON_FONT = Platform.OS === 'web' ? {} : MaterialCommunityIcons.font;
 
 /** Ohne Menü, auch am Laptop: Einstieg und Einführung sollen ungestört bleiben. */
 const CALM = ['/onboarding', '/tour'];
@@ -47,15 +41,7 @@ export default function RootLayout() {
   const { c, dark } = useTheme();
   const { wide } = useLayout();
   const path = usePathname();
-  const loaded = useFontsReady({
-    'Figtree-400': require('../../assets/fonts/Figtree-400.ttf'),
-    'Figtree-600': require('../../assets/fonts/Figtree-600.ttf'),
-    'Figtree-700': require('../../assets/fonts/Figtree-700.ttf'),
-    'Figtree-800': require('../../assets/fonts/Figtree-800.ttf'),
-    'NotoSerifSC-500': require('../../assets/fonts/NotoSerifSC-500.ttf'),
-    'NotoSerifSC-700': require('../../assets/fonts/NotoSerifSC-700.ttf'),
-    ...ICON_FONT,
-  });
+  const loaded = useFontsReady(FONT_FILES);
 
   useEffect(() => { prepareVoice(); }, []);
   // Hell/Dunkel aus „Ich“ auch für Teile, die Android selbst zeichnet (Schalter, Dialoge, Navigationsleiste).

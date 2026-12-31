@@ -1,10 +1,10 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import * as Haptics from 'expo-haptics';
 import { NavigationContext } from 'expo-router/react-navigation';
 import { useContext, useEffect, useRef, useState, type ComponentProps, type ContextType, type ReactNode } from 'react';
 import { AccessibilityInfo, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { IconSet } from './icon-set';
 import { hyphens, lineFor, MAX_SCALE, useLargeText, useLayout } from './layout';
 import { font, radius, touch, type, useTheme, zh, type TypeName, type Weight } from './theme';
 import { useKeyboardHeight } from './use-keyboard';
@@ -32,11 +32,11 @@ export function Columns({ left, right, ratio = 1, gap = 24 }: { left: ReactNode;
   );
 }
 
-export type IconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
+export type IconName = ComponentProps<typeof IconSet>['name'];
 /** Für die Vorlesefunktion unsichtbar: Was ein Symbol sagt, steht im Text daneben oder im Namen des Knopfs. */
 export function Icon({ name, size = 24, color }: { name: IconName; size?: number; color?: string }) {
   const { c } = useTheme();
-  return <MaterialCommunityIcons aria-hidden name={name} size={size} color={color ?? c.ink} />;
+  return <IconSet aria-hidden name={name} size={size} color={color ?? c.ink} />;
 }
 
 /** Ist der Bildschirm schon verlassen? Reiter zählen nicht mit: Beim Wischen sind kurz zwei zu sehen, und beide sollen reagieren. */

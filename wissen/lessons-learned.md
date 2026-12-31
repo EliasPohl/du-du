@@ -1,11 +1,17 @@
 ---
-stand: 2026-12-30
+stand: 2026-12-31
 sicherheit: belegt
 ---
 
 # Lessons Learned
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
+
+### Android liest mitgelieferte Dateien erst nach einer Kopie (31.12.2026)
+- **Unklar:** warum auf einem vollen Handy nach einem Neustart alle Symbole und die eigene Schrift fehlen, obwohl alles in der App steckt.
+- **Jetzt bekannt:** `Asset.downloadAsync()` kopiert auf Android jede Datei erst in den Zwischenspeicher und rechnet danach bei jedem Start ihre Prüfsumme nach (Belegt, `expo-asset`, `AssetModule.kt`). Ohne freien Platz scheitert die Kopie. Fest eingebaute Schriften brauchen keine, die Strichfolge liest `strokes.ts` dann direkt aus der App.
+- **Worauf achten:** Eine neue Schrift gehört in `app.json` und in `src/ui/font-files.ts`, ihr Name ist auf Android der Dateiname. Was mit Dateien zu tun hat, auch einmal auf einem wirklich vollen Gerät prüfen.
+- Verweis: Issue #162, `src/lib/strokes.ts`, `src/ui/__tests__/font-files.test.ts`
 
 ### Beim Schreiben liegt selten nur ein Finger auf dem Glas (30.12.2026)
 - **Unklar:** ob man am Tablet schreiben kann, während die Hand aufliegt. Alle Tests schrieben mit der Maus, und die hat nur eine Berührung.
@@ -182,8 +188,3 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Jetzt bekannt:** complete-hsk-vocabulary listet je Wort mehrere Lesarten in Wörterbuch-Reihenfolge, nicht nach Häufigkeit. Die erste zu nehmen war bei rund 300 Wörtern falsch. Jetzt: kein Eigenname > Lesart wie pinyin-pro > mit Ton > Bedeutungen; Partikeln fest neutral; kleine Vorzugsliste (只 zhǐ, 为 wèi …). (Belegt, `tools/__tests__/vocab.test.mjs`)
 - **Worauf achten:** bei neuen Daten Stichproben der häufigsten Wörter ansehen, nicht nur seltene.
 - Verweis: `tools/build-vocab.mjs` (`pickForm`)
-
-### Gestaltung nur mit Bildern beurteilen (16.12.2026)
-- **Unklar:** ob die Oberfläche „gut genug“ ist, solange Tests grün sind.
-- **Jetzt bekannt:** Grüne Tests sagen nichts über Wirkung. Elias empfand die App als „gevibed“. Erst die Bildschirmfotos zeigten Emoji als Knöpfe, abgeschnittene Knöpfe auf 360 dp und Satzzeichen allein am Zeilenanfang. (Belegt)
-- **Worauf achten:** Vor jedem PR mit sichtbarer Änderung `node tools/screens.mjs` laufen lassen und hell, dunkel, 360 dp und große Schrift ansehen; Einblende-Animationen abwarten (1,6 s).

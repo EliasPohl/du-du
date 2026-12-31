@@ -1,11 +1,16 @@
 ---
-stand: 2026-12-30
+stand: 2026-12-31
 sicherheit: belegt
 ---
 
 # Lessons Learned (ältere Einträge)
 
 Fortsetzung von [lessons-learned.md](lessons-learned.md), gleiches Format, neueste oben.
+
+### Gestaltung nur mit Bildern beurteilen (16.12.2026)
+- **Unklar:** ob die Oberfläche „gut genug“ ist, solange Tests grün sind.
+- **Jetzt bekannt:** Grüne Tests sagen nichts über Wirkung. Elias empfand die App als „gevibed“. Erst die Bildschirmfotos zeigten Emoji als Knöpfe, abgeschnittene Knöpfe auf 360 dp und Satzzeichen allein am Zeilenanfang. (Belegt)
+- **Worauf achten:** Vor jedem PR mit sichtbarer Änderung `node tools/screens.mjs` laufen lassen und hell, dunkel, 360 dp und große Schrift ansehen; Einblende-Animationen abwarten (1,6 s).
 
 ### Pinyin für ganze Sätze ist unzuverlässig (15.12.2026)
 - **Unklar:** warum 一直 als „yī zhí“, 了 als „liǎo“ und 得 als „dé“ erschien.

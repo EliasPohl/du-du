@@ -39,6 +39,22 @@
           "imageWidth": 140
         }
       ],
+      [
+        "expo-font",
+        {
+          "android": {
+            "fonts": [
+              "./assets/fonts/Figtree-400.ttf",
+              "./assets/fonts/Figtree-600.ttf",
+              "./assets/fonts/Figtree-700.ttf",
+              "./assets/fonts/Figtree-800.ttf",
+              "./assets/fonts/NotoSerifSC-500.ttf",
+              "./assets/fonts/NotoSerifSC-700.ttf",
+              "./node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/MaterialCommunityIcons.ttf"
+            ]
+          }
+        }
+      ],
       "expo-sqlite",
       [
         "expo-audio",
