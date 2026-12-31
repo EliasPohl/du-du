@@ -15,11 +15,13 @@ describe('Pinyin der Lesetexte', () => {
     expect(bad.map((w) => `${w.w}/${w.p}`)).toEqual([]);
   });
 
-  it('festgelegte Lesungen aus dem Quelltext kommen an (种|zhòng, 长|zhǎng, 只|zhǐ)', () => {
+  it('festgelegte Lesungen aus dem Quelltext kommen an (种|zhòng, 长|zhǎng, 只|zhǐ, 觉|jiào)', () => {
     const t = (id) => texts.find((x) => x.id === id).sentences.flatMap((s) => s.words);
     expect(t('h4-zhong-zhi-wu').filter((w) => w.w === '种').map((w) => w.p)).toEqual(['zhòng', 'zhǒng', 'zhòng']);
     expect(t('h4-zhong-zhi-wu').find((w) => w.w === '长').p).toBe('zhǎng');
     expect(t('h4-jian-fei').find((w) => w.w === '只').p).toBe('zhǐ');
+    expect(words.filter((w) => w.w === '觉').map((w) => w.p)).toEqual(['jiào']); // 睡不好觉
+    expect(words.some((w) => w.w === '吃过')).toBe(false); // 过 nach einem Verb steht für sich: chī guo
     expect(words.some((w) => w.w.includes('|'))).toBe(false);
   });
 
