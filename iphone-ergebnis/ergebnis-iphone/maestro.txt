@@ -1,0 +1,8 @@
+
+Waiting for flows to complete...
+WARNING: GL pipe is running in software mode (Renderer ID=0x1020400)
+[Failed] Dauerlauf Wischen (21m 28s) (Assertion is false: false is true)
+[Passed] Dauerlauf Uhr (7m 48s)
+
+1/2 Flow Failed
+
