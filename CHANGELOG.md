@@ -150,6 +150,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- **Vergessenes Warten fällt beim Prüfen auf:** Der Linter meldet jetzt jede Stelle, an der das Programm etwas anstößt und nicht auf das Ergebnis wartet. So bleibt kein Fehler mehr unbemerkt.
 - **Klickweg für das iPhone läuft auch im Browser:** So fällt ein geänderter Text sofort auf und nicht erst nach einer Dreiviertelstunde auf dem Mac von GitHub.
 - **Drei neue Prüfungen im Browser:** Sie messen doppelte Schriftgröße, vier Bildschirmgrößen und die Namen für die Vorlesefunktion. Dafür kommt axe-core dazu, ein Prüfwerkzeug, das nicht in der App steckt.
 - **Dúdu auf dem iPhone ausprobiert:** Ein Mac von GitHub baut die App für das nachgebaute iPhone und iPad und klickt sie durch, ohne Apple-Konto und ohne Kosten. Heraus kommen Bilder jeder Seite. Dabei fiel auf, dass die Startseite dort manchmal leer blieb, das ist behoben. Einen Download für das iPhone gibt es damit nicht.

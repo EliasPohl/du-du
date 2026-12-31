@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Eine Probe, die nie etwas prüfte (31.12.2026)
+- **Unklar:** warum die Probe auf freien Platz vor dem Nachsprechen auf einem vollen Handy nichts merkte und jedes Mal 1 MB liegen ließ, obwohl ihr Test grün war.
+- **Jetzt bekannt:** `File.write` gibt in SDK 58 ein Versprechen zurück, erst `writeSync` wartet. Der nachgebaute `File` im Test schrieb sofort und verdeckte das. Die Spracherkennung legt auf Android ihre Aufnahme im Zwischenspeicher an und stürzt ab, wenn das nicht geht (Belegt, `ExpoAudioRecorder.kt`).
+- **Worauf achten:** Der Linter meldet jetzt jedes Versprechen, auf das niemand wartet (`no-floating-promises`). Ist es Absicht, gehört `void` davor. Was ein Handy braucht, im nachgebauten Handy prüfen, ein grüner Test mit nachgebauten Bausteinen reicht nicht.
+- Verweis: Issue #162, `src/lib/mic-recorder.ts`, `eslint.config.js`
+
 ### Expo baut jedes installierte Paket in die App ein (31.12.2026)
 - **Unklar:** warum in der App-Datei eine Schrift mit Symbolen von Google, ein Bild-Leser für AVIF und Bausteine von Jetpack Compose steckten, obwohl niemand sie benutzt.
 - **Jetzt bekannt:** Expo nimmt jedes installierte Expo-Paket mit, auch wenn kein Code es nennt. Einige kamen gar nicht über `package.json`, sondern als freiwillige Begleiter von `expo-router` (`@expo/ui`, `expo-symbols`). `npm uninstall` lässt sie in `package-lock.json` stehen, erst ohne ihre Einträge dort sind sie weg.
@@ -165,32 +171,8 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Jetzt bekannt:** Die Messung lief mit Dehnung am Rechner, das Handy dehnt mit Sonic (Media3). Die Erkennung versteht beides, das Ohr hört bei Sonic ein leichtes Stocken. Vorab gedehnt mit Rubber Band klingt es sauber und ist gleich deutlich. Auf Android schrumpft `adjustsFontSizeToFit` die Schrift, wenn ein Nachbar-Knopf die Breite wechselt, und wächst nicht zurück. (Belegt: ADR 0005, Bild von Elias)
 - **Worauf achten:** Audio-Varianten mit dem Verfahren messen, das auch das Handy nutzt. Knöpfe nebeneinander mit fester Breite oder ohne wechselnde Beschriftung.
 
-### Erinnerung: „kommt nicht“ heißt oft „noch nicht fällig“ (18.12.2026)
-- **Unklar:** warum Elias nach Installation der APK keine Erinnerung bekam.
-- **Jetzt bekannt:** Die Uhrzeiten sind 8, 12, 18 und 20 Uhr; wer abends einschaltet, bekommt die erste erst am nächsten Tag. Ohne sofortige Rückmeldung wirkt das kaputt. expo-notifications plant ohne `SCHEDULE_EXACT_ALARM` mit `setAndAllowWhileIdle` (ungenau, aber zuverlässig, auch nach Neustart). Eine Nachricht auf einen nicht angelegten Android-Kanal wird still verworfen. (Belegt, `node_modules/expo-notifications/android/.../ExpoSchedulingDelegate.kt`)
-- **Worauf achten:** Beim Einschalten sofort eine Bestätigung zeigen; Kanal vor jeder Planung anlegen. Samsung-Akku-Optimierung kann verzögern (Allgemein).
-- Verweis: `src/ui/reminder.ts`
-
-### Für Papa schlicht statt clever (18.12.2026)
-- **Unklar:** wie man lange Wortlisten übersichtlich macht.
-- **Jetzt bekannt:** Eine A–Z-Gliederung mit Buchstaben-Blatt fand Elias unverständlich, Knöpfe „Mehr/Weniger zeigen“ zu umständlich. Gewählt wurde, was jeder aus großen Apps kennt: einfach scrollen, es lädt nach, Pfeil oder Tab-Antippen nach oben. (Belegt, Feedback Elias im Projekt-Thread 18.12.)
-- **Worauf achten:** Erst schauen, wie bekannte Apps ein Problem lösen, und das Vertraute nehmen. Neue Bedienideen nur, wenn es nichts Bekanntes gibt. Im Web scrollt eine `ScrollView` nur mit `style={{ flex: 1 }}` selbst; sonst meldet `onScroll` die volle Inhaltshöhe als Bildschirmhöhe.
-- Verweis: Issue #101, `src/ui/kit.tsx` (`ToTop`)
-
 ### Entwickler-Verifizierung: Regeln ändern sich schneller als Notizen (29.12.2026)
 - **Unklar:** was ab 2027 für APKs außerhalb des Play Stores gilt.
 - **Jetzt bekannt:** Ab Januar 2027 prüft Google weltweit, wer hinter einer App steht, zuerst bei Apps aus sieben Stores, bis März 2027 bei weiteren, danach nach und nach bei jeder Installation. Einen Tag für Deutschland gibt es noch nicht. (Belegt, [Android Developers Blog 19.11.2026](https://developer.android.com/blog/posts/android-developer-verification-2027), [Zeitplan](https://developer.android.com/developer-verification/guides/distributor-resources)) Eine nicht angemeldete App lässt sich dann nur noch über den „erweiterten Weg“ in den Entwickleroptionen (einmalig, ein Tag Wartezeit) oder per ADB installieren und aktualisieren. (Belegt, [FAQ](https://developer.android.com/developer-verification/guides/faq)) Das kostenlose Hobby-Konto erlaubt wieder 50 Geräte, nimmt aber nur Paketnamen an, die es auf Android noch nie gab. (Belegt, [Hilfe](https://support.google.com/android-developer-console/answer/17131204?hl=en)) Für eine App, die schon verteilt ist, bleibt damit wohl nur ein volles Konto (einmalig 25 $, mit Ausweis). (Vermutung)
 - **Worauf achten:** Zahlen zu Fristen und Grenzen immer frisch nachsehen. Zum Anmelden braucht es eine APK mit einer Nachweis-Datei, signiert mit dem Schlüssel von EAS.
 - Verweis: [Recherche 18.12.](recherchen/2026-12-18-best-practices.md), [ADR 0001](../docs/adr/0001-expo-und-apk.md)
-
-### Web-Version auf einem Unterpfad und auf dem iPhone (16.12.2026)
-- **Unklar:** was der Web-Export für GitHub Pages und Safari braucht.
-- **Jetzt bekannt:** `experiments.baseUrl` setzt alle Pfade auf `/du-du/` (Belegt, gebaute `index.html`). Bei `web.output: single` greift `+html.tsx` nicht, darum fügt `tools/web-pages.mjs` Manifest und Apple-Tags nachträglich ein; `404.html` fängt Neuladen auf Unterseiten ab. Ältere Safari-Versionen spielen Ogg Opus nicht (https://caniuse.com/opus), daher `canPlayType`-Prüfung mit Rückfall auf die Gerätestimme (Vermutung, bis auf dem iPhone geprüft).
-- **Worauf achten:** neue native Pakete brauchen eine `.web`-Variante oder Prüfung; neue Pakete mit nativem Code nie nur für Web einbauen, sonst bricht das OTA-Update der APK.
-- Verweis: `tools/web-pages.mjs`, `src/lib/can-play.web.ts`
-
-### Wörterbuch nennt zuerst oft Eigennamen oder seltene Lesarten (16.12.2026)
-- **Unklar:** warum 读 als „dòu“, 听 als „yǐn“ und 成功 als Ortsname erschien.
-- **Jetzt bekannt:** complete-hsk-vocabulary listet je Wort mehrere Lesarten in Wörterbuch-Reihenfolge, nicht nach Häufigkeit. Die erste zu nehmen war bei rund 300 Wörtern falsch. Jetzt: kein Eigenname > Lesart wie pinyin-pro > mit Ton > Bedeutungen; Partikeln fest neutral; kleine Vorzugsliste (只 zhǐ, 为 wèi …). (Belegt, `tools/__tests__/vocab.test.mjs`)
-- **Worauf achten:** bei neuen Daten Stichproben der häufigsten Wörter ansehen, nicht nur seltene.
-- Verweis: `tools/build-vocab.mjs` (`pickForm`)
