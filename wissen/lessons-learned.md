@@ -11,6 +11,7 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Unklar:** warum im Wort-Fenster auf einem Handy mit drei Tasten der letzte Knopf ein Stück hinter der Leiste lag, obwohl `Modal` keine Durchsicht einschaltet.
 - **Jetzt bekannt:** Seit der randlosen Darstellung schaltet React Native sie für jedes Fenster ein, auf jedem Android (Belegt, `ReactModalHostView.kt`, `isEdgeToEdgeFeatureFlagOn`). Mit Wischgesten ist die Leiste 24 dp hoch, da reichten feste 40 dp. Mit drei Tasten sind es 48 dp. Im Browser gibt Expo Router alle Ränder fest als 0 vor, kein Test konnte es sehen.
 - **Worauf achten:** Unten in Fenstern und Seiten ohne unteren Rand `useRoomBelow` statt einer festen Zahl. Neue Fenster in `e2e/leiste.spec.ts` aufnehmen.
+- **Dabei aufgefallen:** Die Abdunkelung hörte über dem Blatt auf. Auf Tablets blieb die Seite daneben hell, auf Handys sahen die runden Ecken eckig aus. Sie deckt jetzt das ganze Fenster ab. Der Knopf „Schließen“ für die Vorlesefunktion endet trotzdem am Blatt, denn deren Doppeltipp trifft die Mitte (Vermutung fürs iPhone aus dem Code von React Native).
 - Verweis: Issue #165, `src/ui/layout.ts`
 
 ### Auf Android 7 gilt eine eingebaute Schrift nie als geladen (31.12.2026)
