@@ -15,7 +15,6 @@ const WHY = {
   'react-dom': 'Web-Version',
   'react-native-gesture-handler': 'verlangt react-native-drawer-layout, ein Teil von expo-router',
   'react-native-screens': 'gehört zu expo-router',
-  'react-native-tab-view': 'die Reiter (expo-router/js-top-tabs)',
   'react-native-web': 'Web-Version',
   'react-native-worklets': 'verlangt react-native-reanimated',
 };
