@@ -1,0 +1,19 @@
+
+Waiting for flows to complete...
+[Passed] 1 Einstieg (2m 42s)
+WARNING: GL pipe is running in software mode (Renderer ID=0x1020400)
+[Passed] 2 Geschichte (1m)
+[Passed] 3 Reiter (1m 12s)
+[Passed] 4 Nachsprechen (37s)
+[Passed] 5 Schreiben (23s)
+[Passed] 6 Wörter (1m 47s)
+[Passed] 7 Ich (1m 8s)
+[Passed] 8 Feedback (1m 5s)
+[Passed] 9 Übrige Seiten (50s)
+[Passed] 10 Quer (54s)
+[Passed] 11 Safari (3m 3s)
+[Passed] Dauerlauf Reiter (44m 55s)
+[Passed] Dauerlauf Wischen (15m 50s)
+
+13/13 Flows Passed in 1h 15m 28s
+
