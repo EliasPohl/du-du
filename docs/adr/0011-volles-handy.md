@@ -10,7 +10,9 @@ alle Symbole, die eigene Schrift und die Strichfolge: Android kopiert mitgeliefe
 ## Entscheidung
 - **Ohne Platz ohne Updates:** Der kleine Baustein `modules/full-storage` schreibt beim Start zur Probe 1 MB. Geht das nicht, bleibt
   `expo-updates` für diesen einen Start aus, und die App nimmt den Stand aus der APK. Dafür nutzt er den Schalter `useDeveloperSupport`
-  von `UpdatesController.initialize`. Einen eigenen hat das Paket zur Laufzeit nicht.
+  von `UpdatesController.initialize`. Einen eigenen hat das Paket zur Laufzeit nicht. Weil `expo-dev-client` im Projekt steckt, hält sich
+  die App dann für einen Entwickler-Bau und bekäme für jede mitgelieferte Datei eine leere Adresse: Stimme und Strichfolge blieben weg.
+  Darum sagt der Baustein ihr danach mit `setIsUsingEmbeddedAssets`, dass die Dateien in der APK liegen.
 - **Schriften und Symbole stecken auf Android fest in der App** (`expo-font` in `app.json`). Auf dem iPhone und im Browser lädt die App sie
   weiter beim Start: Dort gibt es das Problem nicht, und auf dem iPhone heißen fest eingebaute Schriften anders als ihre Datei.
 - **Strichfolge:** Scheitert die Kopie, liest `src/lib/strokes.ts` die Datei direkt aus der App.

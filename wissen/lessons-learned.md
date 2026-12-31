@@ -21,8 +21,8 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 
 ### Auf einem ganz vollen Android-Handy ging erst nichts mehr (31.12.2026)
 - **Unklar:** was die App macht, wenn auf dem Handy gar kein Platz mehr frei ist.
-- **Jetzt bekannt:** Sie stürzte beim Start ab, weil `expo-updates` seine Datenbank nicht öffnen kann und den Fehler nicht abfängt (Belegt, nachgestellt). Dazu fehlten Symbole, Schrift und Strichfolge: `Asset.downloadAsync()` kopiert auf Android jede Datei erst in den Zwischenspeicher (Belegt, `AssetModule.kt`).
-- **Worauf achten:** Was beim Start auf das Handy schreibt, einmal auf einem wirklich vollen Gerät prüfen. Eine neue Schrift gehört in `app.json` und in `src/ui/font-files.ts`, ihr Name ist auf Android der Dateiname.
+- **Jetzt bekannt:** Sie stürzte beim Start ab, weil `expo-updates` seine Datenbank nicht öffnen kann und den Fehler nicht abfängt (Belegt, nachgestellt). Dazu fehlten Symbole, Schrift und Strichfolge: `Asset.downloadAsync()` kopiert auf Android jede Datei erst in den Zwischenspeicher (Belegt, `AssetModule.kt`). Die erste Lösung ließ die App starten, aber stumm und ohne Strichfolge: Mit `expo-dev-client` im Projekt hält sie sich ohne Updates für einen Entwickler-Bau und bekommt für ihre Dateien leere Adressen (Belegt, `UpdatesDevLauncherController.kt`).
+- **Worauf achten:** Was beim Start auf das Handy schreibt, einmal auf einem wirklich vollen Gerät prüfen, und zwar jede Seite. Ob die Stimme läuft, sieht man auf keinem Bild, nur im Protokoll des Handys („Playback error“). Eine neue Schrift gehört in `app.json` und in `src/ui/font-files.ts`, ihr Name ist auf Android der Dateiname.
 - Verweis: [ADR 0011](../docs/adr/0011-volles-handy.md), `modules/full-storage/`, `src/lib/strokes.ts`
 
 ### Beim Schreiben liegt selten nur ein Finger auf dem Glas (30.12.2026)

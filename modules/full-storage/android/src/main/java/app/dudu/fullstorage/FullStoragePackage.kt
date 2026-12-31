@@ -5,6 +5,7 @@ import android.content.Context
 import expo.modules.core.interfaces.ApplicationLifecycleListener
 import expo.modules.core.interfaces.Package
 import expo.modules.updates.UpdatesController
+import expo.modules.updatesinterface.UpdatesDevLauncherInterface
 import java.io.File
 import java.io.IOException
 
@@ -16,8 +17,12 @@ class FullStoragePackage : Package {
   override fun createApplicationLifecycleListeners(context: Context): List<ApplicationLifecycleListener> = listOf(
     object : ApplicationLifecycleListener {
       override fun onCreate(application: Application) {
+        if (hasSpace(application)) return
         // „useDeveloperSupport“ heißt hier: ohne Updates, mit dem Stand aus der APK. Einen eigenen Schalter dafür hat expo-updates nicht.
-        if (!hasSpace(application)) UpdatesController.initialize(application, useDeveloperSupport = true)
+        UpdatesController.initialize(application, useDeveloperSupport = true)
+        // Weil expo-dev-client im Projekt steckt, hält sich die App dann für einen Entwickler-Bau und sucht ihre eigenen Dateien nicht mehr
+        // in der APK: Stimme und Strichfolge blieben weg. Diese Zeile sagt ihr, wo sie liegen.
+        (UpdatesController.instance as? UpdatesDevLauncherInterface)?.setIsUsingEmbeddedAssets(true)
       }
     },
   )
