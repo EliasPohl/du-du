@@ -28,9 +28,17 @@ async function behindBar(page: Page) {
   expect(patched).toBeGreaterThan(0);
   return page.evaluate(async (bar) => {
     const shown = (el: Element) => el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true });
-    for (let i = 0; i < 3; i++) {
-      for (const el of document.querySelectorAll('*')) if (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) el.scrollTop = el.scrollHeight;
-      await new Promise((r) => setTimeout(r, 60)); // Listen laden beim Rollen nach
+    // Listen laden beim Rollen nach, auf langsamen Rechnern auch später: rollen, bis fünf Runden lang alles gleich bleibt.
+    for (let still = 0, before = '', round = 0; still < 5 && round < 100; round++) {
+      let now = '';
+      for (const el of document.querySelectorAll('*')) {
+        if (el.scrollHeight <= el.clientHeight + 1 || !/auto|scroll/.test(getComputedStyle(el).overflowY)) continue;
+        el.scrollTop = el.scrollHeight;
+        now += `${el.scrollHeight} ${Math.round(el.scrollTop)},`;
+      }
+      still = now === before ? still + 1 : 0;
+      before = now;
+      await new Promise((r) => setTimeout(r, 60));
     }
     const edge = innerHeight - bar, found = new Set<string>();
     const check = (r: DOMRect, name: string) => { if (r.width && r.height && r.bottom > edge + 0.5 && r.top < innerHeight) found.add(`${name.trim().slice(0, 40)}: ${Math.round(r.bottom - edge)}`); };
@@ -48,8 +56,9 @@ async function behindBar(page: Page) {
   }, BAR);
 }
 
+/** Seite und ein Text aus ihrem Inhalt: Einer aus den Reitern unten wäre schon da, bevor die Seite steht. */
 const PAGES: [string, string | RegExp][] = [
-  ['/', 'Lesen'], ['/words', 'Wörter'], ['/schreiben', 'Schreiben'], ['/me', 'Ich'],
+  ['/', 'Zeichen schreiben'], ['/words', 'Zeit & Datum'], ['/schreiben', '爱好'], ['/me', 'Am Lernen'],
   ['/onboarding', /Los geht/], ['/tour', /Weiter/], ['/feedback', /Feedback/], ['/verlauf', /Verlauf|Gelesen/], ['/lizenzen', /Lizenz/],
   ['/review', 'Aufdecken'], ['/write?w=猫', /Zeig|Vormachen|Strich/], ['/lesson/h1-wang-jia', 'Nachsprechen'], ['/speak/h1-wang-jia', 'Satz überspringen'],
 ];
