@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Auf Android 7 gilt eine eingebaute Schrift nie als geladen (31.12.2026)
+- **Unklar:** warum auf Android 7 jedes Symbol fehlte, obwohl die Schrift in der App steckt und alle anderen Texte stimmten.
+- **Jetzt bekannt:** Der Baustein aus `@expo/vector-icons` fragt erst, ob die Schrift geladen ist, und zeichnet sonst nichts. `expo-font` sieht dafür im Ordner `fonts/` nach, und mit dem Schrägstrich am Ende liefert Android 7 eine leere Liste (Belegt, gemessen mit einer kleinen Test-App). Ein einfacher Text mit der Schrift genügt. Der erste Versuch half nicht: Er lag in `icon-set.android.tsx` neben `icon-set.ts`. Metro geht Endung für Endung durch und nahm still die Datei ohne „android“.
+- **Worauf achten:** Eine Plattform-Datei braucht dieselbe Endung wie ihr Gegenstück, `tools/__tests__/plattform-dateien.test.mjs` passt auf. Was sich am Start ändert, auch auf dem ältesten erlaubten Android ansehen.
+- Verweis: Issue #162, `src/ui/icon-set.android.ts`
+
 ### Wischen, das nur beim ersten Mal scheitert (31.12.2026)
 - **Unklar:** warum der Klickweg auf dem iPad einmal auf „Lesen“ stehen blieb, obwohl danach 98 Wische hintereinander klappten.
 - **Jetzt bekannt:** Es trifft nur das erste Wischen nach dem Start. Startet man die App vor jedem Wischen neu, geht es auf allen drei Geräten in 77 von 120 Fällen schief. Der Umblätterer des Pakets (`react-native-pager-view` 9, SwiftUI) landet zwei Seiten weiter oder bleibt dazwischen stehen. Eine gewöhnliche Scroll-Ansicht mit `pagingEnabled` traf auf dem iPhone 17 jedes Mal.
