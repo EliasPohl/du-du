@@ -1,0 +1,17 @@
+# Was geprüft wird: Name | Verweis (leer: bleiben, wo wir sind) | worauf danach nacheinander getippt wird (Anfang der Beschriftung)
+einstieg | | HSK 1
+einfuehrung | | Los geht's
+start | | Einführung überspringen
+einstellung-thema | | Thema
+woerter | words
+wort-fenster | words | 爱,
+schreiben | schreiben
+schreibrunde | write
+ich | me
+verlauf | verlauf
+lizenzen | lizenzen
+feedback | feedback
+geschichte | lesson/h1-wang-jia
+geschichte-fenster | lesson/h1-wang-jia | 王家,
+nachsprechen | speak/h1-wang-jia
+wiederholen | review

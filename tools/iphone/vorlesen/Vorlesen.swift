@@ -1,0 +1,48 @@
+import XCTest
+
+/// Öffnet jede Seite aus seiten.txt, lässt Apple prüfen, ob VoiceOver damit etwas anfangen kann, und schreibt mit, was vorgelesen würde.
+/// Nichts bricht ab: Erst wird gesammelt, beurteilt danach (wissen/iphone.md).
+@MainActor final class Vorlesen: XCTestCase {
+  func testSeiten() throws {
+    let umgebung = ProcessInfo.processInfo.environment
+    let app = XCUIApplication(bundleIdentifier: umgebung["KENNUNG"]!)
+    var zeilen: [String] = []
+    defer { try? zeilen.joined(separator: "\n").write(toFile: umgebung["ERGEBNIS"]!, atomically: true, encoding: .utf8) }
+    app.launch()
+    _ = element(app, "HSK 1").waitForExistence(timeout: 180)
+
+    for zeile in try String(contentsOfFile: umgebung["SEITEN"]!, encoding: .utf8).split(separator: "\n") where !zeile.hasPrefix("#") {
+      let teile = zeile.split(separator: "|", omittingEmptySubsequences: false).map { $0.trimmingCharacters(in: .whitespaces) }
+      if teile.count > 1, !teile[1].isEmpty { app.open(URL(string: "\(umgebung["SCHEMA"]!)://\(teile[1])")!); sleep(6) }
+      for text in teile.dropFirst(2) {
+        let ziel = element(app, text), da = ziel.waitForExistence(timeout: 20)
+        zeilen.append("TIPP \(teile[0]) | \(text) | \(da ? "gefunden" : "fehlt")")
+        if da { ziel.tap(); sleep(4) }
+      }
+      zeilen.append("SEITE \(teile[0])")
+      // Schriftgrößen prüft Apple nur bei Textfeldern von UIKit, React Native rechnet sie selbst um. Darum ohne .dynamicType.
+      do {
+        try app.performAccessibilityAudit(for: .all.subtracting(.dynamicType)) { fund in
+          let e = fund.element
+          zeilen.append("FUND \(teile[0]) | \(fund.compactDescription) | \(e?.label ?? "ohne Element") | \(e.map { "\($0.elementType.rawValue) \(kasten($0.frame))" } ?? "")")
+          return true
+        }
+      } catch { zeilen.append("ABBRUCH \(teile[0]) | \(error)") }
+      try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: umgebung["BILDER"]! + "/vorlesen-\(teile[0]).png"))
+      if let baum = try? app.snapshot() { zeilen += lies(baum) }
+    }
+  }
+
+  private func element(_ app: XCUIApplication, _ anfang: String) -> XCUIElement {
+    app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", anfang)).firstMatch
+  }
+
+  /// Der Baum, wie VoiceOver ihn bekommt: Art, Beschriftung, Wert, gewählt.
+  private func lies(_ e: XCUIElementSnapshot, _ tiefe: Int = 0) -> [String] {
+    let text = [e.label, (e.value as? String).map { "= \($0)" } ?? "", e.isSelected ? "(gewählt)" : "", e.isEnabled ? "" : "(gesperrt)"].filter { !$0.isEmpty }
+    let ich = text.isEmpty ? [] : ["LIEST \(String(repeating: " ", count: min(tiefe, 30)))\(e.elementType.rawValue) \(text.joined(separator: " ")) \(kasten(e.frame))"]
+    return ich + e.children.flatMap { lies($0, tiefe + 1) }
+  }
+}
+
+private func kasten(_ r: CGRect) -> String { r.isInfinite || r.isNull ? "[]" : "[\(Int(r.minX)),\(Int(r.minY)) \(Int(r.width))x\(Int(r.height))]" }
