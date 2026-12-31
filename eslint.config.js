@@ -16,6 +16,11 @@ module.exports = defineConfig([
   {
     // Wächst der Inhalt während `entering`, bleibt auf dem Handy die alte Höhe stehen und Karten überlappen (Issue #134).
     files: ['src/**/*.tsx'],
-    rules: { 'no-restricted-syntax': ['error', { selector: "JSXAttribute[name.name='entering']", message: 'Einblenden nur mit <Appear> aus src/ui/kit.tsx (Issue #134).' }] },
+    rules: { 'no-restricted-syntax': ['error',
+      { selector: "JSXAttribute[name.name='entering']", message: 'Einblenden nur mit <Appear> aus src/ui/kit.tsx (Issue #134).' },
+      // Auf dem Handy zählen solche Prozente ohne den Innenabstand, im Browser mit. `top: '100%'` lag darum auf den Knöpfen statt darunter.
+      { selector: "ObjectExpression:has(> Property[key.name='position'][value.value='absolute']) > Property[value.value=/%$/]",
+        message: "Keine Prozente bei position: 'absolute', auf dem Handy zählen sie anders als im Browser." },
+    ] },
   },
 ]);

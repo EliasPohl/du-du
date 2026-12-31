@@ -125,7 +125,7 @@ export function BottomBar({ children, style }: { children: ReactNode; style?: St
     <Row gap={8} style={[{ padding: 12, backgroundColor: c.paper, shadowColor: c.shadow, shadowOpacity: 0.08, shadowRadius: 12, shadowOffset: { width: 0, height: -4 }, elevation: 8 }, style]}>
       {children}
       {/* Die Fläche reicht bis zum Rand des Bildschirms. Sonst fiele der Schatten auf den Streifen mit der Leiste des Handys. */}
-      <View style={{ position: 'absolute', top: '100%', left: 0, right: 0, height: bottom, backgroundColor: c.paper }} />
+      <View style={{ position: 'absolute', bottom: -bottom, left: 0, right: 0, height: bottom, backgroundColor: c.paper }} />
     </Row>
   );
 }
