@@ -205,28 +205,34 @@ export default function Words() {
           const star = starred.includes(w.hanzi);
           // Bei großer Schrift untereinander: Neben drei Zeichen bliebe für die Bedeutung kaum ein Wort je Zeile.
           const hanzi = <Text maxFontSizeMultiplier={MAX_SCALE} style={{ fontSize: hz(26), lineHeight: hz(36), color: c.ink, minWidth: 64, fontFamily: zh[500] }}>{w.hanzi}</Text>;
-          const badge = st !== 'new' && (
+          const note = st !== 'new' && (st === 'known' ? 'sicher' : 'am Lernen');
+          const badge = note && (
             <View style={{ alignSelf: large ? 'flex-start' : undefined, backgroundColor: st === 'known' ? c.jadeBg : c.goldBg, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3 }}>
-              <T size={13} weight="700" color={st === 'known' ? c.jade : c.gold}>{st === 'known' ? 'sicher' : 'am Lernen'}</T>
+              <T size={13} weight="700" color={st === 'known' ? c.jade : c.gold}>{note}</T>
             </View>
           );
+          const hsk = everywhere && w.level > 0 && `HSK ${w.level}`;
+          // Der Stern steht neben der Taste und nicht darin: Eine Taste in einer Taste erreicht die Vorlesefunktion auf dem iPhone nicht.
           return (
-            <PressableScale onPress={() => { speakWord(w.hanzi); setSheet({ w: w.hanzi, p: w.pinyin, l: w.level }); }} label={`${w.hanzi}, ${w.pinyin}, ${meaningOf(w)}`}
-              style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, minHeight: 72, borderBottomWidth: 1, borderBottomColor: c.line }}>
-              {!large && hanzi}
-              <View style={{ flex: 1 }}>
-                <Row gap={8} style={large && { flexWrap: 'wrap', rowGap: 0 }}>
-                  {large && hanzi}
-                  <T variant="label" color={c.red}>{w.pinyin}</T>
-                  {everywhere && w.level > 0 && <T size={14} color={c.soft}>HSK {w.level}</T>}
-                </Row>
-                <T variant="small" color={c.soft} lines={large ? 4 : 2}>{meaningOf(w)}</T>
-                {large && badge}
-              </View>
-              {!large && badge}
+            <Row gap={14} style={{ borderBottomWidth: 1, borderBottomColor: c.line }}>
+              <PressableScale onPress={() => { speakWord(w.hanzi); setSheet({ w: w.hanzi, p: w.pinyin, l: w.level }); }}
+                label={[w.hanzi, w.pinyin, hsk, meaningOf(w), note].filter(Boolean).join(', ')}
+                style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, minHeight: 72 }}>
+                {!large && hanzi}
+                <View style={{ flex: 1 }}>
+                  <Row gap={8} style={large && { flexWrap: 'wrap', rowGap: 0 }}>
+                    {large && hanzi}
+                    <T variant="label" color={c.red}>{w.pinyin}</T>
+                    {hsk && <T size={14} color={c.soft}>{hsk}</T>}
+                  </Row>
+                  <T variant="small" color={c.soft} lines={large ? 4 : 2}>{meaningOf(w)}</T>
+                  {large && badge}
+                </View>
+                {!large && badge}
+              </PressableScale>
               <IconButton icon={star ? 'star' : 'star-outline'} label={star ? 'Nicht mehr merken' : 'Merken'} color={star ? c.red : c.soft}
                 onPress={() => actions.toggleStar(w.hanzi)} />
-            </PressableScale>
+            </Row>
           );
         }}
       />
