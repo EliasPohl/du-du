@@ -7,6 +7,11 @@ sicherheit: belegt
 
 Fortsetzung von [lessons-learned.md](lessons-learned.md), gleiches Format, neueste oben.
 
+### Spracherkennung misst Deutlichkeit, nicht Flüssigkeit (18.12.2026)
+- **Unklar:** warum „langsam“ auf dem Handy stockt, obwohl die Messung vom 16.12. gut war.
+- **Jetzt bekannt:** Die Messung lief mit Dehnung am Rechner, das Handy dehnt mit Sonic (Media3). Die Erkennung versteht beides, das Ohr hört bei Sonic ein leichtes Stocken. Vorab gedehnt mit Rubber Band klingt es sauber und ist gleich deutlich. Auf Android schrumpft `adjustsFontSizeToFit` die Schrift, wenn ein Nachbar-Knopf die Breite wechselt, und wächst nicht zurück. (Belegt: ADR 0005, Bild von Elias)
+- **Worauf achten:** Audio-Varianten mit dem Verfahren messen, das auch das Handy nutzt. Knöpfe nebeneinander mit fester Breite oder ohne wechselnde Beschriftung.
+
 ### Erinnerung: „kommt nicht“ heißt oft „noch nicht fällig“ (18.12.2026)
 - **Unklar:** warum Elias nach Installation der APK keine Erinnerung bekam.
 - **Jetzt bekannt:** Die Uhrzeiten sind 8, 12, 18 und 20 Uhr; wer abends einschaltet, bekommt die erste erst am nächsten Tag. Ohne sofortige Rückmeldung wirkt das kaputt. expo-notifications plant ohne `SCHEDULE_EXACT_ALARM` mit `setAndAllowWhileIdle` (ungenau, aber zuverlässig, auch nach Neustart). Eine Nachricht auf einen nicht angelegten Android-Kanal wird still verworfen. (Belegt, `node_modules/expo-notifications/android/.../ExpoSchedulingDelegate.kt`)

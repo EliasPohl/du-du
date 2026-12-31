@@ -69,6 +69,7 @@ name: Dauerlauf Reiter
           file: teile/da.yaml
           env: { TEXT: 'Lektion starten', WEG: 'start-lesen' }
 # 4. Wischen, in drei Zügen von einem Ende zum anderen. Weit unten, dort liegt keine Reihe, die selbst zur Seite rollt.
+# Mit Pause: Ein Zug, während die Seite noch rollt, hält sie nur an und zählt nicht.
 - repeat:
     times: 15
     commands:
@@ -76,6 +77,7 @@ name: Dauerlauf Reiter
           times: 3
           commands:
             - swipe: { start: '85%,80%', end: '12%,80%', duration: 250 }
+            - waitForAnimationToEnd: { timeout: 2000 }
       - runFlow:
           file: teile/da.yaml
           env: { TEXT: 'Mein Fortschritt', WEG: 'wischen-ich' }
@@ -83,6 +85,7 @@ name: Dauerlauf Reiter
           times: 3
           commands:
             - swipe: { start: '12%,80%', end: '85%,80%', duration: 250 }
+            - waitForAnimationToEnd: { timeout: 2000 }
       - runFlow:
           file: teile/da.yaml
           env: { TEXT: 'Lektion starten', WEG: 'wischen' }

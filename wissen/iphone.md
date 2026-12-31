@@ -42,8 +42,8 @@ gilt ein Knopf trotzdem als sichtbar, darum immer das Bild ansehen.
 `e2e/iphone-klickweg.spec.ts` geht denselben Weg bei jeder Prüfung im Browser. Ändert sich ein Text, den er antippt, wird der Test rot, und
 nicht erst der Lauf auf dem Mac nach einer Dreiviertelstunde. Was es nur auf dem iPhone gibt, steht im Klickweg unter `platform: iOS`.
 
-## Was der Simulator gezeigt hat (30.12.2026, iOS 26.5)
-Elf Läufe auf iPhone 17, iPhone SE (3. Generation) und iPad (A16). Bilder in den Commits der Pull Requests zu Issue #149 und #157.
+## Was der Simulator gezeigt hat (30. und 31.12.2026, iOS 26.5)
+Zwölf Läufe auf iPhone 17, iPhone SE (3. Generation) und iPad (A16). Bilder in den Commits der Pull Requests zu Issue #149 und #157.
 
 | Stelle | Ergebnis |
 |---|---|
@@ -55,12 +55,12 @@ Elf Läufe auf iPhone 17, iPhone SE (3. Generation) und iPad (A16). Bilder in de
 | Nachsprechen | Dem Simulator fehlt die Spracherkennung. Die App zeigt den Weg zur Diktierfunktion |
 | Tastatur | lässt sich nach unten wegschieben. Vorher kam man nicht mehr an die untere Leiste |
 | Suchen | Im zweiten Durchlauf kam auf dem iPad von „mao“ nur „m“ an. Seit das Feld seinen Text selbst behält, kommt jeder schnell getippte Buchstabe an |
-| Zurück zu „Lesen“ | Auf dem iPhone 17 blieb die Seite nach etwa jedem fünften Wechsel von „Ich“ leer. Seit ein Tipp auf die Leiste springt, statt zu gleiten, in 180 Wechseln kein einziges Mal |
+| Zurück zu „Lesen“ | Auf dem iPhone 17 blieb die Seite nach etwa jedem fünften Wechsel von „Ich“ leer. Seit ein Tipp auf die Leiste springt, statt zu gleiten, in 702 Wechseln auf drei Geräten kein einziges Mal |
 | Feedback | Beide Knöpfe sind mit offener Tastatur erreichbar, „Teilen“ öffnet das Blatt des iPhones |
 | Erinnerung | Das iPhone fragt um Erlaubnis. Danach steht sofort „Erinnerung ist an“ da, und die Uhrzeit lässt sich wählen |
-| Web-Version in Safari | läuft auf allen drei Geräten, Vorlesen auch. Einmal blieb die Seite weiß, vermutlich weil sie ohne Ende auf ihre Schriften wartete. Das ist behoben (Issue #156). Im letzten Lauf brach Maestro auf dem iPhone 17 ab, bevor die Seite zu sehen war, auf den beiden anderen Geräten nicht |
-| Uhr und Akku im Dunkeln | waren nach „Dunkel“ auf vier von acht Geräten schwarz und kaum zu lesen. Seit jeder Bildschirm die Farbe selbst nennt, sind sie auf 440 von 441 Bildern gut lesbar (Issue #157). Auf dem einen blendete die Leiste wohl noch um: Früher blieb die Uhr auch auf der nächsten Seite schwarz, diesmal war sie dort weiß. Seitdem wartet der Klickweg vor diesem Bild zwei Sekunden |
-| Wischen zwischen den Reitern | Das erste Wischen nach dem Start ging in 77 von 120 Fällen schief: Es landete zwei Seiten weiter oder blieb dazwischen stehen. Mit dem eigenen Umblätterer (`src/ui/scroll-pager.tsx`) kam es auf dem iPhone 17 in 40 von 40 Fällen an, vorher in 18 von 40 (Issue #161) |
+| Web-Version in Safari | läuft auf allen drei Geräten, Vorlesen auch. Einmal blieb die Seite weiß, vermutlich weil sie ohne Ende auf ihre Schriften wartete. Das ist behoben (Issue #156), im letzten Lauf kam sie auf allen drei Geräten sofort |
+| Uhr und Akku im Dunkeln | waren nach „Dunkel“ auf vier von acht Geräten schwarz und kaum zu lesen. Seit jeder Bildschirm die Farbe selbst nennt, sind sie auf 639 von 640 Bildern gut lesbar (Issue #157). Auf dem einen blendete die Leiste wohl noch um, seitdem wartet der Klickweg vor diesem Bild zwei Sekunden |
+| Wischen zwischen den Reitern | Das erste Wischen nach dem Start ging in 77 von 120 Fällen schief: Es landete zwei Seiten weiter oder blieb dazwischen stehen. Mit dem eigenen Umblätterer (`src/ui/scroll-pager.tsx`) kam es auf allen drei Geräten jedes Mal an, in 120 von 120 Fällen (Issue #161). Drei Wischer ohne Pause: Auf dem iPhone SE zählte in 90 Zügen einer nicht, weil die Seite vom vorigen noch rollte. So verhält sich jede Seite, die unter iOS blättert |
 
 ## Was nur ein echtes iPhone zeigt
 Klang, Mikrofon, Spracherkennung, Stummschalter und Vibration. Die Spracherkennung meldet sich im Simulator von iOS 26.4 und 26.5 oft als nicht

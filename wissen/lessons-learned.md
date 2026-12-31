@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Prozente an frei gesetzten Flächen rechnet das Handy anders (31.12.2026)
+- **Unklar:** warum die Fläche unter der Leiste mit „Nachsprechen“ auf dem Handy über den Knöpfen lag, obwohl drei Browser-Tests grün waren.
+- **Jetzt bekannt:** Bei `position: 'absolute'` zählt React Native Prozente ohne den Innenabstand des Elternteils, der Browser mit (Belegt, Bild vom nachgebauten Handy). `top: '100%'` landete darum zu hoch.
+- **Worauf achten:** Maße in Punkten angeben, zum Beispiel `bottom: -bottom, height: bottom`. Der Linter meldet solche Prozente. Eine Korrektur am Aufbau einer Seite immer auch auf dem Handy ansehen.
+- Verweis: Issue #165, `src/ui/kit.tsx`, `eslint.config.js`
+
 ### Fenster reichen auf Android bis hinter die Leiste (31.12.2026)
 - **Unklar:** warum im Wort-Fenster auf einem Handy mit drei Tasten der letzte Knopf ein Stück hinter der Leiste lag, obwohl `Modal` keine Durchsicht einschaltet.
 - **Jetzt bekannt:** Seit der randlosen Darstellung schaltet React Native sie für jedes Fenster ein, auf jedem Android (Belegt, `ReactModalHostView.kt`, `isEdgeToEdgeFeatureFlagOn`). Mit Wischgesten ist die Leiste 24 dp hoch, da reichten feste 40 dp. Mit drei Tasten sind es 48 dp. Im Browser gibt Expo Router alle Ränder fest als 0 vor, kein Test konnte es sehen.
@@ -22,7 +28,7 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 
 ### Wischen, das nur beim ersten Mal scheitert (31.12.2026)
 - **Unklar:** warum der Klickweg auf dem iPad einmal auf „Lesen“ stehen blieb, obwohl danach 98 Wische hintereinander klappten.
-- **Jetzt bekannt:** Es trifft nur das erste Wischen nach dem Start. Startet man die App vor jedem Wischen neu, geht es auf allen drei Geräten in 77 von 120 Fällen schief. Der Umblätterer des Pakets (`react-native-pager-view` 9, SwiftUI) landet zwei Seiten weiter oder bleibt dazwischen stehen. Eine gewöhnliche Scroll-Ansicht mit `pagingEnabled` traf auf dem iPhone 17 jedes Mal.
+- **Jetzt bekannt:** Es trifft nur das erste Wischen nach dem Start. Startet man die App vor jedem Wischen neu, geht es auf allen drei Geräten in 77 von 120 Fällen schief. Der Umblätterer des Pakets (`react-native-pager-view` 9, SwiftUI) landet zwei Seiten weiter oder bleibt dazwischen stehen. Eine gewöhnliche Scroll-Ansicht mit `pagingEnabled` traf auf allen drei Geräten jedes Mal (120 von 120).
 - **Worauf achten:** Einen seltenen Fehler im selben Zustand wiederholen, in dem er auftrat, sonst misst man etwas anderes. `metro.config.js` tauscht nur auf iOS die Datei `./Pager` im Paket aus. Nach jedem Update von `expo-router` zeigt `tools/__tests__/reiter.test.mjs`, ob das noch greift.
 - Verweis: Issue #161, `src/ui/scroll-pager.tsx`, `tools/iphone/dauerlauf/3-wischen.yaml`
 
@@ -184,11 +190,6 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Jetzt bekannt:** Jede Einstellung schreibt den ganzen Speicher synchron und zeichnet alle geladenen Tabs neu (Wörter- und Schreibliste der neuen Stufe). Erst danach startete die Gleit-Bewegung. Jetzt merkt sich `Segmented` die Wahl sofort selbst und ruft `onChange` 40 ms später; die Bewegung läuft auf dem UI-Thread weiter. (Vermutung für das Handy, im Browser geprüft; auf dem Gerät mit der nächsten APK prüfen)
 - **Worauf achten:** Teure Folgen einer Eingabe nach der sichtbaren Rückmeldung auslösen. In Tests nach einer Auswahl kurz warten, bevor neu geladen wird.
 - Verweis: `src/ui/kit.tsx` (`Segmented`), `e2e/app.spec.ts`
-
-### Spracherkennung misst Deutlichkeit, nicht Flüssigkeit (18.12.2026)
-- **Unklar:** warum „langsam“ auf dem Handy stockt, obwohl die Messung vom 16.12. gut war.
-- **Jetzt bekannt:** Die Messung lief mit Dehnung am Rechner, das Handy dehnt mit Sonic (Media3). Die Erkennung versteht beides, das Ohr hört bei Sonic ein leichtes Stocken. Vorab gedehnt mit Rubber Band klingt es sauber und ist gleich deutlich. Auf Android schrumpft `adjustsFontSizeToFit` die Schrift, wenn ein Nachbar-Knopf die Breite wechselt, und wächst nicht zurück. (Belegt: ADR 0005, Bild von Elias)
-- **Worauf achten:** Audio-Varianten mit dem Verfahren messen, das auch das Handy nutzt. Knöpfe nebeneinander mit fester Breite oder ohne wechselnde Beschriftung.
 
 ### Entwickler-Verifizierung: Regeln ändern sich schneller als Notizen (29.12.2026)
 - **Unklar:** was ab 2027 für APKs außerhalb des Play Stores gilt.
