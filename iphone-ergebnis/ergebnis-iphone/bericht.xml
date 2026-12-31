@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="Probe - iOS 26.5 - C4723028-DB2B-495D-AA19-C5D38BF7375B" tests="13" failures="0" time="4369.905" timestamp="2026-12-31T04:55:42">
+    <testcase id="1 Einstieg" name="1 Einstieg" classname="1 Einstieg" file="tools/iphone/klickweg/1-einstieg.yaml" time="155.496" timestamp="2026-12-31T04:55:42" status="SUCCESS"/>
+    <testcase id="2 Geschichte" name="2 Geschichte" classname="2 Geschichte" file="tools/iphone/klickweg/2-geschichte.yaml" time="81.308" timestamp="2026-12-31T04:58:18" status="SUCCESS"/>
+    <testcase id="3 Reiter" name="3 Reiter" classname="3 Reiter" file="tools/iphone/klickweg/3-reiter.yaml" time="40.359" timestamp="2026-12-31T04:59:39" status="SUCCESS"/>
+    <testcase id="4 Nachsprechen" name="4 Nachsprechen" classname="4 Nachsprechen" file="tools/iphone/klickweg/4-nachsprechen.yaml" time="37.786" timestamp="2026-12-31T05:00:20" status="SUCCESS"/>
+    <testcase id="5 Schreiben" name="5 Schreiben" classname="5 Schreiben" file="tools/iphone/klickweg/5-schreiben.yaml" time="31.933" timestamp="2026-12-31T05:00:57" status="SUCCESS"/>
+    <testcase id="6 Wörter" name="6 Wörter" classname="6 Wörter" file="tools/iphone/klickweg/6-woerter.yaml" time="127.716" timestamp="2026-12-31T05:01:29" status="SUCCESS"/>
+    <testcase id="7 Ich" name="7 Ich" classname="7 Ich" file="tools/iphone/klickweg/7-ich.yaml" time="73.677" timestamp="2026-12-31T05:03:37" status="SUCCESS"/>
+    <testcase id="8 Feedback" name="8 Feedback" classname="8 Feedback" file="tools/iphone/klickweg/8-feedback.yaml" time="67.797" timestamp="2026-12-31T05:04:51" status="SUCCESS"/>
+    <testcase id="9 Übrige Seiten" name="9 Übrige Seiten" classname="9 Übrige Seiten" file="tools/iphone/klickweg/9-uebrige.yaml" time="35.864" timestamp="2026-12-31T05:05:59" status="SUCCESS"/>
+    <testcase id="10 Quer" name="10 Quer" classname="10 Quer" file="tools/iphone/klickweg/10-quer.yaml" time="1.856" timestamp="2026-12-31T05:06:35" status="SUCCESS"/>
+    <testcase id="11 Safari" name="11 Safari" classname="11 Safari" file="tools/iphone/klickweg/11-safari.yaml" time="150.176" timestamp="2026-12-31T05:06:36" status="SUCCESS"/>
+    <testcase id="Dauerlauf Reiter" name="Dauerlauf Reiter" classname="Dauerlauf Reiter" file="tools/iphone/dauerlauf/1-reiter.yaml" time="2690.775" timestamp="2026-12-31T05:09:07" status="SUCCESS"/>
+    <testcase id="Dauerlauf Wischen" name="Dauerlauf Wischen" classname="Dauerlauf Wischen" file="tools/iphone/dauerlauf/3-wischen.yaml" time="874.577" timestamp="2026-12-31T05:53:58" status="SUCCESS"/>
+  </testsuite>
+</testsuites>
