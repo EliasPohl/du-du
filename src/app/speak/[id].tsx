@@ -7,7 +7,7 @@ import { Platform, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { sealChar, textById, TEXTS } from '@/lib/data';
 import { feedback, scoreAttempt, type Score, type SyllableStatus } from '@/lib/scoring';
-import { canHearMyself, discardRecording, RECORDING_FILE, startRecording, stopRecording, tidyRecordings } from '@/lib/mic-recorder';
+import { canHearMyself, discardRecording, RECORDING_FILE, roomToRecord, startRecording, stopRecording, tidyRecordings } from '@/lib/mic-recorder';
 import { joinPinyin } from '@/lib/pinyin';
 import { unspokenSentences } from '@/lib/progress';
 import { speakSentence, stopSpeaking } from '@/lib/speech';
@@ -141,7 +141,7 @@ function Speak({ text }: { text: ReadingText }) {
     ExpoSpeechRecognitionModule.start({
       lang: 'zh-CN', interimResults: true, maxAlternatives: 1,
       contextualStrings: [plain],
-      recordingOptions: { persist: true, outputFileName: RECORDING_FILE },
+      recordingOptions: { persist: roomToRecord(), outputFileName: RECORDING_FILE },
     });
   };
   const stop = () => { if (phase === 'listening') ExpoSpeechRecognitionModule.stop(); };
