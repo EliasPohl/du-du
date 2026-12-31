@@ -83,6 +83,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Falsches Pinyin in zwei Geschichten:** 觉 in „睡不好觉“ (jiào) und 吃过 (chī guo) stehen jetzt mit dem richtigen Ton da und klingen auch so.
 - **Vorlesefunktion liest ganze Sätze:** Mit TalkBack hörte man vor jedem Satz nur „Satz 1“ und die Satzzeichen. Jetzt nennt es den ganzen Satz. Die Strichzahl und „Aus“ bei der Erinnerung sagt es nur noch einmal.
 - **Kein Schatten unter der Leiste:** Auf Handys mit Wischgesten oder drei Tasten lag unter der Leiste mit „Nachsprechen“ ein grauer Schatten. Jetzt reicht ihre Fläche bis zum Rand des Bildschirms.
 - **Übersetzungen nur einmal:** Bei 17 Wörtern stand dieselbe Übersetzung zweimal da, bei 墙 zum Beispiel „Mauer; Wand; Mauer; Wand“. Jetzt steht jede nur einmal.
@@ -156,6 +157,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- **Browser-Test für die Leiste unten:** Er rollt jetzt, bis die Seite stillsteht. Auf dem langsamen Rechner von GitHub war der Inhalt manchmal noch nicht da.
 - **Bauwerkzeuge auf dem neuesten Stand:** Zwei Pakete, die nur beim Bauen gebraucht werden, hatten gemeldete Sicherheitslücken. Die neuen Fassungen schließen sie. In der App selbst steckten beide nie.
 - **Prüfung für Maße, die das Handy anders rechnet:** Prozente bei frei gesetzten Flächen zählt das Handy anders als der Browser. Der Linter meldet solche Stellen jetzt.
 - **Vergessenes Warten fällt beim Prüfen auf:** Der Linter meldet jetzt jede Stelle, an der das Programm etwas anstößt und nicht auf das Ergebnis wartet. So bleibt kein Fehler mehr unbemerkt.

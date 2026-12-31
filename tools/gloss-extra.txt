@@ -98,7 +98,6 @@
 ~很多 = viele, viel
 ~想要 = haben wollen, möchten
 ~吃饱 = sich satt essen
-~吃过 = schon gegessen haben
 ~喝茶 = Tee trinken
 ~买菜 = Lebensmittel einkaufen
 ~洗菜 = Gemüse waschen

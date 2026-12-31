@@ -5207,9 +5207,9 @@
    "reading": "7b28aab650"
   },
   "h5-chi-kao-ya/4/n": {
-   "hash": "e80c096b1e5e34813fb3649a8e04c3d46f710b4c",
+   "hash": "8adc1fcdf6c12ad30f54c76d6d0b0e0d1db88491",
    "file": "s/h5-chi-kao-ya-4.ogg",
-   "reading": "d3c23fcd2a"
+   "reading": "977e1bc014"
   },
   "h5-chi-kao-ya/5/n": {
    "hash": "4ba3d322ae273a1b20c1000443473764e0fba6cb",
@@ -6757,9 +6757,9 @@
    "reading": "215827fd82"
   },
   "h6-lin-ju-zao-yin/2/n": {
-   "hash": "b80223648a3d426bca7f0b7094fdea0c93463ae7",
+   "hash": "62d4a90ba5f0539ee38ae8cf6cc53828f715a1d7",
    "file": "s/h6-lin-ju-zao-yin-2.ogg",
-   "reading": "45e2fd385e"
+   "reading": "8465de82ce"
   },
   "h6-lin-ju-zao-yin/3/n": {
    "hash": "72c43aa2f4af231bed541dcdb6473955b93e4bab",
@@ -14795,11 +14795,6 @@
    "hash": "33c9f80052a69e8bd3e96a6d414685abf2303177",
    "file": "w/3b88cce536.ogg",
    "reading": "5596393adc"
-  },
-  "w/吃过": {
-   "hash": "07b36859e41c38a8eb8ce9768ba78367d93902e1",
-   "file": "w/bc4bbf3e03.ogg",
-   "reading": "69279311a2"
   },
   "w/酸甜苦辣": {
    "hash": "679e18663ef327491a50f14d34752066c251620a",
@@ -36690,6 +36685,11 @@
    "hash": "e1c36b52ac6e13cdeef5c9ca9d4aacdd62309e19",
    "file": "w/00cb202e2d.ogg",
    "reading": "a24d43679a"
+  },
+  "w/觉|jiào": {
+   "hash": "b09156cef8165a89bc3c3f05461891f5a520dfae",
+   "file": "w/6d41f74422.ogg",
+   "reading": "21ceb89aa4"
   }
  }
 }
