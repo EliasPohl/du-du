@@ -36,11 +36,13 @@ import soundfile as sf
 
 sys.path.insert(0, os.path.dirname(__file__))
 from phones import PhoneMap, heard, load_lexicon, reading, reading_key, runs  # noqa: E402
+from wort import RATE, SLOW, NoPause, WordSpeaker  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 MODELS = os.environ.get('DUDU_TTS_DIR', os.path.expanduser('~/.cache/dudu-tts'))
 KOKORO = os.path.join(MODELS, 'kokoro-multi-lang-v1_1') + '/'
 ASR = os.path.join(MODELS, 'sherpa-onnx-paraformer-zh-int8-2025-10-07') + '/'
+WORD_ASR = os.path.join(MODELS, 'sherpa-onnx-paraformer-zh-2023-09-14') + '/'
 CONF = json.load(open(os.path.join(os.path.dirname(__file__), 'voice.json'), encoding='utf8'))
 OUT = os.path.join(ROOT, 'assets', 'audio')
 INDEX = os.path.join(ROOT, 'src', 'lib', 'audio-index.ts')
@@ -58,6 +60,12 @@ def item_hash(sid, words, speed, bitrate, codec):
     return hashlib.sha1(s.encode('utf8')).hexdigest()
 
 
+def said(it):
+    """Was die Stimme spricht. Ein einzelnes Wort steht mitten in einem Satz und wird danach herausgeschnitten (wort.py)."""
+    before, after = it.get('within', ([], []))
+    return before + it['words'] + after
+
+
 def items(voice):
     texts = json.load(open(os.path.join(ROOT, 'assets', 'data', 'texts.json'), encoding='utf8'))['texts']
     out = []
@@ -71,11 +79,21 @@ def items(voice):
     # Zweite Lesarten haben den Schlüssel „只|zhī“, gesprochen wird nur der Teil vor dem Strich.
     for w, p in json.load(open(WORDS, encoding='utf8')):
         h = hashlib.sha1(w.encode('utf8')).hexdigest()[:10]
-        out.append({'key': f'w/{w}', 'file': f'w/{h}.ogg', 'words': [[w.split('|')[0], p]], 'speed': CONF['wordSpeed'],
-                    'bitrate': CONF['wordBitrate'], 'codec': CONF['wordCodec']})
+        out.append({'key': f'w/{w}', 'file': f'w/{h}.ogg', 'words': [[w.split('|')[0], p]], 'within': CONF['wordWithin'],
+                    'speed': CONF['wordSpeed'], 'bitrate': CONF['wordBitrate'], 'codec': CONF['wordCodec']})
     for it in out:
-        it['hash'] = item_hash(voice['sid'], it['words'], it['speed'], it['bitrate'], it['codec'])
+        it['hash'] = item_hash(voice['sid'], said(it), it['speed'], it['bitrate'], it['codec'])
     return out
+
+
+def level(x, sr):
+    """Stille vorn und hinten bis auf 80 ms gekürzt, Pegel angeglichen."""
+    loud = np.flatnonzero(np.abs(x) > 0.01)
+    pad = int(0.08 * sr)
+    if loud.size:
+        x = x[max(0, loud[0] - pad):loud[-1] + pad]
+    peak = float(np.max(np.abs(x))) or 1.0
+    return x * (0.89 / peak)
 
 
 class Engine:
@@ -84,6 +102,7 @@ class Engine:
     def __init__(self):
         self.lex = load_lexicon(KOKORO + 'lexicon-zh.txt')
         self.pmap = PhoneMap(self.lex)
+        self.words = WordSpeaker(KOKORO, WORD_ASR, [CONF['wordWithin'], *CONF['wordInstead']], self.lex, self.pmap)
         self.tmp = tempfile.mkdtemp(prefix='dudu-lex-')
         self.said = {}  # Satz -> (Text, Einträge, Laute, Schlüssel der Lesart)
         self.books = []  # Wörterbücher: Satzstück -> Laute
@@ -137,22 +156,16 @@ class Engine:
         if k not in self.book_of:
             self.plan([words])
         a = self.tts(self.book_of[k]).generate(txt, sid=sid, speed=float(speed))
-        x = np.asarray(a.samples, dtype=np.float32)
-        loud = np.flatnonzero(np.abs(x) > 0.01)
-        pad = int(0.08 * a.sample_rate)
-        if loud.size:
-            x = x[max(0, loud[0] - pad):loud[-1] + pad]
-        peak = float(np.max(np.abs(x))) or 1.0
-        return x * (0.89 / peak), a.sample_rate
+        return level(np.asarray(a.samples, dtype=np.float32), a.sample_rate), a.sample_rate
 
-    def render(self, sid, words, speed, bitrate, codec, path):
-        x, sr = self.synth(sid, words, speed)
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with tempfile.NamedTemporaryFile(suffix='.wav') as w:
-            sf.write(w.name, x, sr)
-            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', w.name, '-ac', '1', '-c:a', 'libopus',
-                            '-b:a', bitrate, '-application', 'voip', '-frame_duration', str(FRAME_MS[codec]), '-map_metadata', '-1',
-                            '-fflags', '+bitexact', '-flags:a', '+bitexact', path], check=True)
+
+def write(x, sr, bitrate, codec, path):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with tempfile.NamedTemporaryFile(suffix='.wav') as w:
+        sf.write(w.name, x, sr)
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', w.name, '-ac', '1', '-c:a', 'libopus',
+                        '-b:a', bitrate, '-application', 'voip', '-frame_duration', str(FRAME_MS[codec]), '-map_metadata', '-1',
+                        '-fflags', '+bitexact', '-flags:a', '+bitexact', path], check=True)
 
 
 def verify(vid, entries, only=None):
@@ -282,7 +295,7 @@ def recode(v, vdir, todo, old, args):
         o = old.get(it['key'], {})
         path = os.path.join(vdir, it['file'])
         if (o.get('file') == it['file'] and os.path.exists(path) and o.get('reading') == it['reading']
-                and o.get('hash') == item_hash(v['sid'], it['words'], it['speed'], bitrate, codec)):
+                and o.get('hash') == item_hash(v['sid'], said(it), it['speed'], bitrate, codec)):
             jobs.append((it, path))
         else:
             rest.append(it)
@@ -311,12 +324,38 @@ def recode(v, vdir, todo, old, args):
 
 
 ENGINE = None
+# Eine Silbe im ersten Ton steigt beim Mann im üblichen Satz am Ende an. In diesem hier (`levelIn` in voice.json) bleibt sie eben.
+LEVEL, LEVEL_IN = re.compile('[^ ]*[āēīōūǖ][^ ]*'), {v['id']: v['levelIn'] for v in CONF['voices'] if 'levelIn' in v}
 
 
 def speak(job):
-    """Läuft in einem eigenen Prozess: spricht eine Aufnahme und meldet, welche fertig ist."""
+    """Läuft in einem eigenen Prozess: spricht eine Aufnahme und meldet, welche fertig ist.
+
+    Fehlt um ein Wort die Pause oder stimmt die Zahl der Silben nicht, folgen weitere Versuche in leicht anderem Tempo und danach in anderen
+    Sätzen, der beste bleibt."""
     vid, sid, it = job
-    ENGINE.render(sid, it['words'], it['speed'], it['bitrate'], it['codec'], os.path.join(OUT, vid, it['file']))
+    path, best = os.path.join(OUT, vid, it['file']), None
+    if 'within' not in it:
+        write(*ENGINE.synth(sid, it['words'], it['speed']), it['bitrate'], it['codec'], path)
+        return vid, it['key']
+    tries = (1, 0.95, 1.05, 0.97, 1.03, 0.92, 1.08, 0.985, 1.015)
+    first = LEVEL_IN.get(vid, 0) if LEVEL.fullmatch(it['words'][0][1]) else 0
+    others = [n for n in range(len(ENGINE.words.frames)) if n != first]
+    # Die langsamsten nur, wenn es sonst nie eine Pause gab.
+    for tempo, frame in [(t, first) for t in (*tries, *SLOW)] + [(t, n) for n in others for t in tries]:
+        if best is not None and tempo in SLOW:
+            continue
+        try:
+            x, extra = ENGINE.words.speak(sid, it['words'], float(it['speed']) * tempo, frame)
+        except NoPause:
+            continue
+        if best is None or extra < best:
+            write(level(x, RATE), RATE, it['bitrate'], it['codec'], path)
+            best = extra
+        if not extra:
+            break
+    if best is None:
+        raise RuntimeError(f"Keine Pause zum Schneiden bei {it['key']}, Stimme {vid}")
     return vid, it['key']
 
 
@@ -330,7 +369,7 @@ class Voice:
         self.timing = json.load(open(self.tpath, encoding='utf8')) if os.path.exists(self.tpath) else {}
         self.entries = items(v)
         for it in self.entries:
-            it['reading'] = ENGINE.say(it['words'])[-1]
+            it['reading'] = reading_key(ENGINE.words.sounds(it['words'])) if 'within' in it else ENGINE.say(it['words'])[-1]
         todo = [it for it in self.entries if args.all or not os.path.exists(os.path.join(self.dir, it['file']))
                 or any(self.old.get(it['key'], {}).get(k) != it[k] for k in ('hash', 'reading'))]
         if args.recode_from:
@@ -393,8 +432,8 @@ def main():
     if jobs:
         # Mehrere Prozesse mit je einem Faden sprechen etwa ein Drittel mehr als einer mit allen.
         THREADS = 1
-        ENGINE.plan([it['words'] for _, _, it in jobs])
-        jobs.sort(key=lambda j: ENGINE.book_of[json.dumps(j[2]['words'], ensure_ascii=False)])
+        ENGINE.plan([it['words'] for _, _, it in jobs if 'within' not in it])
+        jobs.sort(key=lambda j: ENGINE.book_of.get(json.dumps(j[2]['words'], ensure_ascii=False), 0))  # Wörter brauchen keins
         with get_context('fork').Pool(min(args.jobs, len(jobs))) as pool:
             for n, (vid, key) in enumerate(pool.imap_unordered(speak, jobs), 1):
                 voices[vid].done(key)

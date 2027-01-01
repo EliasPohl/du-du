@@ -83,6 +83,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Langsam ohne „äh“:** Beim langsamen Vorlesen war vor fast jedem Satz ein kurzes „äh“ zu hören. Jetzt ist es dort still, und zwischen den Sätzen bleibt etwas mehr Zeit. (ADR 0005)
+- **Wörter im richtigen Ton:** Beim Antippen klang ein einzelnes Wort oft im falschen Ton, 飞机 zum Beispiel wie fèi jì. Alle 5.869 Wörter sind neu aufgenommen, mit beiden Stimmen. (ADR 0005)
 - **Stern in der Wortliste:** Mit der Vorlesefunktion lässt sich der Stern jetzt auch auf dem iPhone erreichen. Zu jedem Wort hört man außerdem, ob es schon sicher ist.
 - **Fragen zu den Texten:** Oft war die richtige Antwort daran zu erkennen, dass sie die längste war. Jetzt sind auch die falschen Antworten genau, und zum Antworten muss man den Text verstanden haben.
 - **Falsches Pinyin in zwei Geschichten:** 觉 in „睡不好觉“ (jiào) und 吃过 (chī guo) stehen jetzt mit dem richtigen Ton da und klingen auch so.

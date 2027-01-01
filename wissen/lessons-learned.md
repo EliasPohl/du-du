@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Eine Stimme braucht einen Satz, und ihre Prüfung ein zweites Paar Ohren (31.12.2026)
+- **Unklar:** warum angetippte Wörter oft im falschen Ton klangen (飞机 wie fèi jì), obwohl derselbe Ton im Satz stimmt.
+- **Jetzt bekannt:** Ganz allein spricht Kokoro ein Wort wie einen Ausruf, der am Ende abfällt. Erst mitten im Satz stimmen alle Töne. Der erste Weg dorthin klang nach der Messung fertig, trotzdem stand vor vielen Wörtern ein kurzes „äh“. Gemerkt hat es erst eine Spracherkennung.
+- **Worauf achten:** Vor einem langen Lauf eine Zufallsprobe mit einer Prüfung ansehen, die auf anderem Weg misst als die eingebaute.
+- Verweis: Issue #169, ADR 0005 (Nachtrag 31.12.), `tools/audio/wort.py`
+
 ### Die längste Antwort war meistens die richtige (31.12.2026)
 - **Unklar:** ob man die Fragen zu den Texten auch beantworten kann, ohne den Text zu lesen.
 - **Jetzt bekannt:** Ja. Beim Schreiben wird die richtige Antwort von selbst die genaueste, die falschen bleiben kurz („Tee“, „Brot“). Darum war sie bei 142 von 390 Fragen deutlich die längste. 131 falsche Antworten sind jetzt genauer, und die Länge verrät nichts mehr.

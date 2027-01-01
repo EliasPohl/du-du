@@ -120,7 +120,7 @@ def our_readings(words, pmap):
 
 
 LONGEST = 10  # so viele Zeichen sucht sherpa-onnx höchstens als ein Wort (PhraseMatcher)
-# Hier darf die Stimme leichter sprechen, als die Lautschrift zeigt: 个 (一个 yí ge) und 来, 去 nach einem Verb (起来, 下去).
+# Hier darf die Stimme im Satz leichter sprechen, als die Lautschrift zeigt: 个 (一个 yí ge) und 来, 去 nach einem Verb (起来, 下去).
 LIGHT = set('个来去')
 
 
@@ -134,7 +134,7 @@ def split_like_sherpa(txt, words):
     return out
 
 
-def reading(words, lex, pmap):
+def reading(words, lex, pmap, light=LIGHT):
     """Was die Stimme spricht: [(Zeichen, Laute)]. Laute None heißt: kein Chinesisch, das macht sherpa-onnx.
 
     Es gilt unser Pinyin. Aus Kokoros Wörterbuch kommen nur Zeichen ohne Pinyin und die leichten Silben in LIGHT.
@@ -146,8 +146,8 @@ def reading(words, lex, pmap):
         had = syllables(lex.get(txt[a:b], []))
         for i in range(a, b):
             kokoro = had[i - a] if len(had) == b - a else None
-            light = kokoro and kokoro[1] == 5 and txt[i] in LIGHT and txt[a:b] != '过去'  # 过去 „Vergangenheit“ ist nie leicht
-            said = kokoro if light and rd[i] and rd[i][0] == kokoro[0] else rd[i] or kokoro
+            soft = kokoro and kokoro[1] == 5 and txt[i] in light and txt[a:b] != '过去'  # 过去 „Vergangenheit“ ist nie leicht
+            said = kokoro if soft and rd[i] and rd[i][0] == kokoro[0] else rd[i] or kokoro
             out[i] = (txt[i], said and [*said[0], str(said[1])])
     for a, b, erhua in bounds[::-1]:
         if erhua and out[b - 2][1]:

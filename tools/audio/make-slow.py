@@ -3,10 +3,11 @@
 
 Warum: Gedehnte Aufnahmen (live auf dem Handy, später vorab mit Rubber Band oder Praat) klangen für Elias nie ganz
 sauber. Eine Stimme, die selbst langsam spricht, hat keine Dehn-Geräusche. Weil Kokoro einen Satz schneller
-beginnt, dehnt Praat auf Wunsch nur den Anfang sanft (`slowRamp`).
+beginnt, dehnt Praat auf Wunsch nur den Anfang sanft (`slowRamp`). Langsam füllt Kokoro aber auch die Pausen, vor fast
+jedem Satz war ein „äh“ zu hören. Darum spricht satz.py und setzt dort Stille ein (ADR 0005, Nachtrag 31.12.).
 
-Je Text und Stimme eine Datei assets/audio/<stimme>/l/<text>.ogg: alle Sätze, getrennt durch je 250 ms Stille
-(wie die Wort-Sammeldatei, ADR 0005), damit nur ein require() je Text ins Bundle kommt. Weil die Stimme anders
+Je Text und Stimme eine Datei assets/audio/<stimme>/l/<text>.ogg: alle Sätze, getrennt durch je 600 ms Stille,
+damit nur ein require() je Text ins Bundle kommt. Weil die Stimme anders
 betont als in der normalen Aufnahme, bekommt jede langsame Aufnahme eigene Zeitmarken fürs Mitlesen
 (Spracherkennung wie in make-timing.py). Dauer und Zeitmarken je Satz in slow.json.
 
@@ -33,16 +34,20 @@ from multiprocessing import get_context
 import numpy as np
 import soundfile as sf
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from satz import TAILS, Speaker, coded  # noqa: E402
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, 'assets', 'audio')
 CONF = json.load(open(os.path.join(os.path.dirname(__file__), 'voice.json'), encoding='utf8'))
 INDEX = os.path.join(ROOT, 'src', 'lib', 'audio-slow.ts')
 MS_INDEX = os.path.join(ROOT, 'src', 'lib', 'audio-slow-ms.ts')
 SR = 24000
-GAP_MS = 250
+GAP_MS = 600  # wie SLOW_GAP_MS in tools/check-audio.mjs
 SPEED = CONF['slowSpeed']
 RAMP = CONF['slowRamp']  # [Faktor am Satzanfang, Sekunden bis Faktor 1] oder None
 BITRATE = CONF['slowBitrate']
+PAUSE = 0.6  # Sekunden Stille an einem Satzzeichen mitten im Satz
 FRAME = {'opus': 20, 'opus-60ms': 60}[CONF['codec']]
 
 
@@ -73,6 +78,8 @@ class Slow:
         self.ma.THREADS = 1
         self.mt = load('make_timing', 'make-timing.py')
         self.eng = self.ma.Engine()
+        self.voice = Speaker(self.ma.KOKORO, self.ma.WORD_ASR, self.eng.lex, self.eng.pmap)
+        self.voice.played = lambda x: coded(x, BITRATE, FRAME)
         self.rec = None
 
     def reading(self, text):
@@ -80,8 +87,22 @@ class Slow:
         return hashlib.sha1(''.join(self.eng.say(pairs(s))[-1] for s in text['sentences']).encode('utf8')).hexdigest()[:10]
 
     def sentence(self, sid, s):
-        x, sr = self.eng.synth(sid, pairs(s), SPEED)
-        assert sr == SR, sr
+        """Spricht einen Satz langsam. Stimmt die Zahl der Silben nicht, folgen weitere Versuche. Der beste bleibt. Gibt auch zurück, wie
+        viele Silben selbst darin noch zu viel oder zu wenig sind."""
+        best = None
+        for tempo in (1, 0.95, 1.05, 0.975, 1.025):
+            raw = self.voice.raw(sid, pairs(s), float(SPEED) * tempo)
+            for tail in TAILS:
+                x = self.finish(raw, tail)
+                off = self.voice.odd(pairs(s), x)
+                if best is None or off < best[0]:
+                    best = off, x
+                if not off:
+                    return x, 0
+        return best[1], best[0]
+
+    def finish(self, raw, tail):
+        x = self.ma.level(self.voice.tidy(*raw, PAUSE, tail), SR)
         if RAMP:
             # Kokoro beginnt Sätze schneller: den Anfang sanft dehnen, dann gleitend bis Faktor 1 (Elias, 23.12.).
             # PSOLA aus der Sprachforschung (Praat über parselmouth), bei so kleinen Faktoren ohne hörbare Spuren.
@@ -93,7 +114,8 @@ class Slow:
             call(tier, 'Add point', 0.0, RAMP[0])
             call(tier, 'Add point', min(RAMP[1], snd.duration * 0.5), 1.0)
             call([man, tier], 'Replace duration tier')
-            x = call(man, 'Get resynthesis (overlap-add)').values[0].astype(np.float32)
+            # Praat legt den Mittelwert auf null. Ohne ihn stünde die Stille daneben, und an den Rändern knackte es leise.
+            x = (call(man, 'Get resynthesis (overlap-add)').values[0] + x.mean()).astype(np.float32)
         return np.concatenate([x, np.zeros(-len(x) % (SR // 1000), dtype=np.float32)])  # ganze ms: Zeiten ohne Rundung
 
     def timing(self, s, x):
@@ -111,9 +133,10 @@ class Slow:
 
     def text(self, vdir, sid, text):
         gap = np.zeros(SR * GAP_MS // 1000, dtype=np.float32)
-        parts, ms, ts = [gap], [], []
+        parts, ms, ts, odd = [gap], [], [], []
         for s in text['sentences']:
-            x = self.sentence(sid, s)
+            x, off = self.sentence(sid, s)
+            odd.append(off)
             ms.append(len(x) * 1000 // SR)
             ts.append(self.timing(s, x))
             parts += [x, gap]
@@ -124,7 +147,7 @@ class Slow:
                             '-b:a', BITRATE, '-application', 'voip', '-frame_duration', str(FRAME), '-map_metadata', '-1',
                             '-fflags', '+bitexact', '-flags:a', '+bitexact', os.path.join(vdir, 'l', f"{text['id']}.ogg")],
                            check=True)
-        return ms, ts
+        return ms, ts, odd
 
 
 def save(spath, data):
@@ -137,7 +160,7 @@ SLOW, DEADLINE = None, float('inf')
 
 
 def speak(job):
-    """Läuft in einem eigenen Prozess: spricht einen Text und gibt Dauer und Zeitmarken je Satz zurück."""
+    """Läuft in einem eigenen Prozess: spricht einen Text und gibt je Satz Dauer, Zeitmarken und Auffälliges zurück."""
     v, t = job
     if time.time() > DEADLINE:
         return v['id'], t, None
@@ -208,7 +231,6 @@ def main():
         # Zuerst neue und geänderte Texte (ohne sie schlägt check-audio.mjs fehl), dann die, bei denen nur die Lesart neu ist.
         # Beide Stimmen einer Geschichte nacheinander: Ein Abbruch lässt nur wenige halb fertig.
         jobs.sort(key=lambda j: (data[j[0]['id']].get(j[1]['id'], {}).get('key') == text_key(j[0]['sid'], j[1]), j[1]['id']))
-        SLOW.eng.plan([pairs(s) for _, t in jobs for s in t['sentences']])
         with get_context('fork').Pool(min(args.jobs, len(jobs))) as pool:
             for n, (vid, t, done) in enumerate(pool.imap_unordered(speak, jobs), 1):
                 if done is None:
@@ -216,6 +238,8 @@ def main():
                     continue
                 data[vid][t['id']] = {'key': text_key(sids[vid], t), 'reading': reading[t['id']], 'ms': done[0], 't': done[1]}
                 save(path(vid, 'slow.json'), data[vid])  # nach jedem Text: Ein abgebrochener Lauf macht dort weiter
+                if any(done[2]):
+                    print(f"  Stimme {vid}, {t['id']}: auffällig bleibt Satz " + ', '.join(str(i) for i, x in enumerate(done[2]) if x), flush=True)
                 if n % 20 == 0:
                     print(f'  {n}/{len(jobs)}', flush=True)
     for vid, d in data.items():

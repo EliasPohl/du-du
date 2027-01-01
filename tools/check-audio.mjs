@@ -3,6 +3,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 
+const SLOW_GAP_MS = 600; // Stille zwischen zwei langsamen Sätzen, wie GAP_MS in tools/audio/make-slow.py
 const conf = JSON.parse(readFileSync('tools/audio/voice.json', 'utf8'));
 const { texts } = JSON.parse(readFileSync('assets/data/texts.json', 'utf8'));
 // Wörter mit Aufnahme: Texte und ganze HSK-Liste, geschrieben von tools/build-texts.mjs.
@@ -25,7 +26,7 @@ for (const v of conf.voices) {
       want.set(`${t.id}/${i}/n`, hash(words, conf.speed, conf.bitrate, conf.codec));
     });
   }
-  for (const [w, p] of wordList) want.set(`w/${w}`, hash([[w.split('|')[0], p]], conf.wordSpeed, conf.wordBitrate, conf.wordCodec));
+  for (const [w, p] of wordList) want.set(`w/${w}`, hash([...conf.wordWithin[0], [w.split('|')[0], p], ...conf.wordWithin[1]], conf.wordSpeed, conf.wordBitrate, conf.wordCodec));
   for (const [key, h] of want) {
     const it = manifest.items[key];
     if (!it) problems.push(`${v.id} fehlt: ${key}`);
@@ -60,7 +61,7 @@ for (const v of conf.voices) {
   for (const t of texts) {
     const words = t.sentences.map((s) => s.words.map((w) => [w.w, w.p ?? '']));
     const key = createHash('sha1')
-      .update(JSON.stringify([conf.version, conf.codec, conf.slowSpeed, conf.slowRamp, conf.slowBitrate, 250, v.sid, t.id, words]))
+      .update(JSON.stringify([conf.version, conf.codec, conf.slowSpeed, conf.slowRamp, conf.slowBitrate, SLOW_GAP_MS, v.sid, t.id, words]))
       .digest('hex');
     const e = slow[t.id];
     if (e?.key !== key || e.ms.length !== t.sentences.length || e.t?.length !== t.sentences.length || !existsSync(`assets/audio/${v.id}/l/${t.id}.ogg`)) {
