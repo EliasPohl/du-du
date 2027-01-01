@@ -18,7 +18,7 @@ import XCTest
       for text in teile.dropFirst(2) {
         let ziel = element(app, text), da = ziel.waitForExistence(timeout: 20)
         zeilen.append("TIPP \(teile[0]) | \(text) | \(da ? "gefunden" : "fehlt")")
-        if da { ziel.isHittable ? ziel.tap() : ziel.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap(); sleep(4) }
+        if da { tippe(app, ziel); sleep(4) }
       }
       if teile[0] == "-" { continue }
       zeilen.append("SEITE \(teile[0])")
@@ -43,6 +43,12 @@ import XCTest
     let frage = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons.matching(NSPredicate(format: "label IN %@", ["Open", "Öffnen"])).firstMatch
     if frage.waitForExistence(timeout: 5) { frage.tap() }
     sleep(6)
+  }
+
+  /// Tippt auch auf etwas weiter unten: erst dorthin wischen. Gilt es dann noch als verdeckt, auf seine Mitte.
+  private func tippe(_ app: XCUIApplication, _ ziel: XCUIElement) {
+    for _ in 0..<8 where !ziel.isHittable && ziel.frame.midY > app.frame.height * 0.85 { app.swipeUp(velocity: .slow) }
+    ziel.isHittable ? ziel.tap() : ziel.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
   }
 
   private func element(_ app: XCUIApplication, _ anfang: String) -> XCUIElement {

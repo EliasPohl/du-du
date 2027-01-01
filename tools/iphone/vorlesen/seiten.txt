@@ -6,8 +6,10 @@ start | | Einführung überspringen
 einstellung-thema | | Thema
 - | | Schließen
 woerter | words
+wort-liste | | Alle Wörter
 wort-fenster | | 爱,
 - | | Schließen
+- | | Merken
 schreiben | schreiben
 schreibrunde | write
 ich | me
@@ -15,7 +17,9 @@ verlauf | verlauf
 lizenzen | lizenzen
 feedback | feedback
 geschichte | lesson/h1-wang-jia
-geschichte-fenster | | 王家,
+geschichte-fenster | | 王明,
 - | | Schließen
 nachsprechen | speak/h1-wang-jia
 wiederholen | review
+wiederholen-offen | | Aufdecken
+wiederholen-ende | | Gewusst
