@@ -7,6 +7,17 @@ sicherheit: belegt
 
 Fortsetzung von [lessons-learned.md](lessons-learned.md), gleiches Format, neueste oben.
 
+### Aufnahmen beim Nachsprechen blieben liegen (28.12.2026)
+- **Unklar:** was mit „Mich anhören“-Aufnahmen passiert.
+- **Jetzt bekannt:** `expo-speech-recognition` legt mit `persist: true` je Versuch eine neue Datei im Zwischenspeicher an und löscht nie. (Belegt, `ExpoSpeechService.kt`) Ein fester `outputFileName` überschreibt.
+- **Worauf achten:** Wer Dateien anlegt, regelt gleich, wer sie löscht.
+
+### HanDeDict: erste Bedeutung oft falsch (28.12.2026)
+- **Unklar:** ob die deutschen Bedeutungen zu den Geschichten passen.
+- **Jetzt bekannt:** Bei rund 430 der 2.300 Wörter aus den Geschichten stand zuerst etwas Seltenes oder Falsches (要 „Hauptpunkt“, 累 „anhäufen“). Korrekturen stehen in `tools/de-overrides.json`. (Belegt, Abgleich Wort für Wort)
+- **Nachtrag 1.1.2027:** Die übrigen 3.000 Wörter der Liste hatte niemand gelesen. 178 waren leer und erschienen auf Englisch, viele andere führten in die Irre (书 „schreiben“, 挣 ohne „verdienen“). Aufgefallen ist es erst beim Mitlesen der Vorlesefunktion, obwohl `stand.md` „alle mit deutscher Bedeutung“ behauptete. (#174)
+- **Worauf achten:** Neue Wörter nie ungesehen aus HanDeDict übernehmen, sondern in `de-overrides.json` nachtragen. Lücken zählt jetzt ein Test.
+
 ### Lange Liste endet im Browser nach 20 Wörtern (28.12.2026)
 - **Unklar:** warum der Test „Lange Listen“ manchmal scheiterte.
 - **Jetzt bekannt:** Scrollt man, bevor die Zeilen vermessen sind, lädt die FlatList von react-native-web nichts mehr nach (6 von 84 Versuchen). Ein wechselndes `extraData` am Listenende stößt sie an (danach 0 von 92). (Belegt, gemessen im Browser)

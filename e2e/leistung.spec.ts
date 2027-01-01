@@ -55,13 +55,13 @@ test('Wortliste mit 5.000 Wörtern lädt und scrollt auf langsamem Handy', async
 });
 
 /** Lernstand nach einem Jahr: 1.500 gemerkte Wörter, jeden Tag andere geübt. */
-async function yearOfLearning(page: Page) {
+async function yearOfLearning(page: Page, level = 5) {
   const { words } = JSON.parse(readFileSync('assets/data/vocab.json', 'utf8')) as { words: [string, string, string, number][] };
   const day = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
   const cards = Object.fromEntries(words.filter((w) => w[3] >= 1 && w[3] <= 5).slice(0, 1500).map(([hanzi], i) => [hanzi, { hanzi,
     card: { due: day(-1 - (i % 60)), stability: 5 + (i % 50), difficulty: 5, elapsed_days: 1, scheduled_days: 3, learning_steps: 0, reps: 4, lapses: 0, state: 2, last_review: day(1 + (i % 60)) } }]));
   await page.addInitScript(([k, s]) => { if (!localStorage.getItem(k)) localStorage.setItem(k, s); },
-    ['dudu.state.v1', JSON.stringify({ settings: { level: 5, tourSeen: true }, progress: {}, cards, starred: [] })] as const);
+    ['dudu.state.v1', JSON.stringify({ settings: { level, tourSeen: true }, progress: {}, cards, starred: [] })] as const);
 }
 
 test('Wortsuche hält auf langsamem Handy mit schnellem Tippen mit', async ({ page }) => {
@@ -93,4 +93,44 @@ test('Ganzer Verlauf ist nach einem Jahr schnell da und zeigt trotzdem alle Tage
   console.log(`Ganzer Verlauf: ${ms} ms`);
   expect(ms).toBeLessThan(QUICK_MS);
   await expect(page.getByText('25 Wörter', { exact: true }).filter({ visible: true })).toHaveCount(30);
+});
+
+test('Lange Geschichte öffnet sich auf langsamem Handy sofort', async ({ page }) => {
+  await yearOfLearning(page, 6);
+  await page.goto('/');
+  const start = page.getByTestId('start-lesson').filter({ visible: true });
+  // Einmal öffnen und zurück: Am Handy ist der Programmcode der Seite auch schon da.
+  await start.click();
+  await expect(page.getByTestId('inline-word').first()).toBeVisible();
+  await page.goBack();
+  await expect(start).toBeVisible();
+  await slowCpu(page);
+  // Auf der Seite selbst gemessen: Der Weg vom Test zum Browser dauert länger als das, worum es geht.
+  const ms = await page.evaluate(() => new Promise<number>((done) => {
+    const visible = (id: string) => [...document.querySelectorAll<HTMLElement>(`[data-testid=${id}]`)].find((e) => e.getClientRects().length);
+    const t0 = performance.now();
+    const look = () => { if (visible('inline-word')) done(Math.round(performance.now() - t0)); else requestAnimationFrame(look); };
+    visible('start-lesson')?.click();
+    requestAnimationFrame(look);
+  }));
+  console.log(`Lange Geschichte öffnen: ${ms} ms`);
+  expect(ms).toBeLessThan(300);
+});
+
+test('Beim Vorlesen einer langen Geschichte stockt auf langsamem Handy nichts', async ({ page }) => {
+  await yearOfLearning(page, 6);
+  await page.goto('/lesson/h6-mu-xiao');
+  await expect(page.getByTestId('inline-word').first()).toBeVisible();
+  await slowCpu(page);
+  await page.getByRole('button', { name: 'Vorlesen', exact: true }).click();
+  await expect(page.getByTestId('spoken-word')).toBeVisible();
+  // Was länger als 50 ms am Stück dauert, meldet der Browser. Dann hinkt die Markierung der Stimme hinterher.
+  const long = await page.evaluate(() => new Promise<number[]>((done) => {
+    const found: number[] = [];
+    new PerformanceObserver((l) => l.getEntries().forEach((e) => found.push(Math.round(e.duration)))).observe({ type: 'longtask' });
+    setTimeout(() => done(found), 6000);
+  }));
+  console.log(`Sechs Sekunden vorlesen, lange Aufgaben: ${long.length ? long.join(', ') : 'keine'}`);
+  await expect(page.getByTestId('spoken-word')).toBeVisible();
+  expect(long.length).toBeLessThan(4);
 });

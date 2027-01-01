@@ -1,13 +1,13 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, Text, View, type ScrollViewInstance } from 'react-native';
 import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { textById, themeById } from '@/lib/data';
 import { joinPinyin } from '@/lib/pinyin';
 import { speakSentence, speakWord, stopSpeaking } from '@/lib/speech';
-import { actions, useApp, type PinyinMode } from '@/lib/store';
-import { wordStatus } from '@/lib/srs';
+import { actions, useApp, type PinyinMode, type Settings } from '@/lib/store';
+import { wordStatus, type WordCard } from '@/lib/srs';
 import { groupTokens } from '@/lib/textbank';
 import { isWord, type ReadingText, type Sentence, type TextToken } from '@/lib/types';
 import { BottomBar, Button, EmptyState, Hz, Icon, IconButton, Row, spoken as spokenText, T, ToggleBar } from '@/ui/kit';
@@ -22,14 +22,14 @@ const sentenceText = (s: Sentence) => s.words.map((w) => w.w).join('');
 const PINYIN_LABEL: Record<PinyinMode, string> = { all: 'Pinyin', new: 'Pinyin: neu', off: 'Ohne Pinyin' };
 const NEXT_MODE: Record<PinyinMode, PinyinMode> = { all: 'new', new: 'off', off: 'all' };
 
+interface Face { word: string; pinyin: string; spoken: boolean; isNew: boolean; size: number; line: number }
+
 /**
- * Ein Wort im Text. Mitlesen: Das gesprochene Wort hebt sich wie unter einer Leselampe ab
- * (weiche hellrote Fläche, Zeichen in Rot, leicht größer), weich ein- und ausgeblendet. Der Satz dazu
- * ist nur leicht heller abgesetzt, damit die Markierung des Wortes das Auffälligste bleibt.
- * Neue Wörter tragen eine feine rote Linie darunter (eigene Linie statt textDecoration:
- * Android zeichnet „dotted“ als dicke durchgezogene Linie).
+ * Mitlesen: Das gesprochene Wort hebt sich wie unter einer Leselampe ab (weiche hellrote Fläche, Zeichen in Rot,
+ * leicht größer), weich ein- und ausgeblendet. Der Satz dazu ist nur leicht heller abgesetzt, damit die Markierung
+ * des Wortes das Auffälligste bleibt.
  */
-function WordFace({ word, pinyin, spoken, isNew, size, line }: { word: string; pinyin: string; spoken: boolean; isNew: boolean; size: number; line: number }) {
+function MovingFace({ word, pinyin, spoken, size, line }: Omit<Face, 'isNew'>) {
   const { c } = useTheme();
   const v = useSharedValue(0);
   useEffect(() => { v.set(withTiming(spoken ? 1 : 0, { duration: spoken ? 140 : 320 })); }, [spoken, v]);
@@ -40,8 +40,30 @@ function WordFace({ word, pinyin, spoken, isNew, size, line }: { word: string; p
     <>
       <Animated.View pointerEvents="none" testID={spoken ? 'spoken-word' : undefined}
         style={[{ position: 'absolute', left: -2, right: -2, top: 0, bottom: 0, borderRadius: 12, backgroundColor: c.redBg }, mark]} />
-      <Animated.Text maxFontSizeMultiplier={MAX_SCALE} style={[{ fontSize: 15, minHeight: 20, fontFamily: font[400] }, sound]}>{pinyin}</Animated.Text>
+      <Animated.Text maxFontSizeMultiplier={MAX_SCALE} style={[pinyinFace, sound]}>{pinyin}</Animated.Text>
       <Animated.Text maxFontSizeMultiplier={MAX_SCALE} style={[{ fontSize: size, lineHeight: line, fontFamily: zh[500] }, face]}>{word}</Animated.Text>
+    </>
+  );
+}
+const pinyinFace = { fontSize: 15, minHeight: 20, fontFamily: font[400] };
+
+/**
+ * Ein Wort im Text. Beweglich wird es erst, wenn es zum ersten Mal vorgelesen wird: Alle von Anfang an beweglich zu bauen,
+ * kostete beim Öffnen der Geschichte die meiste Zeit. Neue Wörter tragen eine feine rote Linie darunter (eigene Linie statt
+ * textDecoration: Android zeichnet „dotted“ als dicke durchgezogene Linie).
+ */
+function WordFace({ isNew, ...face }: Face) {
+  const { c } = useTheme();
+  const [moves, setMoves] = useState(false);
+  if (face.spoken && !moves) setMoves(true);
+  return (
+    <>
+      {moves ? <MovingFace {...face} /> : (
+        <>
+          <Text maxFontSizeMultiplier={MAX_SCALE} style={[pinyinFace, { color: c.soft }]}>{face.pinyin}</Text>
+          <Text maxFontSizeMultiplier={MAX_SCALE} style={{ fontSize: face.size, lineHeight: face.line, fontFamily: zh[500], color: c.ink }}>{face.word}</Text>
+        </>
+      )}
       {isNew && <View testID="new-word-line" pointerEvents="none" style={{ position: 'absolute', left: 6, right: 6, bottom: 3, height: 2, borderRadius: 1, backgroundColor: c.red, opacity: 0.6 }} />}
     </>
   );
@@ -71,6 +93,87 @@ function WordPanel({ token, textId, onClose }: { token: TextToken | null; textId
     </View>
   );
 }
+
+const isNew = (t: TextToken, level: number, cards: Record<string, WordCard>) => !t.name && !cards[t.w] && (t.l == null || t.l > level || !!t.g);
+
+interface SentenceRowProps {
+  text: ReadingText;
+  i: number;
+  settings: Settings;
+  cards: Record<string, WordCard>;
+  /** Dieser Satz ist gerade dran. */
+  active: boolean;
+  /** Er wird einzeln vorgelesen, seine Taste hält dann an. */
+  playing: boolean;
+  /** Mitlesen: das gerade gesprochene Wort (Index in words). */
+  spoken: number | null;
+  /** Die Übersetzung ist aufgeklappt. */
+  open: boolean;
+  /** Laptop: das angeklickte Wort, wenn es in diesem Satz steht. */
+  picked: TextToken | null;
+  onPlay: (i: number, playing: boolean) => void;
+  onToggle: (i: number) => void;
+  onWord: (t: TextToken) => void;
+  onPlace: (i: number, y: number) => void;
+}
+
+/**
+ * Ein Satz mit seinen Wörtern und Tasten. Ein eigener Baustein, damit beim Vorlesen nur der Satz neu entsteht, in dem die
+ * Markierung wandert, und nicht mit jedem Wort die ganze Geschichte.
+ */
+function SentenceRow({ text, i, settings, cards, active, playing, spoken, open, picked, onPlay, onToggle, onWord, onPlace }: SentenceRowProps) {
+  const { c, hz } = useTheme();
+  const s = text.sentences[i];
+  const showPinyin = (t: TextToken) => {
+    if (settings.pinyin === 'all') return true;
+    if (settings.pinyin === 'off') return false;
+    return wordStatus(cards[t.w]) !== 'known' && (t.l == null || t.l >= text.level);
+  };
+  return (
+    <View role="group" accessibilityLabel={spokenText(`Satz ${i + 1}`, s.words.map((w) => w.w).join(''))} onLayout={(e) => onPlace(i, e.nativeEvent.layout.y)}
+      style={{ paddingVertical: 12, paddingLeft: 14, paddingRight: 6, backgroundColor: active ? c.paper : 'transparent',
+        borderLeftWidth: 4, borderLeftColor: active ? c.red : 'transparent', borderTopWidth: i ? 1 : 0, borderTopColor: c.line }}>
+      <Row gap={8} style={{ alignItems: 'flex-start' }}>
+        {/* Als eigene Gruppe: Sonst liest TalkBack mitten im Satz „Satz 1 anhören“ vor, weil die Taste neben der ersten Zeile steht. */}
+        <View importantForAccessibility="yes" style={{ flex: 1 }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end' }}>
+            {groupTokens(s.words.map((t, idx) => ({ ...t, idx }))).map((g, j) => (
+              <View key={j} style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
+                {g.map((t, k) => isWord(t) ? (
+                  <Pressable key={k} accessibilityRole="button" accessibilityLabel={`${t.w}, ${joinPinyin(t.p)}${isNew(t, text.level, cards) ? ', neues Wort' : ''}`} testID="inline-word"
+                    onPress={() => onWord(s.words[t.idx])}
+                    style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => ({ alignItems: 'center', paddingHorizontal: 2, minHeight: 48, justifyContent: 'flex-end', borderRadius: 10,
+                      backgroundColor: pressed || hovered || picked === s.words[t.idx] ? c.redBg : 'transparent' })}>
+                    <WordFace word={t.w} pinyin={showPinyin(t) ? joinPinyin(t.p) : ' '} spoken={spoken === t.idx} isNew={isNew(t, text.level, cards)} size={hz(30)} line={hz(42)} />
+                  </Pressable>
+                ) : (
+                  // Satzzeichen nennt schon der Name des Satzes. Allein läse TalkBack „Komma, Doppelpunkt, Anführungszeichen“ vor.
+                  <Text key={k} aria-hidden maxFontSizeMultiplier={MAX_SCALE} style={{ fontSize: hz(30), color: c.ink, lineHeight: hz(42), fontFamily: zh[500] }}>{t.w}</Text>
+                ))}
+              </View>
+            ))}
+          </View>
+          {/* Übersetzung direkt unter dem Satz, links neben den Werkzeugen. */}
+          {(settings.showTranslation || open) && (
+            <T variant="small" color={c.soft} style={{ marginTop: 4 }}>{s.de}</T>
+          )}
+        </View>
+        {/* Werkzeuge je Satz rechts untereinander: anhören und (wie bei Du Chinese) Übersetzung auf- und zuklappen. */}
+        <View>
+          <IconButton icon={playing ? 'stop-circle-outline' : active ? 'volume-high' : 'volume-medium'}
+            label={playing ? `Satz ${i + 1} stoppen` : `Satz ${i + 1} anhören`} color={playing || active ? c.red : c.soft} onPress={() => onPlay(i, playing)} />
+          {!settings.showTranslation && (
+            <IconButton icon="translate" label={open ? `Übersetzung von Satz ${i + 1} ausblenden` : `Übersetzung von Satz ${i + 1} zeigen`}
+              color={open ? c.red : c.soft} onPress={() => onToggle(i)} />
+          )}
+        </View>
+      </Row>
+    </View>
+  );
+}
+
+/** So viele Sätze füllen den Bildschirm eines Handys sicher. */
+const FIRST_SENTENCES = 4;
 
 function Lesson({ text }: { text: ReadingText }) {
   const { panel } = useLayout();
@@ -126,11 +229,14 @@ function Lesson({ text }: { text: ReadingText }) {
     if (audio !== null) { stopAll(); return; }
     playRef.current = true; setAudio('all'); playFrom(current ?? 0);
   };
-  const playOne = (i: number) => {
-    if (audio === i) { stopAll(); return; }
+  // Diese vier hängen nicht davon ab, was gerade läuft. So bleiben sie dieselben, und die Sätze müssen ihretwegen nicht neu entstehen.
+  const playOne = (i: number, playing: boolean) => {
     stopAll();
-    playSentence(i);
+    if (!playing) playSentence(i);
   };
+  const look = (t: TextToken) => { stopAll(); setSheet(t); speakWord(t.w, t.p); };
+  const toggleOpen = (i: number) => setOpen((o) => { const next = new Set(o); if (!next.delete(i)) next.add(i); return next; });
+  const place = (i: number, y: number) => { rowY.current[i] = y; };
   const playSentence = (i: number) => {
     setCurrent(i); setAudio(i);
     speakSentence(text.id, i, sentenceText(text.sentences[i]), {
@@ -159,19 +265,9 @@ function Lesson({ text }: { text: ReadingText }) {
   };
   useShortcuts({ Space: togglePlay, ArrowRight: () => jump(1), ArrowLeft: () => jump(-1) });
 
-  const toggleOpen = (i: number) => {
-    const next = new Set(open);
-    if (next.has(i)) next.delete(i); else next.add(i);
-    setOpen(next);
-  };
-
-  const showPinyin = (t: TextToken) => {
-    if (settings.pinyin === 'all') return true;
-    if (settings.pinyin === 'off') return false;
-    return wordStatus(cards[t.w]) !== 'known' && (t.l == null || t.l >= text.level);
-  };
-  const isNew = (t: TextToken) => !t.name && !cards[t.w] && (t.l == null || t.l > text.level || !!t.g);
-  const hasNew = text.sentences.some((s) => s.words.some((t) => isWord(t) && isNew(t)));
+  const hasNew = text.sentences.some((s) => s.words.some((t) => isWord(t) && isNew(t, text.level, cards)));
+  // Die ersten Sätze stehen sofort da, der Rest folgt gleich danach.
+  const shown = useDeferredValue(text.sentences.length, FIRST_SENTENCES);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['bottom', 'left', 'right']}>
@@ -205,51 +301,10 @@ function Lesson({ text }: { text: ReadingText }) {
           </Row>
         )}
         <View onLayout={(e) => { cardY.current = e.nativeEvent.layout.y; }} style={{ backgroundColor: c.card, borderRadius: radius.l, overflow: 'hidden' }}>
-        {text.sentences.map((s, i) => {
-          const active = current === i;
-          return (
-            <View key={i} role="group" accessibilityLabel={spokenText(`Satz ${i + 1}`, s.words.map((w) => w.w).join(''))} onLayout={(e) => { rowY.current[i] = e.nativeEvent.layout.y; }}
-              style={{ paddingVertical: 12, paddingLeft: 14, paddingRight: 6, backgroundColor: active ? c.paper : 'transparent',
-                borderLeftWidth: 4, borderLeftColor: active ? c.red : 'transparent', borderTopWidth: i ? 1 : 0, borderTopColor: c.line }}>
-              <Row gap={8} style={{ alignItems: 'flex-start' }}>
-                {/* Als eigene Gruppe: Sonst liest TalkBack mitten im Satz „Satz 1 anhören“ vor, weil die Taste neben der ersten Zeile steht. */}
-                <View importantForAccessibility="yes" style={{ flex: 1 }}>
-                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end' }}>
-                    {groupTokens(s.words.map((t, idx) => ({ ...t, idx }))).map((g, j) => (
-                      <View key={j} style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
-                        {g.map((t, k) => isWord(t) ? (
-                          <Pressable key={k} accessibilityRole="button" accessibilityLabel={`${t.w}, ${joinPinyin(t.p)}${isNew(t) ? ', neues Wort' : ''}`} testID="inline-word"
-                            onPress={() => { if (audio !== null) stopAll(); setSheet(t); speakWord(t.w, t.p); }}
-                            style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => ({ alignItems: 'center', paddingHorizontal: 2, minHeight: 48, justifyContent: 'flex-end', borderRadius: 10,
-                              backgroundColor: pressed || hovered || (panel && sheet === t) ? c.redBg : 'transparent' })}>
-                            <WordFace word={t.w} pinyin={showPinyin(t) ? joinPinyin(t.p) : ' '} spoken={spoken?.s === i && spoken.w === t.idx}
-                              isNew={isNew(t)} size={hz(30)} line={hz(42)} />
-                          </Pressable>
-                        ) : (
-                          // Satzzeichen nennt schon der Name des Satzes. Allein läse TalkBack „Komma, Doppelpunkt, Anführungszeichen“ vor.
-                          <Text key={k} aria-hidden maxFontSizeMultiplier={MAX_SCALE} style={{ fontSize: hz(30), color: c.ink, lineHeight: hz(42), fontFamily: zh[500] }}>{t.w}</Text>
-                        ))}
-                      </View>
-                    ))}
-                  </View>
-                  {/* Übersetzung direkt unter dem Satz, links neben den Werkzeugen. */}
-                  {(settings.showTranslation || open.has(i)) && (
-                    <T variant="small" color={c.soft} style={{ marginTop: 4 }}>{s.de}</T>
-                  )}
-                </View>
-                {/* Werkzeuge je Satz rechts untereinander: anhören und (wie bei Du Chinese) Übersetzung auf- und zuklappen. */}
-                <View>
-                  <IconButton icon={audio === i ? 'stop-circle-outline' : active ? 'volume-high' : 'volume-medium'}
-                    label={audio === i ? `Satz ${i + 1} stoppen` : `Satz ${i + 1} anhören`} color={audio === i || active ? c.red : c.soft} onPress={() => playOne(i)} />
-                  {!settings.showTranslation && (
-                    <IconButton icon="translate" label={open.has(i) ? `Übersetzung von Satz ${i + 1} ausblenden` : `Übersetzung von Satz ${i + 1} zeigen`}
-                      color={open.has(i) ? c.red : c.soft} onPress={() => toggleOpen(i)} />
-                  )}
-                </View>
-              </Row>
-            </View>
-          );
-        })}
+        {text.sentences.slice(0, shown).map((_, i) => (
+          <SentenceRow key={i} text={text} i={i} settings={settings} cards={cards} active={current === i} playing={audio === i} spoken={spoken?.s === i ? spoken.w : null}
+            open={open.has(i)} picked={panel && sheet && text.sentences[i].words.includes(sheet) ? sheet : null} onPlay={playOne} onToggle={toggleOpen} onWord={look} onPlace={place} />
+        ))}
         </View>
       </ScrollView>
       <BottomBar style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingBottom: 24, alignItems: 'stretch' }}>
