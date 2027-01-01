@@ -90,6 +90,15 @@ test('Geschichte: Jeder Satz nennt seinen ganzen Text, kein Satzzeichen steht al
   expect(heard).not.toContain('- text:');
 });
 
+test('Wortliste: Der Stern ist eine eigene Taste, und zum Wort gehören Stufe und Lernstand', async ({ page }) => {
+  await start(page);
+  await page.goto('/words');
+  await page.getByPlaceholder(/suchen/i).fill('katze');
+  await expect(page.getByRole('button', { name: /^猫, māo, HSK 2, Katze.*, am Lernen$/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Nicht mehr merken', exact: true })).toBeVisible();
+  expect(await problems(page)).toEqual([]);
+});
+
 test('Wort antippen und Thema wählen', async ({ page }) => {
   await start(page);
   await page.goto('/lesson/h1-wang-jia');

@@ -414,7 +414,8 @@
       "痒": "jucken",
       "虫子": "Insekt",
       "肿": "anschwellen",
-      "在意": "sich kümmern um"
+      "在意": "sich kümmern um",
+      "开": "verschreiben (Medikamente)"
     }
   },
   {
@@ -635,7 +636,7 @@
     "series": "wang",
     "title": {
       "zh": "在 北京 吃 烤鸭",
-      "de": "Peking-Ente in Peking"
+      "de": "Pekingente in Peking"
     },
     "names": [
       "王明",
@@ -949,7 +950,7 @@
       },
       {
         "zh": "现在 ， 连 妈妈 也 说 ： “ 搬 到 这里 ， 真 是 一 个 正确 的 决定 。 ”",
-        "de": "Inzwischen sagt sogar Mama: „Hierher zu ziehen war wirklich die richtige Entscheidung.“"
+        "de": "Inzwischen sagt sogar Mama: „Hierherzuziehen war wirklich die richtige Entscheidung.“"
       }
     ],
     "questions": [

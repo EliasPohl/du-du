@@ -1,11 +1,17 @@
 ---
-stand: 2026-12-31
+stand: 2027-01-01
 sicherheit: belegt
 ---
 
 # Lessons Learned
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
+
+### Eine Stimme braucht einen Satz, und ihre Prüfung ein zweites Paar Ohren (31.12.2026)
+- **Unklar:** warum angetippte Wörter oft im falschen Ton klangen (飞机 wie fèi jì), obwohl derselbe Ton im Satz stimmt.
+- **Jetzt bekannt:** Ganz allein spricht Kokoro ein Wort wie einen Ausruf, der am Ende abfällt. Erst mitten im Satz stimmen alle Töne. Der erste Weg dorthin klang nach der Messung fertig, trotzdem stand vor vielen Wörtern ein kurzes „äh“. Gemerkt hat es erst eine Spracherkennung.
+- **Worauf achten:** Vor einem langen Lauf eine Zufallsprobe mit einer Prüfung ansehen, die auf anderem Weg misst als die eingebaute.
+- Verweis: Issue #169, ADR 0005 (Nachtrag 31.12.), `tools/audio/wort.py`
 
 ### Die längste Antwort war meistens die richtige (31.12.2026)
 - **Unklar:** ob man die Fragen zu den Texten auch beantworten kann, ohne den Text zu lesen.
@@ -161,7 +167,8 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 ### HanDeDict: erste Bedeutung oft falsch (28.12.2026)
 - **Unklar:** ob die deutschen Bedeutungen zu den Geschichten passen.
 - **Jetzt bekannt:** Bei rund 430 der 2.300 Wörter aus den Geschichten stand zuerst etwas Seltenes oder Falsches (要 „Hauptpunkt“, 累 „anhäufen“). Korrekturen stehen in `tools/de-overrides.json`. (Belegt, Abgleich Wort für Wort)
-- **Worauf achten:** Neue Wörter nie ungesehen aus HanDeDict übernehmen, sondern in `de-overrides.json` nachtragen.
+- **Nachtrag 1.1.2027:** Die übrigen 3.000 Wörter der Liste hatte niemand gelesen. 178 waren leer und erschienen auf Englisch, viele andere führten in die Irre (书 „schreiben“, 挣 ohne „verdienen“). Aufgefallen ist es erst beim Mitlesen der Vorlesefunktion, obwohl `stand.md` „alle mit deutscher Bedeutung“ behauptete. (#174)
+- **Worauf achten:** Neue Wörter nie ungesehen aus HanDeDict übernehmen, sondern in `de-overrides.json` nachtragen. Lücken zählt jetzt ein Test.
 
 ### Lange Liste endet im Browser nach 20 Wörtern (28.12.2026)
 - **Unklar:** warum der Test „Lange Listen“ manchmal scheiterte.

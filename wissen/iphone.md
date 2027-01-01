@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-31
+stand: 2027-01-01
 sicherheit: gemischt
 ---
 
@@ -34,6 +34,7 @@ geht ohne Mac und ohne Apple-Konto, denn für öffentliche Repos sind die Macs v
 | `tools/iphone/probe.sh` | legt ein frisches Gerät auf Deutsch an, installiert, klickt durch, sammelt Bilder und Absturzberichte |
 | `tools/iphone/klickweg/` | der Klickweg für [Maestro](https://docs.maestro.dev/): 1 bis 9 die App, 10 das iPad quer, 11 die Web-Version in Safari |
 | `tools/iphone/dauerlauf/` | 1 wechselt immer wieder die Reiter und zählt leere Seiten, 2 wechselt zwischen Hell und Dunkel, 3 startet die App 40-mal neu und wischt jedes Mal von „Lesen“ zu „Wörter“ |
+| `tools/iphone/vorlesen/` | prüft das Vorlesen für Blinde: `seiten.txt` nennt die Seiten und was dort angetippt wird, `Vorlesen.swift` ist die Prüfung |
 | `tools/iphone/uhr.py` | misst nach jedem Lauf auf jedem Bild, ob man Uhr und Akku oben lesen kann. Die Liste steht in `uhr.txt` |
 
 Maestro liest, was auch VoiceOver liest. Ein Text im Klickweg muss die ganze Beschriftung treffen, sonst findet er nichts. Hinter der Tastatur
@@ -61,6 +62,24 @@ Zwölf Läufe auf iPhone 17, iPhone SE (3. Generation) und iPad (A16). Bilder in
 | Web-Version in Safari | läuft auf allen drei Geräten, Vorlesen auch. Einmal blieb die Seite weiß, vermutlich weil sie ohne Ende auf ihre Schriften wartete. Das ist behoben (Issue #156), im letzten Lauf kam sie auf allen drei Geräten sofort |
 | Uhr und Akku im Dunkeln | waren nach „Dunkel“ auf vier von acht Geräten schwarz und kaum zu lesen. Seit jeder Bildschirm die Farbe selbst nennt, sind sie auf 639 von 640 Bildern gut lesbar (Issue #157). Auf dem einen blendete die Leiste wohl noch um, seitdem wartet der Klickweg vor diesem Bild zwei Sekunden |
 | Wischen zwischen den Reitern | Das erste Wischen nach dem Start ging in 77 von 120 Fällen schief: Es landete zwei Seiten weiter oder blieb dazwischen stehen. Mit dem eigenen Umblätterer (`src/ui/scroll-pager.tsx`) kam es auf allen drei Geräten jedes Mal an, in 120 von 120 Fällen (Issue #161). Drei Wischer ohne Pause: Auf dem iPhone SE zählte in 90 Zügen einer nicht, weil die Seite vom vorigen noch rollte. So verhält sich jede Seite, die unter iOS blättert |
+
+## Vorlesen für Blinde (VoiceOver), Issue #173
+Gestartet wird es wie der Durchlauf, mit `-f 'inputs[wege]=vorlesen'` und am besten nur einem Gerät (`-f 'inputs[geraet]=iPhone 17'`). Auf
+jeder Seite sucht [Apples Prüfung](https://developer.apple.com/documentation/accessibility/performing-accessibility-audits-for-your-app) nach
+Fehlern, danach wird notiert, was VoiceOver dort vorfindet. Alles steht in `vorlesen.txt`:
+
+| Zeile | Bedeutung |
+|---|---|
+| `TIPP` | was angetippt wurde und ob es zu finden war |
+| `FUND` | ein Fehler, den Apples Prüfung meldet |
+| `LIEST` | ein Element in der Reihenfolge des Aufbaus: Art (48 Text, 9 Knopf, 1 Gruppe), Beschriftung, Wert, Lage |
+| `ABBRUCH` | die Prüfung selbst ging nicht |
+
+- **Ergebnis vom 1.1.2027 (iPhone 17, iOS 26.5):** 20 Seiten, kein echter Fehler. Jeder Knopf hat einen Namen, jedes Wort in der Liste nennt Zeichen,
+  Pinyin und Bedeutung, und der Stern daneben ist ein eigener Knopf.
+- **Kein Fehler:** „Hit area is too small“ bei „Tagesziel“, „Wort 1 von 6“ oder „Satz 1 von 7“. Das sind Fortschrittsbalken, auf die niemand tippt.
+- **Was fehlt:** Gesprochen hat VoiceOver dabei nicht, im Simulator gibt es das nicht. Ob sich die App mit Wischen flüssig bedienen lässt, zeigt nur
+  ein echtes iPhone.
 
 ## Was nur ein echtes iPhone zeigt
 Klang, Mikrofon, Spracherkennung, Stummschalter und Vibration. Die Spracherkennung meldet sich im Simulator von iOS 26.4 und 26.5 oft als nicht

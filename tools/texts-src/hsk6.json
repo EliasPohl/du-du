@@ -233,7 +233,7 @@
         "de": "Oma erinnert sich oft daran, wie Neujahr in ihrer Kindheit war."
       },
       {
-        "zh": "那时候 生活 条件 差 ， 只有 过年 才能 穿 新 衣服 、 吃 上 肉 。",
+        "zh": "那时候 生活 条件 差 ， 只有 过年 才 能 穿 新 衣服 、 吃 上 肉 。",
         "de": "Damals lebte man einfach, nur zu Neujahr gab es neue Kleider und Fleisch."
       },
       {
@@ -922,7 +922,8 @@
       }
     ],
     "glossary": {
-      "复查": "Nachkontrolle"
+      "复查": "Nachkontrolle",
+      "开": "verschreiben (Medikamente)"
     }
   },
   {
@@ -1262,7 +1263,7 @@
       },
       {
         "zh": "他 的 成绩 是 两 小时 四十 分 ， 他 说 明年 要 挑战 全程 。",
-        "de": "Seine Zeit: zwei Stunden vierzig, nächstes Jahr will er die volle Strecke versuchen."
+        "de": "Seine Zeit: zwei Stunden vierzig. Nächstes Jahr will er die volle Strecke versuchen."
       }
     ],
     "questions": [

@@ -83,6 +83,11 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Flotter mit Tausenden Wörtern:** Wer jahrelang lernt, hat einen großen Lernstand. Das Speichern nach „Gewusst“ hält Dúdu dann nicht mehr so lange auf.
+- **Langsam ohne „äh“:** Beim langsamen Vorlesen war vor fast jedem Satz ein kurzes „äh“ zu hören. Jetzt ist es dort still, und zwischen den Sätzen bleibt etwas mehr Zeit. (ADR 0005)
+- **Wörter im richtigen Ton:** Beim Antippen klang ein einzelnes Wort oft im falschen Ton, 飞机 zum Beispiel wie fèi jì. Alle 5.869 Wörter sind neu aufgenommen, mit beiden Stimmen. (ADR 0005)
+- **Bedeutungen auf Deutsch, die übliche zuerst:** 178 Wörter erklärte Dúdu auf Englisch, zum Beispiel 教室 als „classroom“. Bei vielen anderen stand eine seltene Bedeutung vorn, etwa „schreiben“ bei 书 (Buch) oder „Ferse“ bei 跟 (mit). Jetzt hat jedes der 5.363 Wörter eine kurze deutsche Bedeutung. Außerdem sind drei Schreibfehler in den Geschichten berichtigt. Bei 43 häufigen Wörtern ist ein fehlender Sinn dazugekommen (口 heißt auch „Bissen“, 路上 auch „auf der Straße“).
+- **Stern in der Wortliste:** Mit der Vorlesefunktion lässt sich der Stern jetzt auch auf dem iPhone erreichen. Zu jedem Wort hört man außerdem, ob es schon sicher ist.
 - **Fragen zu den Texten:** Oft war die richtige Antwort daran zu erkennen, dass sie die längste war. Jetzt sind auch die falschen Antworten genau, und zum Antworten muss man den Text verstanden haben.
 - **Falsches Pinyin in zwei Geschichten:** 觉 in „睡不好觉“ (jiào) und 吃过 (chī guo) stehen jetzt mit dem richtigen Ton da und klingen auch so.
 - **Vorlesefunktion liest ganze Sätze:** Mit TalkBack hörte man vor jedem Satz nur „Satz 1“ und die Satzzeichen. Jetzt nennt es den ganzen Satz. Die Strichzahl und „Aus“ bei der Erinnerung sagt es nur noch einmal.
@@ -158,6 +163,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- **Vorlesen auf dem iPhone geprüft:** Ein nachgebautes iPhone öffnet die Seiten der App, Apples Prüfung sucht nach Fehlern, und eine Liste zeigt, was VoiceOver vorlesen würde. Anleitung in `wissen/iphone.md`.
 - **Browser-Test für die Leiste unten:** Er rollt jetzt, bis die Seite stillsteht. Auf dem langsamen Rechner von GitHub war der Inhalt manchmal noch nicht da.
 - **Bauwerkzeuge auf dem neuesten Stand:** Zwei Pakete, die nur beim Bauen gebraucht werden, hatten gemeldete Sicherheitslücken. Die neuen Fassungen schließen sie. In der App selbst steckten beide nie.
 - **Prüfung für Maße, die das Handy anders rechnet:** Prozente bei frei gesetzten Flächen zählt das Handy anders als der Browser. Der Linter meldet solche Stellen jetzt.

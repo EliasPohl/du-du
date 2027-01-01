@@ -8,8 +8,9 @@ on:
     inputs:
       wege:
         # klickweg: jede Seite einmal. dauerlauf: Reiter, Farben und Wischen, viele Male, gut eine Stunde je Gerät.
+        # vorlesen: Apples Prüfung für VoiceOver auf jeder Seite, dazu eine Mitschrift, was vorgelesen würde.
         # Auch einzelne Dateien gehen, mit Leerzeichen getrennt: „dauerlauf/2-uhr.yaml dauerlauf/3-wischen.yaml“.
-        description: Was soll geprüft werden? (klickweg, dauerlauf oder einzelne Dateien daraus)
+        description: Was soll geprüft werden? (klickweg, dauerlauf, vorlesen oder einzelne Dateien)
         type: string
         default: klickweg
       geraet:

@@ -1,6 +1,7 @@
 #!/bin/bash
 # probe.sh <Dúdu.app> <Gerätetyp> <Ordner> [Wege] : startet die App im iPhone-Simulator und klickt sie mit Maestro durch.
-# Wege: ein Ordner hier (klickweg, dauerlauf) oder einzelne Dateien daraus, mit Leerzeichen getrennt.
+# Wege: ein Ordner hier (klickweg, dauerlauf) oder einzelne Dateien daraus, mit Leerzeichen getrennt. „vorlesen“ prüft statt dessen, was VoiceOver
+# vorfindet (vorlesen/pruefen.sh).
 # Läuft nur auf einem Mac (GitHub Actions, iphone-probe.yml). Gerätetyp wie bei Apple, zum Beispiel „iPhone 17“.
 set -uo pipefail
 app=$1; typ=$2; ziel=$3; wege=${4:-klickweg}
@@ -43,32 +44,39 @@ xcrun simctl launch "$id" "$kennung"
 sleep 20
 xcrun simctl io "$id" screenshot "$ziel/bilder/00-erster-start.png"
 
-export MAESTRO_CLI_NO_ANALYTICS=true MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true MAESTRO_DISABLE_UPDATE_CHECK=true
-export MAESTRO_DRIVER_STARTUP_TIMEOUT=600000
-[[ $typ == iPad* ]] && tablet=ja || tablet=nein
-# Maestro stürzt beim Start manchmal ab und beendet sich dann nicht, der Mac liefe umsonst bis zum Zeitlimit. Darum zusehen und einmal neu anfangen.
-for versuch in 1 2; do
-  maestro --device "$id" --no-ansi test -e TABLET="$tablet" --format junit --output "$ziel/bericht.xml" --test-output-dir "$ziel/maestro" \
-    "${pfade[@]}" > "$ziel/maestro.txt" 2>&1 &
-  klicker=$!
-  while kill -0 "$klicker" 2> /dev/null && ! grep -q '^Exception in thread' "$ziel/maestro.txt"; do sleep "${PAUSE:-5}"; done
-  kill -9 "$klicker" 2> /dev/null
-  wait "$klicker" 2> /dev/null; ergebnis=$?
-  cat "$ziel/maestro.txt"
-  grep -q '^Exception in thread' "$ziel/maestro.txt" || break
-  echo "::warning::Maestro ist abgestürzt (Versuch $versuch von 2)."
-  xcrun simctl terminate "$id" dev.mobile.maestro-driver-iosUITests.xctrunner 2> /dev/null
-done
-# Wie sich die Startseite für VoiceOver liest.
-xcrun simctl terminate "$id" "$kennung"; xcrun simctl launch "$id" "$kennung" > /dev/null; sleep 10
-maestro --device "$id" --no-ansi hierarchy > "$ziel/hierarchie.json" 2> /dev/null
+durchklicken() {
+  export MAESTRO_CLI_NO_ANALYTICS=true MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true MAESTRO_DISABLE_UPDATE_CHECK=true
+  export MAESTRO_DRIVER_STARTUP_TIMEOUT=600000
+  [[ $typ == iPad* ]] && tablet=ja || tablet=nein
+  # Maestro stürzt beim Start manchmal ab und beendet sich dann nicht, der Mac liefe umsonst bis zum Zeitlimit. Darum zusehen und einmal neu anfangen.
+  for versuch in 1 2; do
+    maestro --device "$id" --no-ansi test -e TABLET="$tablet" --format junit --output "$ziel/bericht.xml" --test-output-dir "$ziel/maestro" \
+      "${pfade[@]}" > "$ziel/maestro.txt" 2>&1 &
+    klicker=$!
+    while kill -0 "$klicker" 2> /dev/null && ! grep -q '^Exception in thread' "$ziel/maestro.txt"; do sleep "${PAUSE:-5}"; done
+    kill -9 "$klicker" 2> /dev/null
+    wait "$klicker" 2> /dev/null; ergebnis=$?
+    cat "$ziel/maestro.txt"
+    grep -q '^Exception in thread' "$ziel/maestro.txt" || break
+    echo "::warning::Maestro ist abgestürzt (Versuch $versuch von 2)."
+    xcrun simctl terminate "$id" dev.mobile.maestro-driver-iosUITests.xctrunner 2> /dev/null
+  done
+  # Wie sich die Startseite für VoiceOver liest.
+  xcrun simctl terminate "$id" "$kennung"; xcrun simctl launch "$id" "$kennung" > /dev/null; sleep 10
+  maestro --device "$id" --no-ansi hierarchy > "$ziel/hierarchie.json" 2> /dev/null
+}
+if [ "$wege" = vorlesen ]; then
+  "$hier/vorlesen/pruefen.sh" "$id" "$kennung" "$schema" "$ziel"; ergebnis=$?
+else
+  durchklicken
+fi
 
 xcrun simctl io "$id" screenshot "$ziel/bilder/99-ende.png"
 kill "$mitschrift" 2> /dev/null
 cp ~/Library/Logs/DiagnosticReports/"$programm"*.ips "$ziel/" 2> /dev/null && echo "::error::Die App ist abgestürzt, der Bericht liegt beim Ergebnis."
 
 # Scheitert ein Weg mit „Unknown error“, steht der Grund nur im ausführlichen Protokoll.
-[ "$ergebnis" -eq 0 ] || find "$ziel/maestro" -name maestro.log -exec cat {} + > "$ziel/maestro-ausfuehrlich.log" 2> /dev/null
+[ "$ergebnis" -eq 0 ] || [ "$wege" = vorlesen ] || find "$ziel/maestro" -name maestro.log -exec cat {} + > "$ziel/maestro-ausfuehrlich.log" 2> /dev/null
 
 # Alle Bilder an eine Stelle.
 find "$ziel/maestro" -name '*.png' -exec cp {} "$ziel/bilder/" \; 2> /dev/null

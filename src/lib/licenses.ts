@@ -6,7 +6,7 @@ export type Source = { title: string; use: string; license: string; url: string 
 const REPO = 'https://github.com/EliasPohl/du-du/tree/develop';
 
 export const SOURCES: Source[] = [
-  { title: 'HanDeDict', use: 'Deutsche Bedeutungen, von uns gekürzt und zum Teil berichtigt', license: 'CC BY-SA 2.0, creativecommons.org/licenses/by-sa/2.0', url: 'https://github.com/gugray/HanDeDict' },
+  { title: 'HanDeDict', use: 'Deutsche Bedeutungen, von uns gekürzt und berichtigt', license: 'CC BY-SA 2.0, creativecommons.org/licenses/by-sa/2.0', url: 'https://github.com/gugray/HanDeDict' },
   { title: 'CC-CEDICT', use: 'Englische Bedeutungen und Aussprache, von uns gekürzt', license: 'CC BY-SA 4.0, creativecommons.org/licenses/by-sa/4.0', url: 'https://www.mdbg.net/chinese/dictionary?page=cc-cedict' },
   { title: 'complete-hsk-vocabulary', use: 'Aufbereitete Wortliste', license: 'MIT, © Yanis Zafirópulos', url: 'https://github.com/drkameleon/complete-hsk-vocabulary' },
   { title: 'Unsere Fassung der Wortliste', use: 'Zum freien Herunterladen und Weitergeben', license: 'CC BY-SA, wie die Wörterbücher', url: `${REPO}/assets/data` },

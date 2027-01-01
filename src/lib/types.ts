@@ -10,7 +10,7 @@ export interface Theme {
 export interface Word {
   hanzi: string;
   pinyin: string;
-  /** Deutsche Bedeutung (HanDeDict), leer wenn keine gefunden */
+  /** Deutsche Bedeutung, gekürzt und berichtigt nach HanDeDict */
   de: string;
   /** Englische Bedeutung (CC-CEDICT) */
   meaning: string;

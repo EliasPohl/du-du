@@ -1,0 +1,21 @@
+# Xcode-Projekt nur zum Prüfen, erzeugt mit XcodeGen (pruefen.sh). Es hat keine eigene App, es bedient die schon installierte.
+name: Vorlesen
+options:
+  deploymentTarget:
+    iOS: '17.0'
+targets:
+  Vorlesen:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Vorlesen.swift]
+    settings:
+      GENERATE_INFOPLIST_FILE: YES
+      PRODUCT_BUNDLE_IDENTIFIER: app.dudu.vorlesen
+      SWIFT_VERSION: '5.0'
+schemes:
+  Vorlesen:
+    build:
+      targets:
+        Vorlesen: [test]
+    test:
+      targets: [Vorlesen]
