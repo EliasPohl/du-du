@@ -28,5 +28,11 @@ eigene Aufnahme mit dem Schlüssel `只|zhī` in der Sammeldatei. Lesarten der Q
 zugeordnet (降 jiàng „sinken“, nicht xiáng „sich ergeben“). Verworfen: die Erklärung je Text (`glossary`), denn sie macht
 ein bekanntes Zeichen zum neuen Wort der Lektion.
 
+## Nachtrag 1.1.2027: Jede Bedeutung steht im eigenen Verzeichnis
+178 der 5.363 Wörter standen nicht in HanDeDict, die App zeigte sie auf Englisch. Bei vielen anderen nannte das Wörterbuch
+zuerst etwas Seltenes, Derbes oder ein Kürzel. Darum steht jetzt jedes Wort mit einer kurzen deutschen Bedeutung in
+`tools/de-overrides.json`, die übliche zuerst (#174). HanDeDict bleibt die Grundlage und der Rückfall für neue Wörter, seine
+Lizenz gilt weiter. `tools/__tests__/vocab.test.mjs` wird rot, wenn eine Bedeutung fehlt, zu lang ist oder ein Kürzel enthält.
+
 ## Lessons Learned
 Siehe Eintrag zu Wörterbuchbedeutungen in [wissen/lessons-learned.md](../../wissen/lessons-learned.md).

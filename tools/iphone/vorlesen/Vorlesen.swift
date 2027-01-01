@@ -7,18 +7,20 @@ import XCTest
     let umgebung = ProcessInfo.processInfo.environment
     let app = XCUIApplication(bundleIdentifier: umgebung["KENNUNG"]!)
     var zeilen: [String] = []
-    defer { try? zeilen.joined(separator: "\n").write(toFile: umgebung["ERGEBNIS"]!, atomically: true, encoding: .utf8) }
-    app.launch()
+    continueAfterFailure = true
+    // Die App läuft schon (probe.sh). launch() würde sie beenden und neu starten, und das dauert auf GitHubs Macs länger, als Xcode darauf wartet.
+    app.activate()
     _ = element(app, "HSK 1").waitForExistence(timeout: 180)
 
     for zeile in try String(contentsOfFile: umgebung["SEITEN"]!, encoding: .utf8).split(separator: "\n") where !zeile.hasPrefix("#") {
       let teile = zeile.split(separator: "|", omittingEmptySubsequences: false).map { $0.trimmingCharacters(in: .whitespaces) }
-      if teile.count > 1, !teile[1].isEmpty { app.open(URL(string: "\(umgebung["SCHEMA"]!)://\(teile[1])")!); sleep(6) }
+      if teile.count > 1, !teile[1].isEmpty { oeffne(URL(string: "\(umgebung["SCHEMA"]!)://\(teile[1])")!) }
       for text in teile.dropFirst(2) {
         let ziel = element(app, text), da = ziel.waitForExistence(timeout: 20)
         zeilen.append("TIPP \(teile[0]) | \(text) | \(da ? "gefunden" : "fehlt")")
-        if da { ziel.tap(); sleep(4) }
+        if da { tippe(app, ziel); sleep(4) }
       }
+      if teile[0] == "-" { continue }
       zeilen.append("SEITE \(teile[0])")
       // Schriftgrößen prüft Apple nur bei Textfeldern von UIKit, React Native rechnet sie selbst um. Darum ohne .dynamicType.
       do {
@@ -30,18 +32,39 @@ import XCTest
       } catch { zeilen.append("ABBRUCH \(teile[0]) | \(error)") }
       try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: umgebung["BILDER"]! + "/vorlesen-\(teile[0]).png"))
       if let baum = try? app.snapshot() { zeilen += lies(baum) }
+      // Nach jeder Seite sichern: Bricht der Lauf ab, bleibt das Bisherige.
+      try? zeilen.joined(separator: "\n").write(toFile: umgebung["ERGEBNIS"]!, atomically: true, encoding: .utf8)
     }
+  }
+
+  /// Wie ein Link aus einer anderen App. app.open() startet die App dafür neu, und das dauert auf GitHubs Macs zu lange.
+  private func oeffne(_ verweis: URL) {
+    XCUIDevice.shared.system.open(verweis)
+    let frage = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons.matching(NSPredicate(format: "label IN %@", ["Open", "Öffnen"])).firstMatch
+    if frage.waitForExistence(timeout: 5) { frage.tap() }
+    sleep(6)
+  }
+
+  /// Tippt auch auf etwas weiter unten: erst dorthin wischen. Gilt es dann noch als verdeckt, auf seine Mitte.
+  private func tippe(_ app: XCUIApplication, _ ziel: XCUIElement) {
+    for _ in 0..<8 where !ziel.isHittable && ziel.frame.midY > app.frame.height * 0.85 { app.swipeUp(velocity: .slow) }
+    ziel.isHittable ? ziel.tap() : ziel.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
   }
 
   private func element(_ app: XCUIApplication, _ anfang: String) -> XCUIElement {
     app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", anfang)).firstMatch
   }
 
-  /// Der Baum, wie VoiceOver ihn bekommt: Art, Beschriftung, Wert, gewählt.
-  private func lies(_ e: XCUIElementSnapshot, _ tiefe: Int = 0) -> [String] {
-    let text = [e.label, (e.value as? String).map { "= \($0)" } ?? "", e.isSelected ? "(gewählt)" : "", e.isEnabled ? "" : "(gesperrt)"].filter { !$0.isEmpty }
-    let ich = text.isEmpty ? [] : ["LIEST \(String(repeating: " ", count: min(tiefe, 30)))\(e.elementType.rawValue) \(text.joined(separator: " ")) \(kasten(e.frame))"]
-    return ich + e.children.flatMap { lies($0, tiefe + 1) }
+  /// Der Baum, wie VoiceOver ihn bekommt: Art, Beschriftung, Wert, gewählt. Ohne Bildlaufleisten und ohne Texte, die ihre Hülle schon nennt.
+  private func lies(_ e: XCUIElementSnapshot, _ tiefe: Int = 0, _ vorher: String = "") -> [String] {
+    var text = [e.label]
+    if let wert = e.value as? String { text.append("= \(wert)") }
+    if e.isSelected { text.append("(gewählt)") }
+    if !e.isEnabled { text.append("(gesperrt)") }
+    text.removeAll { $0.isEmpty || $0 == "= " }
+    let inhalt = text.isEmpty ? "" : "\(e.elementType.rawValue) \(text.joined(separator: " ")) \(kasten(e.frame))"
+    let neu = !inhalt.isEmpty && inhalt != vorher && !e.label.contains(" scroll bar, ")
+    return (neu ? ["LIEST \(String(repeating: " ", count: min(tiefe, 30)))\(inhalt)"] : []) + e.children.flatMap { lies($0, tiefe + 1, inhalt) }
   }
 }
 

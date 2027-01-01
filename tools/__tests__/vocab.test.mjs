@@ -19,8 +19,14 @@ describe('Wörterbuch-Lesarten', () => {
     for (const [h, p] of [['了', 'le'], ['的', 'de'], ['吗', 'ma'], ['着', 'zhe']]) expect(get(h)[1]).toBe(p);
   });
 
-  it('kaum Wörterbuch-Kürzel in deutschen Bedeutungen', () => {
-    expect(words.filter((w) => /ZEW|\[[a-z]+\d\]/.test(w[5])).length).toBeLessThan(20);
+  it('erklärt jedes Wort auf Deutsch, kurz und ohne Kürzel aus dem Wörterbuch', () => {
+    expect(words.filter((w) => !w[5] || w[5].length > 75).map((w) => w[0])).toEqual([]);
+    expect(words.filter((w) => /ZEW|\[[a-z]+\d\]|etw\.|jmd|\((S|Geo|Int|Adj|Konj|umg)\b|Slang/.test(w[5])).map((w) => `${w[0]} ${w[5]}`)).toEqual([]);
+  });
+
+  it('nennt zuerst, was Lernende brauchen', () => {
+    for (const [h, de] of [['书', 'Buch'], ['五', 'fünf'], ['跟', 'mit'], ['教室', 'Klassenzimmer'], ['听写', 'Diktat'], ['可怕', 'schrecklich'], ['挣', 'verdienen']])
+      expect(get(h)[5].split(/[,; ]/)[0]).toBe(de);
   });
 
   it('nennt jede Übersetzung nur einmal', () => {
