@@ -162,6 +162,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- **Vorlesen auf dem iPhone geprüft:** Ein nachgebautes iPhone öffnet die Seiten der App, Apples Prüfung sucht nach Fehlern, und eine Liste zeigt, was VoiceOver vorlesen würde. Anleitung in `wissen/iphone.md`.
 - **Browser-Test für die Leiste unten:** Er rollt jetzt, bis die Seite stillsteht. Auf dem langsamen Rechner von GitHub war der Inhalt manchmal noch nicht da.
 - **Bauwerkzeuge auf dem neuesten Stand:** Zwei Pakete, die nur beim Bauen gebraucht werden, hatten gemeldete Sicherheitslücken. Die neuen Fassungen schließen sie. In der App selbst steckten beide nie.
 - **Prüfung für Maße, die das Handy anders rechnet:** Prozente bei frei gesetzten Flächen zählt das Handy anders als der Browser. Der Linter meldet solche Stellen jetzt.
