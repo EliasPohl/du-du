@@ -90,7 +90,7 @@ class Slow:
         """Spricht einen Satz langsam. Stimmt die Zahl der Silben nicht, folgen weitere Versuche. Der beste bleibt. Gibt auch zurück, wie
         viele Silben selbst darin noch zu viel oder zu wenig sind."""
         best = None
-        for tempo in (1, 0.95, 1.05, 0.975, 1.025):
+        for tempo in (1, 0.95, 1.05, 0.975, 1.025, 0.94, 1.06, 0.92, 1.08):
             raw = self.voice.raw(sid, pairs(s), float(SPEED) * tempo)
             for tail in TAILS:
                 x = self.finish(raw, tail)
