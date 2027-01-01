@@ -23,3 +23,4 @@ Elias möchte zwischen Lesen, Wörter und Stand wischen können. Die bisherige T
 ## Lessons Learned
 - Mit `runtimeVersion: appVersion` muss man bei jedem nativen Paket daran denken, die Version zu erhöhen. `fingerprint` macht das automatisch.
 - Nachtrag 30.12.2026: Auf dem iPhone springt ein Tipp auf die Leiste direkt zur Seite (`animationEnabled`), wie in anderen iPhone-Apps. Beim Gleiten blieb „Lesen“ dort manchmal leer ([iphone.md](../../wissen/iphone.md), Issue #149). Gewischt wird weiter, auf Android gleitet es wie bisher.
+- Nachtrag 01.01.2027: `lazyPreloadDistance` wirkt seit Expo SDK 58 nicht mehr. Der Router baut eine Seite mit `lazy` erst, wenn man sie öffnet (`usePreloadPlaceholderRoutes` fragt nur nach `lazy`). Auf dem Handy gibt die App die anderen Reiter darum selbst nacheinander frei, gut eine Sekunde nach dem Start (`useTabsAhead` in `(tabs)/_layout.tsx`). Im Browser lädt jede Seite weiter erst beim Öffnen. (Issue #181)

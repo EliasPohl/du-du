@@ -1,6 +1,8 @@
 // Suchfeld für Wörter in den Tabs „Wörter“ und „Schreiben“.
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Platform, TextInput, View, type StyleProp, type TextInputInstance, type ViewStyle } from 'react-native';
+import { ALL_WORDS } from '@/lib/data';
+import { prepareSearch } from '@/lib/search';
 import { Icon, IconButton } from './kit';
 import { font, useTheme } from './theme';
 
@@ -18,17 +20,21 @@ export function SearchField({ value, onChange, label, style }: {
   const { c } = useTheme();
   const input = useRef<TextInputInstance>(null);
   const typed = useRef('');
+  const [focused, setFocused] = useState(false);
   useEffect(() => {
     if (value || !typed.current) return;
     typed.current = '';
     input.current?.clear();
   }, [value]);
+  // Wer ins Feld tippt, sucht gleich. Bis die Tastatur da ist, entsteht das Verzeichnis dazu.
+  useEffect(() => (focused ? prepareSearch(ALL_WORDS) : undefined), [focused]);
   // Im Browser nähme der Knopf dem Feld den Cursor. Wer löscht, will aber gleich weitertippen.
   const clear = () => { onChange(''); if (Platform.OS === 'web') input.current?.focus(); };
   return (
     <View style={[{ flexDirection: 'row', alignItems: 'center', backgroundColor: c.card, borderRadius: 16, paddingLeft: 14 }, style]}>
       <Icon name="magnify" color={c.soft} />
-      <TextInput ref={input} onChangeText={(t) => { typed.current = t; onChange(t); }} placeholder="Suchen: 猫, mao, Katze" accessibilityLabel={label}
+      <TextInput ref={input} onChangeText={(t) => { typed.current = t; onChange(t); }} onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)} placeholder="Suchen: 猫, mao, Katze" accessibilityLabel={label}
         placeholderTextColor={c.soft} returnKeyType="search" {...AS_TYPED}
         style={{ flex: 1, paddingHorizontal: 10, minHeight: 52, fontSize: 18, color: c.ink, fontFamily: font[400] }} />
       {!!value && <IconButton icon="close-circle" label="Suche löschen" color={c.soft} onPress={clear} />}

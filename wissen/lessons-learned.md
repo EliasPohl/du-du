@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Tempo misst man mit dem Lernstand von einem Jahr (01.01.2027)
+- **Unklar:** ob die App schnell genug ist. Die Tests maßen Start und Wortliste, mit leerem Lernstand und einer Grenze von drei Sekunden. Beides war immer grün.
+- **Jetzt bekannt:** Mit 1.500 gemerkten Wörtern und sechsfach gebremstem Prozessor brauchte „flugzeug“ in der Suche 1,3 Sekunden, jeder Buchstabe wartete auf die Liste. Der ganze Verlauf brauchte ebenso lange. Jetzt sind es 0,6 und 0,7 Sekunden (Belegt, `e2e/leistung.spec.ts`). Ein Reiter entstand seit SDK 58 erst beim Öffnen, obwohl die Einstellung für den Nachbarn noch dastand.
+- **Worauf achten:** Was auf ein Tippen folgt, mit vollem Lernstand messen und eine eigene, enge Grenze setzen. Erst die Anzeige, dann die Liste (`useDeferredValue`). Nach einem Sprung im SDK nachsehen, ob Einstellungen fürs Tempo noch wirken.
+- Verweis: Issue #181, [ADR 0007](../docs/adr/0007-tabs-wischen.md)
+
 ### Ein neuer Inhalt rollt nicht von selbst nach oben (01.01.2027)
 - **Unklar:** warum der nächste Satz beim Nachsprechen manchmal nicht zu sehen war.
 - **Jetzt bekannt:** Nach dem Sprechen ist die Seite auch auf großen Handys länger als der Bildschirm. Man rollt zum Knopf, und der nächste Satz begann dann über dem Bildrand: Ein `ScrollView` behält seine Stelle, wenn nur der Inhalt wechselt (Belegt, `e2e/groessen.spec.ts`).

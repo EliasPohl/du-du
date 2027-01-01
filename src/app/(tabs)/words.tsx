@@ -1,8 +1,8 @@
 import { router, useFocusEffect, useScrollToTop } from 'expo-router';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { BackHandler, FlatList, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { EXTRA_WORDS, LEVELS, meaningOf, myWords, THEMES, themeById, WORDS, WORDS_ABC } from '@/lib/data';
+import { ALL_WORDS, LEVELS, meaningOf, myWords, THEMES, themeById, WORDS, WORDS_ABC } from '@/lib/data';
 import { tally, tallyByTheme, type Tally } from '@/lib/progress';
 import { searchWords } from '@/lib/search';
 import { speakWord } from '@/lib/speech';
@@ -18,7 +18,6 @@ import { useNow } from '@/ui/use-now';
 import { WordSheet } from '@/ui/word-sheet';
 import type { TextToken, Word } from '@/lib/types';
 
-const ALL_WORDS = [...WORDS, ...EXTRA_WORDS];
 const STATUS_OF = { new: 'open', learning: 'learning', known: 'known' } as const;
 
 /** Kachel eines Themas: Symbol, Name, Wortzahl und Lernstand als schmaler Balken (wie die Einheiten-Kacheln bei HelloChinese). */
@@ -60,7 +59,9 @@ export default function Words() {
   const [theme, setTheme] = useState<string | null>(null);
   const [browseAll, setBrowseAll] = useState(false);
   const [status, setStatus] = useState<StatusFilter>('all');
-  const [query, setQuery] = useState('');
+  const [typed, setQuery] = useState('');
+  // Der Buchstabe steht sofort im Feld, die Liste darf einen Moment später folgen. Beim schnellen Tippen fällt ein Zwischenstand einfach aus.
+  const query = useDeferredValue(typed);
   const [sheet, setSheet] = useState<TextToken | null>(null);
   const now = useNow();
   const due = dueCount(cards, now);
@@ -127,7 +128,7 @@ export default function Words() {
       </Row>
       {/* Am Laptop stehen Suche und Stufe nebeneinander. */}
       <View style={wide ? { flexDirection: 'row', alignItems: 'flex-end', gap: 24 } : { gap: 12 }}>
-      <SearchField value={query} onChange={setQuery} label="Wörter suchen" style={wide && { flex: 1 }} />
+      <SearchField value={typed} onChange={setQuery} label="Wörter suchen" style={wide && { flex: 1 }} />
       <View style={[{ gap: 6 }, wide && { flex: 1 }]}>
         <Row apart>
           <T variant="small" color={c.soft}>HSK-Stufe</T>
@@ -183,6 +184,7 @@ export default function Words() {
         data={list}
         keyExtractor={(w) => w.hanzi + w.pinyin}
         initialNumToRender={20}
+        windowSize={9}
         scrollEventThrottle={100}
         extraData={atEnd}
         onScroll={(e) => {

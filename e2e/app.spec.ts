@@ -615,8 +615,12 @@ test('Wortliste: richtige Wörter im Thema, Stufenwechsel und „Meine“ ohne v
   // Stufe wechseln: Thema bleibt, Liste zeigt die Wörter der neuen Stufe.
   await page.getByRole('radio', { name: 'HSK 2' }).click();
   await expect(page.getByText('Zeit & Datum', { exact: true })).toBeVisible();
-  await expect(page.getByText('周末', { exact: true })).toBeVisible();
+  // 周末 steht fast am Ende, und die Liste zeichnet nur ein paar Bildschirme voraus. Also hinunterrollen.
+  const late = page.getByText('周末', { exact: true });
+  for (let i = 0; i < 8 && !(await late.count()); i++) { await page.mouse.wheel(0, 1000); await page.waitForTimeout(200); }
+  await expect(late).toBeVisible();
   // „Meine“ zeigt alle eigenen Wörter, nicht nur das Thema von vorher.
+  await page.mouse.wheel(0, -20000);
   await page.getByText(/^Meine \(/).click();
   await expect(page.getByText('Noch keine eigenen Wörter')).toBeVisible();
   expect(errors).toEqual([]);

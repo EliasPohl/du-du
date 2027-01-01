@@ -2,7 +2,7 @@
 // Das Schreibfeld selbst ist ein eigener Bildschirm (/write): Im Tab würde ein waagrechter Strich
 // sonst zum nächsten Tab wischen.
 import { router, useScrollToTop } from 'expo-router';
-import { useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useMemo, useRef, useState } from 'react';
 import { ScrollView, Text, View, type ScrollViewInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LEVELS, meaningOf, myWords, THEMES, themeById, WORDS, WORDS_ABC } from '@/lib/data';
@@ -52,7 +52,8 @@ export default function Schreiben() {
 
   const [theme, setTheme] = useState<string | null>(null);
   const [themeSheet, setThemeSheet] = useState(false);
-  const [query, setQuery] = useState('');
+  const [typed, setQuery] = useState('');
+  const query = useDeferredValue(typed); // wie in „Wörter“: erst der Buchstabe, dann die Treffer
 
   // Listen alphabetisch nach Pinyin; die Suche ordnet nach Treffergüte.
   const mine = useMemo(() => myWords(cards), [cards]);
@@ -116,7 +117,7 @@ export default function Schreiben() {
 
       <View style={{ gap: 10 }}>
         <T variant="heading">Wort aussuchen</T>
-        <SearchField value={query} onChange={(t) => { setQuery(t); setShown(PAGE); }} label="Wort zum Schreiben suchen" />
+        <SearchField value={typed} onChange={(t) => { setQuery(t); setShown(PAGE); }} label="Wort zum Schreiben suchen" />
         {!query.trim() && (
           <>
             <Segmented options={LEVELS.map((l) => ({ value: l as number, label: String(l), a11y: `HSK ${l}` }))} value={level}

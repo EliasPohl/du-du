@@ -36,6 +36,22 @@ function index(w: Word): Indexed {
   return x;
 }
 
+/** So lange arbeitet ein Stück am Verzeichnis, in Millisekunden. Danach ist erst die App wieder dran. */
+const SLICE = 8;
+/**
+ * Legt das Verzeichnis für die Suche an, bevor der erste Buchstabe kommt. Für alle Wörter zusammen braucht ein langsames Handy mehrere
+ * Zehntelsekunden, und so lange stünde sonst die App. Was beim Tippen noch fehlt, holt die Suche selbst nach. Gibt zurück, womit man aufhört.
+ */
+export function prepareSearch(words: readonly Word[]): () => void {
+  let i = 0;
+  let timer = setTimeout(function work() {
+    const end = Date.now() + SLICE;
+    while (i < words.length && Date.now() < end) index(words[i++]);
+    if (i < words.length) timer = setTimeout(work, 0);
+  }, 0);
+  return () => clearTimeout(timer);
+}
+
 /** Bis zu diesem Wert ist ein Treffer nur ein vermuteter Tippfehler. */
 const TYPO = 25;
 
