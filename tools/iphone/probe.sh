@@ -43,6 +43,8 @@ mitschrift=$!
 xcrun simctl launch "$id" "$kennung"
 sleep 20
 xcrun simctl io "$id" screenshot "$ziel/bilder/00-erster-start.png"
+# Der erste Verweis braucht auf einem frischen Gerät manchmal so lange, dass simctl aufgibt. Darum einmal vorab, sonst scheitert ein Weg daran.
+xcrun simctl openurl "$id" "$schema://me" || { sleep 10; xcrun simctl openurl "$id" "$schema://me"; }
 
 durchklicken() {
   export MAESTRO_CLI_NO_ANALYTICS=true MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true MAESTRO_DISABLE_UPDATE_CHECK=true

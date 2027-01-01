@@ -1,9 +1,0 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<testsuites>
-  <testsuite name="Test Suite" device="Probe - iOS 26.5 - 8CE09FF7-011F-4EA8-84AD-4DCD4815A973" tests="2" failures="1" time="264.005" timestamp="2027-01-01T23:41:29">
-    <testcase id="1 Einstieg" name="1 Einstieg" classname="1 Einstieg" file="tools/iphone/klickweg/1-einstieg.yaml" time="154.065" timestamp="2027-01-01T23:41:29" status="ERROR">
-      <failure>Unknown error</failure>
-    </testcase>
-    <testcase id="7 Ich" name="7 Ich" classname="7 Ich" file="tools/iphone/klickweg/7-ich.yaml" time="109.839" timestamp="2027-01-01T23:44:03" status="SUCCESS"/>
-  </testsuite>
-</testsuites>

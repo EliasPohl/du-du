@@ -1,5 +1,6 @@
 // Tägliche Erinnerung auf dem Handy: lokale Benachrichtigungen, kein Push-Server, nichts geht nach außen.
 // Geplant werden einzelne Termine für die nächsten Tage (src/lib/reminder.ts), neu bei jedem Start und nach dem Lernen.
+import { requireOptionalNativeModule } from 'expo';
 import * as Notifications from 'expo-notifications';
 import { AndroidImportance } from 'expo-notifications';
 import { useEffect } from 'react';
@@ -51,9 +52,12 @@ export async function confirmReminder(hour: number): Promise<void> {
 
 export const openNotificationSettings = () => { Linking.openSettings().catch(() => {}); };
 
+/** Löst auf dem iPhone die Termine von der Zeitzone, in der sie geplant wurden. Auf Android gibt es diese Funktion nicht, dort geht es von selbst. */
+const Clock = requireOptionalNativeModule<{ keepClockTime(): Promise<void> }>('OnTimeReminder');
+
 /**
- * Der Termin soll seine Uhrzeit auch nach einem Flug behalten. Auf Android rechnet modules/on-time-reminder ihn um. Auf dem iPhone wäre
- * `DATE` eine Stoppuhr, `CALENDAR` ohne Zeitzone richtet sich nach der Ortszeit.
+ * Der Termin soll seine Uhrzeit auch nach einem Flug behalten, dafür sorgt modules/on-time-reminder. Auf dem iPhone braucht der Baustein dafür
+ * `CALENDAR`, also Tag und Stunde. `DATE` wäre dort nur eine Stoppuhr.
  */
 const at = (date: Date): Notifications.SchedulableNotificationTriggerInput => Platform.OS === 'ios'
   ? { type: Notifications.SchedulableTriggerInputTypes.CALENDAR, year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate(), hour: date.getHours() }
@@ -70,6 +74,7 @@ async function sync(on: boolean, hour: number, learnedToday: boolean) {
       trigger: at(date),
     });
   }
+  await Clock?.keepClockTime();
 }
 
 /** Nimmt die tägliche Erinnerung aus der Leiste. Die Bestätigung beim Einschalten bleibt stehen. */

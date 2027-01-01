@@ -41,14 +41,14 @@ jobs:
     timeout-minutes: 80
     steps:
       - uses: actions/checkout@v7
-      # Der native Teil hängt nur an Paketen, app.json und den Dateien in assets/. Ist er schon gebaut, reicht es, das JavaScript neu zu packen:
+      # Der native Teil hängt nur an Paketen, app.json, eigenen Bausteinen und den Dateien in assets/. Ist er schon gebaut, wird nur das JavaScript neu gepackt:
       # ein paar Minuten statt einer halben Stunde.
       - name: Nativer Teil schon gebaut?
         id: fertig
         uses: actions/cache@v6
         with:
           path: build/app.tar
-          key: iphone-nativ-${{ hashFiles('package-lock.json', 'app.json', 'assets/**') }}
+          key: iphone-nativ-${{ hashFiles('package-lock.json', 'app.json', 'assets/**', 'modules/**/*.swift', 'modules/**/*.podspec', 'plugins/**') }}
       - uses: actions/setup-node@v7
         with:
           node-version: 22

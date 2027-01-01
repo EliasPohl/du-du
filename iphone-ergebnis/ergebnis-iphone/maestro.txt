@@ -1,7 +1,0 @@
-
-Waiting for flows to complete...
-[Failed] 1 Einstieg (2m 34s)
-[Passed] 7 Ich (1m 50s)
-
-1/2 Flow Failed
-
