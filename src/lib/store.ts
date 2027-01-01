@@ -87,10 +87,23 @@ function load(): AppState | null {
 let state: AppState = load() ?? initial;
 const listeners = new Set<() => void>();
 
+/** Das JSON jeder Karte. Eine Karte ändert sich nie, es entsteht immer eine neue: So wird beim Speichern nur diese umgeschrieben. */
+const cardJson = new WeakMap<WordCard, string>();
+
+/** Der Lernstand als JSON. Gespeichert wird nach jedem „Gewusst“, und nach Jahren sind es Tausende Karten. */
+function toJson({ cards, ...rest }: AppState): string {
+  const list = Object.entries(cards).map(([hanzi, card]) => {
+    const json = cardJson.get(card) ?? JSON.stringify(card);
+    cardJson.set(card, json);
+    return `${JSON.stringify(hanzi)}:${json}`;
+  });
+  return `${JSON.stringify(rest).slice(0, -1)},"cards":{${list.join(',')}}}`;
+}
+
 function set(next: AppState) {
   // Ging das Lesen beim Start nicht, geht es vielleicht jetzt. Dann gilt wieder der alte Stand und nicht der leere, mit dem die App lief.
   state = (unread && load()) || next;
-  if (!unread) kv.set(KEY, JSON.stringify(state));
+  if (!unread) kv.set(KEY, toJson(state));
   listeners.forEach((l) => l());
 }
 

@@ -57,6 +57,35 @@ describe('Lernstand speichern', () => {
     expect(saved()).toMatchObject({ settings: { level: 4 }, progress: { readTexts: ['h1-wang-jia'] } });
   });
 
+  it('speichert nach jeder Änderung genau den Stand, mit dem die App läuft', async () => {
+    const app = await start(), { actions } = app;
+    for (const change of [
+      () => actions.updateSettings({ level: 2 }),
+      () => actions.finishText('h1-wang-jia', ['猫', '狗', '"\\']),
+      () => actions.reviewWord('猫', true),
+      () => actions.reviewWord('狗', false),
+      () => actions.toggleStar('水'),
+      () => actions.toggleStar('猫'),
+      () => actions.toggleStar('水'),
+      () => actions.recordSpeech('h1-wang-jia:0', 88),
+      () => actions.recordWriting('猫'),
+      () => actions.reset(),
+    ]) {
+      change();
+      expect(saved(), String(change)).toEqual(JSON.parse(JSON.stringify(app.getState())));
+    }
+  });
+
+  it('schreibt beim Speichern nur die geänderte Karte um: Nach Jahren sind es Tausende', async () => {
+    const app = await start(), words = Array.from({ length: 300 }, (_, i) => `字${i}`);
+    app.actions.finishText('h1-wang-jia', words);
+    const dates = vi.spyOn(Date.prototype, 'toJSON');
+    app.actions.reviewWord('字7', true);
+    expect(dates.mock.calls.length).toBeLessThanOrEqual(2); // fällig am, zuletzt am
+    dates.mockRestore();
+    expect(Object.keys(saved()!.cards)).toHaveLength(300);
+  });
+
   it('löscht auch einen Lernstand, der sich beim Start nicht lesen ließ', async () => {
     disk.data.set(KEY, JSON.stringify(old));
     disk.readable = false;
