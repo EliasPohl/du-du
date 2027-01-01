@@ -1,5 +1,6 @@
 // Baut assets/data/vocab.json aus der HSK-3.0-Liste von drkameleon/complete-hsk-vocabulary (MIT).
-// Deutsche Bedeutungen aus HanDeDict (CC BY-SA 2.0, github.com/gugray/HanDeDict).
+// Deutsche Bedeutungen: tools/de-overrides.json, gekürzt und berichtigt nach HanDeDict (CC BY-SA 2.0, github.com/gugray/HanDeDict).
+// Fehlt dort ein neues Wort, kommt der rohe Eintrag aus HanDeDict. Der ist oft irreführend: lesen und eintragen.
 // Aufruf: node tools/build-vocab.mjs [complete.min.json] [handedict.u8]
 // Ohne Pfade werden beide Quellen von GitHub geladen.
 import { pinyin } from 'pinyin-pro';

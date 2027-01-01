@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-31
+stand: 2027-01-01
 sicherheit: belegt
 ---
 
@@ -12,7 +12,7 @@ sicherheit: belegt
 - Alle Bildschirme: Einstieg mit HSK-Stufe, Lesen (Pinyin in drei Stufen, Vorlesen langsam und normal, Wortkarte),
   Nachsprechen mit Prozentzahl unter jedem Zeichen (vier Stufen, ADR 0003), Quiz, Wörterliste nach Stufe und Thema, Wiederholen (FSRS, zwei Knöpfe),
   Stand und Einstellungen.
-- 5.363 HSK-Wörter (HSK 3.0, Stufe 1–6), alle mit deutscher Bedeutung, 14 Themenfelder.
+- 5.363 HSK-Wörter (HSK 3.0, Stufe 1–6), alle mit kurzer, eigener deutscher Bedeutung (`tools/de-overrides.json`, #174), 14 Themenfelder.
 - 180 Lesetexte „Familie Wang“: HSK 1 bis 6 je 30. Jedes Siegel-Zeichen nur einmal. Mehrdeutige Zeichen mit fester Lesart (`种|zhòng`, `过|guò`). Pinyin je Wort aus dem Wörterbuch, Sandhi für 一 und 不, Partikeln neutral.
 - Alle Geschichten Korrektur gelesen (29.12., #134): 75 berichtigt. Namen stehen im Pinyin groß (`tools/eigennamen.txt`, fehlt einer, bricht der Bau ab), bei unklarer Silbengrenze mit Apostroph („Xī’ān“). Die Schrift Figtree hat jetzt alle Buchstaben mit Tonzeichen (`tools/add-pinyin-letters.py`), `check-font` prüft das.
 - 15 Sagen und Fabeln als eigenes Thema (HSK 2: 2, HSK 3: 5, HSK 4: 5, HSK 5: 3), z. B. 井底之蛙 und 愚公移山, zusammen 195 Texte. HSK 1 und 6 haben noch keine.

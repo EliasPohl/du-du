@@ -83,6 +83,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Bedeutungen auf Deutsch, die übliche zuerst:** 178 Wörter erklärte Dúdu auf Englisch, zum Beispiel 教室 als „classroom“. Bei vielen anderen stand eine seltene Bedeutung vorn, etwa „schreiben“ bei 书 (Buch) oder „Ferse“ bei 跟 (mit). Jetzt hat jedes der 5.363 Wörter eine kurze deutsche Bedeutung.
 - **Stern in der Wortliste:** Mit der Vorlesefunktion lässt sich der Stern jetzt auch auf dem iPhone erreichen. Zu jedem Wort hört man außerdem, ob es schon sicher ist.
 - **Fragen zu den Texten:** Oft war die richtige Antwort daran zu erkennen, dass sie die längste war. Jetzt sind auch die falschen Antworten genau, und zum Antworten muss man den Text verstanden haben.
 - **Falsches Pinyin in zwei Geschichten:** 觉 in „睡不好觉“ (jiào) und 吃过 (chī guo) stehen jetzt mit dem richtigen Ton da und klingen auch so.
