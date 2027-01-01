@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Was sich mit jedem Wort ändert, gehört in einen eigenen Baustein (01.01.2027)
+- **Unklar:** warum das Vorlesen einer langen Geschichte ein langsames Handy zur Hälfte auslastete, obwohl sich dabei nur ein Wort färbt.
+- **Jetzt bekannt:** Der React Compiler merkt sich eine Liste in einem großen Baustein nur als Ganzes. Mit jedem gesprochenen Wort entstand darum die ganze Geschichte neu, mit allen 145 Wörtern. Außerdem bekam jedes Wort beim Öffnen schon seine Animationen, obwohl noch keines vorgelesen wird. Jetzt ist jeder Satz ein eigener Baustein, und beweglich wird ein Wort erst, wenn es dran ist. In zehn Sekunden Vorlesen stockte es vorher 15-mal, jetzt fast nie (Belegt, Issue #183).
+- **Worauf achten:** Ändert sich in einer Liste nur eine Zeile, jede Zeile als eigenen Baustein schreiben und ihr nur geben, was sie selbst betrifft. In einer Liste nie frisch gebaute Objekte vergleichen: Am Laptop blieb das angeklickte Wort deshalb nie markiert. Stocken zählt der Browser selbst (`longtask` in `e2e/leistung.spec.ts`).
+- Verweis: Issue #183
+
 ### Tempo misst man mit dem Lernstand von einem Jahr (01.01.2027)
 - **Unklar:** ob die App schnell genug ist. Die Tests maßen Start und Wortliste, mit leerem Lernstand und einer Grenze von drei Sekunden. Beides war immer grün.
 - **Jetzt bekannt:** Mit 1.500 gemerkten Wörtern und sechsfach gebremstem Prozessor brauchte „flugzeug“ in der Suche 1,3 Sekunden, jeder Buchstabe wartete auf die Liste. Der ganze Verlauf brauchte ebenso lange. Jetzt sind es 0,6 und 0,7 Sekunden (Belegt, `e2e/leistung.spec.ts`). Ein Reiter entstand seit SDK 58 erst beim Öffnen, obwohl die Einstellung für den Nachbarn noch dastand.
@@ -176,17 +182,6 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Worauf achten:** Neue Texte einmal ganz so lesen, wie sie der Lernende sieht: Wort, Pinyin, Bedeutung. Danach die Regel
   dahinter in den Bau einbauen, nicht nur die Stelle berichtigen.
 - Verweis: [ADR 0002](../docs/adr/0002-inhalte-vorab-gebaut.md), Issue #132
-
-### Aufnahmen beim Nachsprechen blieben liegen (28.12.2026)
-- **Unklar:** was mit „Mich anhören“-Aufnahmen passiert.
-- **Jetzt bekannt:** `expo-speech-recognition` legt mit `persist: true` je Versuch eine neue Datei im Zwischenspeicher an und löscht nie. (Belegt, `ExpoSpeechService.kt`) Ein fester `outputFileName` überschreibt.
-- **Worauf achten:** Wer Dateien anlegt, regelt gleich, wer sie löscht.
-
-### HanDeDict: erste Bedeutung oft falsch (28.12.2026)
-- **Unklar:** ob die deutschen Bedeutungen zu den Geschichten passen.
-- **Jetzt bekannt:** Bei rund 430 der 2.300 Wörter aus den Geschichten stand zuerst etwas Seltenes oder Falsches (要 „Hauptpunkt“, 累 „anhäufen“). Korrekturen stehen in `tools/de-overrides.json`. (Belegt, Abgleich Wort für Wort)
-- **Nachtrag 1.1.2027:** Die übrigen 3.000 Wörter der Liste hatte niemand gelesen. 178 waren leer und erschienen auf Englisch, viele andere führten in die Irre (书 „schreiben“, 挣 ohne „verdienen“). Aufgefallen ist es erst beim Mitlesen der Vorlesefunktion, obwohl `stand.md` „alle mit deutscher Bedeutung“ behauptete. (#174)
-- **Worauf achten:** Neue Wörter nie ungesehen aus HanDeDict übernehmen, sondern in `de-overrides.json` nachtragen. Lücken zählt jetzt ein Test.
 
 ### Entwickler-Verifizierung: Regeln ändern sich schneller als Notizen (29.12.2026)
 - **Unklar:** was ab 2027 für APKs außerhalb des Play Stores gilt.

@@ -63,6 +63,11 @@ test('Lektion: Wort steht neben dem Text, ohne ihn zu verdecken', async ({ page 
   await page.getByRole('button', { name: '家, jiā' }).first().click();
   await expect(panel.getByLabel(/Strichfolge von 家/)).toBeVisible();
   await expect(page.locator('[aria-modal="true"]')).toHaveCount(0);
+  // Im Text bleibt markiert, welches Wort rechts erklärt wird, auch wenn die Maus woanders ist.
+  await page.mouse.move(2, 2);
+  const none = ['background-color', 'rgba(0, 0, 0, 0)'] as const;
+  await expect(page.getByRole('button', { name: '家, jiā' }).first()).not.toHaveCSS(...none);
+  await expect(page.getByRole('button', { name: '爸爸, bàba' }).first()).toHaveCSS(...none);
   await panel.getByRole('button', { name: 'Schließen' }).click();
   await expect(panel.getByText('Klick auf ein Wort')).toBeVisible();
 });
