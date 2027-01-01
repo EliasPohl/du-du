@@ -56,11 +56,11 @@ async function behindBar(page: Page) {
   }, BAR);
 }
 
-/** Seite und ein Text aus ihrem Inhalt: Einer aus den Reitern unten wäre schon da, bevor die Seite steht. */
+/** Seite und ein Text aus ihrem Inhalt: Einer aus den Reitern unten oder der Kopfzeile wäre schon da, bevor die Seite steht. */
 const PAGES: [string, string | RegExp][] = [
   ['/', 'Zeichen schreiben'], ['/words', 'Zeit & Datum'], ['/schreiben', '爱好'], ['/me', 'Am Lernen'],
-  ['/onboarding', /Los geht/], ['/tour', /Weiter/], ['/feedback', /Feedback/], ['/verlauf', /Verlauf|Gelesen/], ['/lizenzen', /Lizenz/],
-  ['/review', 'Aufdecken'], ['/write?w=猫', /Zeig|Vormachen|Strich/], ['/lesson/h1-wang-jia', 'Nachsprechen'], ['/speak/h1-wang-jia', 'Satz überspringen'],
+  ['/onboarding', "Los geht's"], ['/tour', /Weiter/], ['/feedback', /Mitgeschickt werden/], ['/verlauf', /Die Wörter der letzten/], ['/lizenzen', 'Lizenztexte'],
+  ['/review', 'Aufdecken'], ['/write?w=猫', 'Vorführen'], ['/lesson/h1-wang-jia', 'Nachsprechen'], ['/speak/h1-wang-jia', 'Satz überspringen'],
 ];
 for (const [path, word] of PAGES) {
   test(`Seite ${path} endet über der Leiste`, async ({ page }) => {
