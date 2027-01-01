@@ -7,8 +7,9 @@ import XCTest
     let umgebung = ProcessInfo.processInfo.environment
     let app = XCUIApplication(bundleIdentifier: umgebung["KENNUNG"]!)
     var zeilen: [String] = []
-    defer { try? zeilen.joined(separator: "\n").write(toFile: umgebung["ERGEBNIS"]!, atomically: true, encoding: .utf8) }
-    app.launch()
+    continueAfterFailure = true
+    // Die App läuft schon (probe.sh). launch() würde sie beenden und neu starten, und das dauert auf GitHubs Macs länger, als Xcode darauf wartet.
+    app.activate()
     _ = element(app, "HSK 1").waitForExistence(timeout: 180)
 
     for zeile in try String(contentsOfFile: umgebung["SEITEN"]!, encoding: .utf8).split(separator: "\n") where !zeile.hasPrefix("#") {
@@ -30,6 +31,8 @@ import XCTest
       } catch { zeilen.append("ABBRUCH \(teile[0]) | \(error)") }
       try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: umgebung["BILDER"]! + "/vorlesen-\(teile[0]).png"))
       if let baum = try? app.snapshot() { zeilen += lies(baum) }
+      // Nach jeder Seite sichern: Bricht der Lauf ab, bleibt das Bisherige.
+      try? zeilen.joined(separator: "\n").write(toFile: umgebung["ERGEBNIS"]!, atomically: true, encoding: .utf8)
     }
   }
 
