@@ -7,11 +7,11 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
-### TalkBack bleibt an allem hängen, was höher ist als der Bildschirm (01.01.2027)
-- **Unklar:** ob man die Seite mit den Lizenzen auch mit der Vorlesefunktion bis zum Ende durchgehen kann. Die Prüfung mit axe-core war grün.
-- **Jetzt bekannt:** Nein. Einen Text, der nicht auf den Bildschirm passt, liest TalkBack zwar vor, danach blättert jedes Wischen aber stumm nur eine Seite weiter (Belegt, Mitschrift im nachgebauten Handy). Fasst man einen so hohen Text zu einem Element mit eigenem Namen zusammen, bleibt es sogar davor stehen.
-- **Worauf achten:** Lange Texte in Absätze oder Sätze teilen. Jede Seite auch mit dem längsten Inhalt vorlesen lassen.
-- Verweis: `paragraphs` in `src/lib/licenses.ts`, [gestaltung.md](gestaltung.md)
+### TalkBack kommt mit nichts zurecht, was höher ist als der Bildschirm (01.01.2027)
+- **Unklar:** ob man die Seite mit den Lizenzen und das Nachsprechen auch mit der Vorlesefunktion bis zum Ende durchgehen kann. Die Prüfung mit axe-core war grün.
+- **Jetzt bekannt:** Nicht immer (Belegt, Mitschrift und Bilder im nachgebauten Handy). Ein Text, der nicht auf den Bildschirm passt, wird zwar gelesen, danach blättert jedes Wischen aber stumm nur eine Seite weiter. Ein Element mit `accessible`, das so hoch ist, rückt Android beim Wischen zurecht, und TalkBack springt dabei zurück zur ersten Taste. So war es beim Nachsprechen mit doppelter Schrift vor langen Sätzen. Eine Gruppe nur mit Namen, wie die Sätze einer Geschichte, darf höher sein.
+- **Worauf achten:** Lange Texte in Absätze oder Sätze teilen. Liest die Vorlesefunktion viele Wörter am Stück, `SpokenStop` nehmen. Jede Seite auch mit dem längsten Inhalt und mit doppelter Schrift vorlesen lassen.
+- Verweis: `SpokenStop` in `src/ui/kit.tsx`, `paragraphs` in `src/lib/licenses.ts`, [gestaltung.md](gestaltung.md)
 
 ### Eine Stimme braucht einen Satz, und ihre Prüfung ein zweites Paar Ohren (31.12.2026)
 - **Unklar:** warum angetippte Wörter oft im falschen Ton klangen (飞机 wie fèi jì), obwohl derselbe Ton im Satz stimmt.

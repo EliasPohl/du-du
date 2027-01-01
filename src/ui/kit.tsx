@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { NavigationContext } from 'expo-router/react-navigation';
 import { useContext, useEffect, useRef, useState, type ComponentProps, type ContextType, type ReactNode } from 'react';
-import { AccessibilityInfo, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, useWindowDimensions, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { IconSet } from './icon-set';
@@ -353,6 +353,16 @@ export function Segmented<V extends string | number>({ options, value, onChange 
 /** Text für die Vorlesefunktion aus mehreren Zeilen, zum Beispiel Titel und Untertitel. Der Punkt dazwischen macht eine kurze Pause. */
 export const spoken = (first: string, ...more: (string | undefined)[]): string =>
   more.reduce<string>((all, line) => (line ? `${all}${/[.!?…。！？][”“»"]?$/.test(all) ? '' : '.'} ${line}` : all), first);
+
+/**
+ * Halt für die Vorlesefunktion des Handys: Sie liest `name`, zu sehen ist davon nichts. Er liegt hinter den Wörtern, für die er spricht.
+ * Mit `accessible` an den Wörtern selbst wäre er bei sehr großer Schrift höher als der Bildschirm. Dann rückt Android ihn beim Wischen zurecht,
+ * und TalkBack springt dabei zurück zur ersten Taste. Darum ist er höchstens ein Drittel des Fensters hoch.
+ */
+export function SpokenStop({ name }: { name: string }) {
+  const { height } = useWindowDimensions();
+  return <View accessible role="group" accessibilityLabel={name} style={[StyleSheet.absoluteFill, { maxHeight: height / 3 }]} />;
+}
 
 type ItemLook = { icon?: IconName; iconColor?: string; iconBg?: string; title: string; subtitle?: string };
 
