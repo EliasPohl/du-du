@@ -16,7 +16,10 @@ wenn er sieht, wie sie entstehen.
 - Zeichnen wie hanzi-writer: Umriss als ClipPath, darin läuft eine dicke Linie entlang der Mittellinie
   (`strokeDashoffset`). Am Ende jedes Strichs liegt der echte Umriss darüber, damit keine Lücken bleiben.
 - Ein einziger Reanimated-Zeitwert treibt alle Striche; gerechnet wird auf dem UI-Thread, React rendert nicht pro Bild.
-- Ruhiges Tempo: 320 bis 900 ms je Strich, 350 ms Pause. Bei „Bewegung reduzieren“ steht das Zeichen sofort fertig da.
+- Ruhiges Tempo: 320 bis 900 ms je Strich, 350 ms Pause.
+- Sind am Handy die Animationen aus („Bewegung reduzieren“), erscheinen die Striche im selben Tempo nacheinander, jeder ganz und ohne
+  gezogen zu werden. Bis zum 1.1.2027 stand das Zeichen dann sofort fertig da: Die Reihenfolge war nirgends zu sehen und der Knopf zum
+  Wiederholen tat nichts.
 - Ort: im Wort-Fenster der Lektion und neu auch in der Wortliste (Tippen öffnet das Wort-Fenster und spielt das Wort ab).
 
 ## Alternativen

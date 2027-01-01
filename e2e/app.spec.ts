@@ -80,6 +80,34 @@ test('Wort-Fenster zeichnet die Strichfolge', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test.describe('Bewegung reduzieren', () => {
+  test.use({ contextOptions: { reducedMotion: 'reduce' } });
+  test('Strichfolge: Ohne Animationen erscheinen die Striche nacheinander, jeder ganz', async ({ page }) => {
+    await onboard(page);
+    await page.goto('/write?w=爱');
+    await page.getByRole('button', { name: 'Vorführen' }).click();
+    // Ganz zu sehen sind nur fertige Umrisse. Die Linie, die sonst den Strich entlangfährt, bleibt unsichtbar.
+    const shown = () => page.getByTestId('strichfolge').locator('path').evaluateAll((all) => {
+      const on = all.filter((x) => x.getAttribute('opacity') && Number(x.getAttribute('opacity')) > 0);
+      return { whole: on.filter((x) => !x.hasAttribute('clip-path')).length, moving: on.filter((x) => x.hasAttribute('clip-path')).length };
+    });
+    const grows = async () => {
+      const seen: number[] = [];
+      while ((seen.at(-1) ?? 0) < 10 && seen.length < 400) {
+        const { whole, moving } = await shown();
+        expect(moving).toBe(0);
+        if (whole !== seen.at(-1)) seen.push(whole);
+        await page.waitForTimeout(40);
+      }
+      return seen;
+    };
+    // Kein Strich wird übersprungen: 1, 2, 3 … 10. Der allererste Blick kommt manchmal vor dem ersten Strich.
+    expect((await grows()).filter((n) => n > 0)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    await page.getByRole('button', { name: 'Strichfolge nochmal zeigen' }).click();
+    await expect.poll(async () => (await shown()).whole).toBeLessThan(4);
+  });
+});
+
 test('Einführung nach der Stufenwahl, später unter Ich wieder aufrufbar', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('/');

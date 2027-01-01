@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import Animated, {
-  cancelAnimation, Easing, useAnimatedProps, useReducedMotion, useSharedValue, withTiming, type SharedValue,
+  cancelAnimation, Easing, ReduceMotion, useAnimatedProps, useReducedMotion, useSharedValue, withTiming, type SharedValue,
 } from 'react-native-reanimated';
 import Svg, { ClipPath, Defs, G, Line, Path, Rect } from 'react-native-svg';
 
@@ -18,22 +18,26 @@ const APath = Animated.createAnimatedComponent(Path);
 /** Breite der Zeichenlinie im 1024er-Raster; breiter als jeder Strich, der Umriss schneidet sie zu. */
 const BRUSH = 200;
 const PAUSE_CHARS = 500;
+/** So lange blendet ein Strich ein, wenn am Handy die Animationen aus sind. */
+const FADE = 150;
 
 const isHan = (ch: string) => /\p{Script=Han}/u.test(ch);
 
 /** data: undefined = lädt noch, null = keine Strichdaten (dann normales Schriftzeichen). */
 interface Prepared { char: string; data: CharStrokes | null | undefined; lens: number[]; starts: number[]; durations: number[] }
 
-function Stroke({ id, outline, median, len, start, duration, t, color }: {
-  id: string; outline: string; median: string; len: number; start: number; duration: number; t: SharedValue<number>; color: string;
+function Stroke({ id, outline, median, len, start, duration, t, color, still }: {
+  id: string; outline: string; median: string; len: number; start: number; duration: number; t: SharedValue<number>; color: string; still: boolean;
 }) {
   const dash = len + BRUSH;
   const line = useAnimatedProps(() => {
-    const p = Math.min(1, Math.max(0, (t.get() - start) / duration));
+    const p = still ? 0 : Math.min(1, Math.max(0, (t.get() - start) / duration));
     return { strokeDashoffset: dash * (1 - p), opacity: p > 0 ? 1 : 0 };
   });
   // Am Ende der echte Umriss: deckt auch Enden ab, die die Mittellinie nicht ganz erreicht.
-  const full = useAnimatedProps(() => ({ opacity: t.get() >= start + duration ? 1 : 0 }));
+  const full = useAnimatedProps(() => ({
+    opacity: still ? Math.min(1, Math.max(0, (t.get() - start) / FADE)) : t.get() >= start + duration ? 1 : 0,
+  }));
   return (
     <>
       <Defs>
@@ -46,7 +50,7 @@ function Stroke({ id, outline, median, len, start, duration, t, color }: {
   );
 }
 
-function CharBox({ item, index, size, t }: { item: Prepared; index: number; size: number; t: SharedValue<number> }) {
+function CharBox({ item, index, size, t, still }: { item: Prepared; index: number; size: number; t: SharedValue<number>; still: boolean }) {
   const { c, hz } = useTheme();
   const grid = { stroke: c.line, strokeWidth: 6, strokeDasharray: '24 18' } as const;
   return (
@@ -62,7 +66,7 @@ function CharBox({ item, index, size, t }: { item: Prepared; index: number; size
             {item.data.strokes.map((d, i) => <Path key={`b${i}`} d={d} fill={c.line} />)}
             {item.data.strokes.map((d, i) => (
               <Stroke key={i} id={`so-${index}-${i}`} outline={d} median={medianPath(item.data!.medians[i])} len={item.lens[i]}
-                start={item.starts[i]} duration={item.durations[i]} t={t} color={c.ink} />
+                start={item.starts[i]} duration={item.durations[i]} t={t} color={c.ink} still={still} />
             ))}
           </G>
         </Svg>
@@ -73,7 +77,10 @@ function CharBox({ item, index, size, t }: { item: Prepared; index: number; size
   );
 }
 
-/** Strichfolge eines Wortes. Spielt beim Öffnen einmal ab; Tippen auf „Nochmal“ wiederholt. */
+/**
+ * Strichfolge eines Wortes. Spielt beim Öffnen einmal ab; Tippen auf „Nochmal“ wiederholt.
+ * Sind am Handy die Animationen aus, erscheinen die Striche nacheinander, jeder ganz: Die Reihenfolge ist der Inhalt, nur das Ziehen fällt weg.
+ */
 /** `size`: feste Kachelgröße, z. B. so groß wie das Schreibfeld. */
 export function StrokeOrder({ word, size: fixed }: { word: string; size?: number }) {
   const { c } = useTheme();
@@ -105,17 +112,17 @@ export function StrokeOrder({ word, size: fixed }: { word: string; size?: number
 
   const play = () => {
     cancelAnimation(t);
-    if (reduced) { t.set(total); return; }
     t.set(0);
-    t.set(withTiming(total, { duration: total, easing: Easing.linear }));
+    // Never: Reanimated spränge sonst ohne Animationen gleich ans Ende. Hier läuft nur die Zeit, was sich bewegt, entscheidet `still`.
+    t.set(withTiming(total, { duration: total, easing: Easing.linear, reduceMotion: ReduceMotion.Never }));
   };
 
   useEffect(() => {
     if (items) play();
     return () => cancelAnimation(t);
-    // play hängt nur von items/total/reduced ab
+    // play hängt nur von items/total ab
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [items, total, reduced]);
+  }, [items, total]);
 
   if (!chars.length) return null;
   const strokes = items?.reduce((n, it) => n + (it.data?.strokes.length ?? 0), 0) ?? 0;
@@ -133,7 +140,7 @@ export function StrokeOrder({ word, size: fixed }: { word: string; size?: number
       </Row>
       <Row gap={10} style={{ flexWrap: 'wrap' }}>
         {(items ?? chars.map((char) => ({ char, data: undefined, lens: [], starts: [], durations: [] }))).map((it, k) => (
-          <CharBox key={k + it.char} item={it} index={k} size={size} t={t} />
+          <CharBox key={k + it.char} item={it} index={k} size={size} t={t} still={reduced} />
         ))}
       </Row>
     </View>

@@ -7,6 +7,17 @@ sicherheit: belegt
 
 Fortsetzung von [lessons-learned.md](lessons-learned.md), gleiches Format, neueste oben.
 
+### Lange Liste endet im Browser nach 20 Wörtern (28.12.2026)
+- **Unklar:** warum der Test „Lange Listen“ manchmal scheiterte.
+- **Jetzt bekannt:** Scrollt man, bevor die Zeilen vermessen sind, lädt die FlatList von react-native-web nichts mehr nach (6 von 84 Versuchen). Ein wechselndes `extraData` am Listenende stößt sie an (danach 0 von 92). (Belegt, gemessen im Browser)
+- **Worauf achten:** Einen wackligen Test erst messen, dann reparieren.
+
+### Web am Laptop: Leertaste, Aufnahme und Browser (25.12.2026)
+- **Unklar:** warum am Rechner Schalter nicht auf die Leertaste hörten und „Mich anhören“ immer grau war.
+- **Jetzt bekannt:** react-native-web lässt die Leertaste nur bei Rolle „button“ wirken (`PressResponder.js`), nicht bei checkbox, radio und tab. Die Web-Variante von expo-speech-recognition liefert nie eine Aufnahme (`uri: null`). Nach einem Mausklick behält der Knopf den Fokus und würde die Leertaste mitbekommen. (Belegt, `e2e/laptop.spec.ts`)
+- **Worauf achten:** Tastenkürzel nur über `useShortcuts`. Bilder auch bei 1366 × 650 ansehen, so viel bleibt auf einem kleinen Laptop neben der Browserleiste.
+- Verweis: [ADR 0009](../docs/adr/0009-laptop-ansicht.md)
+
 ### Zeit im Bildschirm veraltet, wenn die App offen bleibt (23.12.2026)
 - **Unklar:** warum Startseite und Erinnerung am nächsten Morgen noch den Vortag kannten.
 - **Jetzt bekannt:** Android hält die App über Nacht im Speicher. `new Date()` oder `dayKey()` direkt im Bildschirm laufen nur beim Neuzeichnen, der React Compiler merkt sich das Ergebnis sogar. (Belegt, `e2e/review.spec.ts` „über Nacht“)

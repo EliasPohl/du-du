@@ -14,7 +14,7 @@ import { speakSentence, stopSpeaking } from '@/lib/speech';
 import { actions, getState, useApp } from '@/lib/store';
 import { groupTokens, mixQuestion, wordsToReview } from '@/lib/textbank';
 import { isWord, type ReadingText } from '@/lib/types';
-import { Announce, Appear, Button, Card, Columns, EmptyState, Icon, PressableScale, ProgressBar, Row, spoken, SpokenStop, Stamp, success, T } from '@/ui/kit';
+import { Announce, Appear, Button, Card, Columns, EmptyState, Icon, PressableScale, ProgressBar, Row, spoken, SpokenStop, Stamp, success, T, useFromTop } from '@/ui/kit';
 import { useKeepAwakeWhile } from '@/ui/keep-awake';
 import { hasMouse, MAX_SCALE, useLayout, useShortcuts } from '@/ui/layout';
 import { useStudyTime } from '@/ui/study-time';
@@ -72,6 +72,7 @@ function Speak({ text }: { text: ReadingText }) {
   const [recording, setRecording] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [q, setQ] = useState(0);
+  const scroller = useFromTop(phase === 'missing' || phase === 'quiz' || phase === 'done' ? `${phase}|${q}` : i);
   const [picked, setPicked] = useState<number | null>(null);
   const [added, setAdded] = useState(0);
   const player = useRef<AudioPlayer | null>(null);
@@ -196,7 +197,7 @@ function Speak({ text }: { text: ReadingText }) {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['bottom', 'left', 'right']}>
         <Stack.Screen options={{ title: 'Fast geschafft' }} />
-        <ScrollView contentContainerStyle={[{ padding: 20, gap: 14, paddingTop: 40 }, column]}>
+        <ScrollView ref={scroller} contentContainerStyle={[{ padding: 20, gap: 14, paddingTop: 40 }, column]}>
           <View style={{ alignSelf: 'center' }}><Icon name="microphone-outline" size={56} color={c.red} /></View>
           <T variant="title" center>{missing.length === 1 ? 'Noch ein Satz fehlt' : `Noch ${missing.length} Sätze fehlen`}</T>
           <T center color={c.soft}>
@@ -216,7 +217,7 @@ function Speak({ text }: { text: ReadingText }) {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['bottom', 'left', 'right']}>
         <Stack.Screen options={{ title: phase === 'done' ? 'Geschafft' : 'Verstehen' }} />
-        <ScrollView contentContainerStyle={[{ padding: 20, gap: 14 }, column]}>
+        <ScrollView ref={scroller} contentContainerStyle={[{ padding: 20, gap: 14 }, column]}>
           {phase === 'done' ? (
             <DoneView char={sealChar(text)} title={text.title.de} level={text.level} added={added} />
           ) : (
@@ -265,7 +266,7 @@ function Speak({ text }: { text: ReadingText }) {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['bottom', 'left', 'right']}>
       <Stack.Screen options={{ title: `Nachsprechen ${i + 1}/${text.sentences.length}` }} />
-      <ScrollView contentContainerStyle={{ padding: 20, gap: 18, paddingBottom: 40 }}>
+      <ScrollView ref={scroller} contentContainerStyle={{ padding: 20, gap: 18, paddingBottom: 40 }}>
         <ProgressBar label={`Satz ${i + 1} von ${text.sentences.length}`} value={(i + (score ? 1 : 0)) / text.sentences.length} color={c.red} height={8} />
         <Columns gap={18} left={<>
         <Card style={{ gap: 10, paddingVertical: 24 }}>
