@@ -6272,7 +6272,7 @@
    "reading": "da9eecdcff"
   },
   "h6-guo-nian-bian-hua/1/n": {
-   "hash": "2815ed6b7560182a71aff9f7b91fead4ca0e0f02",
+   "hash": "2453ee47aac4322725dabc5602a7839fb6f53ff3",
    "file": "s/h6-guo-nian-bian-hua-1.ogg",
    "reading": "e0403c7c0e"
   },
@@ -16721,11 +16721,6 @@
    "file": "w/12659e20a4.ogg",
    "reading": "b1c872e1a4"
   },
-  "w/才能": {
-   "hash": "d4d2f4b46fdec77eacf2000b703d360361f5c646",
-   "file": "w/48d1a70fff.ogg",
-   "reading": "89e41451f4"
-  },
   "w/盼望": {
    "hash": "8b5326e43b50b694e9d7aad4ae2cf7c6203d56f6",
    "file": "w/9eec980f3e.ogg",
@@ -22345,6 +22340,11 @@
    "hash": "a9ccdb1a4e57d0b0d0f907898d1c211a057e85cc",
    "file": "w/3a3a649dd1.ogg",
    "reading": "9856002941"
+  },
+  "w/才能": {
+   "hash": "d4d2f4b46fdec77eacf2000b703d360361f5c646",
+   "file": "w/48d1a70fff.ogg",
+   "reading": "89e41451f4"
   },
   "w/文明": {
    "hash": "6fe85a9100fc37c18521dc3e2839fbfc1e182d4f",
