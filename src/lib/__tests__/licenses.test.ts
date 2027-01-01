@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { LICENSE_TEXTS, SOURCES } from '../licenses';
+import { LICENSE_TEXTS, paragraphs, SOURCES } from '../licenses';
 import { ARPHIC_LICENSE, FONT_LICENSE, PACKAGE_LICENSES } from '../package-licenses';
 
 describe('Quellen und Lizenzen', () => {
@@ -18,6 +18,15 @@ describe('Quellen und Lizenzen', () => {
   it('bringt zu jeder Lizenz den vollen Text mit', () => {
     for (const l of LICENSE_TEXTS) expect(l.text.length, l.title).toBeGreaterThan(500);
     for (const g of PACKAGE_LICENSES) expect(g.text, g.packages[0].name).toBeTruthy();
+  });
+  it('teilt die langen Texte für die Vorlesefunktion, ohne etwas wegzulassen', () => {
+    const letters = (text: string) => text.replace(/\s+/g, '');
+    for (const l of LICENSE_TEXTS) {
+      const parts = paragraphs(l.text);
+      expect(letters(parts.map((p) => p.text).join('')), l.title).toBe(letters(l.text));
+      expect(parts.length, l.title).toBeGreaterThan(10);
+    }
+    expect(paragraphs('Eins\r\n\r\nZwei\nDrei\n\n\nVier', 8)).toEqual([{ text: 'Eins', gap: false }, { text: 'Zwei', gap: true }, { text: 'Drei', gap: false }, { text: 'Vier', gap: true }]);
   });
   // Neues Paket im Programm: tools/build-lizenzen.mjs neu laufen lassen.
   it('nennt jedes Paket, das src/ benutzt', () => {

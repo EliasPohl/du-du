@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-30
+stand: 2027-01-01
 sicherheit: gemischt
 ---
 
@@ -20,7 +20,7 @@ Gilt für jede sichtbare Änderung. Quellen: [Material Design 3](https://m3.mate
 | Fließtext | ≥ 17 sp, Zeilenhöhe ≥ 1,4 | Typo-Skala in `src/ui/theme.ts` |
 | Hanzi im Lesetext | ≥ 28 sp, mit Schriftgröße-Einstellung skalierbar | `hz()` |
 | Kontrast Text/Hintergrund | ≥ 4,5 : 1 (große Schrift 3 : 1) | `src/ui/__tests__/contrast.test.ts` (Farben), `e2e/vorlesen.spec.ts` (jeder Bildschirm, hell) |
-| Vorlesefunktion (TalkBack, VoiceOver) | Der Name einer Taste nennt alles, was auf ihr steht. Auswahl, Fortschritt und Ergebnis werden angesagt, Überschriften sind welche | `e2e/vorlesen.spec.ts` |
+| Vorlesefunktion (TalkBack, VoiceOver) | Der Name einer Taste nennt alles, was auf ihr steht. Auswahl, Fortschritt und Ergebnis werden angesagt, Überschriften sind welche. Kein Element mit `accessible` ist höher als der Bildschirm, auch nicht bei doppelter Schrift (dafür gibt es `SpokenStop`), lange Texte stehen in Absätzen: Sonst springt TalkBack zurück oder bleibt hängen | `e2e/vorlesen.spec.ts` |
 | Große Systemschrift (bis 200 %) | nichts abgeschnitten, kein Umbruch mitten im Wort. Ab 130 % steht untereinander, was sonst nebeneinander steht (`useLargeText`), Zeilenhöhe nur über `lineFor` | `e2e/schrift.spec.ts` |
 | Keine Emoji als Bedienelement | Icons aus `@expo/vector-icons` (MaterialCommunityIcons) | Review |
 | Laptop (Browser ab 1000 px) | Menü links, zwei Spalten, Hauptaktion bei 1366 × 650 ohne Scrollen, Leertaste = Hauptaktion (ADR 0009) | `e2e/laptop.spec.ts` |

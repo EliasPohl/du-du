@@ -20,6 +20,20 @@ export const SOURCES: Source[] = [
 /** Alle Programmpakete mit ihren Copyright-Zeilen, darunter je Lizenz einmal der volle Text. */
 const packages = PACKAGE_LICENSES.map((g) => `${g.packages.map((p) => (p.notice ? `${p.name}: ${p.notice}` : p.name)).join('\n')}\n\n${g.text}`).join('\n\n\n');
 
+/**
+ * Ein langer Text in Stücken, höchstens so hoch wie der Bildschirm: Ein höheres Element hält die Vorlesefunktion auf Android beim Wischen auf. Geteilt wird
+ * an Leerzeilen, eine lange Liste auch zwischen zwei Zeilen. `gap`: Davor war eine Leerzeile.
+ */
+export const paragraphs = (text: string, most = 600): { text: string; gap: boolean }[] =>
+  text.trim().split(/(?:\r?\n){2,}/).flatMap((block, b) => {
+    const out: string[] = [];
+    for (const line of block.split(/\r?\n/)) {
+      if (out.length && out[out.length - 1].length + line.length < most) out[out.length - 1] += `\n${line}`;
+      else out.push(line);
+    }
+    return out.map((part, i) => ({ text: part, gap: b > 0 && i === 0 }));
+  });
+
 /** Volle Texte zum Aufklappen. Die Lizenzen verlangen, dass sie beiliegen. */
 export const LICENSE_TEXTS: { title: string; use: string; text: string }[] = [
   { title: 'Programmpakete', use: 'React Native, Expo und andere, meist MIT', text: packages },

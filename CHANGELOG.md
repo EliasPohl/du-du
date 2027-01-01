@@ -83,6 +83,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Vorlesefunktion bei langen Texten:** TalkBack blieb auf Android in den langen Lizenztexten hängen. Jetzt liest es sie Absatz für Absatz. Beim Nachsprechen mit sehr großer Schrift springt es vor langen Sätzen nicht mehr an den Anfang.
 - **Flotter mit Tausenden Wörtern:** Wer jahrelang lernt, hat einen großen Lernstand. Das Speichern nach „Gewusst“ hält Dúdu dann nicht mehr so lange auf.
 - **Langsam ohne „äh“:** Beim langsamen Vorlesen war vor fast jedem Satz ein kurzes „äh“ zu hören. Jetzt ist es dort still, und zwischen den Sätzen bleibt etwas mehr Zeit. (ADR 0005)
 - **Wörter im richtigen Ton:** Beim Antippen klang ein einzelnes Wort oft im falschen Ton, 飞机 zum Beispiel wie fèi jì. Alle 5.869 Wörter sind neu aufgenommen, mit beiden Stimmen. (ADR 0005)

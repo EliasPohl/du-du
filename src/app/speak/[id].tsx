@@ -14,7 +14,7 @@ import { speakSentence, stopSpeaking } from '@/lib/speech';
 import { actions, getState, useApp } from '@/lib/store';
 import { groupTokens, mixQuestion, wordsToReview } from '@/lib/textbank';
 import { isWord, type ReadingText } from '@/lib/types';
-import { Announce, Appear, Button, Card, Columns, EmptyState, Icon, PressableScale, ProgressBar, Row, spoken, Stamp, success, T } from '@/ui/kit';
+import { Announce, Appear, Button, Card, Columns, EmptyState, Icon, PressableScale, ProgressBar, Row, spoken, SpokenStop, Stamp, success, T } from '@/ui/kit';
 import { useKeepAwakeWhile } from '@/ui/keep-awake';
 import { hasMouse, MAX_SCALE, useLayout, useShortcuts } from '@/ui/layout';
 import { useStudyTime } from '@/ui/study-time';
@@ -93,6 +93,7 @@ function Speak({ text }: { text: ReadingText }) {
 
   const sentence = text.sentences[i];
   const plain = sentence.words.map((w) => w.w).join('');
+  const aloud = spoken(plain, sentence.words.filter(isWord).map((w) => joinPinyin(w.p)).join(' '));
   const colors: Record<SyllableStatus, string> = { ok: c.jade, tone: c.gold, wrong: c.red, missing: c.soft };
 
   useEffect(() => { tidyRecordings(); }, []);
@@ -268,7 +269,10 @@ function Speak({ text }: { text: ReadingText }) {
         <ProgressBar label={`Satz ${i + 1} von ${text.sentences.length}`} value={(i + (score ? 1 : 0)) / text.sentences.length} color={c.red} height={8} />
         <Columns gap={18} left={<>
         <Card style={{ gap: 10, paddingVertical: 24 }}>
-        <View accessible role="group" accessibilityLabel={spoken(plain, sentence.words.filter(isWord).map((w) => joinPinyin(w.p)).join(' '))}
+        {/* Die Vorlesefunktion liest den Satz am Stück: am Handy an einem eigenen Halt, im Browser als Namen der Gruppe. */}
+        <View>
+        {Platform.OS !== 'web' && <SpokenStop name={aloud} />}
+        <View {...(Platform.OS === 'web' ? { accessible: true, role: 'group' as const, accessibilityLabel: aloud } : { 'aria-hidden': true })}
           style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>
           {groupTokens(sentence.words).map((g, k) => (
           <View key={k} style={{ flexDirection: 'row' }}>
@@ -280,6 +284,7 @@ function Speak({ text }: { text: ReadingText }) {
           ) : <Text key={j} maxFontSizeMultiplier={MAX_SCALE} style={{ fontSize: hz(32), lineHeight: hz(44), color: c.ink, alignSelf: 'flex-end', fontFamily: zh[500] }}>{t.w}</Text>)}
           </View>
           ))}
+        </View>
         </View>
         <T color={c.soft} center>{sentence.de}</T>
         </Card>

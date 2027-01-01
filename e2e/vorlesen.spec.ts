@@ -127,6 +127,8 @@ test('Nachsprechen: Das Ergebnis wird angesagt, während der Aufnahme bleibt es 
   await start(page);
   await page.goto('/speak/h1-wang-jia');
   await expect(page.getByRole('progressbar', { name: 'Satz 1 von 7' })).toBeVisible();
+  // Den Satz liest sie am Stück, erst die Zeichen, dann das Pinyin.
+  await expect(page.getByRole('group', { name: /^我叫王明。 wǒ jiào / })).toBeVisible();
   expect(await problems(page)).toEqual([]);
   await page.getByTestId('mic').click();
   await expect(page.getByRole('button', { name: 'Aufnahme beenden' })).toBeVisible();

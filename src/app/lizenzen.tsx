@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Linking, View } from 'react-native';
-import { LICENSE_TEXTS, SOURCES } from '@/lib/licenses';
+import { LICENSE_TEXTS, paragraphs, SOURCES } from '@/lib/licenses';
 import { Icon, ListItem, Screen, Section, T } from '@/ui/kit';
 import { useTheme } from '@/ui/theme';
 
@@ -22,7 +22,11 @@ export default function Lizenzen() {
           <View key={l.title}>
             <ListItem title={l.title} subtitle={l.use} right={<Icon name={open === l.title ? 'chevron-up' : 'chevron-down'} color={c.soft} />}
               onPress={() => setOpen(open === l.title ? null : l.title)} />
-            {open === l.title && <T variant="small" color={c.soft} style={{ paddingBottom: 12 }}>{l.text}</T>}
+            {open === l.title && (
+              <View style={{ paddingBottom: 12 }}>
+                {paragraphs(l.text).map((p, i) => <T key={i} variant="small" color={c.soft} style={{ marginTop: p.gap ? 20 : 0 }}>{p.text}</T>)}
+              </View>
+            )}
           </View>
         ))}
       </Section>

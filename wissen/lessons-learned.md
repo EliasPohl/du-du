@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### TalkBack kommt mit nichts zurecht, was höher ist als der Bildschirm (01.01.2027)
+- **Unklar:** ob man die Seite mit den Lizenzen und das Nachsprechen auch mit der Vorlesefunktion bis zum Ende durchgehen kann. Die Prüfung mit axe-core war grün.
+- **Jetzt bekannt:** Nicht immer (Belegt, Mitschrift und Bilder im nachgebauten Handy). Ein Text, der nicht auf den Bildschirm passt, wird zwar gelesen, danach blättert jedes Wischen aber stumm nur eine Seite weiter. Ein Element mit `accessible`, das so hoch ist, rückt Android beim Wischen zurecht, und TalkBack springt dabei zurück zur ersten Taste. So war es beim Nachsprechen mit doppelter Schrift vor langen Sätzen. Eine Gruppe nur mit Namen, wie die Sätze einer Geschichte, darf höher sein.
+- **Worauf achten:** Lange Texte in Absätze oder Sätze teilen. Liest die Vorlesefunktion viele Wörter am Stück, `SpokenStop` nehmen. Jede Seite auch mit dem längsten Inhalt und mit doppelter Schrift vorlesen lassen.
+- Verweis: `SpokenStop` in `src/ui/kit.tsx`, `paragraphs` in `src/lib/licenses.ts`, [gestaltung.md](gestaltung.md)
+
 ### Eine Stimme braucht einen Satz, und ihre Prüfung ein zweites Paar Ohren (31.12.2026)
 - **Unklar:** warum angetippte Wörter oft im falschen Ton klangen (飞机 wie fèi jì), obwohl derselbe Ton im Satz stimmt.
 - **Jetzt bekannt:** Ganz allein spricht Kokoro ein Wort wie einen Ausruf, der am Ende abfällt. Erst mitten im Satz stimmen alle Töne. Der erste Weg dorthin klang nach der Messung fertig, trotzdem stand vor vielen Wörtern ein kurzes „äh“. Gemerkt hat es erst eine Spracherkennung.
@@ -180,17 +186,6 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Jetzt bekannt:** react-native-web lässt die Leertaste nur bei Rolle „button“ wirken (`PressResponder.js`), nicht bei checkbox, radio und tab. Die Web-Variante von expo-speech-recognition liefert nie eine Aufnahme (`uri: null`). Nach einem Mausklick behält der Knopf den Fokus und würde die Leertaste mitbekommen. (Belegt, `e2e/laptop.spec.ts`)
 - **Worauf achten:** Tastenkürzel nur über `useShortcuts`. Bilder auch bei 1366 × 650 ansehen, so viel bleibt auf einem kleinen Laptop neben der Browserleiste.
 - Verweis: [ADR 0009](../docs/adr/0009-laptop-ansicht.md)
-
-### Zeit im Bildschirm veraltet, wenn die App offen bleibt (23.12.2026)
-- **Unklar:** warum Startseite und Erinnerung am nächsten Morgen noch den Vortag kannten.
-- **Jetzt bekannt:** Android hält die App über Nacht im Speicher. `new Date()` oder `dayKey()` direkt im Bildschirm laufen nur beim Neuzeichnen, der React Compiler merkt sich das Ergebnis sogar. (Belegt, `e2e/review.spec.ts` „über Nacht“)
-- **Worauf achten:** Heute, Uhrzeit und Fälligkeit immer über `useNow()`, Lernzeit über `useStudyTime()`. Bei neuen Bildschirmen „Sehr groß“ auf 360 × 640 mit langen Wörtern ansehen.
-- Verweis: Issue #115, `src/ui/use-now.ts`, `src/ui/study-time.ts`
-
-### Wörter außerhalb der HSK-Liste brauchen eine Bedeutung (23.12.2026)
-- **Unklar:** warum 火车站 beim Antippen „—“ zeigte.
-- **Jetzt bekannt:** Zusammensetzungen aus bekannten Teilen zählten als bekannt, darum meldete der Bau nichts. (Belegt)
-- **Worauf achten:** Fehlt eine Bedeutung, bricht `tools/build-texts.mjs` ab und nennt die Wörter. Dann `tools/gloss-extra.txt` ergänzen.
 
 ### Entwickler-Verifizierung: Regeln ändern sich schneller als Notizen (29.12.2026)
 - **Unklar:** was ab 2027 für APKs außerhalb des Play Stores gilt.
