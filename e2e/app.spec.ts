@@ -668,6 +668,13 @@ test('Ich: Quellen und Lizenzen mit aufklappbarem Lizenztext', async ({ page }) 
   await expect(page.getByText('Kokoro v1.1-zh')).toBeVisible();
   await page.screenshot({ path: 'e2e/screens/lizenzen.png' });
   await page.getByText('Arphic Public License', { exact: true }).click();
-  await expect(page.getByText(/ARPHIC PUBLIC LICENSE/)).toBeVisible();
+  await expect(page.getByText('ARPHIC PUBLIC LICENSE', { exact: true })).toBeVisible();
+  // In Absätzen: Ein Text, der höher ist als der Bildschirm, hält die Vorlesefunktion auf Android auf.
+  await page.getByText('Apache License 2.0', { exact: true }).click();
+  const parts = page.getByText(/Licensor|Derivative Works|Contribution/);
+  await expect(parts.first()).toBeVisible();
+  const heights = await parts.evaluateAll((all) => all.map((e) => e.getBoundingClientRect().height));
+  expect(heights.length).toBeGreaterThan(5);
+  expect(Math.max(...heights)).toBeLessThan(page.viewportSize()!.height);
   expect(errors).toEqual([]);
 });
