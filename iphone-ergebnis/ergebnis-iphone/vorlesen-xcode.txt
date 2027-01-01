@@ -1,0 +1,444 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test -project /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/Vorlesen.xcodeproj -scheme Vorlesen -destination id=6C797D58-E3AF-45E8-9151-B64D098F4796 -derivedDataPath /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:6C797D58-E3AF-45E8-9151-B64D098F4796, OS:26.5, name:Probe }
+{ platform:iOS Simulator, arch:x86_64, id:6C797D58-E3AF-45E8-9151-B64D098F4796, OS:26.5, name:Probe }
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'Vorlesen' in project 'Vorlesen' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: be98fdeab5671d06e59ad7aa0bcd5dec
+Build description path: /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/XCBuildData/be98fdeab5671d06e59ad7aa0bcd5dec.xcbuilddata
+CreateBuildDirectory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/Vorlesen.xcodeproj
+    builtin-create-build-directory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products
+
+CreateBuildDirectory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/Vorlesen.xcodeproj
+    builtin-create-build-directory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/Vorlesen.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+CreateBuildDirectory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/Vorlesen.xcodeproj
+    builtin-create-build-directory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen-9ad005fb681cb90a0bdd6ec5be6af8cd-VFS-iphonesimulator/all-product-headers.yaml
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/Vorlesen.xcodeproj
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen-9ad005fb681cb90a0bdd6ec5be6af8cd-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/Vorlesen.xcodeproj
+    builtin-create-build-directory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/Vorlesen.xcodeproj
+    builtin-create-build-directory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/Vorlesen.xcodeproj
+    builtin-create-build-directory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/empty-Vorlesen.plist (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/empty-Vorlesen.plist
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.hmap (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.hmap
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.DependencyStaticMetadataFileList (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.DependencyMetadataFileList (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.DependencyMetadataFileList
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-project-headers.hmap (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-project-headers.hmap
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-own-target-headers.hmap (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-own-target-headers.hmap
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-generated-files.hmap (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-generated-files.hmap
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-all-target-headers.hmap (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-all-target-headers.hmap
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-all-non-framework-target-headers.hmap (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/ProductTypeInfoPlistAdditions.plist (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/ProductTypeInfoPlistAdditions.plist
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen_const_extract_protocols.json (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen_const_extract_protocols.json
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.SwiftFileList (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.SwiftFileList
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.SwiftConstValuesFileList (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.LinkFileList (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.LinkFileList
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen-OutputFileMap.json (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen-OutputFileMap.json
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources/Entitlements-Simulated.plist (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources/Entitlements-Simulated.plist
+
+MkDir /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    /bin/mkdir -p /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest
+
+ProcessProductPackaging "" /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.xctest-Simulated.xcent (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    
+    Entitlements:
+    
+    {
+    "application-identifier" = "FAKETEAMID.app.dudu.vorlesen.xctrunner";
+    "keychain-access-groups" =     (
+        "FAKETEAMID.app.dudu.vorlesen.xctrunner"
+    );
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.xctest-Simulated.xcent
+
+ProcessProductPackagingDER /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.xctest-Simulated.xcent /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.xctest-Simulated.xcent.der (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    /usr/bin/derq query -f xml -i /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.xctest-Simulated.xcent -o /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.xctest-Simulated.xcent.der --raw
+
+ProcessInfoPlistFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Info.plist /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/empty-Vorlesen.plist (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    builtin-infoPlistUtility /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/empty-Vorlesen.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/ProductTypeInfoPlistAdditions.plist -o /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Info.plist
+
+SwiftDriver Vorlesen normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Vorlesen -Onone @/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex -sdk-module-cache-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen_const_extract_protocols.json -Xcc -iquote -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-generated-files.hmap -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-own-target-headers.hmap -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-all-target-headers.hmap -Xcc -iquote -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-project-headers.hmap -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources-normal/arm64 -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources/arm64 -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen-Swift.h -working-directory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1 -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/_Builtin_float-1F5HCUKOMR5UDUQVYCVQGJTOM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/SwiftShims-F2MBXSVZJZ8SI28G98PDQFWP5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/_SwiftConcurrencyShims-75LVHD8LQVCHB9ZLFOUZVZDNS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/_Builtin_stddef-14N77L77PHI5GDDV4R00JI9P8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/ptrcheck-6499P7WMYYXQ718CP7MR1LD5X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/_Builtin_stdbool-74P96IGXAV5W9T7ZJHNCZP9ES.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/_Builtin_stdarg-DN554J3AZOC0XEUCEB5DFAZUQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/ptrauth-45MORM8QWOL7UC3MOKJYUIRLB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/DeveloperToolsSupport-CNJCPXHONGYV5QINVCLX5GYE7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/_AvailabilityInternal-YJ8OKKRLUOL5LFFKSO9DS68I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/_DarwinFoundation1-ROSGORWHT5LW7GOJEBWJOH0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/_DarwinFoundation2-DWDVR4O5FLO65LJO8SYY9DHOJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/_Builtin_limits-5R0THJIGGYQT275VLH9FWNXPC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/_Builtin_stdint-3WSPVMQXK9M1N87SJNGZTPN5L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/_Builtin_tgmath-BK2LCSI8IAKIPBN5T5VAKNRWL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/sys_types-BYQ0FDQI6G6PKPMDAGGSA1FWC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/_DarwinFoundation3-EDH2C5RV3705ERN64NH76UDKD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/_Builtin_stdatomic-1D86YZFR1P5NLRRMHZQMYTSKH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/_Builtin_intrinsics-DJ05ADR6BCR5C0C2GP0QY3YO2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/_Builtin_inttypes-7ZFKFDZBEROJ8DD7CHD2AZ6DN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/Darwin-48FSXS23WWOVU3ZPEQ2JWJN3M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/simd-5SP0KV8UVZ0QOYKK5RDP9FGJB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/ObjectiveC-7AFJYRJEG42Q5YIBTWRH1N77H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/MachO-C0IEXH89EK66KQYQG4MM4SF7A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/os_object-7V3ILCPATLYNEFTSAUIRA3RVV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/Spatial-15J8QY38LQJ1PAPM1BEQGEG6L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/os_workgroup-DFXB9A62Y90JT5FMW9IZEYL7M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/Dispatch-4BVTTUHZPPDO3MR6924UIQYWR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/CoreFoundation-CX6ZW90EAAVFTDAUWEC26PYZG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/XPC-82IYHH0L8V3DUVI04XD5ANQF5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/os-CGS4VUOK8M0LOGR8MW458SSGZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/Security-6EWHXHSXX4LS07BPUFUCNNEVZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/CFNetwork-9UW8JO9YT4KX1UUKKXMVTZQAZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/CoreGraphics-COFJ0BDXFDNYX6A1O23DT9CXE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/Foundation-83W0UBQ8J6Q66EM2X6GZ9T5RU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/ImageIO-687FRQXMQ4MV7N4KN5BKT1XI3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/CoreText-6Z3FGPD9DJ9EKFMJG755W9VFN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/FileProvider-A2S4ATBNH67H0M75TEC3AKR8Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/DataDetection-8HVWEX87AD45A9WAZY3FU9Z93.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/IOSurface-P7J081TFAUHT2D7YAKIPIWSI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/OSLog-50OHRMRAIJRZVU3IEEEEGGMO0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/Accessibility-1W6VNT0A2TR6MWC7266TAR0WP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/Metal-BQO2VD3RV1KJK6KR6R9NTJPWB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/OpenGLES-597DD62GM1TJWOJDY65GAOPTI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/UserNotifications-35TKIY3802BJJJDVYFL82UI2I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/UIUtilities-E4CMWCSERPIB3EK9XCVMYYDPW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/Symbols-1D91LDLSI0ILGHPHBOTL1CQXY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/CoreTransferable-43D8B6KTBA59DJ75QC7BNVJO9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/CoreVideo-4IE0Q6T4IUA2OA8TJIJX3XOEV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/UniformTypeIdentifiers-8ZWCP6Z8Z76EVQOPLPP9KD8J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/CoreImage-B09KMAB5SFPM6RRCLKTIRJ1AE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/QuartzCore-9L9MPWMY196135A3XTIC07IXS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/SwiftUICore-66UFKD36EQKL45KE7YZZ3G474.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/UIKit-3KINSNLFETMC8UX275VX2JRZ3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-6YJTK5GFQ9BQ9IT8F75ZXK867.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-9DBZVVLHZMY1FDG3XR6QJ54W.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-1AQBMPS421C19.swiftmodule
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-2P9L4BZ793Y96.swiftmodule
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Vorlesen (in target 'Vorlesen' from project 'Vorlesen')
+
+SwiftCompile normal arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/Vorlesen.swift (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    
+
+SwiftCompile normal arm64 Compiling\ Vorlesen.swift /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/Vorlesen.swift (in target 'Vorlesen' from project 'Vorlesen')
+SwiftCompile normal arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/Vorlesen.swift (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Vorlesen (in target 'Vorlesen' from project 'Vorlesen')
+
+SwiftDriver\ Compilation\ Requirements Vorlesen normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Vorlesen -Onone @/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex -sdk-module-cache-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen_const_extract_protocols.json -Xcc -iquote -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-generated-files.hmap -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-own-target-headers.hmap -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-all-target-headers.hmap -Xcc -iquote -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-project-headers.hmap -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources-normal/arm64 -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources/arm64 -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen-Swift.h -working-directory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1 -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources/Vorlesen-Swift.h /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen-Swift.h (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    builtin-swiftHeaderTool -arch arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen-Swift.h -o /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources/Vorlesen-Swift.h
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen.swiftmodule/arm64-apple-ios-simulator.swiftmodule /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.swiftmodule (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.swiftmodule /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen.swiftmodule/arm64-apple-ios-simulator.swiftdoc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.swiftdoc (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.swiftdoc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen.swiftmodule/arm64-apple-ios-simulator.abi.json /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.abi.json (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.abi.json /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.swiftsourceinfo (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.swiftsourceinfo /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling Vorlesen.swift (in target 'Vorlesen' from project 'Vorlesen')
+
+SwiftDriver\ Compilation Vorlesen normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Vorlesen -Onone @/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex -sdk-module-cache-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen_const_extract_protocols.json -Xcc -iquote -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-generated-files.hmap -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-own-target-headers.hmap -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-all-target-headers.hmap -Xcc -iquote -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-project-headers.hmap -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources-normal/arm64 -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources/arm64 -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen-Swift.h -working-directory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1 -experimental-emit-module-separately -disable-cmo
+
+Ld /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Vorlesen normal (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -bundle -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -filelist /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.swiftmodule @/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen-linker-args.resp -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.xctest-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.xctest-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Vorlesen
+
+ExtractAppIntentsMetadata (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.ymCGr9/Metal.xctoolchain --module-name Vorlesen --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier app.dudu.vorlesen --output /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest --target-triple arm64-apple-ios17.0-simulator --binary-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Vorlesen --dependency-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen_dependency_info.dat --stringsdata-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.SwiftFileList --metadata-file-list /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.DependencyMetadataFileList --static-metadata-file-list /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.DependencyStaticMetadataFileList --swift-const-vals-list /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2027-01-01 00:28:10.261 appintentsmetadataprocessor[9757:35641] Starting appintentsmetadataprocessor export
+2027-01-01 00:28:10.270 appintentsmetadataprocessor[9757:35641] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Vorlesen --scan-folder /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Frameworks --scan-folder /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/PlugIns --scan-folder /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/SystemExtensions --scan-folder /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.ymCGr9/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+AppIntentsSSUTraining (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Info.plist --temp-dir-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/ssu --bundle-id app.dudu.vorlesen --product-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest --extracted-metadata-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Metadata.appintents --metadata-file-list /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.DependencyMetadataFileList --source-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Info.plist --archive-ssu-assets
+2027-01-01 00:28:10.327 appintentsnltrainingprocessor[9813:35756] Parsing options for appintentsnltrainingprocessor
+2027-01-01 00:28:10.328 appintentsnltrainingprocessor[9813:35756] Starting AppIntents SSU YAML Generation
+2027-01-01 00:28:10.332 appintentsnltrainingprocessor[9813:35756] No AppShortcuts found - Skipping.
+
+MkDir /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    /bin/mkdir -p /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app
+
+CopyPlistFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Info.plist /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME Vorlesen-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER app.dudu.vorlesen.xctrunner --macro-expansion TESTPRODUCTNAME Vorlesen --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER app.dudu.vorlesen --copy-value UIDeviceFamily /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Info.plist --outdir /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app -- /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+CopyAndPreserveArchs /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Vorlesen-Runner (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Vorlesen-Runner -extract arm64
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PkgInfo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks
+
+CodeSign /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest
+
+CodeSign /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app: replacing existing signature
+
+RegisterExecutionPolicyException /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    builtin-RegisterExecutionPolicyException /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest
+
+Touch /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1
+    /usr/bin/touch -c /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest
+
+2027-01-01 00:28:44.436208+0000 Vorlesen-Runner[10291:37301] [Default] Running tests...
+objc[10291]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10bc68310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10b014398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2027-01-01 00:29:00.319.
+Test Suite 'Vorlesen.xctest' started at 2027-01-01 00:29:00.326.
+Test Suite 'Vorlesen' started at 2027-01-01 00:29:00.327.
+Test Case '-[Vorlesen.Vorlesen testSeiten]' started.
+    t =     0.01s Start Test at 2027-01-01 00:29:00.334
+    t =     1.18s Set Up
+    t =     1.22s Open app.dudu.chinesisch
+    t =     1.22s     Launch app.dudu.chinesisch
+    t =     1.22s         Terminate app.dudu.chinesisch:5319
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/Vorlesen.swift:11: error: -[Vorlesen.Vorlesen testSeiten] : Failed to launch app.dudu.chinesisch: Timed out attempting to launch app.
+    t =    46.40s Tear Down
+Test Case '-[Vorlesen.Vorlesen testSeiten]' failed (46.562 seconds).
+Test Suite 'Vorlesen' failed at 2027-01-01 00:29:46.902.
+	 Executed 1 test, with 1 failure (0 unexpected) in 46.562 (46.575) seconds
+Test Suite 'Vorlesen.xctest' failed at 2027-01-01 00:29:46.908.
+	 Executed 1 test, with 1 failure (0 unexpected) in 46.562 (46.581) seconds
+Test Suite 'All tests' failed at 2027-01-01 00:29:46.909.
+	 Executed 1 test, with 1 failure (0 unexpected) in 46.562 (46.589) seconds
+2027-01-01 00:30:41.782 xcodebuild[7488:30060] [MT] IDETestOperationsObserverDebug: 151.239 elapsed -- Testing started completed.
+2027-01-01 00:30:41.782 xcodebuild[7488:30060] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 00:30:41.783 xcodebuild[7488:30060] [MT] IDETestOperationsObserverDebug: 151.239 sec, +151.239 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.AbmL8Kr0S1/dd/Logs/Test/Test-Vorlesen-2027.01.01_00-27-26-+0000.xcresult
+
+Failing tests:
+	Vorlesen.testSeiten()
+
+** TEST FAILED **
+
+Testing started
