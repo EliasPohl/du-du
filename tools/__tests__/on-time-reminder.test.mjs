@@ -15,9 +15,9 @@ describe('Baustein für pünktliche Erinnerungen', () => {
   const [ours] = receivers('modules/on-time-reminder/android/src/main/AndroidManifest.xml');
   const [expo] = receivers(`${EXPO}AndroidManifest.xml`);
 
-  it('steht vor dem Empfänger von Expo und hört auf dieselben Aktionen', () => {
+  it('steht vor dem Empfänger von Expo und hört auf dieselben Aktionen, dazu auf eine neue Zeitzone', () => {
     expect(ours.priority).toBeGreaterThan(expo.priority);
-    expect([...ours.actions].sort()).toEqual([...expo.actions].sort());
+    expect([...ours.actions].sort()).toEqual([...expo.actions, 'android.intent.action.TIMEZONE_CHANGED'].sort());
   });
   it('hört auf die Aktion, mit der Expo seinen Empfänger sucht', () => {
     const service = readFileSync(`${EXPO}java/expo/modules/notifications/service/NotificationsService.kt`, 'utf8');

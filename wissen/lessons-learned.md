@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Eine geplante Uhrzeit ist ein Augenblick, keine Uhrzeit (01.01.2027)
+- **Unklar:** was nach einem Flug nach China mit der Erinnerung passiert. Kein Test und kein Mensch hatte die Zeitzone je gewechselt.
+- **Jetzt bekannt:** Die für 18 Uhr käme dort um 1 Uhr nachts. Die App selbst bleibt bei „Guten Abend“, solange sie im Speicher liegt: Hermes liest die Zeitzone nur beim Start. Im Browser fällt beides nie auf.
+- **Worauf achten:** Bei allem mit Uhrzeit oder Tag einmal die Zeitzone wechseln, mit der App im Hintergrund und beendet: `adb shell "settings put global auto_time_zone 0; cmd alarm set-timezone Asia/Shanghai"`, danach `adb shell dumpsys alarm` lesen.
+- Verweis: Issue #185, [ADR 0010](../docs/adr/0010-puenktliche-erinnerung.md)
+
 ### Was sich mit jedem Wort ändert, gehört in einen eigenen Baustein (01.01.2027)
 - **Unklar:** warum das Vorlesen einer langen Geschichte ein langsames Handy zur Hälfte auslastete, obwohl sich dabei nur ein Wort färbt.
 - **Jetzt bekannt:** Der React Compiler merkt sich eine Liste in einem großen Baustein nur als Ganzes. Mit jedem gesprochenen Wort entstand darum die ganze Geschichte neu, mit allen 145 Wörtern. Außerdem bekam jedes Wort beim Öffnen schon seine Animationen, obwohl noch keines vorgelesen wird. Jetzt ist jeder Satz ein eigener Baustein, und beweglich wird ein Wort erst, wenn es dran ist. In zehn Sekunden Vorlesen stockte es vorher 15-mal, jetzt fast nie (Belegt, Issue #183).

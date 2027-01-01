@@ -14,6 +14,7 @@ import { useLayout } from '@/ui/layout';
 import { useReminderSync } from '@/ui/reminder';
 import { SideNav } from '@/ui/side-nav';
 import { font, maxContentWidth, maxWideWidth, useTheme } from '@/ui/theme';
+import { useRestartInNewTimeZone } from '@/ui/time-zone';
 
 /** Großer Zurück-Knopf (48 dp); ohne Verlauf geht es zur Startseite. */
 function BackButton() {
@@ -51,6 +52,7 @@ export default function RootLayout() {
     if (typeof Appearance.setColorScheme === 'function') Appearance.setColorScheme(appearance === 'system' ? 'unspecified' : appearance);
   }, [appearance]);
   useReminderSync();
+  useRestartInNewTimeZone();
   useEffect(() => {
     if (!loaded) return;
     if (getState().settings.level == null) router.replace('/onboarding');

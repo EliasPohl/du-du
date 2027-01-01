@@ -1,6 +1,6 @@
 # ADR 0010: Zweiter Wecker für eine pünktliche Erinnerung
 
-Stand: 30.12.2026 · Status: angenommen
+Stand: 01.01.2027 · Status: angenommen, am 01.01.2027 um die Zeitzone ergänzt
 
 ## Anlass
 Im nachgebauten Handy kam die Erinnerung für 21 Uhr erst um 22 Uhr. `expo-notifications` plant ohne das Recht für genaue Wecker mit
@@ -34,3 +34,17 @@ Im nachgebauten Handy kam die Erinnerung für 21 Uhr erst um 22 Uhr. `expo-notif
   einmal. Im Tiefschlaf kam sie nach einer Stunde, auch genau einmal. Nach einem nachgestellten Neustart sind alle Wecker wieder da, und
   wer die Erinnerung ausschaltet, löscht alle.
 - `tools/__tests__/on-time-reminder.test.mjs` prüft nach jedem Update von Expo, dass der eigene Empfänger noch vor dem von Expo steht.
+
+## Nachtrag 01.01.2027: nach einem Flug (Issue #185)
+Ein Termin ist ein fester Augenblick. Nach der Landung in China käme die Erinnerung für 18 Uhr dort um 1 Uhr nachts. Liegt die App noch im
+Hintergrund, hilft auch das Öffnen nicht: Hermes liest die Zeitzone nur einmal je Start („this cache does not automatically detect changes to
+the system timezone“, `hermes-interfaces.h`), sie sagt dann morgens „Guten Abend“ und plant weiter nach der Uhr von zu Hause.
+
+- **Der Baustein hört auch auf `TIMEZONE_CHANGED`.** Android schickt das
+  [auch Apps, die gerade nicht laufen](https://developer.android.com/guide/components/broadcast-exceptions). Er merkt sich, in welcher Zeitzone zuletzt geplant
+  wurde, und legt jeden Termin auf dieselbe Uhrzeit am neuen Ort. Nach einem Neustart und einem Update geht er denselben Weg, falls die Meldung
+  ausblieb.
+- **Die App startet einmal neu**, wenn sie in einer anderen Zeitzone aus dem Hintergrund zurückkommt (`src/ui/time-zone.ts`). Der Browser stellt
+  sich selbst um.
+- **iPhone:** `DATE` zählt dort nur Sekunden herunter (`UNTimeIntervalNotificationTrigger`). Darum plant die App mit `CALENDAR` ohne Zeitzone. Laut Apple
+  [gilt dann die Ortszeit](https://developer.apple.com/forums/thread/811265).

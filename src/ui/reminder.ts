@@ -51,6 +51,14 @@ export async function confirmReminder(hour: number): Promise<void> {
 
 export const openNotificationSettings = () => { Linking.openSettings().catch(() => {}); };
 
+/**
+ * Der Termin soll seine Uhrzeit auch nach einem Flug behalten. Auf Android rechnet modules/on-time-reminder ihn um. Auf dem iPhone wäre
+ * `DATE` eine Stoppuhr, `CALENDAR` ohne Zeitzone richtet sich nach der Ortszeit.
+ */
+const at = (date: Date): Notifications.SchedulableNotificationTriggerInput => Platform.OS === 'ios'
+  ? { type: Notifications.SchedulableTriggerInputTypes.CALENDAR, year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate(), hour: date.getHours() }
+  : { type: Notifications.SchedulableTriggerInputTypes.DATE, date, channelId: CHANNEL };
+
 async function sync(on: boolean, hour: number, learnedToday: boolean) {
   await Notifications.cancelAllScheduledNotificationsAsync();
   if (!on || !(await Notifications.getPermissionsAsync()).granted) return;
@@ -59,7 +67,7 @@ async function sync(on: boolean, hour: number, learnedToday: boolean) {
     await Notifications.scheduleNotificationAsync({
       identifier: reminderId(date),
       content: reminderContent(date),
-      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date, channelId: CHANNEL },
+      trigger: at(date),
     });
   }
 }
