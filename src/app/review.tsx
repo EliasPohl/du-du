@@ -6,7 +6,7 @@ import { glossOf, lookupWord, meaningOf, textById } from '@/lib/data';
 import { speakWord } from '@/lib/speech';
 import { dueCards, type WordCard } from '@/lib/srs';
 import { actions, getState } from '@/lib/store';
-import { Appear, BottomBar, Button, Card, EmptyState, Hz, IconButton, ProgressBar, Row, Screen, spoken, T } from '@/ui/kit';
+import { Appear, BottomBar, Button, Card, EmptyState, Hz, IconButton, ProgressBar, Row, Screen, spoken, T, useFromTop } from '@/ui/kit';
 import { hasMouse, useLayout, useShortcuts } from '@/ui/layout';
 import { useStudyTime } from '@/ui/study-time';
 import { useTheme } from '@/ui/theme';
@@ -26,6 +26,7 @@ export default function Review() {
   // Die Reihenfolge wird beim Öffnen festgelegt, damit Karten nicht springen.
   const [queue, setQueue] = useState(() => dueCards(Object.values(getState().cards)));
   const [i, setI] = useState(0);
+  const scroller = useFromTop(i);
   const [shown, setShown] = useState(false);
   const revealed = useRef(0);
   /** Bewertung je Karte; übersprungene Karten bleiben fällig. */
@@ -109,7 +110,7 @@ export default function Review() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['bottom', 'left', 'right']}>
-      <ScrollView style={!pinned && { flexGrow: 0 }} contentContainerStyle={{ flexGrow: 1, padding: 20, paddingTop: low ? 4 : 20, gap: low ? 14 : 24 }}>
+      <ScrollView ref={scroller} style={!pinned && { flexGrow: 0 }} contentContainerStyle={{ flexGrow: 1, padding: 20, paddingTop: low ? 4 : 20, gap: low ? 14 : 24 }}>
       <Row style={{ justifyContent: 'space-between' }}>
         {i > 0 ? <IconButton icon="chevron-left" label="Vorheriges Wort" color={c.ink} onPress={() => goTo(i - 1)} /> : <View style={{ width: 48 }} />}
         <T variant="label" color={c.soft} center>{i + 1} von {queue.length}</T>

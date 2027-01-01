@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { NavigationContext } from 'expo-router/react-navigation';
-import { useContext, useEffect, useRef, useState, type ComponentProps, type ContextType, type ReactNode } from 'react';
-import { AccessibilityInfo, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, useWindowDimensions, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type ContextType, type ReactNode } from 'react';
+import { AccessibilityInfo, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, useWindowDimensions, View, type ScrollViewInstance, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { IconSet } from './icon-set';
@@ -466,6 +466,20 @@ export function Seal({ char = '读', size = 56, filled = true, dashed = false, c
       </View>
     </View>
   );
+}
+
+/**
+ * Für ein `ScrollView`, in dem nur der Inhalt wechselt: Ändert sich `what`, steht die Seite wieder oben. Wer bis zu den Knöpfen gerollt ist,
+ * sähe den nächsten Satz sonst nicht, er begänne über dem Bildrand.
+ */
+export function useFromTop(what: string | number) {
+  const ref = useRef<ScrollViewInstance>(null), before = useRef(what);
+  useLayoutEffect(() => {
+    if (before.current === what) return;
+    before.current = what;
+    ref.current?.scrollTo({ y: 0, animated: false });
+  }, [what]);
+  return ref;
 }
 
 /**

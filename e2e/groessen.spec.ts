@@ -1,6 +1,7 @@
 // Alles, womit es weitergeht, ist ohne Rollen zu sehen: auf kleinen und großen Handys und auf Tablets (Issue #151).
 // Breite und Höhe ohne Statusleiste und Navigationsleiste. Ab 1000 zeigt der Browser die Laptop-Ansicht, die prüft e2e/laptop.spec.ts.
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { fakeSpeech, say } from './sprechen';
 
 const SIZES = [['kleines Handy', 360, 568], ['großes Handy', 412, 846], ['Tablet hochkant', 800, 1280], ['Tablet quer', 960, 600]] as const;
 const card = (hanzi: string) => ({
@@ -78,5 +79,31 @@ for (const [name, width, height] of SIZES) {
       await page.mouse.click(beside[0], beside[1]);
       await expect(sheet).toBeHidden({ timeout: 3000 });
     });
+  });
+}
+
+// Nach dem Sprechen steht das Ergebnis unter dem Satz. Wer bis zum Knopf gerollt ist, soll den nächsten Satz trotzdem von Anfang an sehen.
+for (const [name, width, height] of SIZES.slice(0, 2)) {
+  test(`Nachsprechen auf ${name === 'kleines Handy' ? 'einem kleinen' : 'einem großen'} Handy: Der nächste Satz beginnt oben`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await fakeSpeech(page);
+    await page.addInitScript(() => localStorage.setItem('dudu.state.v1', JSON.stringify({ settings: { level: 6, tourSeen: true }, progress: {}, cards: {}, starred: [] })));
+    await page.goto('/speak/h6-zhong-yi');
+    for (const n of [1, 2]) {
+      await button(page, 'Antippen und sprechen').click();
+      await expect(button(page, 'Aufnahme beenden')).toBeVisible();
+      await say(page, '马克的腰疼了好几个月');
+      await page.evaluate(() => (window as unknown as { __end(): void }).__end());
+      await expect(button(page, 'Nächster Satz')).toBeVisible();
+      const down = await page.evaluate(() => {
+        const el = [...document.querySelectorAll('div')].filter((e) => e.offsetParent && /auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 1).pop();
+        if (el) el.scrollTop = 1e5;
+        return el?.scrollTop ?? 0;
+      });
+      expect(down).toBeGreaterThan(50);
+      await button(page, 'Nächster Satz').click();
+      await expect(page.getByText(`Nachsprechen ${n + 1}/8`)).toBeVisible();
+      await free(page.getByRole('progressbar', { name: `Satz ${n + 1} von 8` }));
+    }
   });
 }

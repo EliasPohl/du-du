@@ -35,6 +35,8 @@ Gilt für jede sichtbare Änderung. Quellen: [Material Design 3](https://m3.mate
 2. **Nichts Wichtiges nur durch Gesten.** Langes Drücken oder Wischen nur als Abkürzung, nie als einziger Weg. Beispiel: Zwischen den Tabs kann man wischen (ADR 0007), die Leiste zum Antippen bleibt.
 3. **Rückmeldung sofort, aber dezent:** Drücken legt kurz eine Tönung von 6 % über die Fläche (Material 3: Zustandsebene), ohne Schrumpfen und ohne Vibration (Elias 18.12.: „komisches Vibrieren“). Auswahlfelder (`Segmented`, `ToggleBar`) tönen gar nicht, ihre Markierung ist die Rückmeldung. Haptik nur bei wichtigen Momenten: richtig, fertig, Siegel. Laden > 300 ms zeigt einen Zustand. Doppelt getippt zählt einmal (`PressableScale`), denn viele kennen vom Computer den Doppelklick.
 4. **Bewegung leise:** Einblenden 200–300 ms (`Appear`, nie `entering`), Feder statt Ruck. Nichts blinkt, nichts lenkt vom Lesen ab.
+   Sind am Handy die Animationen aus, fällt nur der Schmuck weg, nie der Inhalt: Die Strichfolge erscheint dann Strich für Strich, ohne Bewegung.
+   Wechselt in einem `ScrollView` nur der Inhalt, steht die Seite danach wieder oben (`useFromTop`).
 5. **Ermutigen, nicht werten:** Keine roten Fehler, kein „0 Tage“. Zahlen nur, wenn sie freuen. Ausnahme auf Wunsch von Elias (23.12.): Beim Nachsprechen steht unter jedem Zeichen eine Prozentzahl in Grün, Gelb oder Rot.
 6. **Deutsch, kurz, du-Form.** Knöpfe sagen, was passiert („Vorlesen“, nicht „Play“).
 7. **Abstände im 4-dp-Raster** mit Rhythmus: innerhalb einer Gruppe 6–12 dp, zwischen Gruppen 24 dp, Seitenrand 20 dp. Radien: Fläche 24, Knopf 18, Chip 16.

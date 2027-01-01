@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Ein neuer Inhalt rollt nicht von selbst nach oben (01.01.2027)
+- **Unklar:** warum der nächste Satz beim Nachsprechen manchmal nicht zu sehen war.
+- **Jetzt bekannt:** Nach dem Sprechen ist die Seite auch auf großen Handys länger als der Bildschirm. Man rollt zum Knopf, und der nächste Satz begann dann über dem Bildrand: Ein `ScrollView` behält seine Stelle, wenn nur der Inhalt wechselt (Belegt, `e2e/groessen.spec.ts`).
+- **Worauf achten:** Wo dieselbe Seite nacheinander Verschiedenes zeigt, `useFromTop` benutzen. In Tests nach jedem Schritt prüfen, ob der Anfang im Bild steht, nicht nur, ob er da ist.
+- Verweis: `useFromTop` in `src/ui/kit.tsx`, [gestaltung.md](gestaltung.md)
+
 ### TalkBack kommt mit nichts zurecht, was höher ist als der Bildschirm (01.01.2027)
 - **Unklar:** ob man die Seite mit den Lizenzen und das Nachsprechen auch mit der Vorlesefunktion bis zum Ende durchgehen kann. Die Prüfung mit axe-core war grün.
 - **Jetzt bekannt:** Nicht immer (Belegt, Mitschrift und Bilder im nachgebauten Handy). Ein Text, der nicht auf den Bildschirm passt, wird zwar gelesen, danach blättert jedes Wischen aber stumm nur eine Seite weiter. Ein Element mit `accessible`, das so hoch ist, rückt Android beim Wischen zurecht, und TalkBack springt dabei zurück zur ersten Taste. So war es beim Nachsprechen mit doppelter Schrift vor langen Sätzen. Eine Gruppe nur mit Namen, wie die Sätze einer Geschichte, darf höher sein.
@@ -175,17 +181,6 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Jetzt bekannt:** Bei rund 430 der 2.300 Wörter aus den Geschichten stand zuerst etwas Seltenes oder Falsches (要 „Hauptpunkt“, 累 „anhäufen“). Korrekturen stehen in `tools/de-overrides.json`. (Belegt, Abgleich Wort für Wort)
 - **Nachtrag 1.1.2027:** Die übrigen 3.000 Wörter der Liste hatte niemand gelesen. 178 waren leer und erschienen auf Englisch, viele andere führten in die Irre (书 „schreiben“, 挣 ohne „verdienen“). Aufgefallen ist es erst beim Mitlesen der Vorlesefunktion, obwohl `stand.md` „alle mit deutscher Bedeutung“ behauptete. (#174)
 - **Worauf achten:** Neue Wörter nie ungesehen aus HanDeDict übernehmen, sondern in `de-overrides.json` nachtragen. Lücken zählt jetzt ein Test.
-
-### Lange Liste endet im Browser nach 20 Wörtern (28.12.2026)
-- **Unklar:** warum der Test „Lange Listen“ manchmal scheiterte.
-- **Jetzt bekannt:** Scrollt man, bevor die Zeilen vermessen sind, lädt die FlatList von react-native-web nichts mehr nach (6 von 84 Versuchen). Ein wechselndes `extraData` am Listenende stößt sie an (danach 0 von 92). (Belegt, gemessen im Browser)
-- **Worauf achten:** Einen wackligen Test erst messen, dann reparieren.
-
-### Web am Laptop: Leertaste, Aufnahme und Browser (25.12.2026)
-- **Unklar:** warum am Rechner Schalter nicht auf die Leertaste hörten und „Mich anhören“ immer grau war.
-- **Jetzt bekannt:** react-native-web lässt die Leertaste nur bei Rolle „button“ wirken (`PressResponder.js`), nicht bei checkbox, radio und tab. Die Web-Variante von expo-speech-recognition liefert nie eine Aufnahme (`uri: null`). Nach einem Mausklick behält der Knopf den Fokus und würde die Leertaste mitbekommen. (Belegt, `e2e/laptop.spec.ts`)
-- **Worauf achten:** Tastenkürzel nur über `useShortcuts`. Bilder auch bei 1366 × 650 ansehen, so viel bleibt auf einem kleinen Laptop neben der Browserleiste.
-- Verweis: [ADR 0009](../docs/adr/0009-laptop-ansicht.md)
 
 ### Entwickler-Verifizierung: Regeln ändern sich schneller als Notizen (29.12.2026)
 - **Unklar:** was ab 2027 für APKs außerhalb des Play Stores gilt.
