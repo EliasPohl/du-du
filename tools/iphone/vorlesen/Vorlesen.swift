@@ -14,12 +14,13 @@ import XCTest
 
     for zeile in try String(contentsOfFile: umgebung["SEITEN"]!, encoding: .utf8).split(separator: "\n") where !zeile.hasPrefix("#") {
       let teile = zeile.split(separator: "|", omittingEmptySubsequences: false).map { $0.trimmingCharacters(in: .whitespaces) }
-      if teile.count > 1, !teile[1].isEmpty { app.open(URL(string: "\(umgebung["SCHEMA"]!)://\(teile[1])")!); sleep(6) }
+      if teile.count > 1, !teile[1].isEmpty { oeffne(URL(string: "\(umgebung["SCHEMA"]!)://\(teile[1])")!) }
       for text in teile.dropFirst(2) {
         let ziel = element(app, text), da = ziel.waitForExistence(timeout: 20)
         zeilen.append("TIPP \(teile[0]) | \(text) | \(da ? "gefunden" : "fehlt")")
-        if da { ziel.tap(); sleep(4) }
+        if da { ziel.isHittable ? ziel.tap() : ziel.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap(); sleep(4) }
       }
+      if teile[0] == "-" { continue }
       zeilen.append("SEITE \(teile[0])")
       // Schriftgrößen prüft Apple nur bei Textfeldern von UIKit, React Native rechnet sie selbst um. Darum ohne .dynamicType.
       do {
@@ -36,19 +37,28 @@ import XCTest
     }
   }
 
+  /// Wie ein Link aus einer anderen App. app.open() startet die App dafür neu, und das dauert auf GitHubs Macs zu lange.
+  private func oeffne(_ verweis: URL) {
+    XCUIDevice.shared.system.open(verweis)
+    let frage = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons.matching(NSPredicate(format: "label IN %@", ["Open", "Öffnen"])).firstMatch
+    if frage.waitForExistence(timeout: 5) { frage.tap() }
+    sleep(6)
+  }
+
   private func element(_ app: XCUIApplication, _ anfang: String) -> XCUIElement {
     app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", anfang)).firstMatch
   }
 
-  /// Der Baum, wie VoiceOver ihn bekommt: Art, Beschriftung, Wert, gewählt.
-  private func lies(_ e: XCUIElementSnapshot, _ tiefe: Int = 0) -> [String] {
+  /// Der Baum, wie VoiceOver ihn bekommt: Art, Beschriftung, Wert, gewählt. Ohne Bildlaufleisten und ohne Texte, die ihre Hülle schon nennt.
+  private func lies(_ e: XCUIElementSnapshot, _ tiefe: Int = 0, _ vorher: String = "") -> [String] {
     var text = [e.label]
     if let wert = e.value as? String { text.append("= \(wert)") }
     if e.isSelected { text.append("(gewählt)") }
     if !e.isEnabled { text.append("(gesperrt)") }
     text.removeAll { $0.isEmpty || $0 == "= " }
-    let ich: [String] = text.isEmpty ? [] : ["LIEST \(String(repeating: " ", count: min(tiefe, 30)))\(e.elementType.rawValue) \(text.joined(separator: " ")) \(kasten(e.frame))"]
-    return ich + e.children.flatMap { lies($0, tiefe + 1) }
+    let inhalt = text.isEmpty ? "" : "\(e.elementType.rawValue) \(text.joined(separator: " ")) \(kasten(e.frame))"
+    let neu = !inhalt.isEmpty && inhalt != vorher && !e.label.contains(" scroll bar, ")
+    return (neu ? ["LIEST \(String(repeating: " ", count: min(tiefe, 30)))\(inhalt)"] : []) + e.children.flatMap { lies($0, tiefe + 1, inhalt) }
   }
 }
 

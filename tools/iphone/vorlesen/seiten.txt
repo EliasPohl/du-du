@@ -1,10 +1,13 @@
 # Was geprüft wird: Name | Verweis (leer: bleiben, wo wir sind) | worauf danach nacheinander getippt wird (Anfang der Beschriftung)
+# Ein Strich statt des Namens: nur tippen, nicht prüfen. Ein offenes Fenster läge sonst über der nächsten Seite.
 einstieg | | HSK 1
 einfuehrung | | Los geht's
 start | | Einführung überspringen
 einstellung-thema | | Thema
+- | | Schließen
 woerter | words
-wort-fenster | words | 爱,
+wort-fenster | | 爱,
+- | | Schließen
 schreiben | schreiben
 schreibrunde | write
 ich | me
@@ -12,6 +15,7 @@ verlauf | verlauf
 lizenzen | lizenzen
 feedback | feedback
 geschichte | lesson/h1-wang-jia
-geschichte-fenster | lesson/h1-wang-jia | 王家,
+geschichte-fenster | | 王家,
+- | | Schließen
 nachsprechen | speak/h1-wang-jia
 wiederholen | review
