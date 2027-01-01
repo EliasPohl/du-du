@@ -1,0 +1,1145 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test -project /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/Vorlesen.xcodeproj -scheme Vorlesen -destination id=9DEB7B91-5E03-4E49-BDB8-8CB4C3954DF3 -derivedDataPath /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:9DEB7B91-5E03-4E49-BDB8-8CB4C3954DF3, OS:26.5, name:Probe }
+{ platform:iOS Simulator, arch:x86_64, id:9DEB7B91-5E03-4E49-BDB8-8CB4C3954DF3, OS:26.5, name:Probe }
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'Vorlesen' in project 'Vorlesen' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: c4bb848b26029878a44cae7ef7990db7
+Build description path: /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/XCBuildData/c4bb848b26029878a44cae7ef7990db7.xcbuilddata
+CreateBuildDirectory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/Vorlesen.xcodeproj
+    builtin-create-build-directory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products
+
+CreateBuildDirectory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/Vorlesen.xcodeproj
+    builtin-create-build-directory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/Vorlesen.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+CreateBuildDirectory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/Vorlesen.xcodeproj
+    builtin-create-build-directory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen-9ad005fb681cb90a0bdd6ec5be6af8cd-VFS-iphonesimulator/all-product-headers.yaml
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/Vorlesen.xcodeproj
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen-9ad005fb681cb90a0bdd6ec5be6af8cd-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/Vorlesen.xcodeproj
+    builtin-create-build-directory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/Vorlesen.xcodeproj
+    builtin-create-build-directory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/Vorlesen.xcodeproj
+    builtin-create-build-directory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.hmap (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.hmap
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/empty-Vorlesen.plist (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/empty-Vorlesen.plist
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.DependencyStaticMetadataFileList (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.DependencyMetadataFileList (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.DependencyMetadataFileList
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-project-headers.hmap (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-project-headers.hmap
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-own-target-headers.hmap (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-own-target-headers.hmap
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-generated-files.hmap (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-generated-files.hmap
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-all-target-headers.hmap (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-all-target-headers.hmap
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-all-non-framework-target-headers.hmap (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/ProductTypeInfoPlistAdditions.plist (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/ProductTypeInfoPlistAdditions.plist
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen_const_extract_protocols.json (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen_const_extract_protocols.json
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.SwiftFileList (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.SwiftFileList
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.SwiftConstValuesFileList (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.LinkFileList (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.LinkFileList
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen-OutputFileMap.json (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen-OutputFileMap.json
+
+WriteAuxiliaryFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources/Entitlements-Simulated.plist (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    write-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources/Entitlements-Simulated.plist
+
+MkDir /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    /bin/mkdir -p /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest
+
+ProcessProductPackaging "" /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.xctest-Simulated.xcent (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    
+    Entitlements:
+    
+    {
+    "application-identifier" = "FAKETEAMID.app.dudu.vorlesen.xctrunner";
+    "keychain-access-groups" =     (
+        "FAKETEAMID.app.dudu.vorlesen.xctrunner"
+    );
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.xctest-Simulated.xcent
+
+ProcessProductPackagingDER /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.xctest-Simulated.xcent /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.xctest-Simulated.xcent.der (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    /usr/bin/derq query -f xml -i /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.xctest-Simulated.xcent -o /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.xctest-Simulated.xcent.der --raw
+
+ProcessInfoPlistFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Info.plist /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/empty-Vorlesen.plist (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    builtin-infoPlistUtility /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/empty-Vorlesen.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/ProductTypeInfoPlistAdditions.plist -o /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Info.plist
+
+SwiftDriver Vorlesen normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Vorlesen -Onone @/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex -sdk-module-cache-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen_const_extract_protocols.json -Xcc -iquote -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-generated-files.hmap -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-own-target-headers.hmap -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-all-target-headers.hmap -Xcc -iquote -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-project-headers.hmap -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources-normal/arm64 -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources/arm64 -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen-Swift.h -working-directory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/_Builtin_float-DXDEAH4WU1AYB5DX7IEK2CIMB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/ptrauth-8ASQ2FFBNC059VPYU49RXVQNN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/_Builtin_stddef-EHLRMPHTVBADYSKUKZAKL73BY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/_Builtin_stdbool-CBRUBCMKXELZ6N9SF97XLVI8A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/_SwiftConcurrencyShims-9GSEVJHA9KPMZJJKKEIR94EO2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/SwiftShims-1E6A4X5WHDOCBM0X4X8SB33I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/_Builtin_stdarg-E0TEQLYIMZ1SNG6MTRVB0WGA2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/DeveloperToolsSupport-BRTHNVCVLFZ8TJ7TXHC64B752.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/_AvailabilityInternal-25L8HFH11537P1M3QX51BSRXL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/ptrcheck-6WMORYH0I3K534FPVK5GUAMZD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/_DarwinFoundation1-81N44BBNAP5YYU15CZZXAQZIT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/_Builtin_limits-E537DVC5KIK0PN9WAOPG97B9I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/_DarwinFoundation2-EK1PJYC92F261CUR6ZXTXXEVT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/_Builtin_stdint-DH5QOZGN3B9YQKDCMT9R7B7JG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/sys_types-BH4NY6T238XYVNY56USV6NCXM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/_Builtin_tgmath-8H6SKMJWEGCEKINLYIGMSV5F3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/_DarwinFoundation3-11JM7KX15CIFYINGZM9NJSK6Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/_Builtin_stdatomic-7GR652W7DKIPV1ZNON7TFTUY3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/_Builtin_intrinsics-7MNQB1AXB2N3IM980YP2ER3YJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/_Builtin_inttypes-2DMLIP66DZQ6OALTWP6URWFV3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/Darwin-438T8GKO8JLN3EG2Y20DJSB5F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/simd-D9H82QIIN30U9SQ2U1MYIUUFQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/ObjectiveC-3YP9XDCQP9H60IB9GTWQPDGIS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/MachO-EFQ8BZ8HOS214U32XLHNFQXKU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/Spatial-ENP7IMZ7AS5FC9A30R38AO9F7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/os_object-EGFEA90EGVG6EBXGF9KXAZHNT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/os_workgroup-5ZTNYJAXCX1868DQGV5E6JTUX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/Dispatch-A8CP8GBLUO7ZJJ7N3ALJ2QKRK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/CoreFoundation-65TZ2YXWD0Q97LH0F9JF8ID0M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/XPC-6ANGHJF4Y85NG77TQEA8XFW7D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/os-95O8BKU5P52L0G60JEG7DQDHI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/Security-C3JZTZDRW34B9XK9NAM28MU73.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/CFNetwork-7OFFCSE4H117RPVK2LKC7F22C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/CoreGraphics-AN3H3JV7WS7T5UF94ILE26UNN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/Foundation-3FF1REFONLEIU9WPM88KIWKCL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/CoreText-2SBDVIC7YRSMB6JTC2FPSNU8F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/ImageIO-5P1JUVKGD05A0ZBU9CSL16GHW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/Accessibility-3J2N4CRPUSXAQBT23R4MO1T9J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/OpenGLES-EZYJ87E44E9L34CIW6JWTB1DK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/CoreTransferable-BSDKUN2L3WGAYVZJ4KR1TWZY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/FileProvider-8C0G4UVKCIM8PQF6BU6F8RUIM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/DataDetection-9GL591OYMB5W277QZEJXFSRFW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/OSLog-8XV3293EPO1WZ1LVFGATZYJKU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/UIUtilities-5DTMJXOZ8SD8HPA3DUL9QUUWW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/Symbols-DOY3RSRTKEPHP1PFP0M5SBYR8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/UserNotifications-ET26MS98CJSAJW6ZF1ROUUELM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/UniformTypeIdentifiers-DOMV29YBTXHLIPSZ547H624Y0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/IOSurface-EWG9M8QSV1YYVO4QLPDFFAUS4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/Metal-1K7GRX57QROB71PENT4FO8YBV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/CoreVideo-25WKAIDE1OZMV4FG97ZLA7NC5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/CoreImage-EM6F78E4XODM458XHVTDMLXBX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/QuartzCore-4PZHFD2JV1IE6KD1JYS1EUU7I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/SwiftUICore-15L1516G7VOBN6HK22MOWRXY1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/UIKit-AYEGJAWJW3JJ78JLX849Q8SB0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-C1ZX4L0ARAWP05YI3U6GH33QO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-4AHRPB1IGDD3FXQ9RCZVQ7C6A.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-3BBUVIGM609IU.swiftmodule
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-1GQT5Q8TQ9GT1.swiftmodule
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Vorlesen (in target 'Vorlesen' from project 'Vorlesen')
+
+SwiftCompile normal arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/Vorlesen.swift (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    
+
+SwiftCompile normal arm64 Compiling\ Vorlesen.swift /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/Vorlesen.swift (in target 'Vorlesen' from project 'Vorlesen')
+SwiftCompile normal arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/Vorlesen.swift (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Vorlesen (in target 'Vorlesen' from project 'Vorlesen')
+
+SwiftDriver\ Compilation\ Requirements Vorlesen normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Vorlesen -Onone @/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex -sdk-module-cache-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen_const_extract_protocols.json -Xcc -iquote -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-generated-files.hmap -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-own-target-headers.hmap -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-all-target-headers.hmap -Xcc -iquote -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-project-headers.hmap -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources-normal/arm64 -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources/arm64 -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen-Swift.h -working-directory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources/Vorlesen-Swift.h /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen-Swift.h (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    builtin-swiftHeaderTool -arch arm64 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen-Swift.h -o /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources/Vorlesen-Swift.h
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen.swiftmodule/arm64-apple-ios-simulator.swiftmodule /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.swiftmodule (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.swiftmodule /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen.swiftmodule/arm64-apple-ios-simulator.swiftdoc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.swiftdoc (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.swiftdoc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen.swiftmodule/arm64-apple-ios-simulator.abi.json /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.abi.json (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.abi.json /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.swiftsourceinfo (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.swiftsourceinfo /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling Vorlesen.swift (in target 'Vorlesen' from project 'Vorlesen')
+
+SwiftDriver\ Compilation Vorlesen normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Vorlesen -Onone @/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex -sdk-module-cache-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen_const_extract_protocols.json -Xcc -iquote -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-generated-files.hmap -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-own-target-headers.hmap -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-all-target-headers.hmap -Xcc -iquote -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen-project-headers.hmap -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources-normal/arm64 -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources/arm64 -Xcc -I/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen-Swift.h -working-directory /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO -experimental-emit-module-separately -disable-cmo
+
+Ld /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Vorlesen normal (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -bundle -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -filelist /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.swiftmodule @/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen-linker-args.resp -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.xctest-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.xctest-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Vorlesen
+
+CopySwiftLibs /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Vorlesen --scan-folder /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Frameworks --scan-folder /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/PlugIns --scan-folder /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/SystemExtensions --scan-folder /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.lH6tlf/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ExtractAppIntentsMetadata (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.lH6tlf/Metal.xctoolchain --module-name Vorlesen --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier app.dudu.vorlesen --output /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest --target-triple arm64-apple-ios17.0-simulator --binary-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Vorlesen --dependency-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen_dependency_info.dat --stringsdata-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.SwiftFileList --metadata-file-list /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.DependencyMetadataFileList --static-metadata-file-list /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.DependencyStaticMetadataFileList --swift-const-vals-list /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Objects-normal/arm64/Vorlesen.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2027-01-01 01:46:38.550 appintentsmetadataprocessor[9127:34067] Starting appintentsmetadataprocessor export
+2027-01-01 01:46:38.565 appintentsmetadataprocessor[9127:34067] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Info.plist --temp-dir-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/ssu --bundle-id app.dudu.vorlesen --product-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest --extracted-metadata-path /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Metadata.appintents --metadata-file-list /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Intermediates.noindex/Vorlesen.build/Debug-iphonesimulator/Vorlesen.build/Vorlesen.DependencyMetadataFileList --source-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Info.plist --archive-ssu-assets
+2027-01-01 01:46:38.646 appintentsnltrainingprocessor[9128:34072] Parsing options for appintentsnltrainingprocessor
+2027-01-01 01:46:38.647 appintentsnltrainingprocessor[9128:34072] Starting AppIntents SSU YAML Generation
+2027-01-01 01:46:38.654 appintentsnltrainingprocessor[9128:34072] No AppShortcuts found - Skipping.
+
+MkDir /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    /bin/mkdir -p /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app
+
+CopyAndPreserveArchs /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Vorlesen-Runner (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Vorlesen-Runner -extract arm64
+
+CopyPlistFile /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Info.plist /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME Vorlesen-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER app.dudu.vorlesen.xctrunner --macro-expansion TESTPRODUCTNAME Vorlesen --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER app.dudu.vorlesen --copy-value UIDeviceFamily /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest/Info.plist --outdir /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app -- /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PkgInfo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks
+
+Copy /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/Frameworks
+
+CodeSign /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest
+
+CodeSign /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app: replacing existing signature
+
+RegisterExecutionPolicyException /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    builtin-RegisterExecutionPolicyException /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest
+
+Touch /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest (in target 'Vorlesen' from project 'Vorlesen')
+    cd /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO
+    /usr/bin/touch -c /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Build/Products/Debug-iphonesimulator/Vorlesen-Runner.app/PlugIns/Vorlesen.xctest
+
+2027-01-01 01:47:09.315986+0000 Vorlesen-Runner[9822:36456] [Default] Running tests...
+objc[9822]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10b11c310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106f74398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2027-01-01 01:47:17.692.
+Test Suite 'Vorlesen.xctest' started at 2027-01-01 01:47:17.694.
+Test Suite 'Vorlesen' started at 2027-01-01 01:47:17.694.
+Test Case '-[Vorlesen.Vorlesen testSeiten]' started.
+    t =     0.00s Start Test at 2027-01-01 01:47:17.695
+    t =     2.14s Set Up
+    t =     2.15s Open app.dudu.chinesisch
+    t =     2.15s     Activate app.dudu.chinesisch
+    t =    23.51s         Wait for app.dudu.chinesisch to idle
+    t =    24.08s Waiting 180.0s for Any (First Match) to exist
+    t =    25.16s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    25.16s         Checking existence of `Any (First Match)`
+    t =    26.20s Waiting 20.0s for Any (First Match) to exist
+    t =    27.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    27.22s         Checking existence of `Any (First Match)`
+    t =    27.27s Find the Any (First Match)
+    t =    27.43s Tap "HSK 1. Anfang: Familie, Zahlen, einfache Sätze" Other
+    t =    27.43s     Wait for app.dudu.chinesisch to idle
+    t =    27.44s     Find the "HSK 1. Anfang: Familie, Zahlen, einfache Sätze" Other
+    t =    27.50s     Check for interrupting elements affecting "HSK 1. Anfang: Familie, Zahlen, einfache Sätze" Other
+    t =    27.68s     Synthesize event
+    t =    28.43s     Wait for app.dudu.chinesisch to idle
+    t =    36.29s Find the Application 'app.dudu.chinesisch'
+    t =    36.51s Waiting 20.0s for Any (First Match) to exist
+    t =    37.57s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    37.57s         Checking existence of `Any (First Match)`
+    t =    37.62s Find the Any (First Match)
+    t =    37.69s Tap "Los geht's" Button[0.50, 0.50]
+    t =    37.69s     Wait for app.dudu.chinesisch to idle
+    t =    37.69s     Find the "Los geht's" Button
+    t =    37.76s     Check for interrupting elements affecting "Los geht's" Button
+    t =    37.86s     Synthesize event
+    t =    37.86s         Find the "Los geht's" Button
+    t =    37.89s         Find the "Los geht's" Button
+    t =    37.96s         Find the "Los geht's" Button
+    t =    38.32s     Wait for app.dudu.chinesisch to idle
+    t =    44.64s Find the Application 'app.dudu.chinesisch'
+    t =    44.68s Waiting 20.0s for Any (First Match) to exist
+    t =    45.72s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    45.73s         Checking existence of `Any (First Match)`
+    t =    45.77s         Capturing element debug description
+    t =    46.74s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    46.74s         Checking existence of `Any (First Match)`
+    t =    46.79s         Capturing element debug description
+    t =    47.77s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    47.77s         Checking existence of `Any (First Match)`
+    t =    47.89s         Capturing element debug description
+    t =    48.71s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    48.71s         Checking existence of `Any (First Match)`
+    t =    48.94s         Capturing element debug description
+    t =    49.72s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    49.72s         Checking existence of `Any (First Match)`
+    t =    49.78s         Capturing element debug description
+    t =    50.74s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    50.74s         Checking existence of `Any (First Match)`
+    t =    50.81s         Capturing element debug description
+    t =    51.71s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    51.73s         Checking existence of `Any (First Match)`
+    t =    51.99s         Capturing element debug description
+    t =    52.74s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    52.74s         Checking existence of `Any (First Match)`
+    t =    52.77s         Capturing element debug description
+    t =    53.72s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    53.72s         Checking existence of `Any (First Match)`
+    t =    53.76s         Capturing element debug description
+    t =    54.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    54.69s         Checking existence of `Any (First Match)`
+    t =    54.72s         Capturing element debug description
+    t =    55.77s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    55.77s         Checking existence of `Any (First Match)`
+    t =    55.84s         Capturing element debug description
+    t =    56.70s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    56.70s         Checking existence of `Any (First Match)`
+    t =    56.74s         Capturing element debug description
+    t =    57.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    57.69s         Checking existence of `Any (First Match)`
+    t =    57.71s         Capturing element debug description
+    t =    58.76s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    58.76s         Checking existence of `Any (First Match)`
+    t =    58.82s         Capturing element debug description
+    t =    59.75s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    59.75s         Checking existence of `Any (First Match)`
+    t =    59.81s         Capturing element debug description
+    t =    60.76s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    60.76s         Checking existence of `Any (First Match)`
+    t =    60.79s         Capturing element debug description
+    t =    61.75s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    61.75s         Checking existence of `Any (First Match)`
+    t =    61.79s         Capturing element debug description
+    t =    62.74s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    62.74s         Checking existence of `Any (First Match)`
+    t =    62.79s         Capturing element debug description
+    t =    63.72s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    63.72s         Checking existence of `Any (First Match)`
+    t =    63.75s         Capturing element debug description
+    t =    64.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    64.69s         Checking existence of `Any (First Match)`
+    t =    64.71s         Capturing element debug description
+    t =    64.72s     Checking existence of `Any (First Match)`
+    t =    64.73s Collecting debug information to assist test failure triage
+    t =    64.73s     Requesting snapshot of accessibility hierarchy for app with pid 5820
+    t =    66.98s Find the Application 'app.dudu.chinesisch'
+    t =    67.03s Waiting 20.0s for Any (First Match) to exist
+    t =    68.06s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    68.06s         Checking existence of `Any (First Match)`
+    t =    68.08s         Capturing element debug description
+    t =    69.12s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    69.12s         Checking existence of `Any (First Match)`
+    t =    69.15s         Capturing element debug description
+    t =    70.10s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    70.10s         Checking existence of `Any (First Match)`
+    t =    70.14s         Capturing element debug description
+    t =    71.10s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    71.10s         Checking existence of `Any (First Match)`
+    t =    71.12s         Capturing element debug description
+    t =    72.08s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    72.08s         Checking existence of `Any (First Match)`
+    t =    72.12s         Capturing element debug description
+    t =    73.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    73.07s         Checking existence of `Any (First Match)`
+    t =    73.09s         Capturing element debug description
+    t =    74.04s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    74.04s         Checking existence of `Any (First Match)`
+    t =    74.08s         Capturing element debug description
+    t =    75.12s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    75.12s         Checking existence of `Any (First Match)`
+    t =    75.16s         Capturing element debug description
+    t =    76.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    76.07s         Checking existence of `Any (First Match)`
+    t =    76.14s         Capturing element debug description
+    t =    77.09s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    77.10s         Checking existence of `Any (First Match)`
+    t =    77.12s         Capturing element debug description
+    t =    78.08s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    78.08s         Checking existence of `Any (First Match)`
+    t =    78.14s         Capturing element debug description
+    t =    79.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    79.07s         Checking existence of `Any (First Match)`
+    t =    79.12s         Capturing element debug description
+    t =    80.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    80.07s         Checking existence of `Any (First Match)`
+    t =    80.13s         Capturing element debug description
+    t =    81.09s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    81.09s         Checking existence of `Any (First Match)`
+    t =    81.12s         Capturing element debug description
+    t =    82.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    82.07s         Checking existence of `Any (First Match)`
+    t =    82.11s         Capturing element debug description
+    t =    83.04s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    83.04s         Checking existence of `Any (First Match)`
+    t =    83.09s         Capturing element debug description
+    t =    84.04s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    84.04s         Checking existence of `Any (First Match)`
+    t =    84.07s         Capturing element debug description
+    t =    85.10s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    85.10s         Checking existence of `Any (First Match)`
+    t =    85.12s         Capturing element debug description
+    t =    86.09s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    86.09s         Checking existence of `Any (First Match)`
+    t =    86.14s         Capturing element debug description
+    t =    87.04s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    87.04s         Checking existence of `Any (First Match)`
+    t =    87.08s         Capturing element debug description
+    t =    87.08s     Checking existence of `Any (First Match)`
+    t =    87.12s Collecting debug information to assist test failure triage
+    t =    87.12s     Requesting snapshot of accessibility hierarchy for app with pid 5820
+    t =    89.40s Find the Application 'app.dudu.chinesisch'
+    t =    89.44s Waiting 20.0s for Any (First Match) to exist
+    t =    90.47s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    90.47s         Checking existence of `Any (First Match)`
+    t =    90.52s         Capturing element debug description
+    t =    91.46s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    91.46s         Checking existence of `Any (First Match)`
+    t =    91.50s         Capturing element debug description
+    t =    92.45s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    92.45s         Checking existence of `Any (First Match)`
+    t =    92.51s         Capturing element debug description
+    t =    93.45s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    93.45s         Checking existence of `Any (First Match)`
+    t =    93.50s         Capturing element debug description
+    t =    94.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    94.54s         Checking existence of `Any (First Match)`
+    t =    94.59s         Capturing element debug description
+    t =    95.52s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    95.52s         Checking existence of `Any (First Match)`
+    t =    95.58s         Capturing element debug description
+    t =    96.52s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    96.52s         Checking existence of `Any (First Match)`
+    t =    96.59s         Capturing element debug description
+    t =    97.53s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    97.53s         Checking existence of `Any (First Match)`
+    t =    97.61s         Capturing element debug description
+    t =    98.45s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    98.45s         Checking existence of `Any (First Match)`
+    t =    98.50s         Capturing element debug description
+    t =    99.45s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    99.45s         Checking existence of `Any (First Match)`
+    t =    99.50s         Capturing element debug description
+    t =   100.45s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   100.45s         Checking existence of `Any (First Match)`
+    t =   100.50s         Capturing element debug description
+    t =   101.46s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   101.46s         Checking existence of `Any (First Match)`
+    t =   101.49s         Capturing element debug description
+    t =   102.45s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   102.45s         Checking existence of `Any (First Match)`
+    t =   102.53s         Capturing element debug description
+    t =   103.49s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   103.49s         Checking existence of `Any (First Match)`
+    t =   103.52s         Capturing element debug description
+    t =   104.46s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   104.46s         Checking existence of `Any (First Match)`
+    t =   104.49s         Capturing element debug description
+    t =   105.48s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   105.48s         Checking existence of `Any (First Match)`
+    t =   105.57s         Capturing element debug description
+    t =   106.49s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   106.49s         Checking existence of `Any (First Match)`
+    t =   106.54s         Capturing element debug description
+    t =   107.49s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   107.49s         Checking existence of `Any (First Match)`
+    t =   107.53s         Capturing element debug description
+    t =   108.48s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   108.48s         Checking existence of `Any (First Match)`
+    t =   108.54s         Capturing element debug description
+    t =   109.45s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   109.45s         Checking existence of `Any (First Match)`
+    t =   109.49s         Capturing element debug description
+    t =   109.49s     Checking existence of `Any (First Match)`
+    t =   109.53s Collecting debug information to assist test failure triage
+    t =   109.53s     Requesting snapshot of accessibility hierarchy for app with pid 5820
+    t =   109.59s Opening default application for URL dudu://words
+    t =   110.25s     Wait for app.dudu.chinesisch to idle
+    t =   110.42s Waiting 5.0s for Button (First Match) to exist
+    t =   111.45s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   111.48s         Checking existence of `Button (First Match)`
+    t =   112.69s         Capturing element debug description
+    t =   113.44s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   113.44s         Checking existence of `Button (First Match)`
+    t =   113.47s         Capturing element debug description
+    t =   114.44s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   114.44s         Checking existence of `Button (First Match)`
+    t =   114.52s         Capturing element debug description
+    t =   115.42s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   115.42s         Checking existence of `Button (First Match)`
+    t =   115.48s         Capturing element debug description
+    t =   115.48s     Checking existence of `Button (First Match)`
+    t =   115.52s Collecting debug information to assist test failure triage
+    t =   115.52s     Requesting snapshot of accessibility hierarchy for app with pid 3437
+    t =   125.59s Find the Application 'app.dudu.chinesisch'
+    t =   125.71s Waiting 20.0s for Any (First Match) to exist
+    t =   126.76s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   126.76s         Checking existence of `Any (First Match)`
+    t =   126.81s         Capturing element debug description
+    t =   127.74s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   127.75s         Checking existence of `Any (First Match)`
+    t =   127.79s         Capturing element debug description
+    t =   128.74s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   128.74s         Checking existence of `Any (First Match)`
+    t =   128.78s         Capturing element debug description
+    t =   129.72s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   129.72s         Checking existence of `Any (First Match)`
+    t =   129.76s         Capturing element debug description
+    t =   130.80s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   130.80s         Checking existence of `Any (First Match)`
+    t =   130.84s         Capturing element debug description
+    t =   131.74s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   131.74s         Checking existence of `Any (First Match)`
+    t =   131.77s         Capturing element debug description
+    t =   132.72s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   132.72s         Checking existence of `Any (First Match)`
+    t =   132.83s         Capturing element debug description
+    t =   133.78s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   133.78s         Checking existence of `Any (First Match)`
+    t =   133.86s         Capturing element debug description
+    t =   134.72s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   134.72s         Checking existence of `Any (First Match)`
+    t =   134.75s         Capturing element debug description
+    t =   135.78s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   135.79s         Checking existence of `Any (First Match)`
+    t =   135.85s         Capturing element debug description
+    t =   136.74s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   136.74s         Checking existence of `Any (First Match)`
+    t =   136.79s         Capturing element debug description
+    t =   137.74s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   137.75s         Checking existence of `Any (First Match)`
+    t =   137.79s         Capturing element debug description
+    t =   138.74s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   138.74s         Checking existence of `Any (First Match)`
+    t =   138.77s         Capturing element debug description
+    t =   139.71s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   139.71s         Checking existence of `Any (First Match)`
+    t =   139.76s         Capturing element debug description
+    t =   140.72s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   140.72s         Checking existence of `Any (First Match)`
+    t =   140.79s         Capturing element debug description
+    t =   141.72s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   141.72s         Checking existence of `Any (First Match)`
+    t =   141.79s         Capturing element debug description
+    t =   142.75s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   142.75s         Checking existence of `Any (First Match)`
+    t =   142.79s         Capturing element debug description
+    t =   143.72s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   143.72s         Checking existence of `Any (First Match)`
+    t =   143.81s         Capturing element debug description
+    t =   144.76s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   144.76s         Checking existence of `Any (First Match)`
+    t =   144.80s         Capturing element debug description
+    t =   145.72s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   145.72s         Checking existence of `Any (First Match)`
+    t =   145.81s         Capturing element debug description
+    t =   145.81s     Checking existence of `Any (First Match)`
+    t =   145.88s Collecting debug information to assist test failure triage
+    t =   145.89s     Requesting snapshot of accessibility hierarchy for app with pid 5820
+    t =   148.53s Find the Application 'app.dudu.chinesisch'
+    t =   148.63s Waiting 20.0s for Any (First Match) to exist
+    t =   149.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   149.67s         Checking existence of `Any (First Match)`
+    t =   149.73s         Capturing element debug description
+    t =   150.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   150.69s         Checking existence of `Any (First Match)`
+    t =   150.77s         Capturing element debug description
+    t =   151.64s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   151.64s         Checking existence of `Any (First Match)`
+    t =   151.69s         Capturing element debug description
+    t =   152.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   152.67s         Checking existence of `Any (First Match)`
+    t =   152.71s         Capturing element debug description
+    t =   153.65s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   153.65s         Checking existence of `Any (First Match)`
+    t =   153.70s         Capturing element debug description
+    t =   154.64s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   154.64s         Checking existence of `Any (First Match)`
+    t =   154.67s         Capturing element debug description
+    t =   155.72s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   155.72s         Checking existence of `Any (First Match)`
+    t =   155.76s         Capturing element debug description
+    t =   156.70s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   156.70s         Checking existence of `Any (First Match)`
+    t =   156.77s         Capturing element debug description
+    t =   157.71s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   157.71s         Checking existence of `Any (First Match)`
+    t =   157.75s         Capturing element debug description
+    t =   158.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   158.67s         Checking existence of `Any (First Match)`
+    t =   158.72s         Capturing element debug description
+    t =   159.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   159.67s         Checking existence of `Any (First Match)`
+    t =   159.71s         Capturing element debug description
+    t =   160.64s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   160.64s         Checking existence of `Any (First Match)`
+    t =   160.67s         Capturing element debug description
+    t =   161.72s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   161.72s         Checking existence of `Any (First Match)`
+    t =   161.78s         Capturing element debug description
+    t =   162.64s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   162.64s         Checking existence of `Any (First Match)`
+    t =   162.71s         Capturing element debug description
+    t =   163.65s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   163.65s         Checking existence of `Any (First Match)`
+    t =   163.74s         Capturing element debug description
+    t =   164.68s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   164.68s         Checking existence of `Any (First Match)`
+    t =   164.76s         Capturing element debug description
+    t =   165.71s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   165.71s         Checking existence of `Any (First Match)`
+    t =   165.80s         Capturing element debug description
+    t =   166.65s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   166.65s         Checking existence of `Any (First Match)`
+    t =   166.73s         Capturing element debug description
+    t =   167.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   167.67s         Checking existence of `Any (First Match)`
+    t =   167.78s         Capturing element debug description
+    t =   168.64s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   168.64s         Checking existence of `Any (First Match)`
+    t =   168.72s         Capturing element debug description
+    t =   168.72s     Checking existence of `Any (First Match)`
+    t =   168.83s Collecting debug information to assist test failure triage
+    t =   168.84s     Requesting snapshot of accessibility hierarchy for app with pid 5820
+    t =   169.01s Opening default application for URL dudu://schreiben
+    t =   169.28s     Wait for app.dudu.chinesisch to idle
+    t =   169.30s Waiting 5.0s for Button (First Match) to exist
+    t =   170.37s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   170.37s         Checking existence of `Button (First Match)`
+    t =   170.43s         Capturing element debug description
+    t =   171.39s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   171.39s         Checking existence of `Button (First Match)`
+    t =   171.44s         Capturing element debug description
+    t =   172.38s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   172.38s         Checking existence of `Button (First Match)`
+    t =   172.41s         Capturing element debug description
+    t =   173.36s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   173.36s         Checking existence of `Button (First Match)`
+    t =   173.41s         Capturing element debug description
+    t =   174.31s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   174.31s         Checking existence of `Button (First Match)`
+    t =   174.39s         Capturing element debug description
+    t =   174.40s     Checking existence of `Button (First Match)`
+    t =   174.48s Collecting debug information to assist test failure triage
+    t =   174.48s     Requesting snapshot of accessibility hierarchy for app with pid 3437
+    t =   182.83s Find the Application 'app.dudu.chinesisch'
+    t =   182.93s Opening default application for URL dudu://write
+    t =   182.97s     Wait for app.dudu.chinesisch to idle
+    t =   182.97s Waiting 5.0s for Button (First Match) to exist
+    t =   184.04s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   184.05s         Checking existence of `Button (First Match)`
+    t =   184.15s         Capturing element debug description
+    t =   184.99s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   184.99s         Checking existence of `Button (First Match)`
+    t =   185.05s         Capturing element debug description
+    t =   185.99s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   185.99s         Checking existence of `Button (First Match)`
+    t =   186.04s         Capturing element debug description
+    t =   186.98s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   186.98s         Checking existence of `Button (First Match)`
+    t =   187.05s         Capturing element debug description
+    t =   187.98s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   187.98s         Checking existence of `Button (First Match)`
+    t =   188.05s         Capturing element debug description
+    t =   188.05s     Checking existence of `Button (First Match)`
+    t =   188.11s Collecting debug information to assist test failure triage
+    t =   188.11s     Requesting snapshot of accessibility hierarchy for app with pid 3437
+    t =   196.90s Find the Any (Descendant with identity binding to AX element pid: 5820, elementOrHash.elementID: 4840167424.219)
+    t =   196.98s Find the "Wort 1 von 6" Other
+    t =   197.03s Find the "Wort 1 von 6" Other
+    t =   197.08s Find the "Wort 1 von 6" Other
+    t =   198.32s Find the Application 'app.dudu.chinesisch'
+    t =   198.40s Opening default application for URL dudu://me
+    t =   198.52s     Wait for app.dudu.chinesisch to idle
+    t =   198.52s Waiting 5.0s for Button (First Match) to exist
+    t =   199.54s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   199.60s         Checking existence of `Button (First Match)`
+    t =   199.71s         Capturing element debug description
+    t =   200.54s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   200.54s         Checking existence of `Button (First Match)`
+    t =   200.64s         Capturing element debug description
+    t =   201.59s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   201.59s         Checking existence of `Button (First Match)`
+    t =   201.67s         Capturing element debug description
+    t =   202.62s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   202.62s         Checking existence of `Button (First Match)`
+    t =   202.69s         Capturing element debug description
+    t =   203.52s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   203.53s         Checking existence of `Button (First Match)`
+    t =   203.61s         Capturing element debug description
+    t =   203.61s     Checking existence of `Button (First Match)`
+    t =   203.69s Collecting debug information to assist test failure triage
+    t =   203.69s     Requesting snapshot of accessibility hierarchy for app with pid 3437
+    t =   213.01s Find the Application 'app.dudu.chinesisch'
+    t =   213.26s Opening default application for URL dudu://verlauf
+    t =   213.34s     Wait for app.dudu.chinesisch to idle
+    t =   213.43s Waiting 5.0s for Button (First Match) to exist
+    t =   214.47s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   214.47s         Checking existence of `Button (First Match)`
+    t =   214.60s         Capturing element debug description
+    t =   215.46s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   215.46s         Checking existence of `Button (First Match)`
+    t =   215.58s         Capturing element debug description
+    t =   216.44s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   216.44s         Checking existence of `Button (First Match)`
+    t =   216.57s         Capturing element debug description
+    t =   217.51s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   217.51s         Checking existence of `Button (First Match)`
+    t =   217.61s         Capturing element debug description
+    t =   218.43s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   218.44s         Checking existence of `Button (First Match)`
+    t =   218.51s         Capturing element debug description
+    t =   218.52s     Checking existence of `Button (First Match)`
+    t =   218.58s Collecting debug information to assist test failure triage
+    t =   218.58s     Requesting snapshot of accessibility hierarchy for app with pid 3437
+    t =   227.04s Find the Application 'app.dudu.chinesisch'
+    t =   227.14s Opening default application for URL dudu://lizenzen
+    t =   227.21s     Wait for app.dudu.chinesisch to idle
+    t =   227.21s Waiting 5.0s for Button (First Match) to exist
+    t =   228.27s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   228.27s         Checking existence of `Button (First Match)`
+    t =   228.46s         Capturing element debug description
+    t =   229.29s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   229.29s         Checking existence of `Button (First Match)`
+    t =   229.38s         Capturing element debug description
+    t =   230.22s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   230.22s         Checking existence of `Button (First Match)`
+    t =   230.27s         Capturing element debug description
+    t =   231.22s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   231.22s         Checking existence of `Button (First Match)`
+    t =   231.31s         Capturing element debug description
+    t =   232.22s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   232.22s         Checking existence of `Button (First Match)`
+    t =   232.33s         Capturing element debug description
+    t =   232.33s     Checking existence of `Button (First Match)`
+    t =   232.41s Collecting debug information to assist test failure triage
+    t =   232.41s     Requesting snapshot of accessibility hierarchy for app with pid 3437
+    t =   240.87s Find the Application 'app.dudu.chinesisch'
+    t =   240.94s Opening default application for URL dudu://feedback
+    t =   241.00s     Wait for app.dudu.chinesisch to idle
+    t =   241.01s Waiting 5.0s for Button (First Match) to exist
+    t =   242.07s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   242.08s         Checking existence of `Button (First Match)`
+    t =   242.29s         Capturing element debug description
+    t =   243.02s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   243.02s         Checking existence of `Button (First Match)`
+    t =   243.06s         Capturing element debug description
+    t =   244.09s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   244.09s         Checking existence of `Button (First Match)`
+    t =   244.15s         Capturing element debug description
+    t =   245.07s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   245.07s         Checking existence of `Button (First Match)`
+    t =   245.12s         Capturing element debug description
+    t =   246.02s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   246.02s         Checking existence of `Button (First Match)`
+    t =   246.06s         Capturing element debug description
+    t =   246.06s     Checking existence of `Button (First Match)`
+    t =   246.11s Collecting debug information to assist test failure triage
+    t =   246.11s     Requesting snapshot of accessibility hierarchy for app with pid 3437
+    t =   254.68s Find the Application 'app.dudu.chinesisch'
+    t =   254.76s Opening default application for URL dudu://lesson/h1-wang-jia
+    t =   254.82s     Wait for app.dudu.chinesisch to idle
+    t =   254.83s Waiting 5.0s for Button (First Match) to exist
+    t =   255.89s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   255.90s         Checking existence of `Button (First Match)`
+    t =   256.05s         Capturing element debug description
+    t =   256.89s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   256.89s         Checking existence of `Button (First Match)`
+    t =   256.96s         Capturing element debug description
+    t =   257.90s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   257.90s         Checking existence of `Button (First Match)`
+    t =   257.98s         Capturing element debug description
+    t =   258.84s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   258.84s         Checking existence of `Button (First Match)`
+    t =   258.88s         Capturing element debug description
+    t =   259.84s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   259.84s         Checking existence of `Button (First Match)`
+    t =   259.91s         Capturing element debug description
+    t =   259.91s     Checking existence of `Button (First Match)`
+    t =   259.97s Collecting debug information to assist test failure triage
+    t =   259.97s     Requesting snapshot of accessibility hierarchy for app with pid 3437
+    t =   269.44s Find the Application 'app.dudu.chinesisch'
+    t =   269.59s Waiting 20.0s for Any (First Match) to exist
+    t =   270.64s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   270.64s         Checking existence of `Any (First Match)`
+    t =   270.78s         Capturing element debug description
+    t =   271.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   271.60s         Checking existence of `Any (First Match)`
+    t =   271.73s         Capturing element debug description
+    t =   272.68s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   272.68s         Checking existence of `Any (First Match)`
+    t =   272.78s         Capturing element debug description
+    t =   273.61s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   273.61s         Checking existence of `Any (First Match)`
+    t =   273.70s         Capturing element debug description
+    t =   274.64s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   274.64s         Checking existence of `Any (First Match)`
+    t =   274.75s         Capturing element debug description
+    t =   275.59s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   275.59s         Checking existence of `Any (First Match)`
+    t =   275.69s         Capturing element debug description
+    t =   276.64s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   276.64s         Checking existence of `Any (First Match)`
+    t =   276.73s         Capturing element debug description
+    t =   277.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   277.67s         Checking existence of `Any (First Match)`
+    t =   277.76s         Capturing element debug description
+    t =   278.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   278.60s         Checking existence of `Any (First Match)`
+    t =   278.69s         Capturing element debug description
+    t =   279.64s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   279.64s         Checking existence of `Any (First Match)`
+    t =   279.73s         Capturing element debug description
+    t =   280.68s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   280.68s         Checking existence of `Any (First Match)`
+    t =   280.74s         Capturing element debug description
+    t =   281.59s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   281.59s         Checking existence of `Any (First Match)`
+    t =   281.69s         Capturing element debug description
+    t =   282.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   282.60s         Checking existence of `Any (First Match)`
+    t =   282.71s         Capturing element debug description
+    t =   283.65s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   283.65s         Checking existence of `Any (First Match)`
+    t =   283.74s         Capturing element debug description
+    t =   284.59s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   284.59s         Checking existence of `Any (First Match)`
+    t =   284.72s         Capturing element debug description
+    t =   285.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   285.67s         Checking existence of `Any (First Match)`
+    t =   285.78s         Capturing element debug description
+    t =   286.62s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   286.62s         Checking existence of `Any (First Match)`
+    t =   286.73s         Capturing element debug description
+    t =   287.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   287.67s         Checking existence of `Any (First Match)`
+    t =   287.76s         Capturing element debug description
+    t =   288.59s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   288.60s         Checking existence of `Any (First Match)`
+    t =   288.73s         Capturing element debug description
+    t =   289.59s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   289.59s         Checking existence of `Any (First Match)`
+    t =   289.75s         Capturing element debug description
+    t =   289.76s     Checking existence of `Any (First Match)`
+    t =   289.86s Collecting debug information to assist test failure triage
+    t =   289.86s     Requesting snapshot of accessibility hierarchy for app with pid 5820
+    t =   293.29s Find the Application 'app.dudu.chinesisch'
+    t =   293.42s Waiting 20.0s for Any (First Match) to exist
+    t =   294.47s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   294.47s         Checking existence of `Any (First Match)`
+    t =   294.55s         Capturing element debug description
+    t =   295.50s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   295.50s         Checking existence of `Any (First Match)`
+    t =   295.61s         Capturing element debug description
+    t =   296.47s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   296.47s         Checking existence of `Any (First Match)`
+    t =   296.58s         Capturing element debug description
+    t =   297.42s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   297.42s         Checking existence of `Any (First Match)`
+    t =   297.50s         Capturing element debug description
+    t =   298.44s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   298.44s         Checking existence of `Any (First Match)`
+    t =   298.56s         Capturing element debug description
+    t =   299.51s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   299.51s         Checking existence of `Any (First Match)`
+    t =   299.59s         Capturing element debug description
+    t =   300.44s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   300.44s         Checking existence of `Any (First Match)`
+    t =   300.54s         Capturing element debug description
+    t =   301.47s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   301.47s         Checking existence of `Any (First Match)`
+    t =   301.55s         Capturing element debug description
+    t =   302.49s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   302.49s         Checking existence of `Any (First Match)`
+    t =   302.61s         Capturing element debug description
+    t =   303.47s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   303.47s         Checking existence of `Any (First Match)`
+    t =   303.56s         Capturing element debug description
+    t =   304.42s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   304.42s         Checking existence of `Any (First Match)`
+    t =   304.51s         Capturing element debug description
+    t =   305.45s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   305.45s         Checking existence of `Any (First Match)`
+    t =   305.51s         Capturing element debug description
+    t =   306.44s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   306.44s         Checking existence of `Any (First Match)`
+    t =   306.55s         Capturing element debug description
+    t =   307.47s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   307.47s         Checking existence of `Any (First Match)`
+    t =   307.55s         Capturing element debug description
+    t =   308.49s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   308.49s         Checking existence of `Any (First Match)`
+    t =   308.58s         Capturing element debug description
+    t =   309.42s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   309.42s         Checking existence of `Any (First Match)`
+    t =   309.55s         Capturing element debug description
+    t =   310.50s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   310.51s         Checking existence of `Any (First Match)`
+    t =   310.59s         Capturing element debug description
+    t =   311.42s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   311.42s         Checking existence of `Any (First Match)`
+    t =   311.55s         Capturing element debug description
+    t =   312.50s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   312.51s         Checking existence of `Any (First Match)`
+    t =   312.64s         Capturing element debug description
+    t =   313.42s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   313.42s         Checking existence of `Any (First Match)`
+    t =   313.52s         Capturing element debug description
+    t =   313.52s     Checking existence of `Any (First Match)`
+    t =   313.58s Collecting debug information to assist test failure triage
+    t =   313.58s     Requesting snapshot of accessibility hierarchy for app with pid 5820
+    t =   313.71s Opening default application for URL dudu://speak/h1-wang-jia
+    t =   313.87s     Wait for app.dudu.chinesisch to idle
+    t =   313.87s Waiting 5.0s for Button (First Match) to exist
+    t =   314.94s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   314.94s         Checking existence of `Button (First Match)`
+    t =   315.02s         Capturing element debug description
+    t =   315.97s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   315.97s         Checking existence of `Button (First Match)`
+    t =   316.00s         Capturing element debug description
+    t =   316.94s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   316.94s         Checking existence of `Button (First Match)`
+    t =   316.98s         Capturing element debug description
+    t =   317.94s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   317.94s         Checking existence of `Button (First Match)`
+    t =   317.98s         Capturing element debug description
+    t =   318.87s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   318.87s         Checking existence of `Button (First Match)`
+    t =   318.91s         Capturing element debug description
+    t =   318.91s     Checking existence of `Button (First Match)`
+    t =   318.95s Collecting debug information to assist test failure triage
+    t =   318.95s     Requesting snapshot of accessibility hierarchy for app with pid 3437
+    t =   327.30s Find the Any (Descendant with identity binding to AX element pid: 5820, elementOrHash.elementID: 4949556224.570)
+    t =   327.33s Find the "Satz 1 von 7" Other
+    t =   327.37s Find the "Satz 1 von 7" Other
+    t =   327.40s Find the "Satz 1 von 7" Other
+    t =   327.61s Find the Application 'app.dudu.chinesisch'
+    t =   327.66s Opening default application for URL dudu://review
+    t =   327.69s     Wait for app.dudu.chinesisch to idle
+    t =   327.70s Waiting 5.0s for Button (First Match) to exist
+    t =   328.76s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   328.76s         Checking existence of `Button (First Match)`
+    t =   328.82s         Capturing element debug description
+    t =   329.77s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   329.77s         Checking existence of `Button (First Match)`
+    t =   329.83s         Capturing element debug description
+    t =   330.79s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   330.79s         Checking existence of `Button (First Match)`
+    t =   330.86s         Capturing element debug description
+    t =   331.71s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   331.71s         Checking existence of `Button (First Match)`
+    t =   331.78s         Capturing element debug description
+    t =   332.70s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   332.70s         Checking existence of `Button (First Match)`
+    t =   332.81s         Capturing element debug description
+    t =   332.81s     Checking existence of `Button (First Match)`
+    t =   332.92s Collecting debug information to assist test failure triage
+    t =   332.92s     Requesting snapshot of accessibility hierarchy for app with pid 3437
+    t =   341.57s Find the Application 'app.dudu.chinesisch'
+    t =   341.71s Tear Down
+Test Case '-[Vorlesen.Vorlesen testSeiten]' passed (341.982 seconds).
+Test Suite 'Vorlesen' passed at 2027-01-01 01:52:59.680.
+	 Executed 1 test, with 0 failures (0 unexpected) in 341.982 (341.986) seconds
+Test Suite 'Vorlesen.xctest' passed at 2027-01-01 01:52:59.681.
+	 Executed 1 test, with 0 failures (0 unexpected) in 341.982 (341.987) seconds
+Test Suite 'All tests' passed at 2027-01-01 01:52:59.681.
+	 Executed 1 test, with 0 failures (0 unexpected) in 341.982 (341.989) seconds
+2027-01-01 01:53:01.431 xcodebuild[7518:29583] [MT] IDETestOperationsObserverDebug: 382.405 elapsed -- Testing started completed.
+2027-01-01 01:53:01.431 xcodebuild[7518:29583] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 01:53:01.431 xcodebuild[7518:29583] [MT] IDETestOperationsObserverDebug: 382.405 sec, +382.405 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.PnokylcGsO/dd/Logs/Test/Test-Vorlesen-2027.01.01_01-46-05-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
