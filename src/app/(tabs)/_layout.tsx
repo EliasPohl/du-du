@@ -1,4 +1,5 @@
 import { TopTabs, type MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
+import { useEffect, useState } from 'react';
 import { Animated, Platform, Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLayout } from '@/ui/layout';
@@ -51,9 +52,27 @@ function TabBar({ state, descriptors, emitter, navigateToTab, position }: Materi
   );
 }
 
+/** Pause vor dem ersten und vor jedem weiteren Reiter, in Millisekunden. In jeder Lücke kann die App auf ein Tippen antworten. */
+const FIRST_AHEAD = 1200, NEXT_AHEAD = 500;
+/**
+ * So viele Reiter dürfen schon entstehen, bevor man sie öffnet: erst „Lesen“, dann mit Abstand die anderen. Seit Expo SDK 58 baut `lazy` eine
+ * Seite sonst erst beim Öffnen, und auf einem langsamen Handy wischt man beim ersten Mal auf eine leere (ADR 0007). Im Browser ist jede
+ * Seite eine eigene Datei, dort lädt sie weiter erst, wenn man sie braucht.
+ */
+function useTabsAhead(): number {
+  const [ahead, setAhead] = useState(0);
+  useEffect(() => {
+    if (Platform.OS === 'web' || ahead >= TABS.length - 1) return undefined;
+    const timer = setTimeout(() => setAhead(ahead + 1), ahead ? NEXT_AHEAD : FIRST_AHEAD);
+    return () => clearTimeout(timer);
+  }, [ahead]);
+  return ahead;
+}
+
 export default function TabsLayout() {
   const { c } = useTheme();
   const { wide } = useLayout();
+  const ahead = useTabsAhead();
   return (
     <TopTabs
       tabBarPosition="bottom"
@@ -65,9 +84,9 @@ export default function TabsLayout() {
       screenOptions={{ swipeEnabled: Platform.OS !== 'web' || touchWeb, animationEnabled: Platform.OS !== 'ios',
         lazy: true, lazyPreloadDistance: 1, sceneStyle: { backgroundColor: c.paper } }}>
       <TopTabs.Screen name="index" options={{ title: 'Lesen' }} />
-      <TopTabs.Screen name="words" options={{ title: 'Wörter' }} />
-      <TopTabs.Screen name="schreiben" options={{ title: 'Schreiben' }} />
-      <TopTabs.Screen name="me" options={{ title: 'Ich' }} />
+      <TopTabs.Screen name="words" options={{ title: 'Wörter', lazy: ahead < 1 }} />
+      <TopTabs.Screen name="schreiben" options={{ title: 'Schreiben', lazy: ahead < 2 }} />
+      <TopTabs.Screen name="me" options={{ title: 'Ich', lazy: ahead < 3 }} />
     </TopTabs>
   );
 }

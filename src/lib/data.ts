@@ -35,10 +35,12 @@ for (const text of TEXTS) for (const s of text.sentences) for (const t of s.word
 }
 /** Wörter der Geschichten, die nicht in der HSK-Liste stehen (Stufe 0), mit deutscher Bedeutung. */
 export const EXTRA_WORDS: Word[] = textsJson.extra.map(([hanzi, pinyin, de]) => ({ hanzi, pinyin, de, meaning: '', level: 0, themes: [] }));
+/** Alles, was die Suche über alle Stufen findet. */
+export const ALL_WORDS: Word[] = [...WORDS, ...EXTRA_WORDS];
 export const LEVELS = [1, 2, 3, 4, 5, 6] as const;
 
 const byHanzi = new Map<string, Word>();
-for (const w of [...WORDS, ...EXTRA_WORDS]) if (!byHanzi.has(w.hanzi)) byHanzi.set(w.hanzi, w);
+for (const w of ALL_WORDS) if (!byHanzi.has(w.hanzi)) byHanzi.set(w.hanzi, w);
 
 export const lookupWord = (hanzi: string): Word | undefined => byHanzi.get(hanzi);
 /**

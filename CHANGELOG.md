@@ -83,6 +83,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Suche, Verlauf und Reiter reagieren schneller:** Beim Suchen steht jeder Buchstabe sofort da, auch auf langsamen Handys, und die Treffer folgen. Der ganze Verlauf öffnet sich schneller, und die Reiter unten sind beim ersten Antippen schon fertig. (ADR 0007)
 - **Der nächste Satz beginnt oben:** Wer beim Nachsprechen bis zum Knopf gerollt war, sah vom nächsten Satz nur das Ende. Jetzt steht er wieder ganz oben, genauso das nächste Wort beim Wiederholen.
 - **Strichfolge ohne Animationen:** Wer am Handy die Animationen ausgeschaltet hat, sah bei „Vorführen“ sofort das fertige Zeichen. Jetzt erscheinen die Striche auch dort nacheinander. (ADR 0006)
 - **Vorlesefunktion bei langen Texten:** TalkBack blieb auf Android in den langen Lizenztexten hängen. Jetzt liest es sie Absatz für Absatz. Beim Nachsprechen mit sehr großer Schrift springt es vor langen Sätzen nicht mehr an den Anfang.
@@ -166,6 +167,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- **Tempo mit vollem Lernstand gemessen:** Zwei neue Tests achten auf die Wortsuche und den Verlauf, mit 1.500 gemerkten Wörtern und gebremstem Prozessor.
 - **Vorlesen auf dem iPhone geprüft:** Ein nachgebautes iPhone öffnet die Seiten der App, Apples Prüfung sucht nach Fehlern, und eine Liste zeigt, was VoiceOver vorlesen würde. Anleitung in `wissen/iphone.md`.
 - **Browser-Test für die Leiste unten:** Er rollt jetzt, bis die Seite stillsteht. Auf dem langsamen Rechner von GitHub war der Inhalt manchmal noch nicht da.
 - **Bauwerkzeuge auf dem neuesten Stand:** Zwei Pakete, die nur beim Bauen gebraucht werden, hatten gemeldete Sicherheitslücken. Die neuen Fassungen schließen sie. In der App selbst steckten beide nie.

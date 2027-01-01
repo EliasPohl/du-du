@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { WORDS } from '../data';
-import { fold, searchWords, withinOne } from '../search';
+import { fold, prepareSearch, searchWords, withinOne } from '../search';
 
 const top = (q: string, n = 5) => searchWords(WORDS, q).slice(0, n).map((w) => w.hanzi);
 
@@ -42,5 +42,45 @@ describe('Wortsuche', () => {
   it('leere Suche liefert alles, Unsinn nichts', () => {
     expect(searchWords(WORDS, '  ').length).toBe(WORDS.length);
     expect(searchWords(WORDS, 'xqzvw')).toEqual([]);
+  });
+});
+
+describe('Verzeichnis im Voraus', () => {
+  afterEach(() => { vi.useRealTimers(); });
+  /** Zählt mit, wie oft die Suche ein Wort zerlegt: Nur dabei liest sie sein Pinyin. */
+  const counted = () => {
+    let reads = 0;
+    const words = WORDS.slice(0, 400).map((w) => ({ ...w, get pinyin() { reads++; return w.pinyin; } }));
+    return { words, reads: () => reads };
+  };
+
+  it('liegt bereit, bevor der erste Buchstabe kommt', () => {
+    vi.useFakeTimers();
+    const { words, reads } = counted();
+    prepareSearch(words);
+    expect(reads()).toBe(0);
+    vi.runAllTimers();
+    expect(reads()).toBe(words.length);
+    expect(searchWords(words, 'ma').length).toBeGreaterThan(0);
+    expect(reads()).toBe(words.length);
+  });
+
+  it('entsteht in Stücken und hört auf, wenn man das Feld verlässt. Den Rest holt die Suche nach', () => {
+    vi.useFakeTimers();
+    const { words, reads } = counted();
+    // Jeder Blick auf die Uhr kostet eine Millisekunde, so ist ein Stück nach wenigen Wörtern voll.
+    let now = 0;
+    vi.spyOn(Date, 'now').mockImplementation(() => now++);
+    const stop = prepareSearch(words);
+    vi.advanceTimersToNextTimer();
+    const first = reads();
+    expect(first).toBeGreaterThan(0);
+    expect(first).toBeLessThan(words.length);
+    stop();
+    vi.runAllTimers();
+    expect(reads()).toBe(first);
+    searchWords(words, 'ma');
+    expect(reads()).toBe(words.length);
+    vi.restoreAllMocks();
   });
 });
