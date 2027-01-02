@@ -4,6 +4,7 @@
 import { Buffer } from 'node:buffer';
 import { execFileSync, spawn } from 'node:child_process';
 import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { join } from 'node:path';
 
 const [out = 'ergebnis/safari', site = 'https://eliaspohl.github.io/du-du/'] = process.argv.slice(2);
@@ -72,6 +73,24 @@ async function check(name, wanted) {
     else navigator.storage.persisted().then((before) => navigator.storage.persist().then((now) => done('vorher ' + before + ', nach dem Fragen ' + now)))`, args: [] }));
   // Eine fremde, ganz schlichte Seite: Ist auch sie weiß, zeichnet Safari auf diesem Mac nichts, und die App kann nichts dafür.
   await step('Gegenprobe', async () => { await driver('POST', `${at}/url`, { url: 'https://example.com/' }); await sleep(2000); await picture('gegenprobe'); return run('return document.title'); });
+  // Safari bietet die Übersetzung trotz translate="no" an. Bleibt das Chinesische stehen, wenn jemand sie annimmt? Erst eine kleine Seite mit beidem, dann die App.
+  const osa = (script) => execFileSync('osascript', ['-e', script], { encoding: 'utf8', timeout: 40_000 }).trim();
+  const inSafari = (what) => osa(`tell application "System Events" to tell process "Safari"\n${what}\nend tell`);
+  const MENU = 'menu 1 of menu item "Translation" of menu 1 of menu bar item "View" of menu bar 1';
+  const mini = createServer((_, r) => r.setHeader('content-type', 'text/html; charset=utf-8').end(`<!doctype html><html lang="zh"><title>Probe</title><body style="font-size:32px">
+    <p translate="no">我家有四个人，爸爸是医生。</p><p class="notranslate">我妈妈是老师，她很忙。</p><p>今天天气很好，我们去公园玩。</p><p>我很喜欢看书，也喜欢听音乐。</p></body></html>`)).listen(4456);
+  const translate = async (what, ms = 15_000) => {
+    osa('tell application "Safari" to activate'); await sleep(1500);
+    say(`${what}, Menü: ${inSafari(`return name of every menu item of ${MENU}`)}`);
+    inSafari(`click (first menu item of ${MENU} whose name starts with "Translate to")`); await sleep(3000);
+    await picture(`${what}-gefragt`);
+    try { say(`${what}, Fenster: ${inSafari('return name of every button of sheet 1 of window 1')}`); inSafari('click (first button of sheet 1 of window 1 whose name contains "Enable")'); } catch (e) { say(`${what}, kein Fenster: ${e.message.slice(-160)}`); }
+    await sleep(ms); await picture(what);
+    return (await run('return document.body.innerText')).slice(0, 400);
+  };
+  await step('Übersetzen, kleine Seite', async () => { await driver('POST', `${at}/url`, { url: 'http://localhost:4456/' }); await sleep(3000); return translate('uebersetzen-klein'); });
+  await step('Übersetzen, App', async () => { await go('lesson/h1-wang-jia'); await find('[aria-label="Vorlesen"]'); await sleep(3000); return translate('uebersetzen-app'); });
+  mini.close();
   await driver('DELETE', at, undefined, 20_000).catch(() => {});
 }
 
