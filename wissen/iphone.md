@@ -35,6 +35,7 @@ geht ohne Mac und ohne Apple-Konto, denn für öffentliche Repos sind die Macs v
 | `tools/iphone/klickweg/` | der Klickweg für [Maestro](https://docs.maestro.dev/): 1 bis 9 die App, 10 das iPad quer, 11 die Web-Version in Safari |
 | `tools/iphone/dauerlauf/` | 1 wechselt immer wieder die Reiter und zählt leere Seiten, 2 wechselt zwischen Hell und Dunkel, 3 startet die App 40-mal neu und wischt jedes Mal von „Lesen“ zu „Wörter“ |
 | `tools/iphone/vorlesen/` | prüft das Vorlesen für Blinde: `seiten.txt` nennt die Seiten und was dort angetippt wird, `Vorlesen.swift` ist die Prüfung |
+| `tools/iphone/safari.mjs`, `safari.sh` | öffnen die Web-Version in echtem Safari, auf dem Mac und auf einem nachgebauten iPhone mit älterem iOS. Start mit `-f 'inputs[wege]=web'` |
 | `tools/iphone/uhr.py` | misst nach jedem Lauf auf jedem Bild, ob man Uhr und Akku oben lesen kann. Die Liste steht in `uhr.txt` |
 
 Maestro liest, was auch VoiceOver liest. Ein Text im Klickweg muss die ganze Beschriftung treffen, sonst findet er nichts. Hinter der Tastatur

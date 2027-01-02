@@ -1,8 +1,11 @@
 appId: com.apple.mobilesafari
 name: 11 Safari
+env:
+  # safari.sh prüft damit auch eine frisch gebaute Fassung.
+  SEITE: ${SEITE || "https://eliaspohl.github.io/du-du/"}
 ---
 # Dieselbe App als Web-Version im echten Safari. Der Browser am Computer (Chromium) verhält sich an vielen Stellen anders.
-- openLink: 'https://eliaspohl.github.io/du-du/'
+- openLink: ${SEITE}
 # Safari erklärt beim ersten Mal sein neues Menü und verdeckt damit auf dem iPhone die Seite.
 - extendedWaitUntil:
     visible: 'Willkommen bei Dúdu|Schließen|Close'
@@ -21,7 +24,7 @@ name: 11 Safari
     when:
       notVisible: 'Willkommen bei Dúdu'
     commands:
-      - openLink: 'https://eliaspohl.github.io/du-du/'
+      - openLink: ${SEITE}
 - extendedWaitUntil:
     visible: 'Willkommen bei Dúdu'
     timeout: 60000
@@ -49,6 +52,20 @@ name: 11 Safari
     timeout: 60000
 - takeScreenshot: 97-safari-geschichte
 - tapOn: 'Vorlesen'
+# Die Markierung muss von Bild zu Bild weiterwandern.
+- takeScreenshot: 98-safari-vorlesen-1
+- takeScreenshot: 98-safari-vorlesen-2
 - waitForAnimationToEnd:
     timeout: 4000
-- takeScreenshot: 98-safari-vorlesen
+- takeScreenshot: 98-safari-vorlesen-3
+- takeScreenshot: 98-safari-vorlesen-4
+# Ist die Geschichte schon zu Ende, gibt es keine Pause mehr. Welches Wort vorkommt, hängt von der Geschichte ab.
+- tapOn:
+    text: 'Pause'
+    optional: true
+- tapOn:
+    text: '(爸爸|妈妈|我|他|她|你|是|有).*'
+    optional: true
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 99-safari-wort

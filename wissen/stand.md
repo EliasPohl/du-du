@@ -21,7 +21,7 @@ sicherheit: belegt
 - Strichfolge für alle 1.892 Zeichen der App im Wort-Fenster (Lektion und Wortliste), offline. (ADR 0006)
 - Die App selbst lief am 30. und 31.12.2026 auf zwei nachgebauten iPhones und einem iPad (Workflow „iPhone-Probe“, [iphone.md](iphone.md), #149). Einen Download fürs iPhone gibt es nicht.
 - Web-Vorschau für iPhone-Tester auf GitHub Pages (https://eliaspohl.github.io/du-du/, Workflow „Web-Vorschau“) mit Feedback-Bildschirm (Text, Diktat, Teilen oder GitHub-Issue), auch unter „Ich“.
-- Laptop-Ansicht der Web-Version (ab 1000 px Fensterbreite): Menü links, zwei Spalten, Wort neben dem Text, Tastenkürzel, eigene Aufnahme in Chrome (ADR 0009, `e2e/laptop.spec.ts`). Lernstand je Browser, kein Abgleich mit dem Handy. In zwei Fenstern gilt immer der neueste Stand (#193).
+- Laptop-Ansicht der Web-Version (ab 1000 px Fensterbreite): Menü links, zwei Spalten, Wort neben dem Text, Tastenkürzel, eigene Aufnahme in Chrome (ADR 0009, `e2e/laptop.spec.ts`). Lernstand je Browser, kein Abgleich mit dem Handy. In zwei Fenstern gilt immer der neueste Stand (#193). Am 2.1. zum ersten Mal auch in Firefox, in Safaris Unterbau und in echtem Safari auf einem Mac geprüft (#213).
 - Download-Seite für den QR-Code: https://eliaspohl.github.io/du-du/app/ führt immer zur neuesten APK (`tools/download-page.mjs`).
 - Wortlisten in „Wörter“ und „Schreiben“ alphabetisch nach Pinyin (Feedback #95, `src/lib/order.ts`); lange Listen laden beim Scrollen nach, Pfeil und Tab-Antippen bringen nach oben (#101).
 - Wortliste: Übersicht mit „Dein Stand“ (sicher, am Lernen, offen, antippbar als Filter) und Themen-Kacheln mit Fortschritt. Unter „Ich“ (früher „Stand“) Wortschatz je HSK-Stufe und Verlauf der letzten Tage.

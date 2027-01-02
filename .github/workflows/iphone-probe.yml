@@ -9,7 +9,7 @@ on:
       wege:
         # klickweg: jede Seite einmal. dauerlauf: Reiter, Farben und Wischen, viele Male, gut eine Stunde je Gerät.
         # vorlesen: Apples Prüfung für VoiceOver auf jeder Seite, dazu eine Mitschrift, was vorgelesen würde.
-        # web: die Web-Version im Internet, in echtem Safari auf zwei Macs und in iPhone-Simulatoren mit älterem und neuem iOS (safari.mjs).
+        # web: die Web-Version aus diesem Stand in echtem Safari, auf zwei Macs (safari.mjs) und auf je einem iPhone mit älterem und neuem iOS (safari.sh).
         # Auch einzelne Dateien gehen, mit Leerzeichen getrennt: „dauerlauf/2-uhr.yaml dauerlauf/3-wischen.yaml“.
         description: Was soll geprüft werden? (klickweg, dauerlauf, vorlesen, web oder einzelne Dateien)
         type: string
@@ -152,13 +152,39 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        mac: [macos-15, macos-26]
+        include:
+          - { mac: macos-15, ios: '18.5' }
+          - { mac: macos-26, ios: '26.5' }
     steps:
       - uses: actions/checkout@v7
-      - name: Safari fernsteuern
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Maestro holen
         run: |
+          curl -fsSL -o "$RUNNER_TEMP/maestro.zip" https://github.com/mobile-dev-inc/maestro/releases/download/cli-2.13.0/maestro.zip
+          echo "ccc536679ed35e3a84b7e9e5c364f2371204c291fb331fec8c00e3e496dda5ff  $RUNNER_TEMP/maestro.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP" && echo "$RUNNER_TEMP/maestro/bin" >> "$GITHUB_PATH"
+      - name: Web-Version bauen
+        run: npm ci && npm run build:web
+      - name: Safari auf dem Mac
+        run: |
+          node tools/serve-web.mjs dist-web 8099 &
           sudo safaridriver --enable
-          node tools/iphone/safari.mjs "ergebnis/safari-${{ matrix.mac }}"
+          node tools/iphone/safari.mjs "ergebnis/safari-${{ matrix.mac }}" http://localhost:8099/
+      - name: Safari auf dem iPhone
+        if: always()
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)/Contents/Developer"
+          tools/iphone/safari.sh '${{ matrix.ios }}' "ergebnis/safari-${{ matrix.mac }}/iphone" http://localhost:8099/
+      - name: Zum Vergleich die Seite im Internet
+        if: always() && matrix.ios == '18.5'
+        run: tools/iphone/safari.sh '${{ matrix.ios }}' "ergebnis/safari-${{ matrix.mac }}/iphone-internet"
       - uses: actions/upload-artifact@v7
         if: always()
         with:

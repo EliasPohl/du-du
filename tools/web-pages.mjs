@@ -31,13 +31,15 @@ export function injectHead(html, basePath) {
     '<meta name="mobile-web-app-capable" content="yes">',
     '<meta name="apple-mobile-web-app-status-bar-style" content="default">',
     '<meta name="apple-mobile-web-app-title" content="Dúdu">',
+    '<meta name="google" content="notranslate">',
     `<meta name="theme-color" content="${RED}">`,
   ].join('');
   if (!html.includes('</head>')) throw new Error('index.html ohne </head>');
   let res = html.replace('</head>', `${tags}</head>`);
   // Auf dem iPhone den Bereich unter der Notch mit nutzen (Safe-Area kommt aus der App).
   res = res.replace(/<meta name="viewport" content="([^"]*)"/, (m, v) => (v.includes('viewport-fit') ? m : `<meta name="viewport" content="${v}, viewport-fit=cover"`));
-  res = res.replace(/<html lang="[^"]*"/, '<html lang="de"');
+  // Übersetzt der Browser die Seite, steht auch das Chinesische auf Deutsch da.
+  res = res.replace(/<html lang="[^"]*"/, '<html lang="de" translate="no"');
   return res;
 }
 

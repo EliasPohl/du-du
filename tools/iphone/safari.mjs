@@ -1,7 +1,8 @@
-// Öffnet die Web-Version in echtem Safari: auf diesem Mac und in je einem iPhone-Simulator für jedes iOS, das er kennt. Prüft, was nur dort anders sein
-// kann: Vorlesen, ein Wort antippen, den Lernstand behalten. Läuft nur auf einem Mac (GitHub Actions, iphone-probe.yml).
+// Öffnet die Web-Version im echten Safari dieses Macs und misst, was nur dort anders sein kann: Vorlesen, ein Wort antippen, den Lernstand behalten.
+// Läuft nur auf einem Mac (GitHub Actions, iphone-probe.yml). Fürs iPhone gibt es safari.sh: Dort kommen die Klicks von safaridriver nicht in der App an.
 // Aufruf: node tools/iphone/safari.mjs <ordner> [adresse]
-import { execFileSync, spawn } from 'node:child_process';
+import { Buffer } from 'node:buffer';
+import { spawn } from 'node:child_process';
 import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -24,13 +25,6 @@ const LISTEN = `window.__play = []; const play = HTMLMediaElement.prototype.play
     const r = play.call(this); r.then(() => { e.said = 'ok'; }, (x) => { e.said = x.name; }); return r; };`;
 const STATE = `return { laut: [...document.querySelectorAll('[data-testid="spoken-word"]')].length, spieler: (window.__play || []).slice(-1).map((e) => [e.said, 'vorher ' + e.from.toFixed(2),
   'jetzt ' + e.el.currentTime.toFixed(2), e.el.paused ? 'steht' : 'läuft', 'bereit ' + e.el.readyState])[0] || null };`;
-/** Reihenfolgen von Springen und Abspielen. Jede startet mit einem eigenen Klick, sonst verbietet Safari den Ton. */
-const WAYS = {
-  'ohne Springen': 'a.play();',
-  'springen, dann abspielen': 'a.currentTime = 5; a.play();',
-  'abspielen, dann springen': 'a.play(); a.currentTime = 5;',
-  'abspielen, springen sobald geladen': "a.addEventListener('loadedmetadata', () => { a.currentTime = 5; }, { once: true }); a.play();",
-};
 
 async function check(name, wanted) {
   say(`\n== ${name}`);
@@ -65,38 +59,16 @@ async function check(name, wanted) {
     return seen;
   });
   await picture('vorlesen').catch(() => {});
-  const src = await run('return (window.__play || []).map((e) => e.el.currentSrc)[0] || null').catch(() => null);
   await step('Pause', async () => { await click('[aria-label="Pause"]'); await sleep(500); return run(STATE); });
   await step('Wort antippen', async () => { await click('[aria-label^="爸爸"]'); await sleep(700); const first = await run(STATE); await sleep(1500); return [first, await run(STATE)]; });
   await picture('wort').catch(() => {});
   await step('Lernstand nach Neuladen', async () => { await go('me'); await find('[role="button"], button'); return run(`return Object.keys(localStorage).join(' ')`); });
   await step('Speicher dauerhaft', () => driver('POST', `${at}/execute/async`, { script: `const done = arguments[0]; if (!navigator.storage || !navigator.storage.persist) done('gibt es nicht');
     else navigator.storage.persisted().then((before) => navigator.storage.persist().then((now) => done('vorher ' + before + ', nach dem Fragen ' + now)))`, args: [] }));
-  if (src) {
-    for (const [way, code] of Object.entries(WAYS)) {
-      await step(way, async () => {
-        await run(`document.getElementById('probe')?.remove(); const b = document.createElement('button'); b.id = 'probe'; b.textContent = 'los'; b.style.cssText = 'position:fixed;z-index:9999;left:40px;top:120px;width:160px;height:90px';
-          b.onclick = () => { window.__a?.pause(); const a = window.__a = new Audio(arguments[0]); ${code} }; document.body.append(b);`.replace('arguments[0]', JSON.stringify(src)));
-        await click('#probe');
-        await sleep(2500);
-        return run('const a = window.__a; const r = [a.currentTime.toFixed(2), a.paused ? "steht" : "läuft", "bereit " + a.readyState]; a.pause(); return r;');
-      });
-    }
-  }
   await driver('DELETE', at, undefined, 20_000).catch(() => {});
 }
 
-const simctl = (...args) => execFileSync('xcrun', ['simctl', ...args], { encoding: 'utf8' });
-const { runtimes } = JSON.parse(simctl('list', 'runtimes', '-j')), { devices } = JSON.parse(simctl('list', 'devices', 'available', '-j'));
-const phones = runtimes.filter((r) => r.isAvailable && r.platform === 'iOS').map((r) => ({ version: r.version, phone: devices[r.identifier]?.find((d) => /^iPhone/.test(d.name)) })).filter((x) => x.phone);
-say(`Simulatoren: ${phones.map((p) => `iOS ${p.version} (${p.phone.name})`).join(', ')}`);
 const server = spawn('safaridriver', ['-p', String(PORT)], { stdio: 'inherit' });
 await sleep(3000);
 await check('Safari auf dem Mac', { browserName: 'safari' });
-for (const { version, phone } of phones) {
-  try { simctl('boot', phone.udid); } catch { /* läuft schon */ }
-  execFileSync('xcrun', ['simctl', 'bootstatus', phone.udid, '-b'], { stdio: 'ignore', timeout: 600_000 });
-  await check(`iOS ${version}`, { browserName: 'safari', platformName: 'iOS', 'safari:useSimulator': true, 'safari:deviceUDID': phone.udid });
-  try { simctl('shutdown', phone.udid); } catch { /* egal */ }
-}
 server.kill();
