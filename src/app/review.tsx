@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { ScrollView, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { glossOf, lookupWord, meaningOf, textById } from '@/lib/data';
@@ -14,10 +14,6 @@ import { useTheme } from '@/ui/theme';
 /** Zurück zu den Tabs. Nach einem Siegel läge sonst die gerade fertige Geschichte darunter. */
 const goHome = () => (router.canDismiss() ? router.dismissAll() : router.replace('/'));
 
-/** So lange zählt ein zweiter Tipp noch zum ersten (Doppeltipp wie bei Android, in Millisekunden). */
-const DOUBLE_TAP = 300;
-const now = () => Date.now();
-
 export default function Review() {
   const { c, hz } = useTheme();
   const { wide } = useLayout();
@@ -28,7 +24,6 @@ export default function Review() {
   const [i, setI] = useState(0);
   const scroller = useFromTop(i);
   const [shown, setShown] = useState(false);
-  const revealed = useRef(0);
   /** Bewertung je Karte; übersprungene Karten bleiben fällig. */
   const [rated, setRated] = useState<Record<number, boolean>>({});
   /** Am Ende der Runde: fällige Karten, die noch nicht dran waren. */
@@ -77,14 +72,12 @@ export default function Review() {
     }
     setShown(rated[n] !== undefined); setI(n);
   };
-  function reveal() { revealed.current = now(); setShown(true); speakWord(card.hanzi, token?.p); }
+  function reveal() { setShown(true); speakWord(card.hanzi, token?.p); }
   function answer(knew: boolean) {
     actions.reviewWord(card.hanzi, knew);
     setRated({ ...rated, [i]: knew });
     goTo(i + 1);
   }
-  /** Die Knöpfe stehen dort, wo eben noch „Aufdecken“ stand. Ein Doppeltipp soll die Karte nicht gleich bewerten. */
-  const tap = (knew: boolean) => { if (now() - revealed.current > DOUBLE_TAP) answer(knew); };
 
   // Handy und Tablet quer: Die Knöpfe bleiben unten an derselben Stelle, und die Karte füllt den Platz darüber. Auf großen Bildschirmen
   // wäre sie so viel zu hoch, dort folgen sie gleich auf die Karte.
@@ -98,8 +91,8 @@ export default function Review() {
         </Row>
       ) : shown ? (
         <Row>
-          <Button title="Nochmal" icon="restore" kind="secondary" style={{ flex: 1 }} onPress={() => tap(false)} />
-          <Button title="Gewusst" icon="check" style={{ flex: 1 }} onPress={() => tap(true)} />
+          <Button title="Nochmal" icon="restore" kind="secondary" style={{ flex: 1 }} onPress={() => answer(false)} />
+          <Button title="Gewusst" icon="check" style={{ flex: 1 }} onPress={() => answer(true)} />
         </Row>
       ) : (
         <Button title="Aufdecken" icon="eye-outline" kind="secondary" onPress={reveal} />

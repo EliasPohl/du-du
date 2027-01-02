@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { settle } from './seiten';
 
 // Misst Regeln aus wissen/gestaltung.md: Touch-Ziele ≥ 48 dp, Zurück-Knopf auf Unterseiten.
 // Im Pixel-7-Profil entspricht 1 CSS-Pixel einem dp.
@@ -6,6 +7,7 @@ import { expect, test, type Page } from '@playwright/test';
 async function onboard(page: Page) {
   await page.goto('/');
   await page.getByText('HSK 1', { exact: true }).click();
+  await settle(page);
   await page.getByText("Los geht's").click();
   await page.getByRole('button', { name: 'Einführung überspringen' }).click();
   await expect(page.getByText('Lektion starten')).toBeVisible();

@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLayout } from '@/ui/layout';
 import '@/ui/pager';
 import { TABS } from '@/ui/side-nav';
+import { counts } from '@/ui/tap';
 import { font, useTheme, zh } from '@/ui/theme';
 
 // Vier Tabs, zwischen denen man auch wischen kann (Elias-Wunsch, wie bei WhatsApp oder Google Fotos).
@@ -34,7 +35,8 @@ function TabBar({ state, descriptors, emitter, navigateToTab, position }: Materi
         return (
           <Pressable key={route.key} accessibilityRole="tab" accessibilityLabel={title} aria-selected={focused}
             accessibilityState={{ selected: focused }}
-            onPress={() => {
+            onPress={(tap) => {
+              if (!counts(tap)) return;
               const e = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
               if (!focused && !e.defaultPrevented) navigateToTab(route.key);
             }}

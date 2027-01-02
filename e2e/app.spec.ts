@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { clickTimes, settle } from './seiten';
 
 // Sammelt Fehler aus der Seite; jeder Test endet mit „keine Fehler“.
 function watchErrors(page: Page) {
@@ -11,6 +12,7 @@ function watchErrors(page: Page) {
 async function onboard(page: Page, level = 'HSK 1') {
   await page.goto('/');
   await page.getByText(level, { exact: true }).click();
+  await settle(page);
   await page.getByText("Los geht's").click();
   await page.getByRole('button', { name: 'Einführung überspringen' }).click();
   await expect(page.getByText('Lektion starten')).toBeVisible();
@@ -55,6 +57,7 @@ test('Lesen: Pinyin, Übersetzung, Wort-Popup mit deutscher Bedeutung', async ({
   await page.getByRole('button', { name: 'Übersetzung von Satz 1 zeigen' }).click();
   await expect(page.getByText('Ich heiße Wang Ming.')).toBeVisible();
   // Wieder zuklappen: Das Symbol schaltet um.
+  await settle(page);
   await page.getByRole('button', { name: 'Übersetzung von Satz 1 ausblenden' }).click();
   await expect(page.getByText('Ich heiße Wang Ming.')).toBeHidden();
   await page.getByRole('button', { name: '猫, māo, neues Wort', exact: true }).click();
@@ -112,11 +115,13 @@ test('Einführung nach der Stufenwahl, später unter Ich wieder aufrufbar', asyn
   const errors = watchErrors(page);
   await page.goto('/');
   await page.getByText('HSK 2', { exact: true }).click();
+  await settle(page);
   await page.getByText("Los geht's").click();
   await expect(page.getByText('Kurze Einführung')).toBeVisible();
   for (const title of ['Lesen', 'Hören', 'Nachsprechen', 'Schreiben']) {
     await expect(page.getByLabel(new RegExp(`Seite \\d von 5: ${title}`))).toBeVisible();
     await page.getByRole('button', { name: 'Weiter' }).click();
+    await settle(page);
   }
   await expect(page.getByText('Dranbleiben', { exact: true })).toBeInViewport();
   await page.screenshot({ path: 'e2e/screens/einfuehrung.png' });
@@ -135,6 +140,7 @@ test('Pinyin lässt sich in drei Stufen umschalten', async ({ page }) => {
   await page.goto('/lesson/h1-wang-jia');
   await page.getByText('Pinyin', { exact: true }).click();
   await expect(page.getByText('Pinyin: neu')).toBeVisible();
+  await settle(page);
   await page.getByText('Pinyin: neu').click();
   await expect(page.getByText('Ohne Pinyin')).toBeVisible();
   await expect(page.getByText('jiào')).toHaveCount(0);
@@ -196,7 +202,7 @@ test('Wörter: Suche auf Deutsch, Themenfilter, Merken und Wiederholen', async (
   await page.getByText('Aufdecken', { exact: true }).click();
   await expect(page.getByText('māo')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Noch einmal anhören' })).toBeVisible();
-  await page.waitForTimeout(350); // sonst zählt es noch zum Tipp auf „Aufdecken“
+  await settle(page); // „Gewusst“ steht dort, wo eben noch „Aufdecken“ stand
   await page.getByText('Gewusst').click();
   await expect(page.getByText('Alles wiederholt!')).toBeVisible();
   // Stern zurücknehmen entfernt das Wort wieder aus „Meine“.
@@ -332,6 +338,7 @@ test('Wiederholen: vor und zurück springen, Übersprungene bleiben fällig', as
   for (const q of ['Tee', 'Wasser']) {
     await page.getByPlaceholder(/Suchen/).fill(q);
     await page.getByRole('button', { name: 'Merken', exact: true }).first().click();
+    await settle(page);
   }
   await page.goto('/review');
   await expect(page.getByText('1 von 2')).toBeVisible();
@@ -340,12 +347,13 @@ test('Wiederholen: vor und zurück springen, Übersprungene bleiben fällig', as
   await page.getByRole('button', { name: 'Vorheriges Wort' }).click();
   await expect(page.getByText('1 von 2')).toBeVisible();
   await page.getByText('Aufdecken', { exact: true }).click();
-  await page.waitForTimeout(350); // sonst zählt es noch zum Tipp auf „Aufdecken“
+  await settle(page); // „Gewusst“ steht dort, wo eben noch „Aufdecken“ stand
   await page.getByText('Gewusst').click();
   await expect(page.getByText('2 von 2')).toBeVisible();
   await page.getByRole('button', { name: 'Vorheriges Wort' }).click();
   await expect(page.getByText('Schon bewertet: gewusst')).toBeVisible();
   await page.getByRole('button', { name: 'Nächstes Wort' }).click();
+  await settle(page);
   await page.getByRole('button', { name: 'Wort überspringen' }).click();
   await expect(page.getByText(/1 übersprungen/)).toBeVisible();
   expect(errors).toEqual([]);
@@ -377,7 +385,7 @@ test('Siegel nur, wenn jeder Satz einmal nachgesprochen wurde', async ({ page })
   });
   await onboard(page);
   await page.goto('/speak/h1-wang-jia');
-  for (let i = 0; i < 7; i++) await page.getByText(/Satz überspringen|Weiter zum Quiz/).filter({ visible: true }).click();
+  await clickTimes(page.getByText(/Satz überspringen|Weiter zum Quiz/).filter({ visible: true }), 7);
   await expect(page.getByText('Noch 7 Sätze fehlen')).toBeVisible();
   await expect(page.getByText('Siegel verdient')).toHaveCount(0);
   await page.getByRole('button', { name: 'Zu Satz 1' }).click();
@@ -391,7 +399,7 @@ test('Abschluss stempelt ein Siegel ins Siegelbuch', async ({ page }) => {
   await onboard(page);
   await expect(page.getByText(/^HSK 1: 0 von \d+$/)).toBeVisible();
   await page.goto('/speak/h1-wang-jia');
-  for (let i = 0; i < 7; i++) await page.getByText(/Satz überspringen|Weiter zum Quiz/).filter({ visible: true }).click();
+  await clickTimes(page.getByText(/Satz überspringen|Weiter zum Quiz/).filter({ visible: true }), 7);
   while (await page.getByText(/Frage \d+ von/).filter({ visible: true }).count()) {
     await page.getByTestId('quiz-option').first().click();
     await page.getByText(/Nächste Frage|Fertig/).filter({ visible: true }).click();

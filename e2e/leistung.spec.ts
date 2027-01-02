@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { settle } from './seiten';
 
 // Leistung auf schwachen Handys: CPU sechsfach gedrosselt (Chrome DevTools), Budget 3 s bis bedienbar.
 // Richtwert, kein Ersatz für ein echtes altes Handy. Siehe wissen/guidelines/app-guidelines-technik.md.
@@ -43,6 +44,7 @@ async function untilSeen(page: Page, text: string, tap: () => Promise<void>, typ
 async function onboard(page: Page) {
   await page.goto('/');
   await page.getByText('HSK 1', { exact: true }).click();
+  await settle(page);
   await page.getByText("Los geht's").click();
   await page.getByRole('button', { name: 'Einführung überspringen' }).click();
   await expect(page.getByText('Lektion starten')).toBeVisible();

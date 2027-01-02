@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
-import { Modal, Pressable, View } from 'react-native';
+import { Modal, Pressable, View, type GestureResponderEvent } from 'react-native';
 import { useLayout } from './layout';
+import { counts } from './tap';
 import { maxContentWidth, radius, useTheme } from './theme';
 
 const WINDOW = { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 } as const;
@@ -15,12 +16,14 @@ export function SheetFrame({ children, onClose, onBack = onClose, maxHeight = '9
 }) {
   const { c } = useTheme();
   const { wide } = useLayout();
+  // Der zweite Tipp auf ein Wort trifft schon das Dunkle neben dem Fenster.
+  const aside = (e: GestureResponderEvent) => { if (counts(e)) onClose(); };
   return (
     <Modal transparent animationType={wide ? 'fade' : 'slide'} visible onRequestClose={onBack}>
       {/* Dunkelt das ganze Fenster ab, auch in den runden Ecken und auf dem Tablet neben dem Blatt. Tippen schließt überall. */}
-      <Pressable aria-hidden accessible={false} tabIndex={-1} onPress={onClose} style={{ ...WINDOW, backgroundColor: c.scrim }} />
+      <Pressable aria-hidden accessible={false} tabIndex={-1} onPress={aside} style={{ ...WINDOW, backgroundColor: c.scrim }} />
       {/* Für die Vorlesefunktion endet der Knopf am Blatt: Ihr Doppeltipp trifft die Mitte, und die muss frei sein. */}
-      <Pressable accessibilityRole="button" accessibilityLabel="Schließen" onPress={onClose} style={wide ? WINDOW : { flex: 1 }} />
+      <Pressable accessibilityRole="button" accessibilityLabel="Schließen" onPress={aside} style={wide ? WINDOW : { flex: 1 }} />
       {wide ? (
         <View pointerEvents="box-none" style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 }}>
           <View style={{ width: '100%', maxWidth: width, maxHeight, flexShrink: 1, backgroundColor: c.paper, borderRadius: radius.l, overflow: 'hidden' }}>{children}</View>

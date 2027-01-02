@@ -29,6 +29,7 @@ src/lib/stroke-files.ts
 src/lib/strokes-math.ts
 src/lib/strokes.ts
 src/lib/store.ts
+src/lib/tap.ts
 src/lib/textbank.ts
 src/lib/timing.ts
 src/lib/types.ts
