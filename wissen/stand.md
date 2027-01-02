@@ -1,11 +1,11 @@
 ---
-stand: 2027-01-01
+stand: 2027-01-02
 sicherheit: belegt
 ---
 
 # Stand
 
-**Stand 01.01.2027** (Belegt, geprüft mit `npm run check` und `npm run e2e`)
+**Stand 02.01.2027** (Belegt, geprüft mit `npm run check` und `npm run e2e`)
 
 ## Fertig
 - Quellen und Lizenzen mit vollen Lizenztexten unter „Ich“ (29.12.). Kommt ein Paket dazu: Export mit `--source-maps`, dann `node tools/build-lizenzen.mjs <Ordner>`.
@@ -29,7 +29,7 @@ sicherheit: belegt
 - Zeichen schreiben: eigene Übung, Strich für Strich mit Stift oder Finger, Prüfung pro Strich offline (ADR 0008).
 - Große Bildschirme: Inhalt als mittige Spalte (höchstens 720 dp), auch Wort-Fenster.
 - Feinschliff nach Vorbild der Marktführer (#93): Bildschirm bleibt beim Vorlesen und Zuhören an (expo-keep-awake), Lautsprecher auf der Wiederholungs-Karte, Übersetzung je Satz per Symbol auf- und zuklappbar, keine Null-Zahlen unter „Ich“.
-- Tägliche Erinnerung unter „Ich“ (lokal, aus bis eingeschaltet, 8/12/18/20 Uhr, keine nach dem Lernen); `expo-notifications` ist nativ, braucht neue APK. Seit #153 mit zweitem Wecker höchstens zehn Minuten zu spät (ADR 0010).
+- Tägliche Erinnerung unter „Ich“ (lokal, aus bis eingeschaltet, 8/12/18/20 Uhr, keine nach dem Lernen); `expo-notifications` ist nativ, braucht neue APK. Seit #153 mit zweitem Wecker höchstens zehn Minuten zu spät, nach einem Flug bleibt sie bei ihrer Uhrzeit, und wer sie ausschaltet, bekommt keine mehr (ADR 0010).
 - Fehlerseite statt leerem Bildschirm, wenn ein Bildschirm hakt (#97). Wortreihenfolge nach Pinyin wird beim Bauen berechnet (`assets/data/abc.json`).
 - „Zufällig“ auf der Startseite bringt bei jedem Antippen eine andere Geschichte (23.12.).
 - Ich-Bereich ruhiger (Feedback 18.12. abends): Auswahl springt sofort und ohne Nachfedern, keine Vibration beim Antippen, ganzer Verlauf als eigene Seite, Hell/Dunkel/Automatisch wählbar.
@@ -47,7 +47,7 @@ sicherheit: belegt
 1. Neue APK (Budget 100 MB, geschätzt rund 97 MB): auf echtem Handy prüfen: „Langsam“ (Satzanfang deutlich, besonders Männerstimme? Mitlesen, Sprung zum Satz), Erinnerung (Erlaubnis, kommt sie zur Uhrzeit, nach Neustart), Wischen, Wort-Sammeldatei (Springen), Strichfolge.
 2. Weitere HSK-6-Texte (Ziel 20), danach per Update 30 bis 40 Texte je Stufe. Hermes-Bundle 7,74 MB von 8 MB (195 Texte), jeder Text kostet rund 0,007 MB Bundle und 0,13 MB Audio. Ab 40 Texten je Stufe Sätze in Dateien auslagern (ADR 0005).
 3. Bestätigte Gestaltung in `wissen/guidelines/app-design-referenzen.md` und im Brain eintragen.
-4. Nächste Version für Papas Handy (Workflow `apk-lokal.yml`, sobald Elias „Release“ schreibt). Die letzte ist vom 30.12.2026, 14:28 Uhr, mit allem bis #151. Seitdem behoben: Erinnerung kommt pünktlicher und stapelt sich nicht mehr (#153), Start auf einem vollen Handy (#162), Symbole auf Android 7, Knöpfe hinter den drei Tasten, Schatten unter der Leiste und Fenster auf Tablets (#165), doppelte Übersetzungen (#166), ganze Sätze für die Vorlesefunktion, Fragen ohne verräterische Länge (#170), Stern in der Wortliste auch mit VoiceOver, Wörter im richtigen Ton (#169), Langsam ohne „äh“ (#172), jede Bedeutung auf Deutsch (#174), schnelleres Speichern mit Tausenden Wörtern (#175), schnellere Suche, Verlauf und Reiter (#181).
+4. Nächste Version für Papas Handy (Workflow `apk-lokal.yml`, sobald Elias „Release“ schreibt). Die letzte ist vom 30.12.2026, 14:28 Uhr, mit allem bis #151. Seitdem behoben: Erinnerung kommt pünktlicher und stapelt sich nicht mehr (#153), Start auf einem vollen Handy (#162), Symbole auf Android 7, Knöpfe hinter den drei Tasten, Schatten unter der Leiste und Fenster auf Tablets (#165), doppelte Übersetzungen (#166), ganze Sätze für die Vorlesefunktion, Fragen ohne verräterische Länge (#170), Stern in der Wortliste auch mit VoiceOver, Wörter im richtigen Ton (#169), Langsam ohne „äh“ (#172), jede Bedeutung auf Deutsch (#174), schnelleres Speichern mit Tausenden Wörtern (#175), schnellere Suche, Verlauf und Reiter (#181), Geschichten öffnen sich sofort (#183), Erinnerung nach einem Flug zur richtigen Uhrzeit (#185).
 5. Vorschläge aus der [Best-Practice-Recherche](recherchen/2026-12-18-best-practices.md): Hinweis „Neue Version bereit“, Zurückrollen von Updates dokumentieren. Die Schriften stecken auf Android seit ADR 0011 fest in der App.
 
 ## Offen

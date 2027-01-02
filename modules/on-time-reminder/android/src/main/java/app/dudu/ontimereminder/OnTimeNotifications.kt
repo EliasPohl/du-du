@@ -13,7 +13,10 @@ class OnTimeNotifications : NotificationsService() {
   override fun getSchedulingDelegate(context: Context): SchedulingDelegate = OnTimeScheduling(context)
 
   override fun handleIntent(context: Context, intent: Intent) {
-    if (intent.action != OnTimeScheduling.ON_TIME) return super.handleIntent(context, intent)
-    intent.data?.schemeSpecificPart?.let { getSchedulingDelegate(context).triggerNotification(it) }
+    when (intent.action) {
+      OnTimeScheduling.ON_TIME -> intent.data?.schemeSpecificPart?.let { getSchedulingDelegate(context).triggerNotification(it) }
+      Intent.ACTION_TIMEZONE_CHANGED -> onSetupScheduledNotifications(context, intent)
+      else -> super.handleIntent(context, intent)
+    }
   }
 }

@@ -83,6 +83,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Erinnerung ausschalten:** Wer sie einschaltete und gleich wieder aus, bekam manchmal trotzdem noch eine. Jetzt bleibt es dann wirklich still. (ADR 0010)
+- **Erinnerung nach einem Flug:** Sie kommt auch in einem anderen Land zu deiner Uhrzeit. Bisher blieb sie bei der Uhr von zu Hause, in China also mitten in der Nacht. Auch Gruß und Lerntag richten sich jetzt nach der Uhr vor Ort. (ADR 0010)
 - **Geschichten öffnen sich schneller:** Auch eine lange Geschichte steht auf langsamen Handys sofort da. Beim Vorlesen hält die Markierung mit der Stimme mit, weil die App nur noch den Satz neu zeichnet, der gerade dran ist. Am Laptop bleibt das angeklickte Wort jetzt im Text markiert.
 - **Suche, Verlauf und Reiter reagieren schneller:** Beim Suchen steht jeder Buchstabe sofort da, auch auf langsamen Handys, und die Treffer folgen. Der ganze Verlauf öffnet sich schneller, und die Reiter unten sind beim ersten Antippen schon fertig. (ADR 0007)
 - **Der nächste Satz beginnt oben:** Wer beim Nachsprechen bis zum Knopf gerollt war, sah vom nächsten Satz nur das Ende. Jetzt steht er wieder ganz oben, genauso das nächste Wort beim Wiederholen.
@@ -168,6 +170,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- **Tempo-Tests messen genauer:** Die Zeit vom Antippen bis zur fertigen Liste misst jetzt die Seite selbst. Vorher sah der Test nur in groben Abständen nach und schlug mal an und mal nicht.
 - **Tempo beim Lesen gemessen:** Zwei neue Tests achten darauf, wie schnell sich eine lange Geschichte öffnet und ob beim Vorlesen etwas stockt.
 - **Tempo mit vollem Lernstand gemessen:** Zwei neue Tests achten auf die Wortsuche und den Verlauf, mit 1.500 gemerkten Wörtern und gebremstem Prozessor.
 - **Vorlesen auf dem iPhone geprüft:** Ein nachgebautes iPhone öffnet die Seiten der App, Apples Prüfung sucht nach Fehlern, und eine Liste zeigt, was VoiceOver vorlesen würde. Anleitung in `wissen/iphone.md`.

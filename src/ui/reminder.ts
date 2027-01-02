@@ -1,11 +1,12 @@
 // Tägliche Erinnerung auf dem Handy: lokale Benachrichtigungen, kein Push-Server, nichts geht nach außen.
 // Geplant werden einzelne Termine für die nächsten Tage (src/lib/reminder.ts), neu bei jedem Start und nach dem Lernen.
+import { requireOptionalNativeModule } from 'expo';
 import * as Notifications from 'expo-notifications';
 import { AndroidImportance } from 'expo-notifications';
 import { useEffect } from 'react';
 import { Linking, Platform } from 'react-native';
 import { dayKey } from '@/lib/days';
-import { DAILY, reminderConfirmText, reminderContent, reminderId, reminderTimes } from '@/lib/reminder';
+import { clockTime, DAILY, reminderConfirmText, reminderContent, reminderId, reminderTimes } from '@/lib/reminder';
 import { useApp } from '@/lib/store';
 import { useNow } from './use-now';
 
@@ -51,17 +52,36 @@ export async function confirmReminder(hour: number): Promise<void> {
 
 export const openNotificationSettings = () => { Linking.openSettings().catch(() => {}); };
 
-async function sync(on: boolean, hour: number, learnedToday: boolean) {
+/** Löst auf dem iPhone die Termine von der Zeitzone, in der sie geplant wurden. Auf Android gibt es diese Funktion nicht, dort geht es von selbst. */
+const Clock = requireOptionalNativeModule<{ keepClockTime(): Promise<void> }>('OnTimeReminder');
+
+/**
+ * Der Termin soll seine Uhrzeit auch nach einem Flug behalten, dafür sorgt modules/on-time-reminder. Auf dem iPhone braucht der Baustein dafür
+ * `CALENDAR`, also Tag und Stunde. `DATE` wäre dort nur eine Stoppuhr.
+ */
+const at = (date: Date): Notifications.SchedulableNotificationTriggerInput => Platform.OS === 'ios'
+  ? { type: Notifications.SchedulableTriggerInputTypes.CALENDAR, year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate(), hour: date.getHours() }
+  : { type: Notifications.SchedulableTriggerInputTypes.DATE, date, channelId: CHANNEL };
+
+/**
+ * Planungen laufen nacheinander. Sonst legt eine alte noch Termine an, nachdem die neue alles gelöscht hat: Wer die Erinnerung einschaltet und
+ * gleich wieder aus, bekäme sie trotzdem.
+ */
+let running = Promise.resolve();
+let newest = 0;
+async function plan(turn: number, on: boolean, hour: number, learnedToday: boolean) {
   await Notifications.cancelAllScheduledNotificationsAsync();
   if (!on || !(await Notifications.getPermissionsAsync()).granted) return;
   await ensureChannel();
   for (const date of reminderTimes(new Date(), hour, learnedToday)) {
+    if (turn !== newest) return; // Die nächste Planung wartet schon und räumt auf.
     await Notifications.scheduleNotificationAsync({
       identifier: reminderId(date),
-      content: reminderContent(date),
-      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date, channelId: CHANNEL },
+      content: { ...reminderContent(date), data: { at: clockTime(date) } },
+      trigger: at(date),
     });
   }
+  await Clock?.keepClockTime();
 }
 
 /** Nimmt die tägliche Erinnerung aus der Leiste. Die Bestätigung beim Einschalten bleibt stehen. */
@@ -79,7 +99,10 @@ export function useReminderSync() {
   const now = useNow();
   const today = dayKey(now);
   const learnedToday = lastDay === today;
-  useEffect(() => { sync(on, hour, learnedToday).catch(() => {}); }, [on, hour, learnedToday, today]);
+  useEffect(() => {
+    const turn = ++newest;
+    running = running.then(() => plan(turn, on, hour, learnedToday)).catch(() => {});
+  }, [on, hour, learnedToday, today]);
   // Wer die App öffnet oder zu ihr zurückkommt, braucht den Hinweis in der Leiste nicht mehr.
   useEffect(() => { clearShown().catch(() => {}); }, [now]);
 }
