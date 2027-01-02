@@ -1,5 +1,6 @@
+import { useIsFocused } from 'expo-router';
 import { TopTabs, type MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Animated, Platform, Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLayout } from '@/ui/layout';
@@ -71,6 +72,15 @@ function useTabsAhead(): number {
   return ahead;
 }
 
+/**
+ * Im Browser liegen die anderen Reiter fertig neben dem offenen. Ohne `inert` kam die Tabulator-Taste auf ihre unsichtbaren Knöpfe, und der
+ * Browser schob sie ins Bild: Die ganze Seite war verrutscht. In der App hält der Umblätterer die Nachbarn heraus.
+ */
+function OpenOnly({ children }: { children: ReactNode }) {
+  const open = useIsFocused();
+  return <View style={{ flex: 1 }} {...{ inert: !open }}>{children}</View>;
+}
+
 export default function TabsLayout() {
   const { c } = useTheme();
   const { wide } = useLayout();
@@ -78,6 +88,7 @@ export default function TabsLayout() {
   return (
     <TopTabs
       tabBarPosition="bottom"
+      screenLayout={Platform.OS === 'web' ? ({ children }) => <OpenOnly>{children}</OpenOnly> : undefined}
       // Am Laptop steht das Menü links (side-nav.tsx).
       tabBar={(props) => (wide ? null : <TabBar {...props} />)}
       // Auf dem iPhone springt ein Tipp auf die Leiste zur Seite, statt zu gleiten, wie in anderen iPhone-Apps. Dort blättert auch eine
