@@ -3,7 +3,7 @@
 import { requireOptionalNativeModule } from 'expo';
 import * as Notifications from 'expo-notifications';
 import { AndroidImportance } from 'expo-notifications';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Linking, Platform } from 'react-native';
 import { dayKey } from '@/lib/days';
 import { clockTime, DAILY, reminderConfirmText, reminderContent, reminderId, reminderTimes } from '@/lib/reminder';
@@ -52,6 +52,26 @@ export async function confirmReminder(hour: number): Promise<void> {
 
 export const openNotificationSettings = () => { Linking.openSettings().catch(() => {}); };
 
+/** Kommt die Erinnerung durch? Auf Android lässt sich auch der Kanal allein abschalten, dann gilt die App selbst weiter als erlaubt. */
+async function getsThrough(): Promise<boolean> {
+  if (!(await Notifications.getPermissionsAsync()).granted) return false;
+  return Platform.OS !== 'android' || (await Notifications.getNotificationChannelAsync(CHANNEL))?.importance !== AndroidImportance.NONE;
+}
+
+/**
+ * Soll die App erinnern, aber das Handy lässt nichts durch? Umstellen kann man das nur außerhalb der App, und ein neues Handy fängt ohne
+ * Erlaubnis an. Darum fragt sie bei jedem Zurückkommen nach (`now` aus useNow).
+ */
+export function useReminderBlocked(wanted: boolean, now: Date): boolean {
+  const [blocked, setBlocked] = useState(false);
+  useEffect(() => {
+    let current = true;
+    (wanted ? getsThrough() : Promise.resolve(true)).then((ok) => { if (current) setBlocked(!ok); }).catch(() => {});
+    return () => { current = false; };
+  }, [wanted, now]);
+  return blocked;
+}
+
 /** Löst auf dem iPhone die Termine von der Zeitzone, in der sie geplant wurden. Auf Android gibt es diese Funktion nicht, dort geht es von selbst. */
 const Clock = requireOptionalNativeModule<{ keepClockTime(): Promise<void> }>('OnTimeReminder');
 
@@ -99,10 +119,12 @@ export function useReminderSync() {
   const now = useNow();
   const today = dayKey(now);
   const learnedToday = lastDay === today;
+  // Hat man sie wieder erlaubt, soll sie nicht erst am nächsten Tag kommen.
+  const blocked = useReminderBlocked(on, now);
   useEffect(() => {
     const turn = ++newest;
     running = running.then(() => plan(turn, on, hour, learnedToday)).catch(() => {});
-  }, [on, hour, learnedToday, today]);
+  }, [on, hour, learnedToday, today, blocked]);
   // Wer die App öffnet oder zu ihr zurückkommt, braucht den Hinweis in der Leiste nicht mehr.
   useEffect(() => { clearShown().catch(() => {}); }, [now]);
 }

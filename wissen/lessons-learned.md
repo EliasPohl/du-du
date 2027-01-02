@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Eine Erlaubnis kann später wieder weg sein (02.01.2027)
+- **Unklar:** was mit der Erinnerung passiert, wenn man Benachrichtigungen im Handy später abschaltet.
+- **Jetzt bekannt:** Nichts, und niemand erfährt es: Der Schalter stand weiter auf „an“, es kam aber keine mehr. Genauso nach dem Umzug auf ein neues Handy, denn die Sicherung bringt den Schalter mit, die Erlaubnis vielleicht nicht. Android hat außerdem zwei Stellen zum Abschalten: die ganze App und jeden Kanal einzeln.
+- **Worauf achten:** Eine Erlaubnis nicht nur beim Einschalten prüfen, sondern bei jedem Zurückkommen, solange die Funktion an ist (`useReminderBlocked` in `src/ui/reminder.ts`).
+- Verweis: Issue #195
+
 ### Eine andere Schriftgröße legt das Fenster neu an (02.01.2027)
 - **Unklar:** was mit der offenen App passiert, wenn man im Handy die Schrift größer stellt.
 - **Jetzt bekannt:** Hell und Dunkel, Drehen und Tastatur erledigt die App selbst. Bei Schriftgröße, Anzeigegröße und Sprache wirft Android das Fenster weg und legt ein neues an, das Programm läuft weiter. Expo Router begann dann wieder auf der Startseite. (Belegt, nachgebautes Handy)

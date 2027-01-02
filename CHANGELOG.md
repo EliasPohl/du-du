@@ -83,6 +83,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Erinnerung, die nicht durchkommt:** Hast du im Handy die Benachrichtigungen abgeschaltet oder bist auf ein neues Handy umgezogen, steht jetzt unter „Tägliche Erinnerung“, dass sie gesperrt ist und wo du sie erlaubst. Danach ist sie sofort wieder da. Vorher stand der Schalter auf „an“, und es kam nichts.
 - **Die Seite bleibt offen:** Stellst du im Handy die Schriftgröße um, während Dúdu offen ist, bleibst du auf deiner Seite. Vorher begann die App wieder auf der Startseite.
 - **Zwei Fenster im Browser:** Ist Dúdu am Laptop in zwei Fenstern oder Reitern offen, gilt überall der neueste Stand. Vorher löschte ein Blick in das ältere Fenster, was im neueren gelernt wurde.
 - **Zurück führt immer in die App:** Ist eine Seite über einen Link geöffnet, führt die Zurück-Taste des Handys jetzt zur Startseite statt aus der App heraus. In der Einführung blättert sie eine Seite zurück. Und „Fertig“ nach dem Schreiben geht auch dann, wenn die Seite im Browser neu geladen wurde.
