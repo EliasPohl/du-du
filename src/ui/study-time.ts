@@ -3,20 +3,25 @@ import { useCallback } from 'react';
 import { AppState } from 'react-native';
 import { actions } from '@/lib/store';
 
+const MINUTE = 60_000;
+
 /**
- * Zählt die Lernzeit, solange dieser Bildschirm vorn ist. Gesperrtes Handy oder andere App zählen nicht;
- * beim Verlassen wird gleich gespeichert, damit nichts verloren geht, wenn Android die App beendet.
+ * Zählt die Lernzeit, solange dieser Bildschirm vorn ist. Gesperrtes Handy oder andere App zählen nicht.
+ * Gespeichert wird jede Minute und beim Verlassen: So geht nichts verloren, wenn Android die App beendet, und jede Minute zählt zu ihrem Tag,
+ * auch kurz vor Mitternacht. Mehr als eine Minute auf einmal gibt es nicht. Ein zugeklappter Laptop meldet nämlich nicht, dass er schläft,
+ * sonst wären die Stunden bis zum Aufklappen alle Lernzeit.
  */
 export function useStudyTime() {
   useFocusEffect(useCallback(() => {
     let from: number | null = Date.now();
     const save = () => {
       if (from === null) return;
-      const min = (Date.now() - from) / 60_000;
+      const min = Math.min(Date.now() - from, MINUTE) / MINUTE;
       from = null;
       if (min >= 0.05) actions.addMinutes(min);
     };
+    const timer = setInterval(() => { if (from !== null) { save(); from = Date.now(); } }, MINUTE);
     const sub = AppState.addEventListener('change', (s) => { if (s === 'active') from ??= Date.now(); else save(); });
-    return () => { sub.remove(); save(); };
+    return () => { clearInterval(timer); sub.remove(); save(); };
   }, []));
 }

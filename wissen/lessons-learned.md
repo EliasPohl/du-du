@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Ein schlafender Laptop sagt nicht Bescheid (02.01.2027)
+- **Unklar:** was als Lernzeit zählt, wenn man den Laptop mitten in einer Geschichte zuklappt.
+- **Jetzt bekannt:** Die App zog am Ende den Anfang von der Uhr ab. Im Schlaf geht die Uhr weiter, und ob die Seite vorher davon erfährt, hängt vom Browser ab. Kam die Meldung erst beim Aufklappen, zählten alle Stunden. Ein Lernabend über Mitternacht landete außerdem ganz beim neuen Tag, und die Serie konnte reißen. Nachgestellt im Test, nicht an einem echten Laptop.
+- **Worauf achten:** Eine Dauer nie über längere Zeit als „Ende minus Anfang“ rechnen, sondern in kleinen Schritten mit Obergrenze (`src/ui/study-time.ts`). Das Zuklappen ahmt `page.clock.fastForward` nach (Playwright), in den kleinen Tests `vi.setSystemTime`.
+- Verweis: Issue #196
+
 ### Eine Erlaubnis kann später wieder weg sein (02.01.2027)
 - **Unklar:** was mit der Erinnerung passiert, wenn man Benachrichtigungen im Handy später abschaltet.
 - **Jetzt bekannt:** Nichts, und niemand erfährt es: Der Schalter stand weiter auf „an“, es kam aber keine mehr. Genauso nach dem Umzug auf ein neues Handy, denn die Sicherung bringt den Schalter mit, die Erlaubnis vielleicht nicht. Android hat außerdem zwei Stellen zum Abschalten: die ganze App und jeden Kanal einzeln.

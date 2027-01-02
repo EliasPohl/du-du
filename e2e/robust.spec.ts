@@ -122,3 +122,14 @@ test('„Fertig“ nach dem Schreiben führt auch dann zur Startseite, wenn daru
   await page.getByRole('button', { name: 'Fertig' }).click();
   await expect(page.getByText('Lektion starten')).toBeVisible();
 });
+
+test('Laptop mitten in der Geschichte zugeklappt: Die Stunden bis zum Aufklappen sind keine Lernzeit', async ({ page }) => {
+  await page.clock.install({ time: new Date('2027-01-04T17:00:00') });
+  await start(page, '/');
+  await page.getByRole('button', { name: 'Lektion starten' }).click();
+  await expect(page.getByRole('button', { name: 'Nachsprechen' })).toBeVisible();
+  await page.clock.runFor(150_000);
+  await page.clock.fastForward('03:00:00'); // wie beim Zuklappen: Die Uhr springt, dazwischen geschieht nichts
+  await page.getByRole('button', { name: 'Zurück' }).click();
+  await expect(page.getByText('Heute 3 von 10 Minuten')).toBeVisible();
+});
