@@ -31,9 +31,9 @@ export default function Review() {
   const knewCount = Object.values(rated).filter(Boolean).length;
   const ratedCount = Object.keys(rated).length;
   const open = i < queue.length && rated[i] === undefined;
-  // Laptop: Leertaste deckt auf, dann 1 oder 2 wie bei Anki.
+  // Laptop: Leertaste deckt auf, dann 1 oder 2 wie bei Anki. Bei einer schon bewerteten Karte führt sie weiter.
   useShortcuts({
-    Space: open && !shown ? () => reveal() : undefined,
+    Space: open && !shown ? () => reveal() : i < queue.length && !open ? () => goTo(i + 1) : undefined,
     1: open && shown ? () => answer(false) : undefined,
     2: open && shown ? () => answer(true) : undefined,
   });
@@ -65,13 +65,13 @@ export default function Review() {
   const gloss = token && glossOf(token);
 
   const done = rated[i];
-  const goTo = (n: number) => {
+  function goTo(n: number) {
     if (n >= queue.length) {
       const seen = new Set(queue.map((k) => k.hanzi));
       setRest(dueCards(Object.values(getState().cards), new Date(), Infinity).filter((k) => !seen.has(k.hanzi)).slice(0, 20));
     }
     setShown(rated[n] !== undefined); setI(n);
-  };
+  }
   function reveal() { setShown(true); speakWord(card.hanzi, token?.p); }
   function answer(knew: boolean) {
     actions.reviewWord(card.hanzi, knew);

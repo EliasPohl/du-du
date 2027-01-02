@@ -192,13 +192,24 @@ function Speak({ text }: { text: ReadingText }) {
     if (!text.questions.length) { setAdded(actions.finishText(text.id, wordsToReview(text))); void success(); }
   };
 
-  // Laptop: Leertaste startet und beendet die Aufnahme, Pfeile wechseln den Satz.
+  const toMissing = () => { setFilling(true); setI(missing[0] ?? 0); setPhase('idle'); };
+  const question = mixQuestion(text.questions[q] ?? { q: '', options: [], answer: 0 }, `${text.id}|${q}`);
+  const pick = (k: number) => { if (picked === null) { setPicked(k); if (k === question.answer) void success(); } };
+  const onward = () => {
+    setPicked(null);
+    if (q + 1 < text.questions.length) setQ(q + 1);
+    else { setAdded(actions.finishText(text.id, wordsToReview(text))); void success(); setPhase('done'); }
+  };
+
+  // Laptop: Leertaste startet und beendet die Aufnahme, Pfeile wechseln den Satz. Bei den Fragen wählen die Zahlen eine Antwort, und die
+  // Leertaste führt weiter. Auf der Seite mit dem Siegel tut sie nichts: Wer einmal zu oft drückt, soll es trotzdem sehen.
+  const quizKeys = picked === null ? Object.fromEntries(question.options.map((_, k) => [`${k + 1}`, () => pick(k)])) : { Space: onward };
   const speaking = phase === 'idle' || phase === 'listening' || phase === 'result';
   useShortcuts(speaking ? {
     Space: toggleMic, ArrowRight: next, ArrowLeft: i > 0 ? prev : undefined,
     a: phase === 'listening' ? undefined : () => playModel(false),
     l: phase === 'listening' ? undefined : () => playModel(true),
-  } : {});
+  } : phase === 'missing' ? { Space: toMissing } : phase === 'quiz' ? quizKeys : {});
 
   if (phase === 'missing') {
     const first = missing[0] ?? 0;
@@ -211,8 +222,7 @@ function Speak({ text }: { text: ReadingText }) {
           <T center color={c.soft}>
             Das Siegel gibt es, wenn du jeden Satz einmal nachgesprochen hast. Wie gut, ist egal: Üben zählt.
           </T>
-          <Button title={`Zu Satz ${first + 1}`} icon="microphone" style={{ marginTop: 12 }}
-            onPress={() => { setFilling(true); setI(first); setPhase('idle'); }} />
+          <Button title={`Zu Satz ${first + 1}`} icon="microphone" style={{ marginTop: 12 }} onPress={toMissing} />
           <Button title="Später weitermachen" kind="secondary"
             onPress={goBack} />
         </ScrollView>
@@ -221,7 +231,6 @@ function Speak({ text }: { text: ReadingText }) {
   }
 
   if (phase === 'quiz' || phase === 'done') {
-    const question = mixQuestion(text.questions[q] ?? { q: '', options: [], answer: 0 }, `${text.id}|${q}`);
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }} edges={['bottom', 'left', 'right']}>
         <Stack.Screen options={{ title: phase === 'done' ? 'Geschafft' : 'Verstehen' }} />
@@ -237,7 +246,7 @@ function Speak({ text }: { text: ReadingText }) {
                 const right = picked !== null && k === question.answer;
                 const wrong = picked === k && k !== question.answer;
                 return (
-                  <Card key={k} label={right ? `${o}, richtig` : wrong ? `${o}, noch nicht richtig` : o} testID="quiz-option" onPress={() => { if (picked === null) { setPicked(k); if (k === question.answer) void success(); } }}
+                  <Card key={k} label={right ? `${o}, richtig` : wrong ? `${o}, noch nicht richtig` : o} testID="quiz-option" onPress={() => pick(k)}
                     style={{ borderWidth: right || wrong ? 2 : 0, borderColor: right ? c.jade : c.gold, minHeight: 64, justifyContent: 'center',
                       backgroundColor: right ? c.jadeBg : wrong ? c.goldBg : c.card }}>
                     <Row>
@@ -249,11 +258,7 @@ function Speak({ text }: { text: ReadingText }) {
               })}
               <Announce text={picked === null ? '' : picked === question.answer ? 'Richtig.' : `Noch nicht richtig. Richtig ist: ${question.options[question.answer]}`} />
               {picked !== null && (
-                <Button title={q + 1 < text.questions.length ? 'Nächste Frage' : 'Fertig'} onPress={() => {
-                  setPicked(null);
-                  if (q + 1 < text.questions.length) setQ(q + 1);
-                  else { setAdded(actions.finishText(text.id, wordsToReview(text))); void success(); setPhase('done'); }
-                }} />
+                <Button title={q + 1 < text.questions.length ? 'Nächste Frage' : 'Fertig'} onPress={onward} />
               )}
             </>
           )}
