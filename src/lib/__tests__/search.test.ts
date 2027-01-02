@@ -27,6 +27,27 @@ describe('Wortsuche', () => {
     expect(top('Freund', 8)).toContain('朋友');
   });
 
+  it('versteht „v“ für ü, denn so tippt man Pinyin', () => {
+    const umlaut = (q: string) => searchWords(WORDS, q).map((w) => w.pinyin);
+    for (const q of ['nv', 'lv', 'lvy', 'nvhai']) {
+      expect(umlaut(q).length, q).toBeGreaterThan(0);
+      expect(umlaut(q).every((p) => /[üǖǘǚǜ]/.test(p)), q).toBe(true); // nicht auch 努力
+    }
+    expect(top('nver')[0]).toBe('女儿');
+    expect(top('lvse')).toEqual(['绿色']);
+    expect(top('lve')).toContain('策略');
+    expect(top('Vater')[0]).toBe('爸爸'); // ein v mitten im Deutschen stört nicht
+  });
+
+  it('versteht Töne als Zahl', () => {
+    for (const [q, plain] of [['ni3hao3', 'nihao'], ['Ni3 hao3', 'ni hao'], ['zhong1guo2', 'zhongguo'], ['mao1', 'mao'], ['nv3', 'nv'], ['peng2you5', 'pengyou']]) {
+      expect(top(q, 50), q).toEqual(top(plain, 50));
+      expect(top(q).length, q).toBeGreaterThan(0);
+    }
+    expect(top('peng2yo5')).toContain('朋友'); // Tippfehler und Töne zugleich
+    expect(top('hsk1')).toEqual([]);
+  });
+
   it('zeigt Tippfehler-Treffer nur, wenn sonst nichts passt', () => {
     expect(searchWords(WORDS, 'Katze').map((w) => w.hanzi)).not.toContain('句'); // „Sätze“
   });
