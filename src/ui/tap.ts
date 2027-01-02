@@ -9,10 +9,11 @@ let last: Tap | undefined;
 /**
  * Zählt dieser Tipp? Wer doppelt tippt, meint einmal: Sonst ginge das Vorlesen an und gleich wieder aus und ein Wort-Fenster auf und
  * gleich wieder zu (Issue #198). Die Zeit kommt vom Glas, nicht von der Uhr: Ein beschäftigtes Handy reicht den zweiten Tipp oft viel
- * später weiter. Tastatur und Vorlesefunktion nennen keine Stelle, ihre Tipps zählen immer.
+ * später weiter. Tastatur und Vorlesefunktion nennen keine Stelle, ihre Tipps zählen immer. Im Browser fehlt bei der Eingabetaste auf
+ * Reitern, Auswahlfeldern und Schaltern sogar `nativeEvent` (Issue #200).
  */
-export function counts({ nativeEvent: { pageX, pageY, timestamp }, timeStamp }: GestureResponderEvent) {
-  const tap = { at: timestamp ?? timeStamp, x: pageX || NaN, y: pageY || NaN };
+export function counts({ nativeEvent: touch, timeStamp }: GestureResponderEvent) {
+  const tap = { at: touch?.timestamp ?? timeStamp, x: touch?.pageX || NaN, y: touch?.pageY || NaN };
   if (isSecondHalf(last, tap)) return false;
   last = tap;
   return true;
