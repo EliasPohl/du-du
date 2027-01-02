@@ -1,0 +1,34 @@
+Running on iPhone 16 Pro - iOS 18.5 - 30C6870E-AA68-44A7-B12E-03E531DF4DD1
+ > Flow 11 Safari
+Open ${SEITE}... COMPLETED
+Assert that "Willkommen bei Dúdu|Schließen|Close" is visible... COMPLETED
+Repeat 3 times...
+  Wait for animation to end within 5000 ms... COMPLETED
+  Tap on (Optional) "Schließen|Close"... WARNED
+Repeat 3 times... COMPLETED
+Run flow when "Willkommen bei Dúdu" is not visible...
+Run flow when "Willkommen bei Dúdu" is not visible... SKIPPED
+Assert that "Willkommen bei Dúdu" is visible... COMPLETED
+Take screenshot 95-safari-begruessung... COMPLETED
+Tap on "HSK 1.*"... COMPLETED
+Scrolling DOWN until "Los geht's" is visible with speed 40, visibility percentage 100%, timeout 60000 ms, with centering enabled... COMPLETED
+Tap on "Los geht's"... COMPLETED
+Assert that "Einführung überspringen" is visible... COMPLETED
+Tap on "Einführung überspringen"... COMPLETED
+Assert that "Lektion starten" is visible... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 96-safari-startseite... COMPLETED
+Tap on "Lektion starten"... COMPLETED
+Assert that "Nachsprechen" is visible... COMPLETED
+Take screenshot 97-safari-geschichte... COMPLETED
+Tap on "Vorlesen"... COMPLETED
+Take screenshot 98-safari-vorlesen-1... COMPLETED
+Take screenshot 98-safari-vorlesen-2... COMPLETED
+Wait for animation to end within 4000 ms...WARNING: GL pipe is running in software mode (Renderer ID=0x1020400)
+ COMPLETED
+Take screenshot 98-safari-vorlesen-3... COMPLETED
+Take screenshot 98-safari-vorlesen-4... COMPLETED
+Tap on (Optional) "Pause"... COMPLETED
+Tap on (Optional) "(爸爸|妈妈|我|他|她|你|是|有).*"... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Take screenshot 99-safari-wort... COMPLETED

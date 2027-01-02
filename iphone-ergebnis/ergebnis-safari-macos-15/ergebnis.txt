@@ -1,0 +1,11 @@
+
+== Safari auf dem Mac
+Safari 27.2, macOS
+Seite: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15"
+kann Ogg Opus: "probably"
+Geschichte: "offen"
+Vorlesen: ["0 ok vorher 0.00 jetzt 0.74 läuft bereit 4","1 ok vorher 0.00 jetzt 1.49 läuft bereit 4","1 ok vorher 0.00 jetzt 2.50 läuft bereit 4","0 ok vorher 3.31 jetzt 3.38 läuft bereit 4","1 ok vorher 3.31 jetzt 4.07 läuft bereit 4","1 ok vorher 3.31 jetzt 5.07 läuft bereit 4","1 ok vorher 3.31 jetzt 6.09 läuft bereit 4","0 ok vorher 6.97 jetzt 6.97 läuft bereit 4"]
+Pause: {"laut":0,"spieler":["ok","vorher 6.97","jetzt 6.97","steht","bereit 4"]}
+Wort antippen: [{"laut":0,"spieler":["ok","vorher 0.00","jetzt 6.34","läuft","bereit 4"]},{"laut":0,"spieler":["ok","vorher 0.00","jetzt 6.91","steht","bereit 4"]}]
+Lernstand nach Neuladen: "dudu.state.v1"
+Speicher dauerhaft: "vorher false, nach dem Fragen false"
