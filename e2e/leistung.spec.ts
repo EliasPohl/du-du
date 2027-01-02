@@ -4,12 +4,40 @@ import { readFileSync } from 'node:fs';
 // Leistung auf schwachen Handys: CPU sechsfach gedrosselt (Chrome DevTools), Budget 3 s bis bedienbar.
 // Richtwert, kein Ersatz für ein echtes altes Handy. Siehe wissen/guidelines/app-guidelines-technik.md.
 const BUDGET_MS = 3000;
-/** Was auf ein Tippen folgt, darf höchstens so lange dauern. */
-const QUICK_MS = 1200;
+/**
+ * Was auf ein Tippen folgt, darf höchstens so lange dauern. Gemessen am 02.01.2027: Wortsuche 430 ms, Verlauf 240 ms. Bevor beides am
+ * 01.01.2027 schneller wurde, waren es 1.150 und 750 ms. Der Prüf-Server von GitHub braucht etwa anderthalbmal so lange.
+ */
+const SEARCH_MS = 900;
+const HISTORY_MS = 600;
 
 async function slowCpu(page: Page) {
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 });
+}
+
+/**
+ * Millisekunden vom Tippen, bis `text` auf dem Bildschirm steht, auf der Seite selbst gemessen. `expect` taugt dafür nicht: Es sieht nur nach
+ * 100, 350, 850 und 1.850 ms nach. Dieselbe Seite kam so mal auf 0,8 und mal auf 1,5 Sekunden. Mit `typed` zählt es vom ersten Buchstaben an,
+ * bis das ganze Wort im Feld und `text` oben in der Liste steht: Weiter unten taucht das Wort schon nach dem ersten Buchstaben auf.
+ */
+async function untilSeen(page: Page, text: string, tap: () => Promise<void>, typed = '') {
+  await page.evaluate(([text, typed]) => {
+    const seen = () => {
+      if (typed && (document.activeElement as HTMLInputElement | null)?.value !== typed) return false;
+      const all = document.evaluate(`//*[starts-with(text(), "${text}")]`, document, null, XPathResult.ORDERED_NODE_SNAPSHOT_TYPE, null);
+      return Array.from({ length: all.snapshotLength }, (_, i) => (all.snapshotItem(i) as Element).getBoundingClientRect())
+        .some((r) => r.width > 0 && r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight / (typed ? 2 : 1));
+    };
+    Object.assign(window, { seenAfter: new Promise<number>((done) => {
+      addEventListener(typed ? 'keydown' : 'pointerdown', (e) => {
+        const look = () => { if (seen()) done(Math.round(performance.now() - e.timeStamp)); else requestAnimationFrame(look); };
+        look();
+      }, { once: true, capture: true });
+    }) });
+  }, [text, typed] as const);
+  await tap();
+  return page.evaluate(() => (window as unknown as { seenAfter: Promise<number> }).seenAfter);
 }
 
 async function onboard(page: Page) {
@@ -72,26 +100,24 @@ test('Wortsuche hält auf langsamem Handy mit schnellem Tippen mit', async ({ pa
   await slowCpu(page);
   await field.click();
   await page.waitForTimeout(700); // so lange braucht die Tastatur am Handy auch
-  const t0 = Date.now();
-  await page.keyboard.type('flugzeug');
-  await expect(page.getByText('飞机', { exact: true }).first()).toBeVisible();
-  const ms = Date.now() - t0;
+  const ms = await untilSeen(page, '飞机', () => page.keyboard.type('flugzeug'), 'flugzeug');
   console.log(`Wortsuche „flugzeug“: ${ms} ms`);
-  expect(ms).toBeLessThan(QUICK_MS);
+  expect(ms).toBeLessThan(SEARCH_MS);
 });
 
 test('Ganzer Verlauf ist nach einem Jahr schnell da und zeigt trotzdem alle Tage', async ({ page }) => {
   await yearOfLearning(page);
   await page.goto('/me');
   const entry = page.getByText('Ganzer Verlauf', { exact: true });
-  await expect(entry).toBeVisible();
-  await slowCpu(page);
-  const t0 = Date.now();
+  // Einmal öffnen und zurück: Am Handy ist der Programmcode der Seite auch schon da.
   await entry.click();
   await expect(page.getByText(/^Die Wörter der letzten/)).toBeVisible();
-  const ms = Date.now() - t0;
+  await page.goBack();
+  await expect(entry).toBeVisible();
+  await slowCpu(page);
+  const ms = await untilSeen(page, 'Die Wörter der letzten', () => entry.click());
   console.log(`Ganzer Verlauf: ${ms} ms`);
-  expect(ms).toBeLessThan(QUICK_MS);
+  expect(ms).toBeLessThan(HISTORY_MS);
   await expect(page.getByText('25 Wörter', { exact: true }).filter({ visible: true })).toHaveCount(30);
 });
 

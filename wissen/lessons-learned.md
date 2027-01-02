@@ -28,7 +28,7 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 ### Tempo misst man mit dem Lernstand von einem Jahr (01.01.2027)
 - **Unklar:** ob die App schnell genug ist. Die Tests maßen Start und Wortliste, mit leerem Lernstand und einer Grenze von drei Sekunden. Beides war immer grün.
 - **Jetzt bekannt:** Mit 1.500 gemerkten Wörtern und sechsfach gebremstem Prozessor brauchte „flugzeug“ in der Suche 1,3 Sekunden, jeder Buchstabe wartete auf die Liste. Der ganze Verlauf brauchte ebenso lange. Jetzt sind es 0,6 und 0,7 Sekunden (Belegt, `e2e/leistung.spec.ts`). Ein Reiter entstand seit SDK 58 erst beim Öffnen, obwohl die Einstellung für den Nachbarn noch dastand.
-- **Worauf achten:** Was auf ein Tippen folgt, mit vollem Lernstand messen und eine eigene, enge Grenze setzen. Erst die Anzeige, dann die Liste (`useDeferredValue`). Nach einem Sprung im SDK nachsehen, ob Einstellungen fürs Tempo noch wirken.
+- **Worauf achten:** Was auf ein Tippen folgt, mit vollem Lernstand messen und eine eigene, enge Grenze setzen. Erst die Anzeige, dann die Liste (`useDeferredValue`). Nach einem Sprung im SDK nachsehen, ob Einstellungen fürs Tempo noch wirken. Die Zeit auf der Seite selbst messen (`untilSeen` in `e2e/leistung.spec.ts`): `expect` sieht nur nach 100, 350, 850 und 1.850 ms nach, dieselbe Seite kam so mal auf 0,8 und mal auf 1,5 Sekunden.
 - Verweis: Issue #181, [ADR 0007](../docs/adr/0007-tabs-wischen.md)
 
 ### Ein neuer Inhalt rollt nicht von selbst nach oben (01.01.2027)
