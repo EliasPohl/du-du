@@ -83,6 +83,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Wort-Fenster am Laptop:** Wer ein Wort mit der Tastatur öffnet, steht jetzt gleich auf „Schließen“. Vorher stand die Tastatur auf einer unsichtbaren Fläche hinter dem Fenster.
 - **Tabulator-Taste am Laptop:** Wer mit der Tastatur durch die Seite ging, landete irgendwann auf einer unsichtbaren Nachbarseite, und alles verrutschte. Jetzt bleibt sie auf der offenen Seite, und beim Lesen verschwindet kein Wort mehr hinter der Leiste unten.
 - **Doppelt tippen:** Wer aus Gewohnheit doppelt tippt, löst jetzt alles nur einmal aus. Vorher ging das Vorlesen an und gleich wieder aus und das Wort-Fenster auf und gleich wieder zu.
 - **Lernzeit stimmt auch am Laptop:** Wer ihn mitten in einer Geschichte zuklappte, bekam die Stunden bis zum Aufklappen als Lernzeit gutgeschrieben. Außerdem zählt jede Minute jetzt zu dem Tag, an dem du lernst, auch kurz vor Mitternacht.

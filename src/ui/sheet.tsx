@@ -20,8 +20,9 @@ export function SheetFrame({ children, onClose, onBack = onClose, maxHeight = '9
   const aside = (e: GestureResponderEvent) => { if (counts(e)) onClose(); };
   return (
     <Modal transparent animationType={wide ? 'fade' : 'slide'} visible onRequestClose={onBack}>
-      {/* Dunkelt das ganze Fenster ab, auch in den runden Ecken und auf dem Tablet neben dem Blatt. Tippen schließt überall. */}
-      <Pressable aria-hidden accessible={false} tabIndex={-1} onPress={aside} style={{ ...WINDOW, backgroundColor: c.scrim }} />
+      {/* Dunkelt das ganze Fenster ab, auch in den runden Ecken und auf dem Tablet neben dem Blatt. Tippen schließt überall. Kein `Pressable`:
+          Im Browser landete die Tastatur beim Öffnen sonst auf dieser unsichtbaren Fläche statt auf „Schließen“. */}
+      <View aria-hidden onStartShouldSetResponder={() => true} onResponderRelease={aside} style={{ ...WINDOW, backgroundColor: c.scrim }} />
       {/* Für die Vorlesefunktion endet der Knopf am Blatt: Ihr Doppeltipp trifft die Mitte, und die muss frei sein. */}
       <Pressable accessibilityRole="button" accessibilityLabel="Schließen" onPress={aside} style={wide ? WINDOW : { flex: 1 }} />
       {wide ? (
