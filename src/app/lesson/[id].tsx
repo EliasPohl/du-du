@@ -11,7 +11,7 @@ import { wordStatus, type WordCard } from '@/lib/srs';
 import { groupTokens } from '@/lib/textbank';
 import { isWord, type ReadingText, type Sentence, type TextToken } from '@/lib/types';
 import { BottomBar, Button, EmptyState, Hz, Icon, IconButton, Row, spoken as spokenText, T, ToggleBar } from '@/ui/kit';
-import { hasMouse, MAX_SCALE, useLayout, useShortcuts } from '@/ui/layout';
+import { aboveBar, hasMouse, MAX_SCALE, useLayout, useShortcuts } from '@/ui/layout';
 import { font, radius, useTheme, zh } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
 import { useKeepAwakeWhile } from '@/ui/keep-awake';
@@ -286,7 +286,7 @@ function Lesson({ text }: { text: ReadingText }) {
           ]} />
         </View>
       </Row>
-      <ScrollView ref={scroll} contentContainerStyle={{ padding: 16, paddingBottom: 150, gap: 4 }}>
+      <ScrollView ref={scroll} style={aboveBar(130)} contentContainerStyle={{ padding: 16, paddingBottom: 150, gap: 4 }}>
         <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12, paddingHorizontal: 4 }}>
           <View style={{ flex: 1, gap: 2 }}>
             <Hz size={hz(34)} bold>{text.title.zh.replace(/ /g, '')}</Hz>

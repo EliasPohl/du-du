@@ -1,6 +1,6 @@
 import { useIsFocused } from 'expo-router';
 import { useEffect } from 'react';
-import { PixelRatio, Platform, useWindowDimensions } from 'react-native';
+import { PixelRatio, Platform, useWindowDimensions, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { isLargeText, layoutFor, lineHeightFor, roomBelow, shortcutKey } from '@/lib/layout';
 
@@ -21,6 +21,9 @@ export function useLayout() {
 
 /** Abstand nach unten, damit nichts hinter der Leiste des Handys liegt. Fenster (`SheetFrame`) reichen auf Android immer bis dahinter. */
 export const useRoomBelow = (least: number) => roomBelow(least, useSafeAreaInsets().bottom);
+
+/** Für eine Liste, über deren Ende eine feste Leiste liegt: Geht man mit der Tabulator-Taste weiter, rückt der Browser das Ziel über die Leiste statt dahinter. */
+export const aboveBar = (height: number) => (WEB ? { scrollPaddingBottom: height } as ViewStyle : undefined);
 
 /** Höchstens doppelt so groß, wie Android es macht und WCAG 1.4.4 verlangt. Das iPhone ginge bis zum 3,6-Fachen, da passt kein Wort mehr in die Zeile. */
 export const MAX_SCALE = 2;

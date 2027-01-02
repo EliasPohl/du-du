@@ -145,10 +145,45 @@ test('Reiter, Auswahlfelder und Schalter gehen auch mit der Eingabetaste', async
   await level.press('Enter');
   await expect(level).toBeChecked();
   await page.setViewportSize({ width: 600, height: 650 });
+  await expect(page.getByTestId('side-nav')).toHaveCount(0); // sonst trifft die Taste noch das Menü, das gerade verschwindet
   await page.getByRole('tab', { name: 'Ich' }).press('Enter');
   const german = page.getByRole('switch', { name: 'Deutsche Übersetzung immer zeigen' });
   await german.press('Enter');
   await expect(german).toBeChecked();
+});
+
+// Die anderen Reiter liegen im Browser fertig neben dem offenen. Kam die Tabulator-Taste auf ihre Knöpfe, schob der Browser sie ins Bild.
+test('Die Tabulator-Taste bleibt auf der offenen Seite', async ({ page }) => {
+  const nav = page.getByTestId('side-nav');
+  const outside = () => page.evaluate(() => {
+    const el = document.activeElement!;
+    return el.closest('[aria-hidden=true]') ? (el.getAttribute('aria-label') ?? el.textContent ?? '').slice(0, 40) : null;
+  });
+  await page.goto('/');
+  await expect(page.getByText('Lektion starten')).toBeVisible();
+  for (const [open, key] of [['Wörter', 'Tab'], ['Lesen', 'Shift+Tab'], ['Schreiben', 'Tab'], ['Wörter', 'Shift+Tab']] as const) {
+    await nav.getByRole('tab', { name: open }).click();
+    await expect(nav.getByRole('tab', { name: open })).toHaveAttribute('aria-selected', 'true');
+    await page.evaluate(() => (document.activeElement as HTMLElement).blur());
+    for (let i = 0; i < 12; i++) {
+      await page.keyboard.press(key);
+      expect(await outside(), `„${open}“, ${i + 1}-mal ${key}`).toBeNull();
+    }
+  }
+});
+
+test('Lektion: Mit der Tabulator-Taste bleibt jedes Wort über der Leiste unten', async ({ page }) => {
+  await page.goto('/lesson/h1-wang-jia');
+  await page.getByRole('button', { name: 'Satz 3 anhören' }).focus();
+  for (let i = 0; i < 20; i++) {
+    await page.keyboard.press('Tab');
+    const behind = () => page.evaluate(() => {
+      const el = document.activeElement!, { left, top, width, height } = el.getBoundingClientRect();
+      const seen = document.elementFromPoint(left + width / 2, top + height / 2);
+      return el.contains(seen) ? null : el.getAttribute('aria-label') ?? el.textContent;
+    });
+    await expect.poll(behind, { message: `${i + 1}-mal Tab` }).toBeNull();
+  }
 });
 
 test('Wörter: Suche tippt normal, Wort öffnet als Dialog, Esc schließt', async ({ page }) => {
