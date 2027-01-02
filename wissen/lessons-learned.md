@@ -10,8 +10,8 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 ### Wer doppelt tippt, meint einmal (02.01.2027)
 - **Unklar:** was passiert, wenn jemand aus Gewohnheit doppelt tippt, wie am Laptop auf ein Symbol.
 - **Jetzt bekannt:** Wo derselbe Knopf an und aus schaltet, gar nichts: „Vorlesen“ ging an und gleich wieder aus. Und oft trifft der zweite Tipp schon etwas anderes, das nach dem ersten an derselben Stelle steht, etwa den dunklen Rand des Wort-Fensters. Eine Sperre am einzelnen Knopf hilft dagegen nicht, darum zählt die Stelle auf dem Glas.
-- **Worauf achten:** Knöpfe aus `src/ui/kit.tsx` nehmen, sonst `counts` oder `useTap` (`src/ui/tap.ts`). Browser-Tests tippen schneller als jeder Mensch, und Playwright rollt zwischen zwei Klicks den nächsten Knopf oft genau unter dieselbe Stelle: `settle` oder `clickTimes` aus `e2e/seiten.ts` benutzen.
-- Verweis: Issue #198
+- **Worauf achten:** Knöpfe aus `src/ui/kit.tsx` nehmen, sonst `counts` oder `useTap` (`src/ui/tap.ts`). Browser-Tests tippen schneller als jeder Mensch, und Playwright rollt zwischen zwei Klicks den nächsten Knopf oft genau unter dieselbe Stelle: `settle` oder `clickTimes` aus `e2e/seiten.ts` benutzen. Nicht jedes Ereignis nennt eine Stelle: Die Eingabetaste am Laptop kommt auf Reitern, Auswahlfeldern und Schaltern ganz ohne `nativeEvent` an, und der Knopf tat nichts.
+- Verweis: Issues #198 und #200
 
 ### Ein schlafender Laptop sagt nicht Bescheid (02.01.2027)
 - **Unklar:** was als Lernzeit zählt, wenn man den Laptop mitten in einer Geschichte zuklappt.

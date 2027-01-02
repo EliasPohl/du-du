@@ -136,6 +136,21 @@ test('Wiederholen mit Leertaste, 1 und 2', async ({ page }) => {
   await expect(page.getByText('1 von 2 gewusst.', { exact: false })).toBeVisible();
 });
 
+// Reiter, Auswahlfelder und Schalter sind für den Browser keine echten Knöpfe. Ihre Taste kommt ohne Stelle auf dem Bildschirm an (Issue #200).
+test('Reiter, Auswahlfelder und Schalter gehen auch mit der Eingabetaste', async ({ page }) => {
+  await page.goto('/');
+  await page.getByTestId('side-nav').getByRole('tab', { name: 'Wörter' }).press('Enter');
+  await expect(page).toHaveURL(/\/words/);
+  const level = page.getByRole('radio', { name: 'HSK 2' });
+  await level.press('Enter');
+  await expect(level).toBeChecked();
+  await page.setViewportSize({ width: 600, height: 650 });
+  await page.getByRole('tab', { name: 'Ich' }).press('Enter');
+  const german = page.getByRole('switch', { name: 'Deutsche Übersetzung immer zeigen' });
+  await german.press('Enter');
+  await expect(german).toBeChecked();
+});
+
 test('Wörter: Suche tippt normal, Wort öffnet als Dialog, Esc schließt', async ({ page }) => {
   await page.goto('/words');
   await page.getByLabel('Wörter suchen').click();

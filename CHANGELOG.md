@@ -177,6 +177,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
+- **Eingabetaste am Laptop:** Seit ein Doppeltipp nur noch einmal zählt, tat sie auf Reitern, Auswahlfeldern und Schaltern nichts. Behoben, bevor eine Fassung damit erschienen ist.
 - **Tempo-Tests messen genauer:** Die Zeit vom Antippen bis zur fertigen Liste misst jetzt die Seite selbst. Vorher sah der Test nur in groben Abständen nach und schlug mal an und mal nicht.
 - **Tempo beim Lesen gemessen:** Zwei neue Tests achten darauf, wie schnell sich eine lange Geschichte öffnet und ob beim Vorlesen etwas stockt.
 - **Tempo mit vollem Lernstand gemessen:** Zwei neue Tests achten auf die Wortsuche und den Verlauf, mit 1.500 gemerkten Wörtern und gebremstem Prozessor.
