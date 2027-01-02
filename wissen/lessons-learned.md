@@ -10,8 +10,8 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 ### Im Browser liegen die anderen Reiter daneben (02.01.2027)
 - **Unklar:** warum die Seite „Lesen“ am Laptop manchmal verrutscht war, samt der Leiste unten.
 - **Jetzt bekannt:** Die Seiten der vier Reiter liegen im Browser fertig nebeneinander, die unsichtbaren nur mit `aria-hidden`. Die Tabulator-Taste kommt trotzdem auf ihre Knöpfe, und der Browser schiebt sie ins Bild, auch aus einem Kasten mit `overflow: hidden`. Expo Router setzt dafür sonst `inert`, nur bei den Reitern nicht.
-- **Worauf achten:** Was fertig, aber nicht zu sehen ist, bekommt im Browser `inert`. Liegt eine feste Leiste über einer Liste, braucht die Liste `aboveBar` (`src/ui/layout.ts`), sonst verschwindet der Rahmen der Tastatur dahinter.
-- Verweis: Issue #202
+- **Worauf achten:** Was fertig, aber nicht zu sehen ist, bekommt im Browser `inert`. Liegt eine feste Leiste über einer Liste, braucht die Liste `aboveBar` (`src/ui/layout.ts`), sonst verschwindet der Rahmen der Tastatur dahinter. Ein `Pressable` nimmt im Browser die Tastatur immer an, auch mit `aria-hidden`: Eine Fläche nur für Maus und Finger ist ein `View` mit `onResponderRelease` (`src/ui/sheet.tsx`).
+- Verweis: Issues #202 und #204
 
 ### Wer doppelt tippt, meint einmal (02.01.2027)
 - **Unklar:** was passiert, wenn jemand aus Gewohnheit doppelt tippt, wie am Laptop auf ein Symbol.

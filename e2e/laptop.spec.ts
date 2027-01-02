@@ -33,6 +33,11 @@ test.beforeEach(async ({ page }) => {
 });
 test.afterEach(() => expect(errors).toEqual([]));
 
+/** Worauf die Tastatur gerade steht, wenn man es nicht sehen kann, sonst null. */
+const hiddenFocus = (page: Page) => page.evaluate(() => {
+  const el = document.activeElement!;
+  return el.closest('[aria-hidden=true]') ? (el.getAttribute('aria-label') ?? el.textContent)?.slice(0, 40) || 'etwas ohne Namen' : null;
+});
 const noSidewaysScroll = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
 test('Menü links führt überallhin, auch von Unterseiten', async ({ page }) => {
@@ -155,10 +160,6 @@ test('Reiter, Auswahlfelder und Schalter gehen auch mit der Eingabetaste', async
 // Die anderen Reiter liegen im Browser fertig neben dem offenen. Kam die Tabulator-Taste auf ihre Knöpfe, schob der Browser sie ins Bild.
 test('Die Tabulator-Taste bleibt auf der offenen Seite', async ({ page }) => {
   const nav = page.getByTestId('side-nav');
-  const outside = () => page.evaluate(() => {
-    const el = document.activeElement!;
-    return el.closest('[aria-hidden=true]') ? (el.getAttribute('aria-label') ?? el.textContent ?? '').slice(0, 40) : null;
-  });
   await page.goto('/');
   await expect(page.getByText('Lektion starten')).toBeVisible();
   for (const [open, key] of [['Wörter', 'Tab'], ['Lesen', 'Shift+Tab'], ['Schreiben', 'Tab'], ['Wörter', 'Shift+Tab']] as const) {
@@ -167,7 +168,7 @@ test('Die Tabulator-Taste bleibt auf der offenen Seite', async ({ page }) => {
     await page.evaluate(() => (document.activeElement as HTMLElement).blur());
     for (let i = 0; i < 12; i++) {
       await page.keyboard.press(key);
-      expect(await outside(), `„${open}“, ${i + 1}-mal ${key}`).toBeNull();
+      expect(await hiddenFocus(page), `„${open}“, ${i + 1}-mal ${key}`).toBeNull();
     }
   }
 });
@@ -197,6 +198,21 @@ test('Wörter: Suche tippt normal, Wort öffnet als Dialog, Esc schließt', asyn
   await expect(page.getByRole('dialog')).toBeVisible(); // Einblenden fertig, erst dann hört das Fenster auf Esc
   await page.keyboard.press('Escape');
   await expect(sheet).toHaveCount(0);
+});
+
+test('Wort-Fenster: Die Tastatur steht gleich auf „Schließen“, bleibt im Fenster und danach wieder auf dem Wort', async ({ page }) => {
+  await page.goto('/words');
+  await page.getByLabel('Wörter suchen').fill('Katze');
+  const word = page.getByRole('button', { name: /^猫,/ }).first(), dialog = page.getByRole('dialog');
+  await word.press('Enter');
+  await expect(dialog.getByRole('button', { name: 'Schließen' }).first()).toBeFocused();
+  for (const key of ['Tab', 'Shift+Tab']) for (let i = 0; i < 12; i++) {
+    await page.keyboard.press(key);
+    expect(await hiddenFocus(page), `${i + 1}-mal ${key}`).toBeNull();
+    await expect(dialog.locator(':focus')).toHaveCount(1);
+  }
+  await page.keyboard.press('Escape');
+  await expect(word).toBeFocused();
 });
 
 for (const [width, height] of [[1024, 640], [1366, 650], [1920, 950]] as const) {
