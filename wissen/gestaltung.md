@@ -16,6 +16,7 @@ Gilt für jede sichtbare Änderung. Quellen: [Material Design 3](https://m3.mate
 | Regel | Wert | Geprüft durch |
 |---|---|---|
 | Touch-Ziel jedes bedienbaren Elements | ≥ 48 × 48 dp | `e2e/ux.spec.ts` |
+| Doppeltipp | zählt überall als ein Tipp: zwei Tipps in 350 ms auf dieselbe Stelle (40 dp). Jeder Knopf bekommt das von `PressableScale`, Flächen und Wörter mit eigenem `onPress` nehmen `counts` oder `useTap` (`src/ui/tap.ts`) | `src/lib/__tests__/tap.test.ts`, `e2e/tippen.spec.ts` |
 | Hauptaktion je Bildschirm | ≥ 56 dp hoch, volle Breite oder klar größer als alles andere | `e2e/ux.spec.ts` |
 | Fließtext | ≥ 17 sp, Zeilenhöhe ≥ 1,4 | Typo-Skala in `src/ui/theme.ts` |
 | Hanzi im Lesetext | ≥ 28 sp, mit Schriftgröße-Einstellung skalierbar | `hz()` |

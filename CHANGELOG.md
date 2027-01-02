@@ -83,6 +83,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Doppelt tippen:** Wer aus Gewohnheit doppelt tippt, löst jetzt alles nur einmal aus. Vorher ging das Vorlesen an und gleich wieder aus und das Wort-Fenster auf und gleich wieder zu.
 - **Lernzeit stimmt auch am Laptop:** Wer ihn mitten in einer Geschichte zuklappte, bekam die Stunden bis zum Aufklappen als Lernzeit gutgeschrieben. Außerdem zählt jede Minute jetzt zu dem Tag, an dem du lernst, auch kurz vor Mitternacht.
 - **Erinnerung, die nicht durchkommt:** Hast du im Handy die Benachrichtigungen abgeschaltet oder bist auf ein neues Handy umgezogen, steht jetzt unter „Tägliche Erinnerung“, dass sie gesperrt ist und wo du sie erlaubst. Danach ist sie sofort wieder da. Vorher stand der Schalter auf „an“, und es kam nichts.
 - **Die Seite bleibt offen:** Stellst du im Handy die Schriftgröße um, während Dúdu offen ist, bleibst du auf deiner Seite. Vorher begann die App wieder auf der Startseite.
