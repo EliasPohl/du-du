@@ -14,7 +14,7 @@ async function open(page: Page, path: string, word: string) {
 
 test('Vorlesen: Die App springt erst in eine Aufnahme, wenn der Browser sie kennt', async ({ page }) => {
   await begin(page);
-  // In Safari 18.4 bliebe die Aufnahme sonst stehen, während sie angeblich spielt.
+  // In WebKit 18.4 unter Linux bliebe die Aufnahme sonst stehen, während sie angeblich spielt.
   await page.addInitScript(() => {
     const jumps: { to: number; ready: number }[] = [];
     Object.assign(window, { __jumps: jumps });

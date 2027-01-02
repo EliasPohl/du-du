@@ -44,7 +44,7 @@ async function check(name, wanted) {
     }
   };
   const click = async (css) => driver('POST', `${at}/element/${await find(css)}/click`, {});
-  // Zwei Bilder: was Safari selbst abgibt, und was wirklich auf dem Bildschirm steht. Auf manchen Macs bleibt das erste weiß.
+  // Zwei Bilder: was Safari selbst abgibt, und was wirklich auf dem Bildschirm steht.
   const picture = async (what) => {
     const file = join(out, 'bilder', `${name.replace(/\W+/g, '-')}-${what}`);
     execFileSync('screencapture', ['-x', `${file}-bildschirm.png`]);
@@ -70,7 +70,8 @@ async function check(name, wanted) {
   await step('Lernstand nach Neuladen', async () => { await go('me'); await find('[role="button"], button'); return run(`return Object.keys(localStorage).join(' ')`); });
   await step('Speicher dauerhaft', () => driver('POST', `${at}/execute/async`, { script: `const done = arguments[0]; if (!navigator.storage || !navigator.storage.persist) done('gibt es nicht');
     else navigator.storage.persisted().then((before) => navigator.storage.persist().then((now) => done('vorher ' + before + ', nach dem Fragen ' + now)))`, args: [] }));
-  await step('Gegenprobe', async () => { await driver('POST', `${at}/url`, { url: 'https://eliaspohl.github.io/du-du/app/' }); await sleep(2000); await picture('gegenprobe'); return run('return document.title'); });
+  // Eine fremde, ganz schlichte Seite: Ist auch sie weiß, zeichnet Safari auf diesem Mac nichts, und die App kann nichts dafür.
+  await step('Gegenprobe', async () => { await driver('POST', `${at}/url`, { url: 'https://example.com/' }); await sleep(2000); await picture('gegenprobe'); return run('return document.title'); });
   await driver('DELETE', at, undefined, 20_000).catch(() => {});
 }
 

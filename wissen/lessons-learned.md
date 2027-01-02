@@ -9,8 +9,8 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 
 ### Nur in Chrome geprüft heißt nur in Chrome heil (02.01.2027)
 - **Unklar:** ob die Web-Version in Safari und Firefox genauso läuft wie in Chrome.
-- **Jetzt bekannt:** Fast. Firefox wartete beim Nachsprechen endlos, weil es dort eine Spracherkennung gibt, die ohne Sprachpaket einfach schweigt. Im Unterbau von Safari 18.4 blieb eine Aufnahme stehen, in die die App vor dem Laden gesprungen war. Und ein Browser, der die Seite übersetzt, übersetzt auch das Chinesische.
-- **Worauf achten:** Dass es eine Funktion gibt, heißt nicht, dass sie geht. Nachsehen, was danach wirklich passiert, und immer auch den Fall behandeln, dass gar nichts kommt. Nach Änderungen an Vorlesen oder Speicher die Web-Version in echtem Safari öffnen ([iPhone-Probe](iphone.md), `web`).
+- **Jetzt bekannt:** Fast. Firefox wartete beim Nachsprechen endlos, weil es dort eine Spracherkennung gibt, die ohne Sprachpaket einfach schweigt. Im Unterbau von Safari 18.4 blieb eine Aufnahme stehen, in die die App vor dem Laden gesprungen war, allerdings nur unter Linux: In echtem Safari auf einem nachgebauten iPhone mit iOS 18.5 lief sie. Und ein Browser, der die Seite übersetzt, übersetzt auch das Chinesische.
+- **Worauf achten:** Dass es eine Funktion gibt, heißt nicht, dass sie geht. Nachsehen, was danach wirklich passiert, und immer auch den Fall behandeln, dass gar nichts kommt. Nach Änderungen an Vorlesen oder Speicher die Web-Version in echtem Safari öffnen ([iPhone-Probe](iphone.md), `web`), auch bevor etwas ein Fehler für Nutzer heißt.
 - Verweis: Issue #213
 
 ### Im Browser liegen die anderen Reiter daneben (02.01.2027)

@@ -83,7 +83,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
-- **Web-Version in Firefox und älterem Safari:** In Firefox steht beim Nachsprechen jetzt gleich, dass dieser Browser nicht zuhören kann, statt endlos „Ich höre zu …“. In Safari von Anfang 2025 bleibt das Vorlesen nicht mehr beim ersten Wort stehen. (ADR 0009)
+- **Nachsprechen in Firefox:** Dort steht jetzt gleich, dass dieser Browser nicht zuhören kann, statt endlos „Ich höre zu …“. (ADR 0009)
 - **Lernstand im Browser besser geschützt:** Dúdu bittet den Browser jetzt, deinen Lernstand auch dann zu behalten, wenn auf dem Rechner der Platz knapp wird. (ADR 0009)
 - **Browser übersetzen Dúdu nicht mehr:** Manche boten das von selbst an. Danach hätte auch das Chinesische auf Deutsch dagestanden. (ADR 0009)
 - **Wörter suchen, wie man Pinyin tippt:** „nv“ findet jetzt 女 und „lvse“ 绿色, denn auf der Tastatur steht v für ü. Auch Töne als Zahl stören nicht mehr: „ni3hao3“ findet 你好.
@@ -186,7 +186,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Pinyin:** Partikeln wie 了, 的, 得 stehen jetzt im neutralen Ton, 一 und 不 ändern ihren Ton richtig, z. B. 一直 yì zhí.
 
 ### Intern
-- **Web-Version in echtem Safari prüfen:** Der Ablauf „iPhone-Probe“ öffnet mit `web` die Web-Version aus dem eigenen Stand in Safari, auf zwei Macs und auf nachgebauten iPhones mit iOS 18.5 und 26.5.
+- **Web-Version in echtem Safari prüfen:** Der Ablauf „iPhone-Probe“ öffnet mit `web` die Web-Version aus dem eigenen Stand in Safari, auf zwei Macs und auf nachgebauten iPhones mit iOS 18.5 und 26.5, mit `web-mac` nur auf den Macs. Im Browser springt das Vorlesen erst in eine Aufnahme, wenn er sie kennt, sonst stand sie in Safaris Unterbau unter Linux still.
 - **Eingabetaste am Laptop:** Seit ein Doppeltipp nur noch einmal zählt, tat sie auf Reitern, Auswahlfeldern und Schaltern nichts. Behoben, bevor eine Fassung damit erschienen ist.
 - **Tempo-Tests messen genauer:** Die Zeit vom Antippen bis zur fertigen Liste misst jetzt die Seite selbst. Vorher sah der Test nur in groben Abständen nach und schlug mal an und mal nicht.
 - **Tempo beim Lesen gemessen:** Zwei neue Tests achten darauf, wie schnell sich eine lange Geschichte öffnet und ob beim Vorlesen etwas stockt.

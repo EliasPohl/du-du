@@ -16,8 +16,8 @@ for r in d["runtimes"]:
 [ -n "${id:-}" ] || { echo "::error::Ein iPhone mit iOS $fassung fehlt auf diesem Mac."; xcrun simctl list runtimes; exit 1; }
 echo "iOS $fassung auf $name, ${seite:-Seite im Internet}"
 xcrun simctl boot "$id" 2> /dev/null; xcrun simctl bootstatus "$id" -b > /dev/null
-# Der erste Verweis braucht auf einem frischen Gerät oft so lange, dass simctl aufgibt.
-xcrun simctl openurl "$id" 'https://www.apple.com/de/' || { sleep 20; xcrun simctl openurl "$id" 'https://www.apple.com/de/'; }
+# Auf einem frischen Gerät braucht der erste Verweis oft so lange, dass simctl aufgibt. Maestro bräche dann ab, darum hier warten, bis einer ankommt.
+for versuch in 1 2 3 4 5 6 7 8; do xcrun simctl openurl "$id" 'https://www.apple.com/de/' && break; echo "Versuch $versuch: Gerät noch nicht bereit"; sleep 30; done
 sleep 15
 export MAESTRO_CLI_NO_ANALYTICS=true MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true MAESTRO_DISABLE_UPDATE_CHECK=true MAESTRO_DRIVER_STARTUP_TIMEOUT=600000
 maestro --device "$id" --no-ansi test ${seite:+-e SEITE="$seite"} --test-output-dir "$ziel/maestro" "$hier/klickweg/11-safari.yaml" 2>&1 | tee "$ziel/maestro.txt"
