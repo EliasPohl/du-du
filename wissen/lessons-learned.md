@@ -27,9 +27,9 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 
 ### Ein schlafender Laptop sagt nicht Bescheid (02.01.2027)
 - **Unklar:** was als Lernzeit zählt, wenn man den Laptop mitten in einer Geschichte zuklappt.
-- **Jetzt bekannt:** Die App zog am Ende den Anfang von der Uhr ab. Im Schlaf geht die Uhr weiter, und ob die Seite vorher davon erfährt, hängt vom Browser ab. Kam die Meldung erst beim Aufklappen, zählten alle Stunden. Ein Lernabend über Mitternacht landete außerdem ganz beim neuen Tag, und die Serie konnte reißen. Nachgestellt im Test, nicht an einem echten Laptop.
-- **Worauf achten:** Eine Dauer nie über längere Zeit als „Ende minus Anfang“ rechnen, sondern in kleinen Schritten mit Obergrenze (`src/ui/study-time.ts`). Das Zuklappen ahmt `page.clock.fastForward` nach (Playwright), in den kleinen Tests `vi.setSystemTime`.
-- Verweis: Issue #196
+- **Jetzt bekannt:** Die App zog am Ende den Anfang von der Uhr ab. Im Schlaf geht die Uhr weiter, und ob die Seite vorher davon erfährt, hängt vom Browser ab. Kam die Meldung erst beim Aufklappen, zählten alle Stunden. Ein Lernabend über Mitternacht landete außerdem ganz beim neuen Tag, und die Serie konnte reißen. Und ein offener Laptop, von dem man weggeht, zählte einfach weiter: Er ist ja an und die Seite zu sehen (Issue #215). Nachgestellt im Test, nicht an einem echten Laptop.
+- **Worauf achten:** Eine Dauer nie über längere Zeit als „Ende minus Anfang“ rechnen, sondern in kleinen Schritten mit Obergrenze (`src/ui/study-time.ts`). Im Browser auch fragen, ob noch jemand da ist (`src/ui/presence.web.ts`). Das Zuklappen ahmt `page.clock.fastForward` nach (Playwright), in den kleinen Tests `vi.setSystemTime`.
+- Verweis: Issues #196 und #215
 
 ### Eine Erlaubnis kann später wieder weg sein (02.01.2027)
 - **Unklar:** was mit der Erinnerung passiert, wenn man Benachrichtigungen im Handy später abschaltet.

@@ -135,3 +135,13 @@ test('Laptop mitten in der Geschichte zugeklappt: Die Stunden bis zum Aufklappen
   await page.getByRole('button', { name: 'Zurück' }).click();
   await expect(page.getByText('Heute 3 von 10 Minuten')).toBeVisible();
 });
+
+test('Laptop mitten in der Geschichte stehen gelassen: Nach ein paar Minuten ohne Maus und Tasten zählt nichts mehr', async ({ page }) => {
+  await page.clock.install({ time: new Date('2027-01-04T17:00:00') });
+  await start(page, '/');
+  await page.getByRole('button', { name: 'Lektion starten' }).click();
+  await expect(page.getByRole('button', { name: 'Nachsprechen' })).toBeVisible();
+  await page.clock.runFor(20 * 60_000);
+  await page.getByRole('button', { name: 'Zurück' }).click();
+  await expect(page.getByText(/Heute [45] von 10 Minuten/)).toBeVisible();
+});

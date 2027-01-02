@@ -1,11 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Der Bildschirm ist vorn, bis man ihn verlässt. Über `app` meldet das Handy, ob die App zu sehen ist.
-const screen = vi.hoisted(() => ({ leave: () => {}, app: (_: string) => {} }));
+const screen = vi.hoisted(() => ({ leave: () => {}, app: (_: string) => {}, left: null as number | null }));
 vi.mock('react', async (load) => ({ ...await load<object>(), useCallback: (run: unknown) => run }));
 vi.mock('expo-router', () => ({ useFocusEffect: (enter: () => () => void) => { screen.leave = enter(); } }));
 vi.mock('react-native', () => ({ AppState: { addEventListener: (_: string, tell: (s: string) => void) => { screen.app = tell; return { remove: () => {} }; } } }));
 vi.mock('../../lib/kv', () => ({ kv: { get: () => null, set: () => true } }));
+vi.mock('../presence', () => ({ thereUntil: () => screen.left ?? Date.now() }));
 for (const name of ['store'] as const) vi.doMock(`@/lib/${name}`, () => import(`../../lib/${name}.ts`));
 
 const { actions, getState } = await import('../../lib/store');
@@ -17,7 +18,7 @@ const minutes = (day: string) => Math.round((getState().progress.minutesByDay[da
 const sleep = (ms: number) => vi.setSystemTime(Date.now() + ms);
 
 describe('Die Lernzeit', () => {
-  beforeEach(() => { vi.useFakeTimers({ now: new Date(2027, 0, 4, 18) }); actions.reset(); });
+  beforeEach(() => { vi.useFakeTimers({ now: new Date(2027, 0, 4, 18) }); actions.reset(); screen.left = null; });
 
   it('zählt jede Minute gleich und den Rest beim Verlassen', () => {
     study();
@@ -45,6 +46,16 @@ describe('Die Lernzeit', () => {
     vi.advanceTimersByTime(after);
     screen.leave();
     expect(minutes('2027-01-04')).toBe(3);
+  });
+  it('zählt nicht weiter, wenn niemand mehr davor sitzt, und geht danach von selbst weiter', () => {
+    study();
+    vi.advanceTimersByTime(2.5 * MINUTE);
+    screen.left = Date.now();
+    vi.advanceTimersByTime(40 * MINUTE);
+    expect(minutes('2027-01-04')).toBe(2.5);
+    screen.left = null;
+    vi.advanceTimersByTime(3.5 * MINUTE);
+    expect(minutes('2027-01-04')).toBe(6.5); // Die angefangene Minute zählt ganz.
   });
   it('gehört zu dem Tag, an dem man lernt, auch um Mitternacht', () => {
     vi.setSystemTime(new Date(2027, 0, 4, 23, 56, 30));
