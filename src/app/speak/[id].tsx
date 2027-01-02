@@ -100,7 +100,6 @@ function Speak({ text }: { text: ReadingText }) {
   const colors: Record<SyllableStatus, string> = { ok: c.jade, tone: c.gold, wrong: c.red, missing: c.soft };
 
   useEffect(() => { tidyRecordings(); }, []);
-  useEffect(() => () => { stopSpeaking(); player.current?.remove(); attempt.current++; discardRecording(); if (canListen) ExpoSpeechRecognitionModule.abort(); }, [canListen]);
 
   useSpeechRecognitionEvent('result', (e) => { if (listeningTo.current === null) return; transcript.current = e.results[0]?.transcript ?? ''; setHeard(transcript.current); });
   useSpeechRecognitionEvent('audioend', (e) => { if (e.uri) setRecording(e.uri); });
@@ -159,7 +158,7 @@ function Speak({ text }: { text: ReadingText }) {
     if (listeningTo.current !== null) { listeningTo.current = null; ExpoSpeechRecognitionModule.abort(); }
   };
   // Wer die App verlässt, dem hört sie auch nicht weiter zu.
-  useSoundCut(() => { stopMine(); if (phase === 'listening') { stopListening(); setPhase('idle'); } });
+  useSoundCut((left) => { stopMine(); if (left || phase === 'listening') stopListening(); if (phase === 'listening') setPhase('idle'); });
   /** Vorbild und eigene Aufnahme nie gleichzeitig. */
   const playModel = (slow: boolean) => { stopMine(); speakSentence(text.id, i, plain, { slow, slowRate }); };
   const playMine = () => {

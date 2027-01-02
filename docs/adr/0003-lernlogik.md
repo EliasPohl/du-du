@@ -27,6 +27,20 @@ Die Sicherheit je Wort ist auf Android laut `expo-speech-recognition` nicht verf
 sich die Erkennung ist, nicht wie gut die Aussprache war. 100 % heißt also „das Handy hat dich verstanden“. Die
 Erkennung kennt den Zielsatz (`contextualStrings`) und kann kleine Tonfehler überhören (Vermutung).
 
+### Nachtrag 02.01.2027: jede Zahl für sich
+Die Spracherkennung schreibt Zahlen oft als Ziffern. Die Bewertung las sie schon immer zurück, aber alle Zahlen eines
+Satzes auf dieselbe Art. „第2天8点，我买了2个“ kostete darum Punkte, obwohl es richtig gesprochen war: Einmal heißt die
+2 èr, einmal liǎng. Auch „8:30“ für 八点半, „2:55“ für 两点五十五分, „49.5“, „-25°C“ und der Spielstand „2:1“ kamen nicht
+ganz durch. Jetzt nennt `spokenForms` (`src/lib/scoring.ts`) zu jeder Zahl alle Arten, sie zu sprechen, und es gilt die,
+die zum Satz passt (Issue #208).
+
+- **Geprüft** mit allen 1.469 Sätzen der Geschichten, jeder richtig gesprochen und mit Ziffern geschrieben
+  (`numbers.test.ts`). In 681 stehen Zahlwörter. Vorher verloren drei davon Punkte, jetzt keiner.
+- **Grenze:** Ob jemand 八点三十 oder 八点半 gesagt hat, verrät „8:30“ nicht. Dann gilt es als richtig.
+- **Belegt** ist, dass chinesische Spracherkennungen Dezimalzahlen, Prozent und Datum als Ziffern schreiben
+  (https://arxiv.org/pdf/2609.02901). Dass Googles Erkennung auch 八点半 als „8:30“ schreibt, ist eine **Vermutung**
+  und auf keinem echten Handy geprüft.
+
 ## Alternativen
 - SM-2 (Anki alt): schlechtere Planung als FSRS (Allgemein).
 - Vier Bewertungsknöpfe: mehr Entscheidungen für Einsteiger.

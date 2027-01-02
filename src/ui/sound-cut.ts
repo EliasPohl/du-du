@@ -1,11 +1,19 @@
+import { useIsFocused } from 'expo-router';
 import { useEffect, useEffectEvent } from 'react';
 import { AppState, Platform } from 'react-native';
-import { onSoundCut, soundCut } from '@/lib/speech';
+import { onSoundCut, soundCut, stopSpeaking } from '@/lib/speech';
 
-/** Ruft `cut`, wenn der Ton aufhört, ohne dass die App ihn angehalten hat: Anruf, Musik aus einer anderen App, Kopfhörer ab, App verlassen. */
-export function useSoundCut(cut: () => void) {
-  const now = useEffectEvent(cut);
-  useEffect(() => onSoundCut(() => now()), []);
+/**
+ * Ruft `cut`, wenn der Ton aufhört, ohne dass die App ihn angehalten hat: Anruf, Musik aus einer anderen App, Kopfhörer ab, App verlassen.
+ * Ist die Seite nicht mehr vorn, hält der Baustein ihn selbst an (`left`): Man hat sie verlassen, oder im Browser liegt die für Feedback darüber.
+ */
+export function useSoundCut(cut: (left: boolean) => void) {
+  const now = useEffectEvent(cut), front = useIsFocused();
+  useEffect(() => onSoundCut(() => now(false)), []);
+  useEffect(() => {
+    if (!front) return;
+    return () => { stopSpeaking(); now(true); };
+  }, [front]);
 }
 
 /**
