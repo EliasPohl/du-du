@@ -9,8 +9,9 @@ on:
       wege:
         # klickweg: jede Seite einmal. dauerlauf: Reiter, Farben und Wischen, viele Male, gut eine Stunde je Gerät.
         # vorlesen: Apples Prüfung für VoiceOver auf jeder Seite, dazu eine Mitschrift, was vorgelesen würde.
+        # web: die Web-Version im Internet, in echtem Safari auf zwei Macs und in iPhone-Simulatoren mit älterem und neuem iOS (safari.mjs).
         # Auch einzelne Dateien gehen, mit Leerzeichen getrennt: „dauerlauf/2-uhr.yaml dauerlauf/3-wischen.yaml“.
-        description: Was soll geprüft werden? (klickweg, dauerlauf, vorlesen oder einzelne Dateien)
+        description: Was soll geprüft werden? (klickweg, dauerlauf, vorlesen, web oder einzelne Dateien)
         type: string
         default: klickweg
       geraet:
@@ -37,6 +38,7 @@ env:
 jobs:
   bauen:
     name: App für den Simulator bauen
+    if: inputs.wege != 'web'
     runs-on: macos-26
     timeout-minutes: 80
     steps:
@@ -141,11 +143,34 @@ jobs:
           path: ergebnis/${{ env.NAME }}
           retention-days: 14
 
+  safari:
+    name: Web-Version in Safari (${{ matrix.mac }})
+    if: inputs.wege == 'web'
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        mac: [macos-15, macos-26]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Safari fernsteuern
+        run: |
+          sudo safaridriver --enable
+          node tools/iphone/safari.mjs "ergebnis/safari-${{ matrix.mac }}"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ergebnis-safari-${{ matrix.mac }}
+          path: ergebnis/safari-${{ matrix.mac }}
+          retention-days: 14
+
   ablegen:
     # Agenten in der Cloud kommen an „Artifacts“ nicht heran. Startet der Ablauf auf einem Arbeitsbranch, liegen die Bilder darum danach dort
     # in iphone-ergebnis/. Vor dem Pull Request löschen.
     name: Ergebnis auf den Branch legen
-    needs: [bauen, klicken]
+    needs: [bauen, klicken, safari]
     # „cancelled“ heißt meist: GitHub hatte 15 Minuten lang keinen Mac frei. Dann gibt es nichts abzulegen.
     if: always() && needs.bauen.result != 'cancelled' && github.ref_name != 'develop' && github.ref_name != 'main'
     runs-on: ubuntu-latest
