@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### „Zurück“ braucht immer ein Ziel (02.01.2027)
+- **Unklar:** was „Zurück“ tut, wenn unter einer Seite keine andere liegt, etwa nach dem Neuladen im Browser oder über einen Link.
+- **Jetzt bekannt:** `router.back()` tut dann nichts, ohne Fehlermeldung: „Fertig“ nach dem Schreiben war eine tote Taste. Die Zurück-Taste des Handys verließ die App, obwohl der Pfeil oben zur Startseite führt, und in der Einführung schloss sie die App, statt zurückzublättern.
+- **Worauf achten:** Nie `router.back()` allein, sondern `goBack()` aus `src/ui/back.ts`. Im Test auch die letzte Taste einer Übung drücken: Browser-Tests öffnen jede Seite direkt, dort liegt nie etwas darunter.
+- Verweis: Issue #192
+
 ### Den Ton hält nicht immer die App an (02.01.2027)
 - **Unklar:** was passiert, wenn beim Vorlesen das Telefon klingelt.
 - **Jetzt bekannt:** Ein Anruf, Musik aus einer anderen App oder abgezogene Kopfhörer halten den Ton von außen an. Die App bekommt nur `playing: false` mit, zeigte weiter „Pause“ und ließ den Bildschirm an. Beim Zurückkommen startet `expo-audio` den Ton von selbst wieder.
@@ -182,13 +188,3 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Unklar:** ob die Aufnahmen so klingen, wie die Lautschrift es zeigt. Die Spracherkennung fand kaum Fehler, und Unterschiede beim leichten Ton galten als harmlos.
 - **Jetzt bekannt:** Zwei von drei Sätzen hatten mindestens eine Silbe im falschen Ton (mā mā, yī nián). Die Spracherkennung schreibt trotzdem die richtigen Zeichen, weil sie aus dem Zusammenhang rät. (Belegt, [ADR 0005](../docs/adr/0005-vorlese-stimme.md), Nachtrag 29.12.)
 - **Worauf achten:** Bevor eine Prüfung etwas duldet, zählen, wie oft es vorkommt, und ein paar Fälle anhören oder messen.
-
-### Der Browser verrät nicht, welche Buchstaben der Schrift fehlen (29.12.2026)
-- **Unklar:** ob die Schrift der App alle Pinyin-Buchstaben hat. Auf jedem Bild aus dem Browser sah alles richtig aus.
-- **Jetzt bekannt:** Nein. Figtree kennt ǐ, ǒ, ǔ, ǖ, ǘ, ǚ und ǜ nicht. Der Browser setzt sie aus Buchstabe und Tonzeichen zusammen, Android nimmt dafür zuerst eine andere Schrift, die den fertigen Buchstaben hat (Belegt, [Quelltext von Android](https://android.googlesource.com/platform/frameworks/minikin/+/android-9.0.0_r12/libs/minikin/FontCollection.cpp)). Auf einem echten Handy hat es noch niemand verglichen.
-- **Worauf achten:** Eine Schrift an ihrer Zeichenliste prüfen, nicht am Bild. `tools/check-font.mjs` liest sie jetzt für Buchstaben mit. Kommt eine neue Schriftdatei, danach `tools/add-pinyin-letters.py` aufrufen.
-
-### Geschichten einzeln geprüft passen nicht von selbst zusammen (29.12.2026)
-- **Unklar:** ob einzeln geschriebene und einzeln geprüfte Geschichten auch zusammenpassen.
-- **Jetzt bekannt:** Nein. Mark machte Anna einen Antrag und heiratete dann Lili, Papa bestand die Fahrprüfung, obwohl er schon in HSK 1 Auto fährt, und Opas Alter passte nicht zu den Jahren dazwischen. Aufgefallen ist es erst beim Lesen aller Geschichten hintereinander. (Belegt, Issue #134)
-- **Worauf achten:** Vor einer neuen Geschichte die anderen Geschichten mit denselben Figuren lesen. Neue Namen brauchen eine Zeile mit Pinyin in `tools/eigennamen.txt`. Ändert sich ein Titel, auch das Siegel-Zeichen prüfen (`SEAL_OVERRIDE` in `src/lib/data.ts`).

@@ -7,6 +7,16 @@ sicherheit: belegt
 
 Fortsetzung von [lessons-learned.md](lessons-learned.md), gleiches Format, neueste oben.
 
+### Der Browser verrät nicht, welche Buchstaben der Schrift fehlen (29.12.2026)
+- **Unklar:** ob die Schrift der App alle Pinyin-Buchstaben hat. Auf jedem Bild aus dem Browser sah alles richtig aus.
+- **Jetzt bekannt:** Nein. Figtree kennt ǐ, ǒ, ǔ, ǖ, ǘ, ǚ und ǜ nicht. Der Browser setzt sie aus Buchstabe und Tonzeichen zusammen, Android nimmt dafür zuerst eine andere Schrift, die den fertigen Buchstaben hat (Belegt, [Quelltext von Android](https://android.googlesource.com/platform/frameworks/minikin/+/android-9.0.0_r12/libs/minikin/FontCollection.cpp)). Auf einem echten Handy hat es noch niemand verglichen.
+- **Worauf achten:** Eine Schrift an ihrer Zeichenliste prüfen, nicht am Bild. `tools/check-font.mjs` liest sie jetzt für Buchstaben mit. Kommt eine neue Schriftdatei, danach `tools/add-pinyin-letters.py` aufrufen.
+
+### Geschichten einzeln geprüft passen nicht von selbst zusammen (29.12.2026)
+- **Unklar:** ob einzeln geschriebene und einzeln geprüfte Geschichten auch zusammenpassen.
+- **Jetzt bekannt:** Nein. Mark machte Anna einen Antrag und heiratete dann Lili, Papa bestand die Fahrprüfung, obwohl er schon in HSK 1 Auto fährt, und Opas Alter passte nicht zu den Jahren dazwischen. Aufgefallen ist es erst beim Lesen aller Geschichten hintereinander. (Belegt, Issue #134)
+- **Worauf achten:** Vor einer neuen Geschichte die anderen Geschichten mit denselben Figuren lesen. Neue Namen brauchen eine Zeile mit Pinyin in `tools/eigennamen.txt`. Ändert sich ein Titel, auch das Siegel-Zeichen prüfen (`SEAL_OVERRIDE` in `src/lib/data.ts`).
+
 ### Ein Zeichen, zwei Lesarten, eine Bedeutung (28.12.2026)
 - **Unklar:** ob die Bedeutungen in den Geschichten stimmen, seit die Wortliste geprüft ist.
 - **Jetzt bekannt:** Nein. In einer Geschichte zählt die Lesart: 16-mal stand zu 只 (zhī) „nur“. Aufgefallen ist es erst, als

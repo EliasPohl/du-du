@@ -14,6 +14,7 @@ import { speakSentence, stopSpeaking } from '@/lib/speech';
 import { actions, getState, useApp } from '@/lib/store';
 import { groupTokens, mixQuestion, wordsToReview } from '@/lib/textbank';
 import { isWord, type ReadingText } from '@/lib/types';
+import { goBack } from '@/ui/back';
 import { Announce, Appear, Button, Card, Columns, EmptyState, Icon, PressableScale, ProgressBar, Row, spoken, SpokenStop, Stamp, success, T, useFromTop } from '@/ui/kit';
 import { useKeepAwakeWhile } from '@/ui/keep-awake';
 import { hasMouse, MAX_SCALE, useLayout, useShortcuts } from '@/ui/layout';
@@ -213,7 +214,7 @@ function Speak({ text }: { text: ReadingText }) {
           <Button title={`Zu Satz ${first + 1}`} icon="microphone" style={{ marginTop: 12 }}
             onPress={() => { setFilling(true); setI(first); setPhase('idle'); }} />
           <Button title="Später weitermachen" kind="secondary"
-            onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} />
+            onPress={goBack} />
         </ScrollView>
       </SafeAreaView>
     );

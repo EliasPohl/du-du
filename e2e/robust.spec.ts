@@ -86,3 +86,12 @@ test('Schreiben mit einem Finger auf einem kleinen Handy', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 568 });
   await writeTen(page);
 });
+
+test('„Fertig“ nach dem Schreiben führt auch dann zur Startseite, wenn darunter keine Seite liegt', async ({ page }) => {
+  // So ist es nach dem Neuladen im Browser. Der Knopf tat dann nichts.
+  await writeTen(page);
+  await page.getByRole('button', { name: 'Fertig' }).click();
+  await expect(page.getByText('Gut geschrieben!')).toBeVisible();
+  await page.getByRole('button', { name: 'Fertig' }).click();
+  await expect(page.getByText('Lektion starten')).toBeVisible();
+});
