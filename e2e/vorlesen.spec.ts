@@ -2,6 +2,7 @@
 // Dazu eine eigene Regel: Auf dem Handy ersetzt der Name einer Taste alles, was auf ihr steht. Er muss es darum auch nennen.
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+import { clickTimes, settle } from './seiten';
 import { fakeSpeech, say } from './sprechen';
 
 // Ohne Bewegung: Sonst misst man den Kontrast mitten im Einblenden.
@@ -64,11 +65,13 @@ test('Einstieg und Einführung', async ({ page }) => {
   await page.getByText('HSK 1', { exact: true }).click();
   await expect(page.getByRole('radio', { name: /^HSK 1\./ })).toBeChecked();
   expect(await problems(page)).toEqual([]);
+  await settle(page);
   await page.getByText("Los geht's").click();
-  for (let last = false; !last;) {
+  for (;;) {
     expect(await problems(page)).toEqual([]);
-    last = await page.getByRole('button', { name: "Los geht's" }).count() > 0;
-    if (!last) await page.getByRole('button', { name: 'Weiter', exact: true }).click();
+    if (await page.getByRole('button', { name: "Los geht's" }).count()) break;
+    await settle(page);
+    await page.getByRole('button', { name: 'Weiter', exact: true }).click();
   }
 });
 
@@ -144,7 +147,7 @@ test('Verstehen: Nach dem Antippen sagt die Vorlesefunktion, ob es stimmt', asyn
   await page.addInitScript(() => { const w = window as unknown as Record<string, unknown>; delete w.SpeechRecognition; delete w.webkitSpeechRecognition; });
   await start(page);
   await page.goto('/speak/h1-wang-jia');
-  for (let i = 0; i < 7; i++) await page.getByText(/Satz überspringen|Weiter zum Quiz/).filter({ visible: true }).click();
+  await clickTimes(page.getByText(/Satz überspringen|Weiter zum Quiz/).filter({ visible: true }), 7);
   await expect(page.getByRole('progressbar', { name: /^Frage 1 von \d$/ })).toBeVisible();
   expect(await problems(page)).toEqual([]);
   await page.getByTestId('quiz-option').first().click();

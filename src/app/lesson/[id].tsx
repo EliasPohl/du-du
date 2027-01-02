@@ -17,6 +17,7 @@ import { themeIcon } from '@/ui/theme-icons';
 import { useKeepAwakeWhile } from '@/ui/keep-awake';
 import { useSoundCut } from '@/ui/sound-cut';
 import { useStudyTime } from '@/ui/study-time';
+import { counts } from '@/ui/tap';
 import { WordDetails, WordSheet } from '@/ui/word-sheet';
 
 const sentenceText = (s: Sentence) => s.words.map((w) => w.w).join('');
@@ -142,7 +143,7 @@ function SentenceRow({ text, i, settings, cards, active, playing, spoken, open, 
               <View key={j} style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
                 {g.map((t, k) => isWord(t) ? (
                   <Pressable key={k} accessibilityRole="button" accessibilityLabel={`${t.w}, ${joinPinyin(t.p)}${isNew(t, text.level, cards) ? ', neues Wort' : ''}`} testID="inline-word"
-                    onPress={() => onWord(s.words[t.idx])}
+                    onPress={(e) => { if (counts(e)) onWord(s.words[t.idx]); }}
                     style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => ({ alignItems: 'center', paddingHorizontal: 2, minHeight: 48, justifyContent: 'flex-end', borderRadius: 10,
                       backgroundColor: pressed || hovered || picked === s.words[t.idx] ? c.redBg : 'transparent' })}>
                     <WordFace word={t.w} pinyin={showPinyin(t) ? joinPinyin(t.p) : ' '} spoken={spoken === t.idx} isNew={isNew(t, text.level, cards)} size={hz(30)} line={hz(42)} />

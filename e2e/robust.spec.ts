@@ -1,5 +1,6 @@
 // Seltene Lagen, an denen die App nicht scheitern darf (Issue #159): Speicher voll oder gesperrt, beim Schreiben liegt die Hand auf.
 import { expect, test, type Page } from '@playwright/test';
+import { settle } from './seiten';
 
 const KEY = 'dudu.state.v1';
 /** Setzt den Lernstand einmal ein, danach gehört er der App. */
@@ -13,6 +14,7 @@ async function start(page: Page, path: string, state: object = {}) {
 async function begin(page: Page) {
   await page.goto('/');
   await page.getByText('HSK 2', { exact: true }).click();
+  await settle(page);
   await page.getByText('Los geht\'s').click();
   await page.getByRole('button', { name: 'Einführung überspringen' }).click();
   await expect(page.getByRole('button', { name: 'Lektion starten' })).toBeVisible();

@@ -1,5 +1,6 @@
 // Regressionstests aus dem Gesamt-Review vom 23.12.2026 (Issue #115).
 import { expect, test, type Page } from '@playwright/test';
+import { clickTimes } from './seiten';
 import { fakeSpeech, say } from './sprechen';
 
 const KEY = 'dudu.state.v1';
@@ -96,7 +97,7 @@ test('Nachsprechen: beim Nachholen nur die fehlenden Sätze, danach das Quiz', a
   await start(page, { progress: { bestScores } });
   await page.goto('/speak/h1-wang-jia');
   await expect(page.getByText('Nachsprechen 3/7')).toBeVisible(); // erster fehlender Satz
-  for (let i = 0; i < 5; i++) await page.getByText(/Satz überspringen|Weiter zum Quiz/).click();
+  await clickTimes(page.getByText(/Satz überspringen|Weiter zum Quiz/), 5);
   await page.getByRole('button', { name: 'Zu Satz 3' }).click();
   await page.getByText('Satz überspringen').click();
   await expect(page.getByText('Nachsprechen 5/7')).toBeVisible();
@@ -117,7 +118,7 @@ test('Wiederholen: mehr als eine Runde fällig', async ({ page }) => {
   const words = [...'一二三四五六七八九十我你他她好大小人水火山月'];
   await start(page, { cards: Object.fromEntries(words.map((w) => [w, card(w)])) });
   await page.goto('/review');
-  for (let i = 0; i < 20; i++) await page.getByRole('button', { name: 'Wort überspringen' }).click();
+  await clickTimes(page.getByRole('button', { name: 'Wort überspringen' }), 20);
   await expect(page.getByText('Runde geschafft!')).toBeVisible();
   await page.getByText('Noch eine Runde').click();
   await expect(page.getByText(`1 von ${words.length - 20}`)).toBeVisible();

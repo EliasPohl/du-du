@@ -7,6 +7,24 @@ sicherheit: belegt
 
 Fortsetzung von [lessons-learned.md](lessons-learned.md), gleiches Format, neueste oben.
 
+### Ein iPhone prüfen, ohne eins zu haben (30.12.2026)
+- **Unklar:** wie sich Dúdu auf einem iPhone verhält. Niemand im Projekt hat eins, und einen Mac gibt es auch nicht.
+- **Jetzt bekannt:** GitHub stellt für öffentliche Repos kostenlos Macs bereit. Dort lässt sich die App ohne Apple-Konto für den Simulator bauen und mit Maestro durchklicken. Schon der erste Lauf fand zwei Fehler: Man wurde die Tastatur nicht mehr los, und beim Nachsprechen stand ein Hinweis, der nur für Android stimmte. (Belegt)
+- **Worauf achten:** Maestro nennt einen Knopf auch dann sichtbar, wenn er hinter der Tastatur liegt. Darum die Bilder ansehen und nicht nur auf Grün. Klang und Mikrofon prüft nur ein echtes Gerät.
+- Verweis: [iphone.md](iphone.md), Issue #149
+
+### Ein Textfeld behält seinen Text besser selbst (30.12.2026)
+- **Unklar:** warum auf dem nachgebauten iPad aus „mao“ nur „m“ wurde.
+- **Jetzt bekannt:** Schickt die App dem Feld jeden Buchstaben zurück (`value`), kommt auf dem iPhone und iPad bei schnellem Tippen die Antwort zu spät, und Buchstaben gehen verloren. Das ist ein [offener Fehler in React Native](https://github.com/facebook/react-native/issues/44157). `src/ui/search-field.tsx` behält den Text darum selbst, die App leert ihn nur noch. (Belegt: auf dem iPad in einem von zwei Durchläufen gesehen, mit dem neuen Feld kam bei vier schnell getippten Wörtern jeder Buchstabe an)
+- **Worauf achten:** Auf Android nicht `autoCorrect={false}` setzen, das schaltet dort alle Vorschläge der Tastatur ab. Ein Test mit langsamem Tippen findet den Fehler nicht.
+- Verweis: [iphone.md](iphone.md), Issue #149
+
+### Eine Seite, die man nicht sieht, kann trotzdem oben liegen (30.12.2026)
+- **Unklar:** warum die Startseite im nachgebauten Handy manchmal auf keinen Tipp reagierte. In JavaScript war dabei alles richtig.
+- **Jetzt bekannt:** Der Umblätterer der Reiter (`react-native-pager-view` 9) hält auf Android nur die Seite daneben bereit. Springt man weiter, bleibt die alte manchmal unsichtbar über der neuen liegen, und React Native gibt jeden Tipp der obersten Ansicht. (Belegt: Baum der Ansichten aus `dumpsys activity`, im nachgebauten Handy nachgestellt)
+- **Worauf achten:** Reagiert nur das Handy nicht und der Browser schon, zuerst den Baum der Ansichten ansehen, dann den eigenen Code. Einen neuen Test immer auch gegen die kaputte Fassung laufen lassen: Zwei Entwürfe für den Starttest waren dort grün, erst der dritte Weg zeigt den Fehler jedes Mal.
+- Verweis: Issue #147, `src/ui/pager.android.ts`
+
 ### Android macht für die Tastatur keinen Platz mehr (30.12.2026)
 - **Unklar:** ob ein Textfeld auf dem Handy gut zu bedienen ist. Der Browser zeigt keine Tastatur, das nachgebaute Handy hatte keine.
 - **Jetzt bekannt:** Seit Apps bis an den Rand zeichnen (`edgeToEdgeEnabled`), schiebt `adjustResize` nichts mehr hoch, die Knöpfe unter dem Feld liegen hinter der Tastatur. (Belegt)

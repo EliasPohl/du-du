@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Wer doppelt tippt, meint einmal (02.01.2027)
+- **Unklar:** was passiert, wenn jemand aus Gewohnheit doppelt tippt, wie am Laptop auf ein Symbol.
+- **Jetzt bekannt:** Wo derselbe Knopf an und aus schaltet, gar nichts: „Vorlesen“ ging an und gleich wieder aus. Und oft trifft der zweite Tipp schon etwas anderes, das nach dem ersten an derselben Stelle steht, etwa den dunklen Rand des Wort-Fensters. Eine Sperre am einzelnen Knopf hilft dagegen nicht, darum zählt die Stelle auf dem Glas.
+- **Worauf achten:** Knöpfe aus `src/ui/kit.tsx` nehmen, sonst `counts` oder `useTap` (`src/ui/tap.ts`). Browser-Tests tippen schneller als jeder Mensch, und Playwright rollt zwischen zwei Klicks den nächsten Knopf oft genau unter dieselbe Stelle: `settle` oder `clickTimes` aus `e2e/seiten.ts` benutzen.
+- Verweis: Issue #198
+
 ### Ein schlafender Laptop sagt nicht Bescheid (02.01.2027)
 - **Unklar:** was als Lernzeit zählt, wenn man den Laptop mitten in einer Geschichte zuklappt.
 - **Jetzt bekannt:** Die App zog am Ende den Anfang von der Uhr ab. Im Schlaf geht die Uhr weiter, und ob die Seite vorher davon erfährt, hängt vom Browser ab. Kam die Meldung erst beim Aufklappen, zählten alle Stunden. Ein Lernabend über Mitternacht landete außerdem ganz beim neuen Tag, und die Serie konnte reißen. Nachgestellt im Test, nicht an einem echten Laptop.
@@ -173,21 +179,3 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Jetzt bekannt:** Der Umblätterer der Reiter (`react-native-pager-view` 9) verliert beim Gleiten manchmal eine Seite. Das ist ein [bekannter Fehler](https://github.com/callstack/react-native-pager-view/issues/1202), ab 10.0.1 behoben. Expo SDK 58 bleibt bei 9.0.7, darum springt ein Tipp auf dem iPhone jetzt, statt zu gleiten. (Belegt: vorher in zwei Durchläufen etwa bei jedem fünften Wechsel leer, jetzt bei keinem von 180)
 - **Worauf achten:** Einen seltenen Fehler erst zählen (180 Wechsel in einem Lauf), dann beheben und wieder zählen. Ein grüner Durchlauf beweist nichts. Beim Umstieg auf SDK 59 das Springen lassen: Mit 10.0.4 blieb beim Gleiten die Markierung in der Leiste stehen.
 - Verweis: [iphone.md](iphone.md), Issue #149, `src/app/(tabs)/_layout.tsx`
-
-### Ein iPhone prüfen, ohne eins zu haben (30.12.2026)
-- **Unklar:** wie sich Dúdu auf einem iPhone verhält. Niemand im Projekt hat eins, und einen Mac gibt es auch nicht.
-- **Jetzt bekannt:** GitHub stellt für öffentliche Repos kostenlos Macs bereit. Dort lässt sich die App ohne Apple-Konto für den Simulator bauen und mit Maestro durchklicken. Schon der erste Lauf fand zwei Fehler: Man wurde die Tastatur nicht mehr los, und beim Nachsprechen stand ein Hinweis, der nur für Android stimmte. (Belegt)
-- **Worauf achten:** Maestro nennt einen Knopf auch dann sichtbar, wenn er hinter der Tastatur liegt. Darum die Bilder ansehen und nicht nur auf Grün. Klang und Mikrofon prüft nur ein echtes Gerät.
-- Verweis: [iphone.md](iphone.md), Issue #149
-
-### Ein Textfeld behält seinen Text besser selbst (30.12.2026)
-- **Unklar:** warum auf dem nachgebauten iPad aus „mao“ nur „m“ wurde.
-- **Jetzt bekannt:** Schickt die App dem Feld jeden Buchstaben zurück (`value`), kommt auf dem iPhone und iPad bei schnellem Tippen die Antwort zu spät, und Buchstaben gehen verloren. Das ist ein [offener Fehler in React Native](https://github.com/facebook/react-native/issues/44157). `src/ui/search-field.tsx` behält den Text darum selbst, die App leert ihn nur noch. (Belegt: auf dem iPad in einem von zwei Durchläufen gesehen, mit dem neuen Feld kam bei vier schnell getippten Wörtern jeder Buchstabe an)
-- **Worauf achten:** Auf Android nicht `autoCorrect={false}` setzen, das schaltet dort alle Vorschläge der Tastatur ab. Ein Test mit langsamem Tippen findet den Fehler nicht.
-- Verweis: [iphone.md](iphone.md), Issue #149
-
-### Eine Seite, die man nicht sieht, kann trotzdem oben liegen (30.12.2026)
-- **Unklar:** warum die Startseite im nachgebauten Handy manchmal auf keinen Tipp reagierte. In JavaScript war dabei alles richtig.
-- **Jetzt bekannt:** Der Umblätterer der Reiter (`react-native-pager-view` 9) hält auf Android nur die Seite daneben bereit. Springt man weiter, bleibt die alte manchmal unsichtbar über der neuen liegen, und React Native gibt jeden Tipp der obersten Ansicht. (Belegt: Baum der Ansichten aus `dumpsys activity`, im nachgebauten Handy nachgestellt)
-- **Worauf achten:** Reagiert nur das Handy nicht und der Browser schon, zuerst den Baum der Ansichten ansehen, dann den eigenen Code. Einen neuen Test immer auch gegen die kaputte Fassung laufen lassen: Zwei Entwürfe für den Starttest waren dort grün, erst der dritte Weg zeigt den Fehler jedes Mal.
-- Verweis: Issue #147, `src/ui/pager.android.ts`
