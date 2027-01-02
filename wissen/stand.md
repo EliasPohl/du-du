@@ -1,11 +1,11 @@
 ---
-stand: 2027-01-01
+stand: 2027-01-02
 sicherheit: belegt
 ---
 
 # Stand
 
-**Stand 01.01.2027** (Belegt, geprüft mit `npm run check` und `npm run e2e`)
+**Stand 02.01.2027** (Belegt, geprüft mit `npm run check` und `npm run e2e`)
 
 ## Fertig
 - Quellen und Lizenzen mit vollen Lizenztexten unter „Ich“ (29.12.). Kommt ein Paket dazu: Export mit `--source-maps`, dann `node tools/build-lizenzen.mjs <Ordner>`.
@@ -29,7 +29,7 @@ sicherheit: belegt
 - Zeichen schreiben: eigene Übung, Strich für Strich mit Stift oder Finger, Prüfung pro Strich offline (ADR 0008).
 - Große Bildschirme: Inhalt als mittige Spalte (höchstens 720 dp), auch Wort-Fenster.
 - Feinschliff nach Vorbild der Marktführer (#93): Bildschirm bleibt beim Vorlesen und Zuhören an (expo-keep-awake), Lautsprecher auf der Wiederholungs-Karte, Übersetzung je Satz per Symbol auf- und zuklappbar, keine Null-Zahlen unter „Ich“.
-- Tägliche Erinnerung unter „Ich“ (lokal, aus bis eingeschaltet, 8/12/18/20 Uhr, keine nach dem Lernen); `expo-notifications` ist nativ, braucht neue APK. Seit #153 mit zweitem Wecker höchstens zehn Minuten zu spät, nach einem Flug bleibt sie bei ihrer Uhrzeit (ADR 0010).
+- Tägliche Erinnerung unter „Ich“ (lokal, aus bis eingeschaltet, 8/12/18/20 Uhr, keine nach dem Lernen); `expo-notifications` ist nativ, braucht neue APK. Seit #153 mit zweitem Wecker höchstens zehn Minuten zu spät, nach einem Flug bleibt sie bei ihrer Uhrzeit, und wer sie ausschaltet, bekommt keine mehr (ADR 0010).
 - Fehlerseite statt leerem Bildschirm, wenn ein Bildschirm hakt (#97). Wortreihenfolge nach Pinyin wird beim Bauen berechnet (`assets/data/abc.json`).
 - „Zufällig“ auf der Startseite bringt bei jedem Antippen eine andere Geschichte (23.12.).
 - Ich-Bereich ruhiger (Feedback 18.12. abends): Auswahl springt sofort und ohne Nachfedern, keine Vibration beim Antippen, ganzer Verlauf als eigene Seite, Hell/Dunkel/Automatisch wählbar.

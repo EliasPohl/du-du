@@ -73,23 +73,6 @@ else
   durchklicken
 fi
 
-# VORÜBERGEHEND (Issue #185): Bleibt die Erinnerung auf dem iPhone in einer neuen Zeitzone bei ihrer Uhrzeit?
-geplant() {
-  echo "===== $1, $(date '+%d.%m. %H:%M %Z')"
-  find ~/Library/Developer/CoreSimulator/Devices/"$id"/data/Library/UserNotifications -type f | while read -r f; do echo "-- $f"; plutil -p "$f" 2> /dev/null | head -150; done
-  xcrun simctl spawn "$id" log show --last 4m --style compact --predicate "(process == \"SpringBoard\" OR process == \"usernotificationsd\") AND eventMessage CONTAINS \"$kennung\"" \
-    | grep -i -E 'trigger|schedul|fire|date|zone' | tail -60
-}
-if [ "$wege" != vorlesen ]; then
-  {
-    geplant 'vor dem Flug'
-    xcrun simctl shutdown "$id"; sudo systemsetup -settimezone Asia/Shanghai; xcrun simctl boot "$id" && xcrun simctl bootstatus "$id" -b > /dev/null; sleep 30
-    geplant 'nach der Landung, App noch nicht geöffnet'
-    xcrun simctl launch "$id" "$kennung"; sleep 20
-    geplant 'App geöffnet'
-  } > "$ziel/zeitzone.txt" 2>&1
-fi
-
 xcrun simctl io "$id" screenshot "$ziel/bilder/99-ende.png"
 kill "$mitschrift" 2> /dev/null
 cp ~/Library/Logs/DiagnosticReports/"$programm"*.ips "$ziel/" 2> /dev/null && echo "::error::Die App ist abgestürzt, der Bericht liegt beim Ergebnis."

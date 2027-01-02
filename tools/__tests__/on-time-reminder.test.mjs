@@ -38,4 +38,20 @@ describe('Baustein für pünktliche Erinnerungen', () => {
       .toEqual([{ $: { 'android:name': 'expo.modules.notifications.service.NotificationsService', 'tools:node': 'remove' } }]);
     expect(require('../../app.json').expo.plugins).toContain('./plugins/on-time-reminder');
   });
+  it('findet die Uhrzeit, die jeder Termin bei sich trägt', () => {
+    const ours = readFileSync('modules/on-time-reminder/android/src/main/java/app/dudu/ontimereminder/OnTimeScheduling.kt', 'utf8');
+    for (const file of ['src/ui/reminder.ts']) expect(readFileSync(file, 'utf8')).toContain(`${/optString\("(\w+)"\)/.exec(ours)[1]}: clockTime(date)`);
+  });
+  it('löst auf dem iPhone die Termine von der Zeitzone, an die Expo sie bindet', () => {
+    // Bindet Expo sie eines Tages nicht mehr, kann der iPhone-Teil weg.
+    expect(readFileSync('node_modules/expo-notifications/ios/ExpoNotifications/Notifications/TriggerRecords.swift', 'utf8'))
+      .toContain('dateComponents.calendar = Calendar.init(identifier: .iso8601)');
+    const swift = readFileSync('modules/on-time-reminder/ios/OnTimeReminderModule.swift', 'utf8');
+    const config = JSON.parse(readFileSync('modules/on-time-reminder/expo-module.config.json', 'utf8'));
+    expect(swift).toContain(`class ${config.apple.modules[0]}: Module`);
+    // Auf beiden Seiten dieselben Namen, sonst fehlt der Baustein, und niemand merkt es.
+    const app = readFileSync('src/ui/reminder.ts', 'utf8');
+    expect(app).toContain(`'${/Name\("(\w+)"\)/.exec(swift)[1]}'`);
+    expect(app).toContain(`?.${/AsyncFunction\("(\w+)"\)/.exec(swift)[1]}()`);
+  });
 });

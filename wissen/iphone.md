@@ -19,7 +19,7 @@ geht ohne Mac und ohne Apple-Konto, denn für öffentliche Repos sind die Macs v
    Voreingestellt ist `klickweg`: jede Seite einmal, auf drei Geräten. Mit `-f 'inputs[wege]=dauerlauf'` wechseln Reiter und Farben über 200-mal,
    so findet man Fehler, die nur manchmal auftreten. Einzelne Wege gehen auch (`-f 'inputs[wege]=dauerlauf/3-wischen.yaml'`), und mit
    `-f 'inputs[geraet]=iPad (A16)'` nur ein Gerät.
-2. Der Bau dauert beim ersten Mal rund 25 Minuten, danach rund 12. Er merkt sich den nativen Teil, bis sich Pakete, `app.json` oder `assets/` ändern.
+2. Der Bau dauert beim ersten Mal rund 25 Minuten, danach rund 12. Er merkt sich den nativen Teil, bis sich Pakete, eigene Bausteine (`modules/`, `plugins/`), `app.json` oder `assets/` ändern.
 3. Das Durchklicken dauert je Gerät 12 bis 30 Minuten, der ganze Dauerlauf gut eine Stunde. Bilder und Protokolle hängen unten auf der Seite des Laufs als
    „Artifacts“. Auf einem Arbeitsbranch legt der letzte Teil sie zusätzlich in den Ordner `iphone-ergebnis/`, weil Agenten in der Cloud an
    „Artifacts“ nicht herankommen. Vor dem Pull Request löschen.
@@ -58,7 +58,7 @@ Zwölf Läufe auf iPhone 17, iPhone SE (3. Generation) und iPad (A16). Bilder in
 | Suchen | Im zweiten Durchlauf kam auf dem iPad von „mao“ nur „m“ an. Seit das Feld seinen Text selbst behält, kommt jeder schnell getippte Buchstabe an |
 | Zurück zu „Lesen“ | Auf dem iPhone 17 blieb die Seite nach etwa jedem fünften Wechsel von „Ich“ leer. Seit ein Tipp auf die Leiste springt, statt zu gleiten, in 702 Wechseln auf drei Geräten kein einziges Mal |
 | Feedback | Beide Knöpfe sind mit offener Tastatur erreichbar, „Teilen“ öffnet das Blatt des iPhones |
-| Erinnerung | Das iPhone fragt um Erlaubnis. Danach steht sofort „Erinnerung ist an“ da, und die Uhrzeit lässt sich wählen |
+| Erinnerung | Das iPhone fragt um Erlaubnis. Danach steht sofort „Erinnerung ist an“ da, und die Uhrzeit lässt sich wählen. Nach einem Wechsel nach Shanghai stehen alle Termine auf derselben Uhrzeit dort, auch ohne die App zu öffnen (02.01.2027) |
 | Web-Version in Safari | läuft auf allen drei Geräten, Vorlesen auch. Einmal blieb die Seite weiß, vermutlich weil sie ohne Ende auf ihre Schriften wartete. Das ist behoben (Issue #156), im letzten Lauf kam sie auf allen drei Geräten sofort |
 | Uhr und Akku im Dunkeln | waren nach „Dunkel“ auf vier von acht Geräten schwarz und kaum zu lesen. Seit jeder Bildschirm die Farbe selbst nennt, sind sie auf 639 von 640 Bildern gut lesbar (Issue #157). Auf dem einen blendete die Leiste wohl noch um, seitdem wartet der Klickweg vor diesem Bild zwei Sekunden |
 | Wischen zwischen den Reitern | Das erste Wischen nach dem Start ging in 77 von 120 Fällen schief: Es landete zwei Seiten weiter oder blieb dazwischen stehen. Mit dem eigenen Umblätterer (`src/ui/scroll-pager.tsx`) kam es auf allen drei Geräten jedes Mal an, in 120 von 120 Fällen (Issue #161). Drei Wischer ohne Pause: Auf dem iPhone SE zählte in 90 Zügen einer nicht, weil die Seite vom vorigen noch rollte. So verhält sich jede Seite, die unter iOS blättert |

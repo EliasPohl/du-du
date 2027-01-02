@@ -1,7 +1,0 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<testsuites>
-  <testsuite name="Test Suite" device="Probe - iOS 26.5 - 89137B34-8FCC-4383-8E52-279F094653BF" tests="2" failures="0" time="144.416" timestamp="2027-01-02T00:25:45">
-    <testcase id="1 Einstieg" name="1 Einstieg" classname="1 Einstieg" file="tools/iphone/klickweg/1-einstieg.yaml" time="61.322" timestamp="2027-01-02T00:25:45" status="SUCCESS"/>
-    <testcase id="7 Ich" name="7 Ich" classname="7 Ich" file="tools/iphone/klickweg/7-ich.yaml" time="83.036" timestamp="2027-01-02T00:26:47" status="SUCCESS"/>
-  </testsuite>
-</testsuites>

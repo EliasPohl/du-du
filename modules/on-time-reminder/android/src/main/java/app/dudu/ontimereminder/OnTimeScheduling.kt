@@ -13,7 +13,9 @@ import expo.modules.notifications.notifications.triggers.DateTrigger
 import expo.modules.notifications.service.NotificationsService
 import expo.modules.notifications.service.delegates.ExpoSchedulingDelegate
 import expo.modules.notifications.service.interfaces.SchedulingDelegate
-import java.util.TimeZone
+import java.text.ParsePosition
+import java.text.SimpleDateFormat
+import java.util.Locale
 
 /**
  * Plant wie Expo und stellt für jeden einzelnen Termin einen zweiten Wecker dazu.
@@ -27,15 +29,14 @@ internal class OnTimeScheduling(
   private val expo: SchedulingDelegate = ExpoSchedulingDelegate(context)
 ) : SchedulingDelegate by expo {
   private val alarms = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-  private val notes = context.getSharedPreferences("on-time-reminder", Context.MODE_PRIVATE)
 
   override fun scheduleNotification(request: NotificationRequest) {
-    expo.scheduleNotification(request)
-    notes.edit().putString(ZONE, TimeZone.getDefault().id).apply()
+    val here = request.atClockTime()
+    expo.scheduleNotification(here)
     // Vor Android 12 plant Expo schon auf die Minute genau.
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarms.canScheduleExactAlarms()) return
-    val due = (request.trigger as? DateTrigger)?.nextTriggerDate() ?: return
-    alarms.setWindow(AlarmManager.RTC_WAKEUP, due.time, WINDOW, onTime(request.identifier))
+    val due = (here.trigger as? DateTrigger)?.nextTriggerDate() ?: return
+    alarms.setWindow(AlarmManager.RTC_WAKEUP, due.time, WINDOW, onTime(here.identifier))
   }
 
   override fun triggerNotification(identifier: String) {
@@ -50,10 +51,9 @@ internal class OnTimeScheduling(
 
   /** Nach einem Neustart und nach einem Update sind alle Wecker weg. In einer neuen Zeitzone sind sie noch da, aber zur falschen Uhrzeit. */
   override fun setupScheduledNotifications() {
-    val planned = TimeZone.getTimeZone(notes.getString(ZONE, null) ?: TimeZone.getDefault().id)
     expo.getAllScheduledNotifications().forEach {
       try {
-        scheduleNotification(it.keepClockTime(planned))
+        scheduleNotification(it)
       } catch (e: Exception) {
         Log.w("on-time-reminder", "Termin ${it.identifier} nicht geplant: ${e.message}")
       }
@@ -61,14 +61,14 @@ internal class OnTimeScheduling(
   }
 
   /**
-   * Ein Termin ist ein fester Augenblick. Nach der Landung in China käme die Erinnerung für 18 Uhr sonst um 1 Uhr nachts. Darum behält sie
-   * hier ihre Uhrzeit. Was am neuen Ort heute schon vorbei ist, nimmt Expo beim Planen selbst heraus.
+   * Ein Termin ist ein fester Augenblick. Nach der Landung in China käme die Erinnerung für 18 Uhr sonst um 1 Uhr nachts. Darum steht ihre
+   * Uhrzeit dabei (`clockTime` in src/lib/reminder.ts), und hier wird daraus der Augenblick am Ort. Was dort heute schon vorbei ist, nimmt Expo
+   * beim Planen selbst heraus.
    */
-  private fun NotificationRequest.keepClockTime(planned: TimeZone): NotificationRequest {
+  private fun NotificationRequest.atClockTime(): NotificationRequest {
     val date = trigger as? DateTrigger ?: return this
-    val here = TimeZone.getDefault()
-    val clock = date.timestamp + planned.getOffset(date.timestamp)
-    return NotificationRequest(identifier, content, DateTrigger(date.channelId, clock - here.getOffset(clock - here.rawOffset), date.alarmClock))
+    val due = SimpleDateFormat("yyyy-MM-dd'T'HH:mm", Locale.US).parse(content.body?.optString("at").orEmpty(), ParsePosition(0)) ?: return this
+    return NotificationRequest(identifier, content, DateTrigger(date.channelId, due.time, date.alarmClock))
   }
 
   override fun removeScheduledNotifications(identifiers: Collection<String>) {
@@ -90,9 +90,6 @@ internal class OnTimeScheduling(
 
     /** Das kleinste Fenster, das Android ab Version 12 ohne Sonderrecht erlaubt: zehn Minuten */
     private const val WINDOW = 600_000L
-
-    /** In dieser Zeitzone wurde zuletzt geplant. */
-    private const val ZONE = "zone"
     private val LOCK = Any()
   }
 }

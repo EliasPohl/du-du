@@ -1,11 +1,17 @@
 ---
-stand: 2027-01-01
+stand: 2027-01-02
 sicherheit: belegt
 ---
 
 # Lessons Learned
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
+
+### Ausgeschaltet, und trotzdem kam noch etwas (02.01.2027)
+- **Unklar:** ob „Aus“ bei der Erinnerung immer aus heißt.
+- **Jetzt bekannt:** Nicht, wenn man schnell ist. Planen löscht erst alles und legt dann sieben Termine an, jeden Schritt einzeln. Wer dazwischen ausschaltet, dessen Löschen läuft mittendrin, und der Rest kommt danach noch dazu.
+- **Worauf achten:** Was erst aufräumt und dann neu anlegt, läuft nacheinander (`src/ui/reminder.ts`). Im Test zweimal ohne Pause aufrufen.
+- Verweis: Issue #185, [ADR 0010](../docs/adr/0010-puenktliche-erinnerung.md)
 
 ### Eine geplante Uhrzeit ist ein Augenblick, keine Uhrzeit (01.01.2027)
 - **Unklar:** was nach einem Flug nach China mit der Erinnerung passiert. Kein Test und kein Mensch hatte die Zeitzone je gewechselt.
@@ -180,17 +186,3 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Unklar:** ob einzeln geschriebene und einzeln geprüfte Geschichten auch zusammenpassen.
 - **Jetzt bekannt:** Nein. Mark machte Anna einen Antrag und heiratete dann Lili, Papa bestand die Fahrprüfung, obwohl er schon in HSK 1 Auto fährt, und Opas Alter passte nicht zu den Jahren dazwischen. Aufgefallen ist es erst beim Lesen aller Geschichten hintereinander. (Belegt, Issue #134)
 - **Worauf achten:** Vor einer neuen Geschichte die anderen Geschichten mit denselben Figuren lesen. Neue Namen brauchen eine Zeile mit Pinyin in `tools/eigennamen.txt`. Ändert sich ein Titel, auch das Siegel-Zeichen prüfen (`SEAL_OVERRIDE` in `src/lib/data.ts`).
-
-### Ein Zeichen, zwei Lesarten, eine Bedeutung (28.12.2026)
-- **Unklar:** ob die Bedeutungen in den Geschichten stimmen, seit die Wortliste geprüft ist.
-- **Jetzt bekannt:** Nein. In einer Geschichte zählt die Lesart: 16-mal stand zu 只 (zhī) „nur“. Aufgefallen ist es erst, als
-  jedes Wort eines Textes mit Pinyin und Bedeutung nebeneinander gelesen wurde. (Belegt, Abgleich aller Texte)
-- **Worauf achten:** Neue Texte einmal ganz so lesen, wie sie der Lernende sieht: Wort, Pinyin, Bedeutung. Danach die Regel
-  dahinter in den Bau einbauen, nicht nur die Stelle berichtigen.
-- Verweis: [ADR 0002](../docs/adr/0002-inhalte-vorab-gebaut.md), Issue #132
-
-### Entwickler-Verifizierung: Regeln ändern sich schneller als Notizen (29.12.2026)
-- **Unklar:** was ab 2027 für APKs außerhalb des Play Stores gilt.
-- **Jetzt bekannt:** Ab Januar 2027 prüft Google weltweit, wer hinter einer App steht, zuerst bei Apps aus sieben Stores, bis März 2027 bei weiteren, danach nach und nach bei jeder Installation. Einen Tag für Deutschland gibt es noch nicht. (Belegt, [Android Developers Blog 19.11.2026](https://developer.android.com/blog/posts/android-developer-verification-2027), [Zeitplan](https://developer.android.com/developer-verification/guides/distributor-resources)) Eine nicht angemeldete App lässt sich dann nur noch über den „erweiterten Weg“ in den Entwickleroptionen (einmalig, ein Tag Wartezeit) oder per ADB installieren und aktualisieren. (Belegt, [FAQ](https://developer.android.com/developer-verification/guides/faq)) Das kostenlose Hobby-Konto erlaubt wieder 50 Geräte, nimmt aber nur Paketnamen an, die es auf Android noch nie gab. (Belegt, [Hilfe](https://support.google.com/android-developer-console/answer/17131204?hl=en)) Für eine App, die schon verteilt ist, bleibt damit wohl nur ein volles Konto (einmalig 25 $, mit Ausweis). (Vermutung)
-- **Worauf achten:** Zahlen zu Fristen und Grenzen immer frisch nachsehen. Zum Anmelden braucht es eine APK mit einer Nachweis-Datei, signiert mit dem Schlüssel von EAS.
-- Verweis: [Recherche 18.12.](recherchen/2026-12-18-best-practices.md), [ADR 0001](../docs/adr/0001-expo-und-apk.md)

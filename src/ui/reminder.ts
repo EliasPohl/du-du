@@ -6,7 +6,7 @@ import { AndroidImportance } from 'expo-notifications';
 import { useEffect } from 'react';
 import { Linking, Platform } from 'react-native';
 import { dayKey } from '@/lib/days';
-import { DAILY, reminderConfirmText, reminderContent, reminderId, reminderTimes } from '@/lib/reminder';
+import { clockTime, DAILY, reminderConfirmText, reminderContent, reminderId, reminderTimes } from '@/lib/reminder';
 import { useApp } from '@/lib/store';
 import { useNow } from './use-now';
 
@@ -63,14 +63,21 @@ const at = (date: Date): Notifications.SchedulableNotificationTriggerInput => Pl
   ? { type: Notifications.SchedulableTriggerInputTypes.CALENDAR, year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate(), hour: date.getHours() }
   : { type: Notifications.SchedulableTriggerInputTypes.DATE, date, channelId: CHANNEL };
 
-async function sync(on: boolean, hour: number, learnedToday: boolean) {
+/**
+ * Planungen laufen nacheinander. Sonst legt eine alte noch Termine an, nachdem die neue alles gelöscht hat: Wer die Erinnerung einschaltet und
+ * gleich wieder aus, bekäme sie trotzdem.
+ */
+let running = Promise.resolve();
+let newest = 0;
+async function plan(turn: number, on: boolean, hour: number, learnedToday: boolean) {
   await Notifications.cancelAllScheduledNotificationsAsync();
   if (!on || !(await Notifications.getPermissionsAsync()).granted) return;
   await ensureChannel();
   for (const date of reminderTimes(new Date(), hour, learnedToday)) {
+    if (turn !== newest) return; // Die nächste Planung wartet schon und räumt auf.
     await Notifications.scheduleNotificationAsync({
       identifier: reminderId(date),
-      content: reminderContent(date),
+      content: { ...reminderContent(date), data: { at: clockTime(date) } },
       trigger: at(date),
     });
   }
@@ -92,7 +99,10 @@ export function useReminderSync() {
   const now = useNow();
   const today = dayKey(now);
   const learnedToday = lastDay === today;
-  useEffect(() => { sync(on, hour, learnedToday).catch(() => {}); }, [on, hour, learnedToday, today]);
+  useEffect(() => {
+    const turn = ++newest;
+    running = running.then(() => plan(turn, on, hour, learnedToday)).catch(() => {});
+  }, [on, hour, learnedToday, today]);
   // Wer die App öffnet oder zu ihr zurückkommt, braucht den Hinweis in der Leiste nicht mehr.
   useEffect(() => { clearShown().catch(() => {}); }, [now]);
 }

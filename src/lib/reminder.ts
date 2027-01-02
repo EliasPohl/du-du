@@ -31,6 +31,12 @@ export function reminderTimes(now: Date, hour: number, learnedToday: boolean, da
 export const DAILY = 'erinnerung';
 export const reminderId = (day: Date): string => `${DAILY}@${dayKey(day)}`;
 
+/**
+ * Die Uhrzeit eines Termins ohne Zeitzone, „2027-01-02T18:00“. Sie reist als `at` in den Daten der Mitteilung mit: Nach einem Flug legt
+ * modules/on-time-reminder den Termin auf dieselbe Uhrzeit am neuen Ort.
+ */
+export const clockTime = (date: Date): string => `${dayKey(date)}T${date.toTimeString().slice(0, 5)}`;
+
 const TEXTS = [
   'Eine kurze Geschichte wartet auf dich.',
   'Fünf Minuten Chinesisch? Familie Wang ist schon da.',

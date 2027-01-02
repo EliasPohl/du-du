@@ -83,6 +83,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Erinnerung ausschalten:** Wer sie einschaltete und gleich wieder aus, bekam manchmal trotzdem noch eine. Jetzt bleibt es dann wirklich still. (ADR 0010)
 - **Erinnerung nach einem Flug:** Sie kommt auch in einem anderen Land zu deiner Uhrzeit. Bisher blieb sie bei der Uhr von zu Hause, in China also mitten in der Nacht. Auch Gruß und Lerntag richten sich jetzt nach der Uhr vor Ort. (ADR 0010)
 - **Geschichten öffnen sich schneller:** Auch eine lange Geschichte steht auf langsamen Handys sofort da. Beim Vorlesen hält die Markierung mit der Stimme mit, weil die App nur noch den Satz neu zeichnet, der gerade dran ist. Am Laptop bleibt das angeklickte Wort jetzt im Text markiert.
 - **Suche, Verlauf und Reiter reagieren schneller:** Beim Suchen steht jeder Buchstabe sofort da, auch auf langsamen Handys, und die Treffer folgen. Der ganze Verlauf öffnet sich schneller, und die Reiter unten sind beim ersten Antippen schon fertig. (ADR 0007)
