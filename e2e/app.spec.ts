@@ -572,6 +572,7 @@ test('Startseite: Thema wählen im Blatt, Lektion bleibt stehen', async ({ page 
   // Eine Geschichte direkt öffnen.
   await page.getByRole('button', { name: /^Thema: Essen/ }).click();
   await page.getByRole('radio', { name: /^Freizeit & Hobbys/ }).click();
+  await settle(page);
   await page.getByTestId('story').first().click();
   await expect(page.getByRole('button', { name: 'Vorlesen' })).toBeVisible();
   expect(errors).toEqual([]);
@@ -595,6 +596,7 @@ test('Startseite: „Zufällig“ bringt bei jedem Antippen eine neue Geschichte
   for (let i = 0; i < 3; i++) {
     await page.getByRole('button', { name: /^Thema: / }).click();
     await page.getByRole('radio', { name: /^Essen & Trinken/ }).click();
+    await settle(page);
     await page.getByRole('button', { name: 'Zufällig aus diesem Thema' }).click();
     await expect(page.getByText('Thema: Essen & Trinken')).toBeVisible();
     const now = await lesson.innerText();
