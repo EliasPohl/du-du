@@ -1,10 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-// Der Speicher überlebt einen Neustart der App (vi.resetModules). `readable`, `room`: Lässt er sich gerade lesen, ist noch Platz?
-const disk = vi.hoisted(() => ({ data: new Map<string, string>(), readable: true, room: true }));
+// Der Speicher überlebt einen Neustart der App (vi.resetModules). `readable`, `room`: Lässt er sich gerade lesen, ist noch Platz? `other`: Ein
+// anderes Fenster hat etwas gespeichert.
+const disk = vi.hoisted(() => ({ data: new Map<string, string>(), readable: true, room: true, other: () => {} }));
 vi.mock('../kv', () => ({ kv: {
   get: (k: string) => (disk.readable ? disk.data.get(k) ?? null : undefined),
   set: (k: string, v: string) => { if (!disk.room) return false; disk.data.set(k, v); return true; },
+  watch: (_k: string, changed: () => void) => { disk.other = changed; },
 } }));
 
 const KEY = 'dudu.state.v1';
@@ -94,6 +96,22 @@ describe('Lernstand speichern', () => {
     actions.reset();
     expect(getState().progress.readTexts).toEqual([]);
     expect(saved()).toMatchObject({ settings: { level: null }, progress: { readTexts: [] }, cards: {} });
+  });
+
+  it('nimmt, was ein anderes Fenster gespeichert hat, und überschreibt es nicht', async () => {
+    disk.data.set(KEY, JSON.stringify(old));
+    const app = await start();
+    const both = ['h1-wang-jia', 'h1-ta-shi-shei'];
+    disk.data.set(KEY, JSON.stringify({ ...old, progress: { ...old.progress, readTexts: both } }));
+    disk.other();
+    expect(app.getState().progress.readTexts).toEqual(both);
+    app.actions.updateSettings({ voice: 'm' });
+    expect(saved()!.progress.readTexts).toEqual(both);
+    // Die Daten der Seite im Browser gelöscht: Was dieses Fenster noch weiß, bleibt.
+    disk.data.clear();
+    disk.other();
+    app.actions.updateSettings({ voice: 'f' });
+    expect(saved()!.progress.readTexts).toEqual(both);
   });
 
   it('verliert wegen einer kaputten Karte nicht den ganzen Lernstand', async () => {

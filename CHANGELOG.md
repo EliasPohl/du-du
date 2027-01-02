@@ -83,6 +83,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Die Seite bleibt offen:** Stellst du im Handy die Schriftgröße um, während Dúdu offen ist, bleibst du auf deiner Seite. Vorher begann die App wieder auf der Startseite.
+- **Zwei Fenster im Browser:** Ist Dúdu am Laptop in zwei Fenstern oder Reitern offen, gilt überall der neueste Stand. Vorher löschte ein Blick in das ältere Fenster, was im neueren gelernt wurde.
 - **Zurück führt immer in die App:** Ist eine Seite über einen Link geöffnet, führt die Zurück-Taste des Handys jetzt zur Startseite statt aus der App heraus. In der Einführung blättert sie eine Seite zurück. Und „Fertig“ nach dem Schreiben geht auch dann, wenn die Seite im Browser neu geladen wurde.
 - **Vorlesen hört mit auf:** Hält ein Anruf, Musik oder das Abziehen der Kopfhörer das Vorlesen an, steht die Taste jetzt wieder auf „Weiter vorlesen“. Bisher tat die App so, als läse sie weiter. Wer die App verlässt, hört beim Zurückkommen erst wieder etwas, wenn er tippt, und das Mikrofon hört nicht weiter zu.
 - **Erinnerung ausschalten:** Wer sie einschaltete und gleich wieder aus, bekam manchmal trotzdem noch eine. Jetzt bleibt es dann wirklich still. (ADR 0010)

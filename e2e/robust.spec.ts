@@ -3,9 +3,9 @@ import { expect, test, type Page } from '@playwright/test';
 
 const KEY = 'dudu.state.v1';
 /** Setzt den Lernstand einmal ein, danach gehört er der App. */
-async function start(page: Page, path: string) {
+async function start(page: Page, path: string, state: object = {}) {
   await page.addInitScript(([k, s]) => { if (!localStorage.getItem(k)) localStorage.setItem(k, s); }, [KEY, JSON.stringify({
-    settings: { level: 1, tourSeen: true }, progress: {}, cards: {}, starred: [],
+    settings: { level: 1, tourSeen: true }, progress: {}, cards: {}, starred: [], ...state,
   })] as const);
   await page.goto(path);
 }
@@ -78,6 +78,33 @@ async function writeTen(page: Page, rest?: readonly [number, number]) {
   await expect(page.getByText('Ohne Fehler!')).toBeVisible();
   // Weder verschoben noch vergrößert
   expect(await page.evaluate(() => [visualViewport!.scale, visualViewport!.offsetTop, scrollY])).toEqual([1, 0, 0]);
+}
+
+/** Ein Wort, das seit gestern dran ist. */
+const due = (hanzi: string) => ({ hanzi, card: { due: new Date(Date.now() - 86_400_000).toISOString(), stability: 5, difficulty: 5, elapsed_days: 1, scheduled_days: 3, learning_steps: 0, reps: 3, lapses: 0, state: 2, last_review: new Date(Date.now() - 4 * 86_400_000).toISOString() } });
+
+for (const asleep of [false, true]) {
+  test(`Zwei Fenster: Das alte überschreibt nicht, was im neuen gelernt wurde${asleep ? ', auch wenn es dabei schlief' : ''}`, async ({ context, page: old }) => {
+    // Ein Reiter im Hintergrund kann schlafen. Dann erfährt er erst beim Zurückkommen, dass ein anderer weitergelernt hat.
+    if (asleep) await old.addInitScript(() => addEventListener('storage', (e) => e.stopImmediatePropagation(), true));
+    await start(old, '/', { cards: { 猫: due('猫'), 狗: due('狗') } });
+    await expect(old.getByText('2 Wörter wiederholen')).toBeVisible();
+
+    const fresh = await context.newPage();
+    await fresh.goto('/review');
+    await fresh.getByRole('button', { name: 'Aufdecken', exact: true }).click();
+    await fresh.waitForTimeout(400); // Gleich nach dem Aufdecken zählt ein Tippen nicht, es war vielleicht ein doppeltes.
+    await fresh.getByRole('button', { name: /Gewusst/ }).click();
+    await expect(fresh.getByText('2 von 2')).toBeVisible();
+    await fresh.close();
+
+    if (asleep) await old.evaluate(() => document.dispatchEvent(new Event('visibilitychange', { bubbles: true })));
+    await expect(old.getByText('1 Wort wiederholen')).toBeVisible();
+    await old.getByRole('tab', { name: 'Ich' }).click();
+    await old.getByRole('radio', { name: 'Dunkel' }).click();
+    const reps = await old.evaluate((k) => Object.values((JSON.parse(localStorage.getItem(k) ?? '') as { cards: Record<string, { card: { reps: number } }> }).cards).map((c) => c.card.reps).sort(), KEY);
+    expect(reps).toEqual([3, 4]);
+  });
 }
 
 test('Schreiben, während die Hand auf dem Feld liegt', ({ page }) => writeTen(page, [0.6, 0.9]));

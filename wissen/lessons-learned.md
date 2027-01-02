@@ -7,6 +7,18 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Eine andere Schriftgröße legt das Fenster neu an (02.01.2027)
+- **Unklar:** was mit der offenen App passiert, wenn man im Handy die Schrift größer stellt.
+- **Jetzt bekannt:** Hell und Dunkel, Drehen und Tastatur erledigt die App selbst. Bei Schriftgröße, Anzeigegröße und Sprache wirft Android das Fenster weg und legt ein neues an, das Programm läuft weiter. Expo Router begann dann wieder auf der Startseite. (Belegt, nachgebautes Handy)
+- **Worauf achten:** Womit die App anfängt, bestimmt `src/ui/start-link.ts`. Im nachgebauten Handy prüfen mit `adb shell settings put system font_scale 1.3`, während eine Geschichte offen ist.
+- Verweis: Issue #194
+
+### Im Browser läuft die App auch zweimal (02.01.2027)
+- **Unklar:** was passiert, wenn die Web-Version am Laptop in zwei Fenstern offen ist, etwa in einem Reiter noch von gestern.
+- **Jetzt bekannt:** Jedes Fenster hatte nur den Lernstand, den es beim Öffnen gelesen hat, und schrieb ihn beim nächsten Speichern ganz zurück. Ein Blick in das alte Fenster und „Zurück“ genügten, dann war weg, was im neuen gelernt wurde. Der Browser meldet jede Änderung allen anderen Fenstern (`storage`), ein schlafender Reiter erfährt sie aber vielleicht erst beim Zurückkommen.
+- **Worauf achten:** Was die App im Kopf behält und wieder speichert, muss sie im Browser neu lesen, wenn ein anderes Fenster es ändert: `kv.watch` in `src/lib/kv.web.ts`.
+- Verweis: Issue #193
+
 ### „Zurück“ braucht immer ein Ziel (02.01.2027)
 - **Unklar:** was „Zurück“ tut, wenn unter einer Seite keine andere liegt, etwa nach dem Neuladen im Browser oder über einen Link.
 - **Jetzt bekannt:** `router.back()` tut dann nichts, ohne Fehlermeldung: „Fertig“ nach dem Schreiben war eine tote Taste. Die Zurück-Taste des Handys verließ die App, obwohl der Pfeil oben zur Startseite führt, und in der Einführung schloss sie die App, statt zurückzublättern.
@@ -167,24 +179,3 @@ Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Wo
 - **Jetzt bekannt:** Der Umblätterer der Reiter (`react-native-pager-view` 9) hält auf Android nur die Seite daneben bereit. Springt man weiter, bleibt die alte manchmal unsichtbar über der neuen liegen, und React Native gibt jeden Tipp der obersten Ansicht. (Belegt: Baum der Ansichten aus `dumpsys activity`, im nachgebauten Handy nachgestellt)
 - **Worauf achten:** Reagiert nur das Handy nicht und der Browser schon, zuerst den Baum der Ansichten ansehen, dann den eigenen Code. Einen neuen Test immer auch gegen die kaputte Fassung laufen lassen: Zwei Entwürfe für den Starttest waren dort grün, erst der dritte Weg zeigt den Fehler jedes Mal.
 - Verweis: Issue #147, `src/ui/pager.android.ts`
-
-### Android macht für die Tastatur keinen Platz mehr (30.12.2026)
-- **Unklar:** ob ein Textfeld auf dem Handy gut zu bedienen ist. Der Browser zeigt keine Tastatur, das nachgebaute Handy hatte keine.
-- **Jetzt bekannt:** Seit Apps bis an den Rand zeichnen (`edgeToEdgeEnabled`), schiebt `adjustResize` nichts mehr hoch, die Knöpfe unter dem Feld liegen hinter der Tastatur. (Belegt)
-- **Worauf achten:** Seiten mit Textfeld über `Screen` bauen oder `useKeyboardHeight()` nutzen (`src/ui/use-keyboard.ts`) und einmal mit offener Tastatur ansehen.
-
-### Zwei Berührungen, bevor der Bildschirm nachkommt (29.12.2026)
-- **Unklar:** was passiert, wenn man schneller tippt oder schreibt, als das Handy zeichnet. Im Browser war alles grün, weil dort jedes Ereignis einzeln ankommt.
-- **Jetzt bekannt:** React Native reicht gestaute Berührungen in einem Rutsch weiter, und React zeichnet erst danach neu. Der zweite Tipp sieht noch den Stand vor dem ersten: Die Lektion ging doppelt auf, „Gewusst“ zählte zweimal, beim Schreiben fehlten Striche. (Belegt: im nachgebauten Handy und mit Tests, die vorher rot waren)
-- **Worauf achten:** Knöpfe nur über `PressableScale`, dort zählt ein Doppeltipp einmal. Wer beim Berühren weiterzählt, hält den Stand in einer Ref statt nur in `useState`. Im Test alle Ereignisse in einem `evaluate` schicken.
-- Verweis: Issue #142, `src/ui/kit.tsx` (`useOnce`), `src/ui/write-pad.tsx`, `e2e/tippen.spec.ts`
-
-### Der Browser zeigt nicht, was beim ersten Start auf dem Handy passiert (29.12.2026)
-- **Unklar:** ob die Oberfläche auf einem Android-Gerät genauso aussieht wie im Browser. Fast alle Bilder und Tests kamen von dort.
-- **Jetzt bekannt:** Nein. Wächst eine Karte, während sie mit `entering` einblendet, behält Reanimated auf Android die alte Höhe, und die nächste Karte liegt darüber. Aufgefallen im Android-Emulator, als die Symbole erst nach dem ersten Bild luden und der Text daneben umbrach. (Belegt, zweimal gemessen, mit `Appear` weg)
-- **Worauf achten:** Einblenden nur mit `Appear` (`src/ui/kit.tsx`), die Lint-Regel lehnt `entering` ab. Der Starttest jeder APK (`tools/apk-starttest.py`) prüft, dass kein Text aus seiner Karte ragt.
-
-### Eine geduldete Abweichung war hundertfach ein Fehler (29.12.2026)
-- **Unklar:** ob die Aufnahmen so klingen, wie die Lautschrift es zeigt. Die Spracherkennung fand kaum Fehler, und Unterschiede beim leichten Ton galten als harmlos.
-- **Jetzt bekannt:** Zwei von drei Sätzen hatten mindestens eine Silbe im falschen Ton (mā mā, yī nián). Die Spracherkennung schreibt trotzdem die richtigen Zeichen, weil sie aus dem Zusammenhang rät. (Belegt, [ADR 0005](../docs/adr/0005-vorlese-stimme.md), Nachtrag 29.12.)
-- **Worauf achten:** Bevor eine Prüfung etwas duldet, zählen, wie oft es vorkommt, und ein paar Fälle anhören oder messen.
