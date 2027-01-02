@@ -1,4 +1,4 @@
-// Wortsuche für Wortliste und Schreiben: Zeichen, Pinyin (mit oder ohne Töne, mit oder ohne Leerzeichen)
+// Wortsuche für Wortliste und Schreiben: Zeichen, Pinyin (mit oder ohne Töne, auch als Zahl, mit oder ohne Leerzeichen, „v“ für ü)
 // und Deutsch. Fehlertolerant: ab vier Buchstaben darf ein Buchstabe falsch sein, fehlen oder zu viel sein
 // („Kaze“ findet „Katze“, „pengyo“ findet „péngyou“). Treffer am Wortanfang stehen vor Treffern mittendrin.
 import type { Word } from './types';
@@ -21,7 +21,10 @@ export function withinOne(a: string, b: string): boolean {
 
 const hasHan = (s: string) => /\p{Script=Han}/u.test(s);
 
-interface Indexed { pinyin: string; terms: string[]; de: string[] }
+/** Die zwei Punkte auf dem ü, als eigenes Zeichen wie in der Zerlegung NFD. */
+const UMLAUT = '\u0308';
+/** `v`: Pinyin mit „v“ für ü */
+interface Indexed { pinyin: string; v: string; terms: string[]; de: string[] }
 const cache = new WeakMap<Word, Indexed>();
 function index(w: Word): Indexed {
   let x = cache.get(w);
@@ -30,7 +33,8 @@ function index(w: Word): Indexed {
     const split = (s: string) => s.replace(/\([^)]*\)/g, '').split(/[;,/]/)
       .flatMap((t) => [t, ...t.trim().split(/\s+/)]).map(fold).filter((t) => t.length > 1);
     const de = [...new Set(split(w.de))];
-    x = { pinyin: fold(w.pinyin), terms: [...new Set([...de, ...split(w.meaning)])], de };
+    const spoken = w.pinyin.normalize('NFD'), pinyin = fold(spoken);
+    x = { pinyin, v: spoken.includes(UMLAUT) ? fold(spoken.replace(/u\u0308/gi, 'v')) : pinyin, terms: [...new Set([...de, ...split(w.meaning)])], de };
     cache.set(w, x);
   }
   return x;
@@ -55,32 +59,37 @@ export function prepareSearch(words: readonly Word[]): () => void {
 /** Bis zu diesem Wert ist ein Treffer nur ein vermuteter Tippfehler. */
 const TYPO = 25;
 
+/** Was jemand eingetippt hat. `typed`: dasselbe als Pinyin, `umlaut`: mit „v“ für ü. */
+interface Asked { han?: string; q: string; typed: string; umlaut: boolean }
+function read(query: string): Asked {
+  const raw = query.trim(), q = fold(raw);
+  // Töne tippt man als Zahl („ni3hao3“), und für ü steht auf der Tastatur „v“, weil Pinyin den Buchstaben sonst nicht braucht.
+  return { han: hasHan(raw) ? raw : undefined, q, typed: q.replace(/([a-z])\d/g, '$1'), umlaut: q.includes('v') };
+}
+
+/** Ein Buchstabe anders, ab sechs Buchstaben auch am Wortanfang („Schwest“ für „Schwester“); bei kürzeren wäre das zu ungenau („Kaze“ fände sonst „Kamera“). */
+const near = (q: string, t: string): number =>
+  (withinOne(q, t) ? TYPO : q.length >= 6 && t.length > q.length && withinOne(q, t.slice(0, q.length)) ? TYPO - 5 : 0);
+
 /** Wie gut passt ein Wort zur Suche? 0 = gar nicht. */
-export function scoreWord(w: Word, query: string): number {
-  const raw = query.trim();
-  if (!raw) return 0;
-  if (hasHan(raw)) return w.hanzi === raw ? 100 : w.hanzi.includes(raw) ? 80 : 0;
-  const q = fold(raw);
+function score(w: Word, { han, q, typed, umlaut }: Asked): number {
+  if (han) return w.hanzi === han ? 100 : w.hanzi.includes(han) ? 80 : 0;
   if (!q) return 0;
-  const { pinyin, terms, de } = index(w);
+  const x = index(w), pinyin = umlaut ? x.v : x.pinyin;
   let best = 0;
-  if (pinyin === q) best = 95;
-  else if (pinyin.startsWith(q)) best = 70;
-  else if (q.length >= 2 && pinyin.includes(q)) best = 45;
-  for (const t of terms) {
+  if (pinyin === typed) best = 95;
+  else if (pinyin.startsWith(typed)) best = 70;
+  else if (typed.length >= 2 && pinyin.includes(typed)) best = 45;
+  for (const t of x.terms) {
     if (t === q) return Math.max(best, 90);
     if (t.startsWith(q)) best = Math.max(best, 65);
     else if (q.length >= 3 && t.includes(q)) best = Math.max(best, 40);
   }
-  if (best || q.length < 4) return best;
-  // Tippfehler: ganzer Begriff höchstens ein Buchstabe anders. Ab sechs Buchstaben auch der Wortanfang
-  // („Schwest“ für „Schwester“); bei kürzeren wäre das zu ungenau („Kaze“ fände sonst „Kamera“).
-  // Nur Pinyin und Deutsch: englische Bedeutungen brächten Zufallstreffer („Kaze“ ≈ „gaze“).
-  for (const t of [pinyin, ...de]) {
-    if (withinOne(q, t)) return TYPO;
-    if (q.length >= 6 && t.length > q.length && withinOne(q, t.slice(0, q.length))) return 20;
-  }
-  return 0;
+  if (best || typed.length < 4) return best;
+  // Tippfehler: nur Pinyin und Deutsch. Englische Bedeutungen brächten Zufallstreffer („Kaze“ ≈ „gaze“).
+  best = near(typed, pinyin);
+  for (const t of x.de) { if (best) break; best = near(q, t); }
+  return best;
 }
 
 /** Wörter außerhalb der HSK-Liste (Stufe 0) stehen hinter allen Stufen. */
@@ -89,7 +98,8 @@ const rank = (w: Word) => w.level || 99;
 /** Treffer, bester zuerst; bei gleicher Güte niedrigere HSK-Stufe und Liste-Reihenfolge (häufige Wörter zuerst). */
 export function searchWords<W extends Word>(words: readonly W[], query: string): W[] {
   if (!query.trim()) return [...words];
-  const hits = words.map((w, i) => ({ w, i, s: scoreWord(w, query) })).filter((x) => x.s > 0);
+  const asked = read(query);
+  const hits = words.map((w, i) => ({ w, i, s: score(w, asked) })).filter((x) => x.s > 0);
   // „Katze“ soll nicht auch „Sätze“ finden: Vermutete Tippfehler nur, wenn sonst nichts passt.
   const sure = hits.filter((x) => x.s > TYPO);
   return (sure.length ? sure : hits)
