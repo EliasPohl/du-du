@@ -17,6 +17,7 @@ import { isWord, type ReadingText } from '@/lib/types';
 import { Announce, Appear, Button, Card, Columns, EmptyState, Icon, PressableScale, ProgressBar, Row, spoken, SpokenStop, Stamp, success, T, useFromTop } from '@/ui/kit';
 import { useKeepAwakeWhile } from '@/ui/keep-awake';
 import { hasMouse, MAX_SCALE, useLayout, useShortcuts } from '@/ui/layout';
+import { useSoundCut } from '@/ui/sound-cut';
 import { useStudyTime } from '@/ui/study-time';
 import { font, maxContentWidth, useTheme, zh } from '@/ui/theme';
 
@@ -150,6 +151,14 @@ function Speak({ text }: { text: ReadingText }) {
   const toggleMic = () => (phase === 'listening' ? stop() : start());
 
   const stopMine = () => { player.current?.remove(); player.current = null; };
+  /** Hört nicht weiter zu und verwirft, was bis hier kam. */
+  const stopListening = () => {
+    attempt.current++;
+    discardRecording();
+    if (listeningTo.current !== null) { listeningTo.current = null; ExpoSpeechRecognitionModule.abort(); }
+  };
+  // Wer die App verlässt, dem hört sie auch nicht weiter zu.
+  useSoundCut(() => { stopMine(); if (phase === 'listening') { stopListening(); setPhase('idle'); } });
   /** Vorbild und eigene Aufnahme nie gleichzeitig. */
   const playModel = (slow: boolean) => { stopMine(); speakSentence(text.id, i, plain, { slow, slowRate }); };
   const playMine = () => {
@@ -162,9 +171,7 @@ function Speak({ text }: { text: ReadingText }) {
 
   /** Vor jedem Satzwechsel: Aufnahme verwerfen, Ton aus, Anzeige leeren. */
   const leaveSentence = () => {
-    attempt.current++;
-    discardRecording();
-    if (listeningTo.current !== null) { listeningTo.current = null; ExpoSpeechRecognitionModule.abort(); }
+    stopListening();
     transcript.current = '';
     stopSpeaking();
     stopMine();

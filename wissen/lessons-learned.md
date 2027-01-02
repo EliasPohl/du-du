@@ -7,6 +7,12 @@ sicherheit: belegt
 
 Neueste oben. Je Eintrag: **Was war unklar** · **Was wir jetzt wissen** · **Worauf achten** · Verweis.
 
+### Den Ton hält nicht immer die App an (02.01.2027)
+- **Unklar:** was passiert, wenn beim Vorlesen das Telefon klingelt.
+- **Jetzt bekannt:** Ein Anruf, Musik aus einer anderen App oder abgezogene Kopfhörer halten den Ton von außen an. Die App bekommt nur `playing: false` mit, zeigte weiter „Pause“ und ließ den Bildschirm an. Beim Zurückkommen startet `expo-audio` den Ton von selbst wieder.
+- **Worauf achten:** Wer Ton abspielt, meldet sich mit `useSoundCut` an (`src/ui/sound-cut.ts`). `pause()` allein reicht nicht: Auf dem iPhone redet der Spieler später trotzdem weiter, er muss weg (`remove()`). Im Browser stellt das ein `audio.pause()` von außen nach (`e2e/unterbrochen.spec.ts`).
+- Verweis: Issue #190
+
 ### Ausgeschaltet, und trotzdem kam noch etwas (02.01.2027)
 - **Unklar:** ob „Aus“ bei der Erinnerung immer aus heißt.
 - **Jetzt bekannt:** Nicht, wenn man schnell ist. Planen löscht erst alles und legt dann sieben Termine an, jeden Schritt einzeln. Wer dazwischen ausschaltet, dessen Löschen läuft mittendrin, und der Rest kommt danach noch dazu.

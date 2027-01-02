@@ -13,6 +13,7 @@ import { IconButton } from '@/ui/kit';
 import { useLayout } from '@/ui/layout';
 import { useReminderSync } from '@/ui/reminder';
 import { SideNav } from '@/ui/side-nav';
+import { useQuietWhenLeft } from '@/ui/sound-cut';
 import { font, maxContentWidth, maxWideWidth, useTheme } from '@/ui/theme';
 import { useRestartInNewTimeZone } from '@/ui/time-zone';
 
@@ -51,6 +52,7 @@ export default function RootLayout() {
   useEffect(() => {
     if (typeof Appearance.setColorScheme === 'function') Appearance.setColorScheme(appearance === 'system' ? 'unspecified' : appearance);
   }, [appearance]);
+  useQuietWhenLeft();
   useReminderSync();
   useRestartInNewTimeZone();
   useEffect(() => {
