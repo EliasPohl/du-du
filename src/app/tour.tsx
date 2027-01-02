@@ -1,11 +1,11 @@
 // Kurze Einführung: fünf Seiten, je eine Idee, mit echten Bausteinen der App als Bild.
 // Nach Material 3 und den Onboarding-Regeln von NN/g: kurz, jederzeit überspringbar, später unter „Ich“ wieder aufrufbar.
-import { router } from 'expo-router';
-import { useRef, useState, type ReactNode } from 'react';
-import { ScrollView, useWindowDimensions, View, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance } from 'react-native';
+import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
+import { BackHandler, ScrollView, useWindowDimensions, View, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { speakSentence } from '@/lib/speech';
 import { actions } from '@/lib/store';
+import { goBack } from '@/ui/back';
 import { Button, Hz, Icon, PressableScale, Row, Seal, spoken, T } from '@/ui/kit';
 import { WRITE_WITH } from '@/ui/layout';
 import { StrokeOrder } from '@/ui/stroke-order';
@@ -137,14 +137,23 @@ export default function Tour() {
 
   const finish = () => {
     actions.updateSettings({ tourSeen: true });
-    if (router.canGoBack()) router.back();
-    else router.replace('/');
+    goBack();
   };
   const go = (i: number) => {
     target.current = i;
     setPage(i);
     ref.current?.scrollTo({ x: i * width, animated: true });
   };
+  // Die Zurück-Taste des Handys blättert zurück wie der Knopf. Beim ersten Start liegt unter der Einführung nichts, sie schloss sonst die App.
+  const turnBack = useEffectEvent(() => {
+    if (page === 0) return false;
+    go(page - 1);
+    return true;
+  });
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => turnBack());
+    return () => sub.remove();
+  }, []);
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const x = e.nativeEvent.contentOffset.x;
     if (target.current != null) {

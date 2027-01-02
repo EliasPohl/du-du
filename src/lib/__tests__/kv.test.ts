@@ -11,6 +11,7 @@ describe('Speicher', () => {
   afterEach(() => {
     if (own) Object.defineProperty(globalThis, 'localStorage', own); else Reflect.deleteProperty(globalThis, 'localStorage');
     vi.resetAllMocks();
+    vi.unstubAllGlobals();
   });
 
   it('liest und schreibt auf dem Handy und im Browser', () => {
@@ -34,6 +35,26 @@ describe('Speicher', () => {
       expect(kv.set('a', 'neu')).toBe(false);
       expect(kv.get('a')).toBe('alt');
     }
+  });
+
+  it('merkt im Browser, wenn ein anderes Fenster etwas geändert hat, notfalls erst beim Zurückkommen', () => {
+    const data = new Map([['a', 'alt']]), page = new EventTarget();
+    give(() => ({ getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => { data.set(k, v); } }));
+    vi.stubGlobal('window', page);
+    vi.stubGlobal('document', page);
+    const changed = vi.fn(() => { browser.get('a'); });
+    browser.get('a');
+    browser.watch!('a', changed);
+    browser.set('a', 'selbst geschrieben');
+    page.dispatchEvent(new Event('storage'));
+    expect(changed).not.toHaveBeenCalled();
+    for (const event of ['storage', 'visibilitychange', 'pageshow']) {
+      data.set('a', `vor ${event}`);
+      page.dispatchEvent(new Event(event));
+      page.dispatchEvent(new Event('storage'));
+    }
+    expect(changed).toHaveBeenCalledTimes(3);
+    expect(phone.watch).toBeUndefined();
   });
 
   it('unterscheidet „gibt es nicht“ von „lässt sich nicht lesen“', () => {

@@ -15,6 +15,7 @@ import { hasMouse, MAX_SCALE, useLayout, useShortcuts } from '@/ui/layout';
 import { font, radius, useTheme, zh } from '@/ui/theme';
 import { themeIcon } from '@/ui/theme-icons';
 import { useKeepAwakeWhile } from '@/ui/keep-awake';
+import { useSoundCut } from '@/ui/sound-cut';
 import { useStudyTime } from '@/ui/study-time';
 import { WordDetails, WordSheet } from '@/ui/word-sheet';
 
@@ -213,6 +214,7 @@ function Lesson({ text }: { text: ReadingText }) {
     setAudio(null);
     setSpoken(null);
   };
+  useSoundCut(stopAll);
   const playFrom = (i: number) => {
     if (i >= text.sentences.length) { playRef.current = false; setAudio(null); setCurrent(null); return; }
     setCurrent(i);

@@ -22,6 +22,14 @@ let doneCb: (() => void) | undefined;
 /** Mitlesen: meldet das gerade gesprochene Wort (Index im Satz) oder null. */
 let wordCb: ((i: number | null) => void) | undefined;
 
+/** Wartet auf den Ton: Steht der Spieler danach noch, hat ihn jemand anders angehalten. */
+let wait: ReturnType<typeof setTimeout> | undefined;
+/** So lange darf es bis zum ersten Ton dauern. */
+const START_MS = 3000;
+/** So lange darf er stocken. Bei einer kurzen Ansage oder am Ende der Datei steht er auch, danach geht es aber von selbst weiter. */
+const CUT_MS = 1000;
+const cutListeners = new Set<() => void>();
+
 /** Sucht die beste chinesische Stimme des Geräts (bevorzugt „Enhanced“). Nur Rückfall, wenn eine Aufnahme fehlt. */
 export async function prepareVoice(): Promise<boolean> {
   if (checked) return !!voiceId;
@@ -69,13 +77,19 @@ function playAsset(
     const finish = () => {
       const cb = doneCb;
       doneCb = undefined;
+      clearTimeout(wait);
       sub?.remove();
       sub = null;
       cb?.();
     };
+    const watch = (ms: number) => {
+      clearTimeout(wait);
+      wait = setTimeout(() => { if (id !== playId || p.playing) return; if (p.isBuffering) watch(ms); else soundCut(); }, ms);
+    };
     // Erst nach einer Position im Ausschnitt aufs Ende achten: Meldungen von vor dem Sprung zählen nicht.
-    let inRange = !range;
+    let inRange = !range, started = false;
     sub = p.addListener('playbackStatusUpdate', (s) => {
+      if (s.playing) { started = true; clearTimeout(wait); } else if (started) watch(CUT_MS);
       if (range) {
         const ms = s.currentTime * 1000;
         if (!inRange && ms >= range[0] - 100 && ms < range[1]) inRange = true;
@@ -87,7 +101,8 @@ function playAsset(
     p.shouldCorrectPitch = true;
     p.setPlaybackRate(rate, 'high');
     const start = range ? range[0] / 1000 : 0;
-    void p.seekTo(start).then(() => { if (id === playId) p.play(); }, () => { if (id === playId) p.play(); });
+    const play = () => { if (id !== playId) return; p.play(); if (!started) watch(START_MS); };
+    void p.seekTo(start).then(play, play);
     return true;
   } catch {
     return false;
@@ -164,6 +179,7 @@ export function speakWord(hanzi: string, pinyin?: string) {
 export function stopSpeaking() {
   playId++;
   doneCb = undefined;
+  clearTimeout(wait);
   wordCb?.(null);
   wordCb = undefined;
   sub?.remove();
@@ -174,4 +190,26 @@ export function stopSpeaking() {
     // Spieler schon freigegeben
   }
   void Speech.stop();
+}
+
+/** Meldet, wenn der Ton aufhört, ohne dass die App ihn angehalten hat (`useSoundCut`). */
+export function onSoundCut(cut: () => void): () => void {
+  cutListeners.add(cut);
+  return () => { cutListeners.delete(cut); };
+}
+
+/**
+ * Jemand anders hat den Ton angehalten: ein Anruf, Musik aus einer anderen App, abgezogene Kopfhörer. Oder man hat die App verlassen. Dann bleibt
+ * es still, bis wieder jemand tippt. Der Spieler kommt dafür weg: expo-audio ließe ihn später von selbst weiterreden, auf dem iPhone auch dann, wenn
+ * die App ihn inzwischen angehalten hat.
+ */
+export function soundCut() {
+  const old = sub ? player : null;
+  stopSpeaking();
+  if (old) {
+    player = null;
+    loaded = null;
+    try { old.remove(); } catch { /* schon weg */ }
+  }
+  cutListeners.forEach((cut) => cut());
 }

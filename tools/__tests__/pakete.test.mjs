@@ -10,7 +10,6 @@ const WHY = {
   'expo-constants': 'verlangt expo-router',
   'expo-dev-client': 'Bau zum Entwickeln (eas.json, „development“)',
   'expo-glass-effect': 'gehört zu expo-router',
-  'expo-linking': 'verlangt expo-router',
   'expo-system-ui': 'setzt „userInterfaceStyle“ aus app.json auf Android um',
   'react-dom': 'Web-Version',
   'react-native-gesture-handler': 'verlangt react-native-drawer-layout, ein Teil von expo-router',

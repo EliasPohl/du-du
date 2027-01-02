@@ -1,6 +1,6 @@
 // Schreiben üben: Wörter Zeichen für Zeichen nachschreiben. Erst mit Vorlage, auf Wunsch aus dem Gedächtnis.
 // Aufruf ohne Wort: eine Runde aus Wiederholungs- und neuen Wörtern der eigenen Stufe. Mit ?w=…: nur dieses Wort.
-import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { ScrollView, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -11,6 +11,7 @@ import { actions, getState } from '@/lib/store';
 import { loadStrokes } from '@/lib/strokes';
 import type { CharStrokes } from '@/lib/strokes-math';
 import { pickWords } from '@/lib/writing';
+import { goBack } from '@/ui/back';
 import { Appear, Button, EmptyState, Hz, IconButton, ProgressBar, Row, Segmented, T } from '@/ui/kit';
 import { useLargeText, useLayout, useShortcuts } from '@/ui/layout';
 import { sideNavWidth } from '@/ui/side-nav';
@@ -75,7 +76,7 @@ export default function Write() {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: c.paper, padding: 20 }} edges={['bottom', 'left', 'right']}>
         <EmptyState icon="draw" title="Alles geschrieben" text="Für deine Stufe gibt es gerade keine neuen Wörter. Wähle eine andere Stufe oder schreibe ein Wort aus der Wortliste."
-          action={{ title: 'Zurück', onPress: () => router.back() }} />
+          action={{ title: 'Zurück', onPress: goBack }} />
       </SafeAreaView>
     );
   }
@@ -100,7 +101,7 @@ export default function Write() {
         <Appear duration={300}>
           <EmptyState icon="check-decagram" title={queue.length === 1 ? 'Gut geschrieben!' : `${queue.length} Wörter geschrieben`}
             text="Schreiben verankert die Zeichen im Gedächtnis. Eine neue Runde wartet, wann immer du magst."
-            action={{ title: 'Fertig', icon: 'check', onPress: () => router.back() }} />
+            action={{ title: 'Fertig', icon: 'check', onPress: goBack }} />
         </Appear>
       </SafeAreaView>
     );

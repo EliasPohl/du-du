@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { Appearance, PixelRatio, Platform, View } from 'react-native';
 import { prepareVoice } from '@/lib/speech';
 import { getState, useApp } from '@/lib/store';
+import { goBack, useBackKey } from '@/ui/back';
 import { ErrorScreen } from '@/ui/error-screen';
 import { FeedbackTab } from '@/ui/feedback-tab';
 import { FONT_FILES } from '@/ui/font-files';
@@ -13,13 +14,15 @@ import { IconButton } from '@/ui/kit';
 import { useLayout } from '@/ui/layout';
 import { useReminderSync } from '@/ui/reminder';
 import { SideNav } from '@/ui/side-nav';
+import { useQuietWhenLeft } from '@/ui/sound-cut';
+import { useStartLink } from '@/ui/start-link';
 import { font, maxContentWidth, maxWideWidth, useTheme } from '@/ui/theme';
 import { useRestartInNewTimeZone } from '@/ui/time-zone';
 
 /** Großer Zurück-Knopf (48 dp); ohne Verlauf geht es zur Startseite. */
 function BackButton() {
   const { c } = useTheme();
-  return <IconButton icon="arrow-left" label="Zurück" color={c.ink} onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} />;
+  return <IconButton icon="arrow-left" label="Zurück" color={c.ink} onPress={goBack} />;
 }
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -51,6 +54,9 @@ export default function RootLayout() {
   useEffect(() => {
     if (typeof Appearance.setColorScheme === 'function') Appearance.setColorScheme(appearance === 'system' ? 'unspecified' : appearance);
   }, [appearance]);
+  useQuietWhenLeft();
+  useBackKey();
+  useStartLink();
   useReminderSync();
   useRestartInNewTimeZone();
   useEffect(() => {

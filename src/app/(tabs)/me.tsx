@@ -13,7 +13,7 @@ import { actions, useApp, type Appearance, type PinyinMode } from '@/lib/store';
 import { HistoryDays } from '@/ui/history';
 import { Card, Columns, Icon, ListItem, Row, Screen, Section, Segmented, SwitchItem, T, type IconName } from '@/ui/kit';
 import { TallyBar, TallyLegend, tallyText } from '@/ui/progress';
-import { askReminderPermission, confirmReminder, openNotificationSettings, reminderSupported } from '@/ui/reminder';
+import { askReminderPermission, confirmReminder, openNotificationSettings, reminderSupported, useReminderBlocked } from '@/ui/reminder';
 import { useLargeText } from '@/ui/layout';
 import { useTheme } from '@/ui/theme';
 import { useNow } from '@/ui/use-now';
@@ -112,6 +112,7 @@ function Reminder() {
   const { c } = useTheme();
   const s = useApp((x) => x.settings);
   const [denied, setDenied] = useState(false);
+  const blocked = useReminderBlocked(s.reminder || denied, useNow());
   if (!reminderSupported) return null;
   const toggle = async (on: boolean) => {
     if (!on) { actions.updateSettings({ reminder: false }); return; }
@@ -125,7 +126,7 @@ function Reminder() {
     <>
       <SwitchItem icon="bell-outline" iconBg={c.goldBg} iconColor={c.gold} title="Tägliche Erinnerung" subtitle={reminderLabel(s.reminder, s.reminderHour)}
         value={s.reminder} onChange={(v) => { void toggle(v); }} testID="reminder-switch" />
-      {denied && (
+      {blocked && (
         <ListItem icon="bell-off-outline" title="Benachrichtigungen sind aus" subtitle="In den Einstellungen des Handys für Dúdu erlauben"
           onPress={openNotificationSettings} />
       )}

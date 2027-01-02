@@ -107,6 +107,15 @@ function set(next: AppState) {
   listeners.forEach((l) => l());
 }
 
+// Im Browser kann die App in zwei Fenstern offen sein. Was im anderen gelernt wurde, gilt auch hier, sonst schriebe dieses Fenster es beim
+// nächsten Speichern weg.
+kv.watch?.(KEY, () => {
+  const next = load();
+  if (!next) return;
+  state = next;
+  listeners.forEach((l) => l());
+});
+
 export const getState = () => state;
 
 export function useApp<T>(select: (s: AppState) => T): T {
