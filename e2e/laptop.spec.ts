@@ -128,6 +128,40 @@ test('Nachsprechen: Browser ohne Spracherkennung bekommt einen Hinweis statt ein
   await expect(page.getByText(/Öffne Dúdu in Google Chrome/).first()).toBeVisible(); // steht ein zweites Mal für die Vorlesefunktion da
 });
 
+test('Nachsprechen: nur mit der Tastatur über den fehlenden Satz und die Fragen bis zum Siegel', async ({ page }) => {
+  // Alle Sätze bis auf den letzten sind schon gesprochen.
+  await page.addInitScript(() => localStorage.setItem('dudu.state.v1', JSON.stringify({ settings: { level: 1, tourSeen: true, speech: true }, cards: {}, starred: [],
+    progress: { bestScores: Object.fromEntries([0, 1, 2, 3, 4, 5].map((i) => [`h1-wang-jia:${i}`, 90])) } })));
+  await page.goto('/speak/h1-wang-jia');
+  await expect(page.getByText('Nachsprechen 7/7')).toBeVisible();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByText('Noch ein Satz fehlt')).toBeVisible();
+  await page.keyboard.press('Space');
+  await expect(page.getByTestId('mic')).toBeVisible();
+  await page.keyboard.press('Space');
+  await expect(page.getByRole('button', { name: 'Aufnahme beenden' })).toBeVisible();
+  await page.waitForTimeout(600);
+  await page.keyboard.press('Space');
+  await expect(page.getByText('Weiter zum Quiz')).toBeVisible();
+  await expect(page.getByTestId('syllable').first()).toBeVisible();
+  await page.keyboard.press('ArrowRight');
+  const option = page.getByTestId('quiz-option'), richtig = page.getByRole('button', { name: /, richtig$/ });
+  await expect(page.getByText('Frage 1 von 2')).toBeVisible();
+  await page.keyboard.press('Space'); // noch keine Antwort: führt nicht weiter
+  await page.keyboard.press('9'); // so viele Antworten gibt es nicht
+  await expect(richtig).toHaveCount(0);
+  await page.keyboard.press('2');
+  await expect(richtig).toHaveCount(1);
+  await expect(option.nth(1)).toHaveAccessibleName(/richtig$/);
+  await page.keyboard.press('Space');
+  await expect(page.getByText('Frage 2 von 2')).toBeVisible();
+  await page.keyboard.press('1');
+  await page.keyboard.press('Space');
+  await expect(page.getByText('Siegel verdient')).toBeVisible();
+  await page.keyboard.press('Space'); // einmal zu oft gedrückt: Das Siegel bleibt stehen
+  await expect(page.getByText('Zur Startseite')).toBeVisible();
+});
+
 test('Wiederholen mit Leertaste, 1 und 2', async ({ page }) => {
   await page.goto('/review');
   await expect(page.getByText('1 von 2')).toBeVisible();
@@ -135,6 +169,11 @@ test('Wiederholen mit Leertaste, 1 und 2', async ({ page }) => {
   await expect(page.getByText('1 von 2')).toBeVisible();
   await page.keyboard.press('Space');
   await page.keyboard.press('2');
+  await expect(page.getByText('2 von 2')).toBeVisible();
+  // Zurück zu einer bewerteten Karte: Die Leertaste drückt auch dort den Hauptknopf.
+  await page.getByRole('button', { name: 'Vorheriges Wort' }).click();
+  await expect(page.getByText('Schon bewertet: gewusst')).toBeVisible();
+  await page.keyboard.press('Space');
   await expect(page.getByText('2 von 2')).toBeVisible();
   await page.keyboard.press('Space');
   await page.keyboard.press('1');

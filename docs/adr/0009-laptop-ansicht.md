@@ -8,7 +8,7 @@ Papa soll Dúdu auch am Laptop nutzen. Die Web-Version lief dort schon, aber als
 ## Entscheidung
 - **Eine Web-Version, eine Adresse.** Die Aufteilung richtet sich nach der Fensterbreite (`src/lib/layout.ts`): ab 1000 px Menü links und zwei Spalten, ab 1180 px in der Lektion zusätzlich das Wort neben dem Text. Darunter wie auf dem Handy.
 - **Nur im Browser.** In der App auf dem Handy bleibt alles gleich, auch quer.
-- **Tastatur:** Leertaste ist die Hauptaktion (vorlesen, aufnehmen, aufdecken), Pfeile wechseln den Satz, 1 und 2 bewerten wie bei Anki. Kürzel schweigen beim Tippen und in Fenstern; ein mit Tab angesteuerter Knopf behält die Leertaste (`src/ui/layout.ts`).
+- **Tastatur:** Leertaste ist die Hauptaktion (vorlesen, aufnehmen, aufdecken), Pfeile wechseln den Satz, 1 und 2 bewerten wie bei Anki. Bei den Fragen nach einer Geschichte wählen 1 bis 4 eine Antwort, und die Leertaste führt weiter (Issue #206). Auf der Seite mit dem Siegel tut sie nichts, damit niemand aus Versehen daran vorbeieilt. Kürzel schweigen beim Tippen und in Fenstern; ein mit Tab angesteuerter Knopf behält die Leertaste (`src/ui/layout.ts`).
 - **Eigene Aufnahme:** `MediaRecorder` läuft neben der Spracherkennung (`src/lib/mic-recorder.web.ts`), nur in Chromium-Browsern am Rechner. Sie bleibt im Speicher des Browsers.
 - **Empfohlener Browser: Google Chrome.** Firefox hat keine Spracherkennung ([caniuse](https://caniuse.com/speech-recognition)), Edge meldete 2026 monatelang Netzwerkfehler ([Microsoft-Forum](https://techcommunity.microsoft.com/discussions/edgeinsiderdiscussions/web-speech-api-not-working-in-edge-v-147/4514880)). Die Fehlertexte sagen das.
 
