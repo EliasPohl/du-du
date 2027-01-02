@@ -1,0 +1,39 @@
+Simulatoren: iOS 18.5 (iPhone 16 Pro), iOS 18.6 (iPhone 16 Pro), iOS 26.0.1 (iPhone 17 Pro), iOS 26.1 (iPhone 17 Pro), iOS 26.2 (iPhone 17 Pro)
+
+== Safari auf dem Mac
+Safari 27.2, macOS
+Seite: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15"
+kann Ogg Opus: "probably"
+Geschichte: "offen"
+Vorlesen: ["1 ok vorher 0.60 jetzt 0.85 läuft bereit 4","1 ok vorher 0.60 jetzt 1.85 läuft bereit 4","0 ok vorher 0.60 jetzt 2.76 steht bereit 4","1 ok vorher 3.31 jetzt 3.62 läuft bereit 4","1 ok vorher 3.31 jetzt 4.52 läuft bereit 4","1 ok vorher 3.31 jetzt 5.52 läuft bereit 4","0 ok vorher 3.31 jetzt 6.39 steht bereit 4","1 ok vorher 6.97 jetzt 7.24 läuft bereit 4"]
+Pause: {"laut":0,"spieler":["ok","vorher 6.97","jetzt 7.32","steht","bereit 4"]}
+Wort antippen: [{"laut":0,"spieler":["ok","vorher 6.18","jetzt 6.41","läuft","bereit 4"]},{"laut":0,"spieler":["ok","vorher 6.18","jetzt 6.96","steht","bereit 4"]}]
+Lernstand nach Neuladen: "dudu.state.v1"
+Speicher dauerhaft: "vorher false, nach dem Fragen false"
+ohne Springen: ["2.17","läuft","bereit 4"]
+springen, dann abspielen: ["7.27","läuft","bereit 4"]
+abspielen, dann springen: ["7.20","läuft","bereit 4"]
+abspielen, springen sobald geladen: ["7.23","läuft","bereit 4"]
+
+== iOS 18.5
+kein Start: fetch failed
+
+== iOS 18.6
+kein Start: session not created: Could not create a session: The session timed out while connecting to a Safari instance. The following asynchronous operation timed out: Finding or launching a compatible remote Safari and waiting for its RWIApplication to appear.
+
+== iOS 26.0.1
+Safari 26.0.1, iOS
+Seite: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0.1 Mobile/15E148 Safari/604.1"
+kann Ogg Opus: "probably"
+Geschichte: "offen"
+Vorlesen: ["0 undefined","0 undefined","0 undefined","0 undefined","0 undefined","0 undefined","0 undefined","0 undefined"]
+Pause: FEHLER nicht gefunden: [aria-label="Pause"]
+Wort antippen: [{"laut":0,"spieler":null},{"laut":0,"spieler":null}]
+Lernstand nach Neuladen: "dudu.state.v1"
+Speicher dauerhaft: "vorher false, nach dem Fragen false"
+
+== iOS 26.1
+kein Start: fetch failed
+
+== iOS 26.2
+kein Start: session not created: Could not create a session: The session timed out while connecting to a Safari instance. The following asynchronous operation timed out: Finding or launching a compatible remote Safari and waiting for its RWIApplication to appear.
