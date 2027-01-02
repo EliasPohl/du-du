@@ -3,6 +3,7 @@ import * as Speech from 'expo-speech';
 
 import { SENTENCE_AUDIO, type VoiceId, WORD_GAP_MS, WORD_KEYS, WORD_MS, WORD_SPRITE } from './audio-index';
 import { canPlayRecordings } from './can-play';
+import { cue } from './playback';
 import { SLOW_AUDIO } from './audio-slow';
 import { SLOW_GAP_MS, SLOW_MS, SLOW_TIMING } from './audio-slow-ms';
 import { SENTENCE_TIMING } from './audio-timing';
@@ -102,7 +103,7 @@ function playAsset(
     p.setPlaybackRate(rate, 'high');
     const start = range ? range[0] / 1000 : 0;
     const play = () => { if (id !== playId) return; p.play(); if (!started) watch(START_MS); };
-    void p.seekTo(start).then(play, play);
+    void cue(p, start).then(play, play);
     return true;
   } catch {
     return false;

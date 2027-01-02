@@ -1,5 +1,5 @@
 ---
-stand: 2027-01-01
+stand: 2027-01-02
 sicherheit: gemischt
 ---
 
@@ -35,6 +35,7 @@ geht ohne Mac und ohne Apple-Konto, denn für öffentliche Repos sind die Macs v
 | `tools/iphone/klickweg/` | der Klickweg für [Maestro](https://docs.maestro.dev/): 1 bis 9 die App, 10 das iPad quer, 11 die Web-Version in Safari |
 | `tools/iphone/dauerlauf/` | 1 wechselt immer wieder die Reiter und zählt leere Seiten, 2 wechselt zwischen Hell und Dunkel, 3 startet die App 40-mal neu und wischt jedes Mal von „Lesen“ zu „Wörter“ |
 | `tools/iphone/vorlesen/` | prüft das Vorlesen für Blinde: `seiten.txt` nennt die Seiten und was dort angetippt wird, `Vorlesen.swift` ist die Prüfung |
+| `tools/iphone/safari.mjs`, `safari.sh` | öffnen die Web-Version in echtem Safari, auf dem Mac und auf einem nachgebauten iPhone mit älterem iOS. Start mit `-f 'inputs[wege]=web'`, nur die Macs mit `web-mac` (wenige Minuten) |
 | `tools/iphone/uhr.py` | misst nach jedem Lauf auf jedem Bild, ob man Uhr und Akku oben lesen kann. Die Liste steht in `uhr.txt` |
 
 Maestro liest, was auch VoiceOver liest. Ein Text im Klickweg muss die ganze Beschriftung treffen, sonst findet er nichts. Hinter der Tastatur
@@ -60,6 +61,7 @@ Zwölf Läufe auf iPhone 17, iPhone SE (3. Generation) und iPad (A16). Bilder in
 | Feedback | Beide Knöpfe sind mit offener Tastatur erreichbar, „Teilen“ öffnet das Blatt des iPhones |
 | Erinnerung | Das iPhone fragt um Erlaubnis. Danach steht sofort „Erinnerung ist an“ da, und die Uhrzeit lässt sich wählen. Nach einem Wechsel nach Shanghai stehen alle Termine auf derselben Uhrzeit dort, auch ohne die App zu öffnen (02.01.2027) |
 | Web-Version in Safari | läuft auf allen drei Geräten, Vorlesen auch. Einmal blieb die Seite weiß, vermutlich weil sie ohne Ende auf ihre Schriften wartete. Das ist behoben (Issue #156), im letzten Lauf kam sie auf allen drei Geräten sofort |
+| Web-Version in älterem Safari | Nachgebautes iPhone 16 Pro mit iOS 18.5 (02.01.2027, Issue #213): Vorlesen läuft bis zum letzten Satz, die Markierung wandert mit, das Wort-Fenster geht auf. Die Fassung davor konnte das dort auch schon |
 | Uhr und Akku im Dunkeln | waren nach „Dunkel“ auf vier von acht Geräten schwarz und kaum zu lesen. Seit jeder Bildschirm die Farbe selbst nennt, sind sie auf 639 von 640 Bildern gut lesbar (Issue #157). Auf dem einen blendete die Leiste wohl noch um, seitdem wartet der Klickweg vor diesem Bild zwei Sekunden |
 | Wischen zwischen den Reitern | Das erste Wischen nach dem Start ging in 77 von 120 Fällen schief: Es landete zwei Seiten weiter oder blieb dazwischen stehen. Mit dem eigenen Umblätterer (`src/ui/scroll-pager.tsx`) kam es auf allen drei Geräten jedes Mal an, in 120 von 120 Fällen (Issue #161). Drei Wischer ohne Pause: Auf dem iPhone SE zählte in 90 Zügen einer nicht, weil die Seite vom vorigen noch rollte. So verhält sich jede Seite, die unter iOS blättert |
 

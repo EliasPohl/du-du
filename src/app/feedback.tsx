@@ -6,6 +6,7 @@ import * as Updates from 'expo-updates';
 import { useEffect, useRef, useState } from 'react';
 import { Linking, Platform, Share, TextInput, View } from 'react-native';
 import { deviceHint, feedbackMessage, issueUrl, joinDictation, type FeedbackContext } from '@/lib/feedback';
+import { hasRecognizer } from '@/lib/recognizer';
 import { Announce, Button, Icon, PressableScale, Screen, T } from '@/ui/kit';
 import { font, radius, touch, useTheme } from '@/ui/theme';
 
@@ -49,7 +50,7 @@ export default function Feedback() {
   const toggleMic = async () => {
     setNote(null);
     if (listening) { ExpoSpeechRecognitionModule.stop(); return; }
-    if (!ExpoSpeechRecognitionModule.isRecognitionAvailable()) {
+    if (!hasRecognizer()) {
       setNote('Dieses Gerät kann hier nicht diktieren. Tippe ins Feld und nutze das Mikrofon der Tastatur.');
       return;
     }

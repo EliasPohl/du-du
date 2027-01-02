@@ -6,7 +6,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { loadAll } from 'js-yaml';
 
 const DIR = 'tools/iphone/klickweg';
-const SAFARI = 'https://eliaspohl.github.io/du-du/';
+const SAFARI = '${SEITE}'; // die Web-Version (11-safari.yaml)
 
 interface Target { text?: string; id?: string; index?: number; optional?: boolean }
 interface Swipe { start?: string; end?: string; from?: Target & { point?: string }; direction?: 'RIGHT' | 'DOWN' }

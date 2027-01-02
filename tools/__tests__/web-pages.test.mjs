@@ -10,7 +10,8 @@ describe('web-pages', () => {
     expect(out).toContain('<link rel="apple-touch-icon" href="/du-du/apple-touch-icon.png">');
     expect(out).toContain('apple-mobile-web-app-capable');
     expect(out).toContain('viewport-fit=cover');
-    expect(out).toContain('<html lang="de"');
+    expect(out).toContain('<html lang="de" translate="no">');
+    expect(out).toContain('<meta name="google" content="notranslate">');
     expect(out.indexOf('manifest')).toBeLessThan(out.indexOf('</head>'));
   });
 

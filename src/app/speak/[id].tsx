@@ -10,6 +10,7 @@ import { feedback, scoreAttempt, type Score, type SyllableStatus } from '@/lib/s
 import { canHearMyself, discardRecording, RECORDING_FILE, roomToRecord, startRecording, stopRecording, tidyRecordings } from '@/lib/mic-recorder';
 import { joinPinyin } from '@/lib/pinyin';
 import { unspokenSentences } from '@/lib/progress';
+import { hasRecognizer } from '@/lib/recognizer';
 import { speakSentence, stopSpeaking } from '@/lib/speech';
 import { actions, getState, useApp } from '@/lib/store';
 import { groupTokens, mixQuestion, wordsToReview } from '@/lib/textbank';
@@ -28,6 +29,7 @@ const column = { width: '100%', maxWidth: maxContentWidth, alignSelf: 'center' }
 /** Befund je Zeichen für TalkBack; sichtbar sagen es Farbe und Prozentzahl. */
 const SPOKEN: Record<SyllableStatus, string> = { ok: 'richtig', tone: 'Ton prüfen', wrong: 'andere Silbe', missing: 'nicht gehört' };
 
+const NOTHING_HEARD = 'Ich habe nichts gehört. Tippe auf das Mikrofon und sprich den Satz.';
 const AGAIN = 'Die Spracherkennung hat nicht geklappt. Versuch es noch einmal.';
 const BROWSER_SILENT = 'Die Spracherkennung dieses Browsers antwortet nicht. Prüfe die Internetverbindung oder öffne Dúdu in Google Chrome.';
 /** Das iPhone hört nur zu, wenn die Diktierfunktion eingeschaltet ist. */
@@ -62,7 +64,7 @@ function Speak({ text }: { text: ReadingText }) {
   const slowRate = useApp((s) => s.settings.slowRate);
   const bestScores = useApp((s) => s.progress.bestScores);
   // Ohne Spracherkennung auf dem Gerät kann niemand nachsprechen: dann reicht das Lesen für das Siegel.
-  const [canListen] = useState(() => ExpoSpeechRecognitionModule.isRecognitionAvailable());
+  const [canListen] = useState(hasRecognizer);
   const missing = canListen ? unspokenSentences(text.id, text.sentences.length, bestScores) : [];
   // Schon angefangen: beim ersten Satz weitermachen, der noch fehlt.
   const [i, setI] = useState(() => (canListen ? unspokenSentences(text.id, text.sentences.length, getState().progress.bestScores)[0] : 0) ?? 0);
@@ -107,7 +109,7 @@ function Speak({ text }: { text: ReadingText }) {
     if (listeningTo.current === null) return;
     listeningTo.current = null;
     discardRecording();
-    if (e.error === 'no-speech' || e.error === 'speech-timeout') setError('Ich habe nichts gehört. Tippe auf das Mikrofon und sprich den Satz.');
+    if (e.error === 'no-speech' || e.error === 'speech-timeout') setError(NOTHING_HEARD);
     else if (e.error === 'not-allowed') setError(HELP.blocked);
     else if (e.error === 'audio-capture') setError(HELP.noMic);
     else if (e.error === 'network') setError(HELP.network);
@@ -122,7 +124,8 @@ function Speak({ text }: { text: ReadingText }) {
     if (at === null) return;
     const mine = attempt.current;
     void stopRecording().then((uri) => { if (uri && mine === attempt.current) setRecording(uri); });
-    if (!transcript.current) { setPhase((p) => (p === 'listening' ? 'idle' : p)); return; }
+    // Der Browser meldet es nicht von selbst, wenn jemand nichts gesagt und das Zuhören beendet hat.
+    if (!transcript.current) { setError(NOTHING_HEARD); setPhase((p) => (p === 'listening' ? 'idle' : p)); return; }
     const s = scoreAttempt(text.sentences[at], transcript.current);
     setScore(s);
     actions.recordSpeech(`${text.id}:${at}`, s.percent);
