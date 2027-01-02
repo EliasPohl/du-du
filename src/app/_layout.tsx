@@ -15,6 +15,7 @@ import { useLayout } from '@/ui/layout';
 import { useReminderSync } from '@/ui/reminder';
 import { SideNav } from '@/ui/side-nav';
 import { useQuietWhenLeft } from '@/ui/sound-cut';
+import { useStartLink } from '@/ui/start-link';
 import { font, maxContentWidth, maxWideWidth, useTheme } from '@/ui/theme';
 import { useRestartInNewTimeZone } from '@/ui/time-zone';
 
@@ -55,6 +56,7 @@ export default function RootLayout() {
   }, [appearance]);
   useQuietWhenLeft();
   useBackKey();
+  useStartLink();
   useReminderSync();
   useRestartInNewTimeZone();
   useEffect(() => {
