@@ -1,6 +1,7 @@
 // Alles, womit es weitergeht, ist ohne Rollen zu sehen: auf kleinen und großen Handys und auf Tablets (Issue #151).
 // Breite und Höhe ohne Statusleiste und Navigationsleiste. Ab 1000 zeigt der Browser die Laptop-Ansicht, die prüft e2e/laptop.spec.ts.
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { settle } from './seiten';
 import { fakeSpeech, say } from './sprechen';
 
 const SIZES = [['kleines Handy', 360, 568], ['großes Handy', 412, 846], ['Tablet hochkant', 800, 1280], ['Tablet quer', 960, 600]] as const;
@@ -101,9 +102,11 @@ for (const [name, width, height] of SIZES.slice(0, 2)) {
         return el?.scrollTop ?? 0;
       });
       expect(down).toBeGreaterThan(50);
+      await settle(page);
       await button(page, 'Nächster Satz').click();
       await expect(page.getByText(`Nachsprechen ${n + 1}/8`)).toBeVisible();
       await free(page.getByRole('progressbar', { name: `Satz ${n + 1} von 8` }));
+      await settle(page);
     }
   });
 }
