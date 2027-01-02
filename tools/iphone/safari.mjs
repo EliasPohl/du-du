@@ -2,7 +2,7 @@
 // Läuft nur auf einem Mac (GitHub Actions, iphone-probe.yml). Fürs iPhone gibt es safari.sh: Dort kommen die Klicks von safaridriver nicht in der App an.
 // Aufruf: node tools/iphone/safari.mjs <ordner> [adresse]
 import { Buffer } from 'node:buffer';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -44,27 +44,33 @@ async function check(name, wanted) {
     }
   };
   const click = async (css) => driver('POST', `${at}/element/${await find(css)}/click`, {});
-  const picture = async (what) => writeFileSync(join(out, 'bilder', `${name.replace(/\W+/g, '-')}-${what}.png`), Buffer.from(await driver('GET', `${at}/screenshot`), 'base64'));
+  // Zwei Bilder: was Safari selbst abgibt, und was wirklich auf dem Bildschirm steht. Auf manchen Macs bleibt das erste weiß.
+  const picture = async (what) => {
+    const file = join(out, 'bilder', `${name.replace(/\W+/g, '-')}-${what}`);
+    execFileSync('screencapture', ['-x', `${file}-bildschirm.png`]);
+    writeFileSync(`${file}.png`, Buffer.from(await driver('GET', `${at}/screenshot`), 'base64'));
+  };
   const step = async (what, work) => { try { say(`${what}: ${JSON.stringify(await work())}`); } catch (e) { say(`${what}: FEHLER ${e.message.slice(0, 300)}`); } };
 
   await step('Seite', async () => { await go(''); await find('[role="button"], button'); return run('return navigator.userAgent'); });
   await step('kann Ogg Opus', () => run(`return new Audio().canPlayType('audio/ogg; codecs="opus"')`));
   await run(`localStorage.setItem('dudu.state.v1', JSON.stringify({ settings: { level: 1, tourSeen: true }, cards: {}, starred: [] }))`);
   await step('Geschichte', async () => { await go('lesson/h1-wang-jia'); await find('[aria-label="Vorlesen"]'); await run(LISTEN); return 'offen'; });
-  await picture('geschichte').catch(() => {});
+  await step('Bild 1', () => picture('geschichte'));
   await step('Vorlesen', async () => {
     await click('[aria-label="Vorlesen"]');
     const seen = [];
     for (let i = 0; i < 8; i++) { await sleep(1000); const s = await run(STATE); seen.push(`${s.laut} ${s.spieler?.join(' ')}`); }
     return seen;
   });
-  await picture('vorlesen').catch(() => {});
+  await step('Bild 2', () => picture('vorlesen'));
   await step('Pause', async () => { await click('[aria-label="Pause"]'); await sleep(500); return run(STATE); });
   await step('Wort antippen', async () => { await click('[aria-label^="爸爸"]'); await sleep(700); const first = await run(STATE); await sleep(1500); return [first, await run(STATE)]; });
-  await picture('wort').catch(() => {});
+  await step('Bild 3', () => picture('wort'));
   await step('Lernstand nach Neuladen', async () => { await go('me'); await find('[role="button"], button'); return run(`return Object.keys(localStorage).join(' ')`); });
   await step('Speicher dauerhaft', () => driver('POST', `${at}/execute/async`, { script: `const done = arguments[0]; if (!navigator.storage || !navigator.storage.persist) done('gibt es nicht');
     else navigator.storage.persisted().then((before) => navigator.storage.persist().then((now) => done('vorher ' + before + ', nach dem Fragen ' + now)))`, args: [] }));
+  await step('Gegenprobe', async () => { await driver('POST', `${at}/url`, { url: 'https://eliaspohl.github.io/du-du/app/' }); await sleep(2000); await picture('gegenprobe'); return run('return document.title'); });
   await driver('DELETE', at, undefined, 20_000).catch(() => {});
 }
 

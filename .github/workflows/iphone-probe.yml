@@ -10,8 +10,9 @@ on:
         # klickweg: jede Seite einmal. dauerlauf: Reiter, Farben und Wischen, viele Male, gut eine Stunde je Gerät.
         # vorlesen: Apples Prüfung für VoiceOver auf jeder Seite, dazu eine Mitschrift, was vorgelesen würde.
         # web: die Web-Version aus diesem Stand in echtem Safari, auf zwei Macs (safari.mjs) und auf je einem iPhone mit älterem und neuem iOS (safari.sh).
+        # web-mac: dasselbe nur auf den Macs, das dauert wenige Minuten statt rund einer Dreiviertelstunde.
         # Auch einzelne Dateien gehen, mit Leerzeichen getrennt: „dauerlauf/2-uhr.yaml dauerlauf/3-wischen.yaml“.
-        description: Was soll geprüft werden? (klickweg, dauerlauf, vorlesen, web oder einzelne Dateien)
+        description: Was soll geprüft werden? (klickweg, dauerlauf, vorlesen, web, web-mac oder einzelne Dateien)
         type: string
         default: klickweg
       geraet:
@@ -38,7 +39,7 @@ env:
 jobs:
   bauen:
     name: App für den Simulator bauen
-    if: inputs.wege != 'web'
+    if: ${{ !startsWith(inputs.wege, 'web') }}
     runs-on: macos-26
     timeout-minutes: 80
     steps:
@@ -145,7 +146,7 @@ jobs:
 
   safari:
     name: Web-Version in Safari (${{ matrix.mac }})
-    if: inputs.wege == 'web'
+    if: startsWith(inputs.wege, 'web')
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 45
     strategy:
@@ -178,13 +179,10 @@ jobs:
           sudo safaridriver --enable
           node tools/iphone/safari.mjs "ergebnis/safari-${{ matrix.mac }}" http://localhost:8099/
       - name: Safari auf dem iPhone
-        if: always()
+        if: always() && inputs.wege == 'web'
         run: |
           sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)/Contents/Developer"
           tools/iphone/safari.sh '${{ matrix.ios }}' "ergebnis/safari-${{ matrix.mac }}/iphone" http://localhost:8099/
-      - name: Zum Vergleich die Seite im Internet
-        if: always() && matrix.ios == '18.5'
-        run: tools/iphone/safari.sh '${{ matrix.ios }}' "ergebnis/safari-${{ matrix.mac }}/iphone-internet"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
