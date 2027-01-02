@@ -83,6 +83,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Gruppen: N
 - **Mehr Lesetexte:** 21 neue Texte, jetzt je 10 für HSK 1, 2 und 3 (dazu bei HSK 3: Fußball, Opas Geschichte, Jobsuche, Umwelt, Erkältung, Große Mauer, Hochzeit) (Schule, Wetter, Besuch, Essen, Zug, Krankheit, U-Bahn, Wandern, Arbeit, Hund, Bank, Jiaozi, Umzug).
 
 ### Behoben
+- **Zahlen beim Nachsprechen:** Manche Handys schreiben „8:30“ statt 八点半 oder „第2天“ statt 第二天. Wer richtig gesprochen hat, verlor dadurch Punkte. Jetzt zählt jede Zahl so, wie sie zum Satz passt. (ADR 0003)
+- **Feedback am Laptop und im Browser:** Öffnest du es beim Vorlesen oder Nachsprechen, hört Dúdu auf vorzulesen und zuzuhören. Bisher las es dort weiter, und das Mikrofon schrieb ins Textfeld.
 - **Leertaste am Laptop:** Sie führt jetzt auch durch die Fragen nach einer Geschichte, und die Zahlen 1 bis 4 wählen eine Antwort. Vorher brauchte man dort die Maus.
 - **Wort-Fenster am Laptop:** Wer ein Wort mit der Tastatur öffnet, steht jetzt gleich auf „Schließen“. Vorher stand die Tastatur auf einer unsichtbaren Fläche hinter dem Fenster.
 - **Tabulator-Taste am Laptop:** Wer mit der Tastatur durch die Seite ging, landete irgendwann auf einer unsichtbaren Nachbarseite, und alles verrutschte. Jetzt bleibt sie auf der offenen Seite, und beim Lesen verschwindet kein Wort mehr hinter der Leiste unten.

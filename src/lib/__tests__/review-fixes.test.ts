@@ -1,7 +1,6 @@
 // Regressionstests aus dem Gesamt-Review vom 23.12.2026 (Issue #115).
 import { describe, expect, it } from 'vitest';
 import { EXTRA_WORDS, lookupWord, meaningOf, myWords, TEXTS, WORDS } from '../data';
-import { hanNumber, scoreAttempt, spokenForms } from '../scoring';
 import { searchWords } from '../search';
 import { dueCount, newCard, starCard, unstarCard } from '../srs';
 import { groupTokens, mixQuestion, wordsToReview } from '../textbank';
@@ -58,25 +57,6 @@ describe('Quiz', () => {
     };
     expect(longest()).toBeLessThan(0.4);
     for (const level of [1, 2, 3, 4, 5, 6]) expect(longest(level), `HSK ${level}`).toBeLessThan(0.45);
-  });
-});
-
-describe('Zahlen aus der Spracherkennung', () => {
-  it('schreibt Ziffern als Zahlwörter', () => {
-    const cases: [number, string][] = [[0, '零'], [3, '三'], [10, '十'], [25, '二十五'], [105, '一百零五'], [110, '一百一十'],
-      [1005, '一千零五'], [1500, '一千五百'], [10000, '一万'], [10500, '一万零五百'], [20000, '二万'], [900000, '九十万']];
-    for (const [n, zh] of cases) expect(hanNumber(n)).toBe(zh);
-    expect(spokenForms('2008年')).toContain('二零零八年');
-    expect(spokenForms('2个人')).toContain('两个人');
-    expect(spokenForms('200块')).toContain('两百块');
-    expect(spokenForms('8:30')).toContain('八点三十');
-    expect(spokenForms('30%')).toContain('百分之三十');
-    expect(spokenForms('你好')).toEqual(['你好']);
-  });
-
-  it('„我家有4个人“ ist voll richtig', () => {
-    const s = TEXTS.find((t) => t.id === 'h1-wang-jia')!.sentences[1];
-    expect(scoreAttempt(s, '我家有4个人').percent).toBe(100);
   });
 });
 

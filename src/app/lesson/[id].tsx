@@ -201,10 +201,6 @@ function Lesson({ text }: { text: ReadingText }) {
   useKeepAwakeWhile(audio !== null, 'vorlesen');
 
   useStudyTime();
-  useEffect(() => () => {
-    if (gap.current) clearTimeout(gap.current);
-    stopSpeaking();
-  }, []);
 
   // Alles anhalten: auch die kurze Pause zwischen zwei Sätzen, sonst startete danach der nächste Satz
   // ohne Stopp-Knopf (früherer Fehler).

@@ -78,22 +78,59 @@ export function hanNumber(n: number): string {
   return out.replace(/^一十/, '十');
 }
 
-/**
- * Die Erkennung schreibt Zahlen oft als Ziffern („3只猫“, „2008年“). Mögliche gesprochene Formen: als Zahl,
- * Ziffer für Ziffer und mit 两 statt 二. Ohne Ziffern bleibt der Text, wie er ist.
- */
-export function spokenForms(text: string): string[] {
-  if (!/\d/.test(text)) return [text];
-  const t = text.replace(/(\d+(?:\.\d+)?)\s*%/g, '百分之$1').replace(/(\d)[:：](\d)/g, '$1点$2');
-  const number = t.replace(/\d+/g, (d) => (d.length > 8 ? [...d].map((x) => DIGITS[Number(x)]).join('') : hanNumber(Number(d))));
-  const single = t.replace(/\d/g, (d) => DIGITS[Number(d)]);
-  const pair = number.replace(/二(?=[百千万])/g, '两').replace(/(^|[^十百千万零一二三四五六七八九])二(?![十一二三四五六七八九零])/g, '$1两');
-  return [...new Set([number, single, pair])];
+/** Zahl, wie die Erkennung sie schreibt: „3“, „8:30“, „49.5“, „30%“, „-25°C“. */
+const NUMBER = /([-−])?(\d+)(?:([:：.])(\d+))?\s*(%|℃|°C?)?/g;
+/** Volle, halbe und Viertelstunden haben eigene Namen: 8:30 ist oft 八点半. */
+const QUARTERS: Record<string, string[]> = { '00': ['整', '钟'], 15: ['一刻'], 30: ['半'], 45: ['三刻'] };
+const oneByOne = (digits: string) => [...digits].map((d) => DIGITS[Number(d)]).join('');
+
+/** Ganze Zahl als Zahl, mit 两 statt 二 (2200 als 两千二百 oder 两千两百) und Ziffer für Ziffer. */
+function readNumber(digits: string): string[] {
+  if (digits.length > 8) return [oneByOne(digits)];
+  const whole = hanNumber(Number(digits));
+  return [whole, whole.replace(/^二(?=$|[百千万])/, '两'), whole.replace(/(^|[^十零])二(?=$|[百千万])/g, '$1两'), oneByOne(digits)];
 }
 
-/** Bewertet einen Versuch; bei Ziffern zählt die Lesart, die am besten zum Satz passt. */
+/** Alle Arten, eine Zahl zu sprechen. Was zu viel gehört ist, stört die Bewertung nicht, darum reicht „acht Uhr dreißig Minuten“ auch ohne „Minuten“. */
+function readings([, minus, a, sign, b, unit]: RegExpMatchArray): string[] {
+  let forms = readNumber(a);
+  if (b && sign === '.') forms = forms.map((f) => `${f}点${oneByOne(b)}`);
+  else if (b) {
+    const number = hanNumber(Number(b)), minutes = [`${b[0] === '0' ? '零' : ''}${number}分`, ...(QUARTERS[b] ?? [])];
+    forms = [...forms.flatMap((f) => minutes.map((m) => `${f}点${m}`)), `${forms[0]}比${number}`];
+  }
+  if (unit) forms = forms.map((f) => (unit === '%' ? `百分之${f}` : `${f}度`));
+  if (minus) forms = forms.flatMap((f) => [`零下${f}`, `负${f}`, f]);
+  return [...new Set(forms)];
+}
+
+/**
+ * Die Erkennung schreibt Zahlen oft als Ziffern („3只猫“, „2008年“). Zerlegt den Text in Stücke und nennt zu jedem alle Arten, es zu sprechen.
+ * Nur Zahlen haben mehr als eine.
+ */
+export function spokenForms(text: string): string[][] {
+  const parts: string[][] = [];
+  let from = 0;
+  for (const m of text.matchAll(NUMBER)) {
+    parts.push([text.slice(from, m.index)], readings(m));
+    from = m.index + m[0].length;
+  }
+  return [...parts, [text.slice(from)]];
+}
+
+/** Bewertet einen Versuch. Bei Ziffern zählt für jede Zahl die Lesart, die am besten zum Satz passt: „第2天8点“ ist einmal 二, einmal 八. */
 export function scoreAttempt(sentence: Sentence, recognized: string): Score {
-  return spokenForms(recognized).map((f) => scoreForm(sentence, f)).reduce((a, b) => (b.percent > a.percent ? b : a));
+  const parts = spokenForms(recognized), said = parts.map(([first]) => first);
+  let best = scoreForm(sentence, said.join(''));
+  parts.forEach(([, ...others], i) => {
+    for (const form of others) {
+      const before = said[i];
+      said[i] = form;
+      const next = scoreForm(sentence, said.join(''));
+      if (next.percent > best.percent) best = next; else said[i] = before;
+    }
+  });
+  return best;
 }
 
 /** 'zhong' → ['zh', 'ong']; gleich geschriebene, aber anders klingende Auslaute werden unterschieden. */
